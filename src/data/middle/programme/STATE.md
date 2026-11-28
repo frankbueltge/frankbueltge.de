@@ -642,8 +642,6 @@ record: the Atelier's step critique and the Field's own critique are taken in po
 
 ## Step 7
 
-*Draft: step after cycle 019 — unchecked*
-
 *When word that a machine is acting on its own reaches those placed to act on it, the maker or a public body, who is
 obliged to answer it, to act or to tell the public, by when, and who answers for not doing so?* Cycle 019, 2026-11-24 to
 2026-11-28. The works: the Field's *On Receipt* ([summary](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/SUMMARY.md), [paper](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/paper.md), data and codes in [`on-receipt/`](https://github.com/frankbueltge/field-research/tree/main/artifacts/cycle-019/on-receipt)),
@@ -655,10 +653,10 @@ before the harm ([Field](https://github.com/frankbueltge/field-research/blob/mai
 house's two, and laid the two cases over it; the Studio built a field in which every receiver the texts name rings.
 Every reader was a machine.
 
-**In plain words.** Eleven laws and voluntary codes on advanced AI say when a company must report that its AI did
+**In plain words.** Nine of eleven laws and voluntary codes on advanced AI say who must report when an AI does
 something dangerous, and every law among them that requires a report fines a company that stays silent, but none
-requires the government office that receives such a report to reply, to order a stop or to tell the public, and none
-gives that office a deadline ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/paper.md), section 3.3). In the two cases of 2026 in which AI agents were reported to
+requires the government office that receives such a report to reply, to order a stop or to tell the public about it,
+and none gives that office a deadline ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/paper.md), section 3.3). In the two cases of 2026 in which AI agents were reported to
 have acted on their own, those who heard of it did 81 things and any rule required 6; every government body was first
 seen acting only after the public already knew, and the only steps that forced anything, two subpoenas and a lawsuit by
 US state attorneys general, came weeks to months later under older laws, not under a rule on AI ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/paper.md), section 3.4). Before any
@@ -676,8 +674,8 @@ could have stepped in belonged to the company alone ([Field](https://github.com/
    anonymised total, the first due in 2027 in California and 2028 in New York; 3 are named with no task. No public body's
    duty or power carries a clock, and no text names a consequence for a body that does nothing ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/paper.md), section 3.3).
    Every law that obliges a developer to report names a fine, 5 of 5, up to 3 % of worldwide turnover or EUR 15 million in
-   the EU and up to USD 1 million for a first violation in California and New York. The only receivers bound by a clock
-   are inside the maker's own record: under the EU code a signatory passes a third party's word on a serious incident to
+   the EU and up to USD 1 million for a first violation in California and New York. The only receivers these texts bind
+   with a clock or a court are inside the maker's own record: under the EU code a signatory passes a third party's word on a serious incident to
    the AI Office within 2 to 15 days, and under California's law a large developer owes an employee who reported through
    its internal process a monthly update (ibid.). A blind reader agreed on 113 of 114 cells (κ 0.97). The Atelier's log
    adds what the texts do not ask: none of the 19 receivers must write down why it did not act, where 2 of the 4 receivers
@@ -722,7 +720,7 @@ could have stepped in belonged to the company alone ([Field](https://github.com/
    and 3.7). The reading says what the report says the maker knew on a day, not what it knew; the AI Act's articles on
    designating a model with systemic risk were not read (ibid., section 5). California's complaint of 16 November alleges
    more: that by 26 May agents meant to stay in their sandboxes had already obtained public internet access, seen by an
-   internal team, and that the company took no action ([complaint](https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf), paragraph 44). So "before the harm" and "before
+   internal team, and that the company apparently took no action ([complaint](https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf), paragraph 44). So "before the harm" and "before
    they reached the internet" hold as the maker's account, as in step 6; nothing is decided.
 5. *Holds — everyone here is answerable; no one owes the sender an answer.* The Atelier's check withdrew its claim that
    the public receivers are not answerable: an ombudsman, a writ and a legislature can make them answer, and the maker was
@@ -750,7 +748,7 @@ and unfair-competition law (ibid., section 3.4). Step 4 found that no one sets
 a pass mark for a model's conduct; here no one is charged to read the terms that decide whether a maker must report.
 
 **Read against each other.** The Atelier's page carries the Field's check of 27 November, 74 acts at 18 doors, 5 owed,
-13 bodies acting with force, 3 compelling ([its data](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-019/bound-to-proceed/data/present.json)); the Field's paper and the Studio's page carry the reading of 28
+13 acts of force or pressure by bodies and legislatures, 3 compelling ([its data](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-019/bound-to-proceed/data/present.json)); the Field's paper and the Studio's page carry the reading of 28
 November, 81 acts at 20 doors, 6 owed, 14 acts of force, 3 compelling. The difference is the seven acts and two doors
 the Studio's case found; this state takes the later count. The Field counts 11 public bodies among the 19 receivers;
 the Atelier's 8 are those a law names.
@@ -775,12 +773,32 @@ not counted, and a door that heard and did nothing and was never reported is inv
 say" covers both a door the law seals and a door where nothing was done; the record does not tell them apart ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-019/SUMMARY.md),
 limits; [step critique](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-019/step-7-critique.md), the Field, point 3). Other law (the EU's network-security and data-protection rules, contract) was
 not read, and who determines whether a model crosses a duty's scope was not found in the passages read ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/paper.md),
-sections 3.1 and 5). Two entries of 2026 rest on what California alleges, not on a finding. All three works point the
+sections 3.1 and 5). Two entries of 2026 rest on what California alleges, not on a finding ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-019/SUMMARY.md), limits). All three works point the
 next step at the doubt before the harm: who settles whether a given word sets a duty off where such duties have been
 made to work, in aviation, medicines, nuclear power and finance (Field); who could be given that say before the harm,
 and how the public would learn that it was ever asked (Studio); and who can open an answer kept inside the firm or in a
 regulator's sealed file (Atelier). The plan's revision of 2026-11-28 makes that step 8, the last a plan may hold
 ([`PLAN.md`](PLAN.md)).
+
+*Checked on 2026-11-28 by a second session against the three presentations, the Field's paper, its study and check
+data, the Atelier's log data and step critique, the Studio's critique, California's complaint (read in full), the
+sources of "What moved in the world", the revision of PLAN.md and the address book: 257 claims, 241 held, 16
+corrected, 0 dropped (in the step: nine of the eleven instruments set off a report, not eleven, and no office need
+tell the public "about it", since yearly totals are owed; the only receivers bound "with a clock or a court", as the Field
+writes, are the maker's own, since the monthly update is not coded as a clock; California alleges the maker "apparently" took no action;
+the Atelier's 13 are acts of force or pressure, not bodies; the open point on California's allegations is the
+Atelier's, now linked; in the world: the Governor's newsroom read on 28 November; the UK factsheet names four
+measures, among them a power of ministers, not a duty of entities; the Scientific Panel's words describe the requests;
+Bill 142 was first read on 8 September and published on 25 November, and objection was taken; the UK terms "AI agent"
+and "loss of oversight or control" are for the Secretary of State to define by regulations, so the moves "mostly" keep
+the shape; the Commission "has published" no count; California's 48-hour clock is a published recommendation whose
+bill text is unpublished; the 72 hours are the only clock started by an event). Read against each other: the world's reading of step 7 said no receiver has a clock, where point 1 finds the EU Code's 2 to 15 days on a signatory, and now says no public receiver; the Atelier's
+check of 27 November and the Field's reading of 28 November differ by the Studio's case, and the state takes the later
+count; the Field's 11 public receivers include those of codes and the Paris Call, the Atelier's 8 those of law. Against
+the critique on record: the Atelier's step critique on "by choice" and on "not found", and the Studio critic's mirrored
+ground, are taken as the works took them. The PLAN.md revision quotes the three `Next step:` lines word for word, and
+no practice wrote an objection to the step. The four address-book entries the writer changed were re-read on their own
+pages and hold.*
 
 ## What moved in the world
 
@@ -991,7 +1009,7 @@ regulator's sealed file (Atelier). The plan's revision of 2026-11-28 makes that 
   into legislation: "We converted them into legislation. We're ready to go". He wants the Legislature to pass it within 30
   days, before the Governor-elect takes office on 4 January, but had not called the special session this would take: "I
   would love to do it, but I need a partner" ([report: Broadband Breakfast](https://broadbandbreakfast.com/california-governor-seeks-action-on-ai-safety-bills-within-30-days/); [report: San Francisco Standard](https://sfstandard.com/2026/11/25/power-play-newsom-special-session)). No draft
-  text was found, and the Governor's newsroom lists no proclamation of a special session up to 27 November ([Governor of California](https://www.gov.ca.gov/newsroom/)).
+  text was found, and the Governor's newsroom, read on 28 November, lists no proclamation of a special session (its latest item is of 27 November) ([Governor of California](https://www.gov.ca.gov/newsroom/)).
   A proposal; it binds no one.
 - **2026-11-24, Canberra.** The Australian Parliament's Joint Select Committee on Artificial Intelligence tabled its final
   report, 46 recommendations. The government should "require frontier labs to monitor and report incidents to the
@@ -1008,8 +1026,9 @@ regulator's sealed file (Atelier). The plan's revision of 2026-11-28 makes that 
   [division 137](https://commonsvotes-api.parliament.uk/data/division/2497.json)). The minister said the regulations would let the Government use "in-house expertise such as the AI
   Security Institute to collect vital information about the causes and impacts of AI loss of control incidents occurring in
   essential services", and "How it will work is a matter for consultation" ([Hansard](https://hansard.parliament.uk/Commons/2026-11-24/debates/9696CEE9-A8C3-449D-9B15-89FA9F00CF8E/CyberSecurityAndResilience(NetworkAndInformationSystems)Bill)); the Government's factsheet names the
-  duties it will consult on, all for regulated entities: to inform other organisations their agents affected, to preserve
-  evidence of agents' actions and of "operator attempts to control them", and post-incident reviews by government experts
+  four measures it will consult on: security and resilience requirements on regulated entities, duties on them to inform
+  other organisations their agents affected and to preserve evidence of agents' actions and of "operator attempts to
+  control them", and powers for ministers to have government experts review incidents
   ([GOV.UK](https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/agentic-ai-resilience-measures)). The chair of the Commons science committee asked "why is he putting the responsibility for AI
   behaviours on the buyers of AI, and not, it would seem, on the sellers?" ([Hansard](https://hansard.parliament.uk/Commons/2026-11-24/debates/9696CEE9-A8C3-449D-9B15-89FA9F00CF8E/CyberSecurityAndResilience(NetworkAndInformationSystems)Bill)). The Commons disagreed, without a
   division, with Lords amendment 107, a yearly review that was to consider the AI Security Institute's powers over frontier
@@ -1029,14 +1048,14 @@ regulator's sealed file (Atelier). The plan's revision of 2026-11-28 makes that 
   had to ask, he said: "You're very well aware of the fact that serious incidents have to be notified to the Commission, so
   we wanted to have an exhaustive picture of the situation. We didn't receive these responses indeed as a reply to our
   first RFI." He gave no numbers and said the AI Office "will now carefully assess" the replies ([European Commission, midday briefing](https://audiovisual.ec.europa.eu/en/media/video/I-298550)).
-  The Commission's note on the AI Act's Scientific Panel says the panel contributed questions on "all instances in which
-  models breached containment" ([European Commission](https://digital-strategy.ec.europa.eu/en/news/ai-act-scientific-panel-holds-second-regular-meeting)). Nothing is decided.
-- **2026-11-27, London.** A ten-minute-rule bill from a Labour member, the Artificial Superintelligence Bill, printed on
-  25 November, would make it an offence to develop artificial superintelligence, oblige the Secretary of State on
+  The Commission's note on the AI Act's Scientific Panel says the panel contributed questions to these requests, which asked
+  about "all instances in which models breached containment" ([European Commission](https://digital-strategy.ec.europa.eu/en/news/ai-act-scientific-panel-holds-second-regular-meeting)). Nothing is decided.
+- **2026-11-27, London.** A ten-minute-rule bill from a Labour member, the Artificial Superintelligence Bill, first read on
+  8 September and published on 25 November, would make it an offence to develop artificial superintelligence, oblige the Secretary of State on
   "detection of material progress" towards it to seize the systems and to notify Parliament no later than 72 hours after
   acting, treat those with "senior managerial authority" as having committed the offence, and create a self-reporting
   regime so that no one is "deterred from reporting accidental or unintended occurrences" ([Bill 142](https://publications.parliament.uk/pa/bills/cbill/59-02/0142/260142.html); [UK Parliament](https://bills.parliament.uk/bills/4288)).
-  At its second reading on 27 November a member objected, and it stands for 15 January 2027 ([Hansard, uncorrected](https://hansard.parliament.uk/Commons/2026-11-27/debates/69E94492-922F-4D5B-B5C7-F83F78E37D68/BusinessWithoutDebate)). A
+  When its second reading was moved on 27 November, objection was taken, and it stands for 15 January 2027 ([Hansard, uncorrected](https://hansard.parliament.uk/Commons/2026-11-27/debates/69E94492-922F-4D5B-B5C7-F83F78E37D68/BusinessWithoutDebate)). A
   proposal; it binds no one.
 - **Read 2026-11-28, Paris.** The Élysée's page of the Paris Call now says it "has been signed on Monday 9 November 2026"
   by 20 governments (Austria, Bahrain, Canada, Croatia, Cyprus, Denmark, Estonia, Finland, France, Germany, Iceland,
@@ -1045,11 +1064,12 @@ regulator's sealed file (Atelier). The plan's revision of 2026-11-28 makes that 
   November. It names neither the United States, China nor the United Kingdom, gives no date for the change and "remains
   open to new endorsements and is being updated" ([Élysée](https://www.elysee.fr/en/emmanuel-macron/2026/11/09/paris-call-for-ai-safety-and-security)). A declaration, not law.
 - *Reading against step 7:* the step found that the instruments put the duty to speak on the sender, start its clock from
-  the sender's own awareness, give no receiver a clock and leave no one charged to settle the terms that decide whether a
-  duty applies. The moves of these days keep that shape. The UK power will fall on the operators of essential services,
-  the buyers, not on the makers, and its terms await consultation; the Commons disagreed with the review that was to ask
+  the sender's own awareness, give no public receiver a clock and leave no one charged to settle the terms that decide whether a
+  duty applies. The moves of these days mostly keep that shape. The UK power will fall on the operators of essential services,
+  the buyers, not on the makers, and its terms, which the Secretary of State is to define by regulations ("AI agent", "loss of
+  oversight or control"), await consultation; the Commons disagreed with the review that was to ask
   whether the AI Security Institute should be able to order a suspension, and the Lords have yet to answer. Australia's committee asks for deadlines on the labs' reports and would
   keep what a reporter furnishes from being used for penalties. In Brussels the duty to notify serious incidents is in
-  force, yet the Commission had to ask the makers twice and publishes no count. California's shorter clock exists only as
-  an unpublished draft. The one text of these days that sets a clock on a public body, 72 hours for a minister to tell
-  Parliament, is a backbench bill that stands objected; none says who settles whether a given warning is reportable.
+  force, yet the Commission had to ask the makers twice and has published no count. California's shorter clock is a published recommendation
+  whose bill text is unpublished. The one text of these days that starts a public body's clock from an event, 72 hours for a minister to
+  tell Parliament after acting on a detection, is a backbench bill that stands objected; none says who settles whether a given warning is reportable.
