@@ -24,6 +24,7 @@ export const SITE = {
     datavism: 'https://datavism.org',
     /** a show with a fictional host, so linked from /about but kept out of Person.sameAs */
     mrMore: 'https://www.youtube.com/@mrmoreshow',
+    painPoint: 'https://painpointgame.com',
   },
   /** data-snack brand channels (belong to the project entity, NOT Frank's Person). */
   dataSnackChannels: [
