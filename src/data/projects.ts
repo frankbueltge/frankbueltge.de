@@ -21,7 +21,7 @@ export type Project = {
   /** featured order on the work index */
   order: number
   /** the schema.org type the card page declares; a SoftwareApplication when unset */
-  schema?: 'CreativeWorkSeries'
+  schema?: 'CreativeWorkSeries' | 'VideoGame'
 }
 
 export const projects: Project[] = [
@@ -140,6 +140,33 @@ export const projects: Project[] = [
     badge: 'live',
     order: 5,
     schema: 'CreativeWorkSeries',
+  },
+  // Added 2026-11-29 on Frank's ask, the night its landing page went up. Everything said here is
+  // what painpointgame.com says about itself; the game is not out yet, so it stands as in
+  // development and the card page declares a video game, not a business application.
+  {
+    slug: 'pain-point',
+    name: 'Pain Point',
+    year: '2026',
+    url: 'https://painpointgame.com',
+    status: { de: 'In Entwicklung', en: 'In development' },
+    role: { de: 'Eigenprojekt · Konzept & Entwicklung', en: 'Personal project · concept & build' },
+    tagline: {
+      de: 'Ein interaktives Drama für den Browser, über Menschen, die prüfen, was eine KI entscheidet.',
+      en: 'An interactive drama for the browser, about the people who review what an AI decides.',
+    },
+    description: {
+      de: 'Loop ist die KI, die fast alles betreibt. Aber sie übersieht noch Dinge, also bezahlt sie Menschen fürs Hinsehen. Du bist Prüfer 2342, sitzt zu Hause und prüfst, was Loop über andere Menschen entscheidet. Sagst du ja, wirst du bezahlt. Zeigst du Gnade, zahlst du. Um sechs ist die Miete fällig. Season 1 heißt Human Review. Das Spiel ist noch nicht erschienen; auf painpointgame.com laufen der Trailer und eine Erinnerung für den Start. KI-generierte Fiktion: Bilder, Clips und Stimmen sind mit KI-Systemen erzeugt, die Menschen darin sind erfunden.',
+      en: 'Loop is the AI that runs almost everything now. But it still misses things, so it pays people to watch. You are Reviewer 2342, at home, reviewing what Loop decides about other people. Say yes, and you get paid. Show mercy, and you pay. Rent is due at six. Season 1 is called Human Review. The game is not out yet; painpointgame.com shows the trailer and takes a reminder for launch. AI-generated fiction: the pictures, clips and voices are made with AI systems, and the people in them are invented.',
+    },
+    highlights: {
+      de: ['Du prüfst, was eine KI über andere Menschen entscheidet', 'Ja bringt Geld, Gnade kostet', 'Spielt im Browser, auf Englisch', 'Trailer online, das Spiel kommt bald'],
+      en: ['You review what an AI decides about other people', 'Yes pays, mercy costs', 'Plays in the browser, in English', 'Trailer out, the game is coming soon'],
+    },
+    tech: ['Svelte', 'TypeScript', 'Browser', 'AI-generated video'],
+    badge: 'dev',
+    order: 6,
+    schema: 'VideoGame',
   },
 ]
 
