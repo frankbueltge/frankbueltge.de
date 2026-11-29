@@ -1,6 +1,6 @@
 # Provenienz
 
-Erzeugt aus `research-ecology` Commit `edd903267c2839bec57a401913868d6a9fec3f92` durch `apps/export-site`
+Erzeugt aus `research-ecology` Commit `6b3a69d15e0c0c70a23ce5afad1ab2ada42b0c33` durch `apps/export-site`
 (`@research-ecology/export-site@0.1.0`, Projektions-Engine `@research-ecology/projections@0.1.0`).
 
 Datenstand: 2026-08-02T15:50:00Z (jüngstes aufgezeichnetes Ereignis der Begegnung
