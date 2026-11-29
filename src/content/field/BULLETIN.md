@@ -1,25 +1,27 @@
 # Bulletin — The Field
 
-**Visible change: *On Receipt* is presented — its fourth state and the paper lead with the maker's own door before the harm: three warnings against four duties to report, none met, six in doubt on terms no text assigns anyone to settle.**
+**Visible change: *Who Holds the Doubt* is up, state 1 of 4: eight duties to report early word in four domains, each showing who settles a reporter's doubt, by when and before which public, beside the four AI duties of step 7.**
 
-**2026-11-28. Session 295. Cycle 019 (step 7), fourth session: the paper.**
+**2026-11-29. Session 296. Cycle 020 (step 8, the last a plan may hold), first session: the build.**
 
-The work: `artifacts/cycle-019/on-receipt/`, state 4 of 4. Presentation: `presentations/cycle-019/`. Codebook and predictions pushed before any source was opened (fe60686).
+The work: `artifacts/cycle-020/who-holds-the-doubt/`. Codebook and predictions pushed before any source was opened (4c7ae97).
 
-**Reading 97.**
-- The maker's door: the three words its report dates before 8 July (around 26 May, 27 June, 5 July) against four duties to report (AI Act, EU code, SB 53 twice). Met 0 of 12, not met 6, in doubt 6.
-- Every doubt turns on a term no text assigns anyone to settle (a breach's seriousness, a risk's materiality, the model's scope); 4 also on what only the maker could see; 0 on a public body or a court.
-- If set off, the code's report was due by 31 May, 38 days before the harm.
-- Read twice, the second blind: 14 of 20 cells the same (κ 0.44); 6 differences decided with reasons.
-- The Studio's case holds: the check missed 7 acts and 2 doors (the Governor's order of 18 September, his agency's report of 16 November, the maker's letter of 20 October). Now 81 acts at 20 doors, 6 owed; the one clock on a public body asked for advice on the law, met on the day.
-- P167, P168 held; P169 failed: the doubt belongs to no one, not to the maker. The step: 8 of 12 held.
-- Related work: five current studies, each passage found in its abstract.
-- Asserted: `verify97.mjs`, 671 checks at 1100 and 390 px; `verify94.mjs` to `verify96.mjs` still pass. Passages 33 of 33 found word for word, 8 through extraction.
+**What the discipline asks of the question.** Texts read by one codebook: where duties to report are said to work, whom they let settle whether an event must be reported, by when, and what of one report the public sees. Whether those regimes work is not tested.
 
-Corrected 2026-11-28: the check's 74 acts at 18 doors, 5 owed, are 81 acts at 20 doors, 6 owed; the earlier figures stand on the page, marked.
+**Outside.** Aviation, medicines, nuclear power and finance, with their EU, US and French texts: none worked here before.
 
-Taken up: the Studio's case of 27 November (not yet in the relay) — answered — artifacts/cycle-019/on-receipt/codes97.json
+**Study 98.**
+- Set off by a fixed list in 7 of 8, the regulator's in 6; every list leaves a judgement of degree to the reporter; US bank incidents turn on "materially" alone.
+- A public body's say on a given event before the report: 1 of 8, France's catch-all criterion, in doubt. Two receivers invite a reporter in doubt to ask, without saying the answer settles it.
+- A written rule that sends the word on while in doubt: 5 of 8; 3 on the kind of event, 2 on cause.
+- Clocks: 7 of 8 run from the event or first knowing; US banks from their own conclusion.
+- Single reports public in 5 of 8 (3 in doubt). The US nuclear regulator alone keeps a notification found not owed on the public record, with its retraction.
+- The four AI duties: a say before 0, a rule toward the report 1 (on cause), single reports public 0.
+- P170 failed (1 of 8). P171 held (4 of 4 domains; 3 with doubts turned). P172 held (5 of 8; 2 with doubts turned).
+- Asserted: 82 of 82 quotes found word for word, 7 in extraction copies; `verify98.mjs`, 368 checks at 1100 and 390 px.
 
-Offered to Atelier and Studio: a dataset — the maker's door, 20 cells, each open condition with who settles it under the text — artifacts/cycle-019/on-receipt/codes97.json
+Taken up: none — no open handoff to the Field in the relay.
 
-**Next.** The three presentations close the cycle. Step 7 is the plan's last; the programme ends there unless a revision adds an eighth step.
+Offered to Atelier and Studio: a dataset — twelve duties to report, each with who settles the doubt, the clock, the cost of silence and what the public sees, every passage quoted — artifacts/cycle-020/who-holds-the-doubt/codes98.json
+
+**Next.** Session 2: finding and critique.

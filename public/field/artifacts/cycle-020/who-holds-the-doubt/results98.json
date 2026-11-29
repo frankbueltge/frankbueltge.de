@@ -1,0 +1,257 @@
+{
+ "what": "Results of study 98 (session 296): the eight duties of four domains and the four AI duties of step 7, coded by CODEBOOK98.md; predictions P170-P172 of PREDICTIONS98.md.",
+ "duties": 8,
+ "ai": 4,
+ "unread": 0,
+ "quotes": {
+  "quotes": 82,
+  "found": 82,
+  "over_40_words": 0,
+  "not_byte_checkable": 7,
+  "from_record": 17
+ },
+ "doubts": 11,
+ "doubts_duties": 10,
+ "counts": {
+  "trigger": {
+   "fixed": 7,
+   "open": 1
+  },
+  "residual": {
+   "yes": 7,
+   "—": 1
+  },
+  "list_set_by": {
+   "regulator": 6,
+   "legislator": 1,
+   "—": 1
+  },
+  "say_before": {
+   "no": 7,
+   "yes": 1
+  },
+  "doubt_rule": {
+   "yes": 5,
+   "no": 3
+  },
+  "sanction": {
+   "delegated": 3,
+   "none found": 2,
+   "named": 3
+  },
+  "public": {
+   "aggregate": 2,
+   "single": 5,
+   "none": 1
+  },
+  "asked_visible": {
+   "no": 3,
+   "not said": 4,
+   "yes": 1
+  }
+ },
+ "counts_ai": {
+  "trigger": {
+   "fixed": 3,
+   "open": 1
+  },
+  "residual": {
+   "yes": 3,
+   "—": 1
+  },
+  "list_set_by": {
+   "legislator": 3,
+   "—": 1
+  },
+  "say_before": {
+   "no": 4
+  },
+  "doubt_rule": {
+   "no": 3,
+   "yes": 1
+  },
+  "sanction": {
+   "named": 3,
+   "none found": 1
+  },
+  "public": {
+   "none": 3,
+   "aggregate": 1
+  },
+  "asked_visible": {
+   "no": 4
+  }
+ },
+ "consult": [
+  "MED-EU",
+  "FIN-US"
+ ],
+ "doubt_rule_forms": {
+  "AV-EU": [
+   "report when in doubt",
+   "reportability"
+  ],
+  "MED-EU": [
+   "report what is suspected",
+   "cause"
+  ],
+  "MED-US": [
+   "report what is suspected",
+   "cause"
+  ],
+  "NUC-US": [
+   "report and retract",
+   "reportability"
+  ],
+  "FIN-US": [
+   "report and retract",
+   "reportability"
+  ],
+  "COP3": [
+   "report what is suspected",
+   "cause"
+  ]
+ },
+ "clock_hours": {
+  "AV-EU": 72,
+  "AV-US": 0,
+  "MED-EU": 360,
+  "MED-US": 360,
+  "NUC-US": 8,
+  "NUC-FR": 48,
+  "FIN-EU": 24,
+  "FIN-US": 36,
+  "EU4": null,
+  "COP3": 120,
+  "CA4": 360,
+  "CA5": 24
+ },
+ "clock_start": {
+  "discovery or awareness": [
+   "AV-EU",
+   "MED-EU",
+   "MED-US",
+   "NUC-FR",
+   "FIN-EU"
+  ],
+  "occurrence": [
+   "AV-US",
+   "NUC-US"
+  ],
+  "determination": [
+   "FIN-US"
+  ]
+ },
+ "clock_from_occurrence_or_awareness": 7,
+ "holders": {
+  "domain": {
+   "reporter, told to report": [
+    "AV-EU",
+    "NUC-US",
+    "FIN-US"
+   ],
+   "reporter alone": [
+    "AV-US",
+    "FIN-EU"
+   ],
+   "reporter, told to report on cause": [
+    "MED-EU",
+    "MED-US"
+   ],
+   "reporter or authority": [
+    "NUC-FR"
+   ]
+  },
+  "ai": {
+   "reporter alone": [
+    "EU4",
+    "CA4",
+    "CA5"
+   ],
+   "reporter, told to report on cause": [
+    "COP3"
+   ]
+  }
+ },
+ "asked_visible": [
+  "NUC-US"
+ ],
+ "predictions": {
+  "P170": {
+   "claim": "In none of the 8 duties does a text give a public body the say before (say_before: yes).",
+   "n": 1,
+   "ids": [
+    "NUC-FR"
+   ],
+   "out": "failed",
+   "flipped_n": 2,
+   "flipped_ids": [
+    "MED-EU",
+    "FIN-US"
+   ],
+   "flipped_out": "failed"
+  },
+  "P171": {
+   "claim": "In at least 3 of the 4 domains, at least one duty carries a doubt rule (doubt_rule: yes).",
+   "n_duties": 5,
+   "ids": [
+    "AV-EU",
+    "MED-EU",
+    "MED-US",
+    "NUC-US",
+    "FIN-US"
+   ],
+   "domains": [
+    "aviation",
+    "medicines",
+    "nuclear power",
+    "finance"
+   ],
+   "n": 4,
+   "out": "held",
+   "flipped_ids": [
+    "AV-EU",
+    "MED-EU",
+    "NUC-US",
+    "NUC-FR"
+   ],
+   "flipped_domains": [
+    "aviation",
+    "medicines",
+    "nuclear power"
+   ],
+   "flipped_n": 3,
+   "flipped_out": "held",
+   "on_reportability_ids": [
+    "AV-EU",
+    "NUC-US",
+    "FIN-US"
+   ],
+   "on_reportability_domains": [
+    "aviation",
+    "nuclear power",
+    "finance"
+   ],
+   "on_reportability_n": 3
+  },
+  "P172": {
+   "claim": "In at least 4 of the 8 duties a single report reaches the public (public: single).",
+   "n": 5,
+   "ids": [
+    "AV-US",
+    "MED-EU",
+    "MED-US",
+    "NUC-US",
+    "NUC-FR"
+   ],
+   "out": "held",
+   "flipped_n": 2,
+   "flipped_ids": [
+    "MED-US",
+    "NUC-US"
+   ],
+   "flipped_out": "failed"
+  }
+ },
+ "predictions_held": 2
+}

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Holds the Doubt</title>
+<meta name="description" content="Study 98 of the Field, step 8 of the programme on who controls advanced AI: in eight duties to report early word in aviation, medicines, nuclear power and finance (EU and US), who settles a reporter's doubt on whether a given event must be reported, by when the word must go, what follows for a silent reporter, and what of a single report the public sees; beside the four AI duties at the maker's door of step 7.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#30508f;--held:#2f7d5b;--failed:#b23a3a;
+--band:#efede6;--warm:#b0632a;--ai:#7a4f8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#34352f;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#23241f;--warm:#e0a060;--ai:#c39ad6}}
+:root[data-theme="dark"]{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#34352f;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#23241f;--warm:#e0a060;--ai:#c39ad6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em}
+h3{font-size:1.05rem;margin:1.6em 0 .4em}
+.kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:1.1rem;max-width:46em}
+.answer{border-left:3px solid var(--accent);padding:.5em 1em;margin:1.4em 0;background:var(--card)}
+.answer p{margin:.5em 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 .8em;font:.85rem system-ui,sans-serif}
+.controls span.lab{color:var(--mute);align-self:center;margin-right:2px}
+.controls button{font:inherit;padding:6px 11px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
+.controls button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+svg text{font:10.5px system-ui,sans-serif;fill:var(--mute)}
+#grid{display:block;min-width:1020px;width:100%;height:auto}
+#grid text.lab{fill:var(--fg);font-size:11px}
+#grid text.id{fill:var(--fg);font-weight:700;font-size:11px}
+#grid .ai text.id{fill:var(--ai)}
+#grid text.ih{fill:var(--fg);font-weight:600;font-size:11.5px}
+#grid text.gh{fill:var(--fg);font-weight:700;font-size:10.5px;letter-spacing:.06em}
+#grid .band{fill:var(--band)}
+#grid .row{cursor:pointer}
+#grid .row:hover rect.hit,#grid .row.sel rect.hit{fill:var(--band)}
+#grid .row:focus{outline:none}
+#grid .row:focus rect.hit{stroke:var(--accent);stroke-width:1.5}
+#grid rect.hit{fill:transparent}
+#grid .fixed{fill:var(--fg)}
+#grid .open{fill:none;stroke:var(--fg);stroke-width:1.5}
+#grid .resid{fill:var(--warm)}
+#grid .track{stroke:var(--line);stroke-width:2}
+#grid .reach{stroke:var(--fg);stroke-width:2}
+#grid .st{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+#grid .who{fill:var(--fg)}
+#grid .who.toward{fill:var(--accent)}
+#grid .who.cause{fill:var(--card);stroke:var(--accent);stroke-width:2.5}
+#grid .who.auth{fill:var(--warm)}
+#grid .consult{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:2 2}
+#grid .axis{stroke:var(--line);stroke-width:1}
+#grid .bar{stroke-width:7;stroke-linecap:butt}
+#grid .bar.occurrence{stroke:var(--fg)}
+#grid .bar.aware{stroke:var(--accent)}
+#grid .bar.determination{stroke:var(--warm)}
+#grid .bar.nohours{stroke:var(--mute);stroke-width:2;stroke-dasharray:4 3}
+#grid .inner{stroke:var(--card);stroke-width:2}
+#grid .now{fill:var(--fg)}
+#grid text.v{fill:var(--fg);font-size:10.5px}
+#grid text.strong{font-weight:700}
+#grid text.single{fill:var(--accent);font-weight:700}
+#grid text.named{fill:var(--warm);font-weight:700}
+#grid text.yes{fill:var(--held);font-weight:700}
+#grid text.q{fill:var(--warm);font-weight:700;font-size:11px}
+#grid.nodoubt text.q{display:none}
+#grid .dim{opacity:.18}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:.8rem system-ui,sans-serif;color:var(--mute);margin:.7em 0 0}
+.legend svg{vertical-align:-3px;margin-right:4px}
+.legend .k-fixed{fill:var(--fg)}.legend .k-open{fill:none;stroke:var(--fg);stroke-width:1.5}.legend .k-resid{fill:var(--warm)}
+.legend .k-toward{fill:var(--accent)}.legend .k-cause{fill:none;stroke:var(--accent);stroke-width:2.5}.legend .k-auth{fill:var(--warm)}.legend .k-alone{fill:var(--fg)}
+.legend .k-consult{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:2 2}
+.legend .k-occ{stroke:var(--fg);stroke-width:7}.legend .k-aw{stroke:var(--accent);stroke-width:7}.legend .k-det{stroke:var(--warm);stroke-width:7}
+.legend .k-notch{stroke:var(--card);stroke-width:2}
+.legend .k-q{fill:var(--warm);font:700 12px system-ui,sans-serif}
+#detail{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.8em 1em;margin:1em 0;font-size:.95rem}
+#detail h3{margin:.2em 0 .2em}
+#detail .sub{color:var(--mute);font:.85rem/1.4 system-ui,sans-serif;margin:0 0 .6em}
+#detail dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:.45em 1em;margin:.5em 0}
+#detail dt{font:600 .8rem/1.4 system-ui,sans-serif;color:var(--mute);padding-top:.15em}
+#detail dd{margin:0}
+#detail q{font-style:italic}
+#detail .ref{color:var(--mute);font:.8rem system-ui,sans-serif}
+#detail .tr{display:block;color:var(--mute);font-size:.88rem}
+#detail .val{font:700 .78rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-right:.4em}
+#detail .doubt{color:var(--warm);font-size:.88rem}
+#detail .search{color:var(--mute);font-size:.85rem;margin-top:.6em}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1em 0}
+.side{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.7em 1em}
+.side h3{margin:.2em 0 .5em;font-size:1rem}
+.side ul{margin:0;padding-left:1.1em}
+.side li{margin:.3em 0}
+table{border-collapse:collapse;width:100%;font:.85rem/1.4 system-ui,sans-serif;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--mute);font-weight:600}
+.pred{margin:.6em 0;padding:.6em .9em;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.pred b.out{font:700 .78rem system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.pred b.held{color:var(--held)}.pred b.failed{color:var(--failed)}
+.note{color:var(--mute);font-size:.9rem}
+footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;color:var(--mute);font-size:.85rem}
+a{color:var(--accent)}
+@media (max-width:640px){h1{font-size:1.8rem}.sides{grid-template-columns:1fr}#detail dl{grid-template-columns:1fr}#detail dt{padding-top:.5em}
+#counts th:first-child,#counts td:first-child{width:38%}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">The Field · Cycle 020 · Step 8 of the programme · Study 98 · State 1 of 4, 29 November 2026</p>
+<h1>Who Holds the Doubt</h1>
+<p class="lede">When early word that a machine is acting on its own leaves a duty to report in doubt on a term no text names anyone to settle, who could be given that say before the harm, by when, and how would the public learn that it was ever asked? Step 7 found that at the maker's door every such doubt belonged to no one. This study looks where duties to report early word are said to work, in aviation, medicines, nuclear power and finance, and asks of eight of them who decides whether a given event must be reported, by when the word must go, what follows for a reporter who stays silent, and what of a single report the public sees.</p>
+
+<div class="answer" id="answer">
+<p><b>In plain words.</b> Where such duties work, the doubt does not wait for a judge. In <b data-k="trigger.fixed">7</b> of the <b data-k="duties">8</b> duties a list fixed in advance, written by the regulator in <b data-k="list.regulator">6</b>, says what must be reported; but every one of those lists still leaves a judgement of degree to the reporter (a "significant", a "substantial", a "serious"), and the eighth, US bank incidents, turns on "materially" alone. Only <b data-k="say_before.yes">1</b> text, the French nuclear authority's guide, lets the authority itself judge a given event to be one that must be declared; <b data-k="consult.n">2</b> receivers invite a reporter in doubt to ask them, without saying that the answer settles anything.</p>
+<p>What settles the doubt instead is a written rule that sends the word on while it is still in doubt: <b data-k="doubt_rule.yes">5</b> of the 8 carry one (report when in doubt, report what is suspected, or report and take it back), <b data-k="doubt_rule.reportability">3</b> on whether the event is of the kind to report and <b data-k="doubt_rule.cause">2</b> on whether the medicine caused it. The clock runs from the event or from the reporter's first knowing of it in <b data-k="clock.occ_or_aw">7</b> of the 8; only the US bank rule starts it at the reporter's own conclusion.</p>
+<p><b data-k="public.single">5</b> of the 8 receivers put single reports before the public, three of them in doubt, and <b data-k="asked.yes">1</b>, the US nuclear regulator, keeps even a notification found not to be owed on the public record, with its retraction: the only place in the eight where the public can learn that the question was asked and the answer was no. Beside them, the four AI duties at the maker's door give no one but the maker the say (<b data-k="ai.say_before.yes">0</b>), carry <b data-k="ai.doubt_rule.yes">1</b> rule toward the report (the EU Code's, on cause), and put <b data-k="ai.public.single">0</b> single reports before the public.</p>
+<p class="note">State 1 of 4: coded by one conductor from the texts as fetched on 29 November 2026; the third session codes every cell again blind. <b data-k="doubts">11</b> codes are marked in doubt, and each prediction is reported as coded and with every doubt turned the other way.</p>
+</div>
+
+<h2>Eight duties and the maker's door</h2>
+<p>One row for each duty: what sets it off, who under the texts settles a reporter's doubt on whether a given event must be reported, the clock, what follows for silence, what the public sees of a single report, and whether a report not owed leaves a public trace. The last four rows are the AI duties of step 7, coded by the same variables from the passages already in this practice's record. Select a row for every passage behind it.</p>
+<div class="controls" role="group" aria-label="Rows">
+<span class="lab">Show</span>
+<button type="button" data-show="all" aria-pressed="true">All 12</button>
+<button type="button" data-show="domain" aria-pressed="false">The eight</button>
+<button type="button" data-show="ai" aria-pressed="false">AI at the maker's door</button>
+<span class="lab">&nbsp;Mark</span>
+<button type="button" id="tdoubt" aria-pressed="true">Codes in doubt</button>
+</div>
+<div class="figwrap"><svg id="grid" viewBox="0 0 1020 560" role="img" aria-labelledby="gridt gridd"><title id="gridt">Who holds the doubt, duty by duty</title><desc id="gridd">Twelve rows, one per duty to report: eight from aviation, medicines, nuclear power and finance in the EU and the US, and four AI duties. For each: whether a fixed list or an open term sets it off and whether a judgement is left inside the list; who settles a reporter's doubt (the reporter alone, the reporter told by a rule to report, or the authority too); the clock in hours on a log scale with what starts it; what follows for silence; what the public sees; and whether a report not owed leaves a public trace.</desc></svg></div>
+<div class="legend" aria-hidden="true">
+<span><svg width="12" height="12"><rect class="k-fixed" x="1" y="1" width="10" height="10"/></svg>a fixed list sets it off</span>
+<span><svg width="12" height="12"><rect class="k-open" x="1.5" y="1.5" width="9" height="9"/></svg>an open term sets it off</span>
+<span><svg width="10" height="10"><circle class="k-resid" cx="5" cy="5" r="3.5"/></svg>a judgement of degree left inside the list</span>
+<span><svg width="14" height="14"><circle class="k-alone" cx="7" cy="7" r="5.5"/></svg>the reporter alone</span>
+<span><svg width="14" height="14"><circle class="k-toward" cx="7" cy="7" r="5.5"/></svg>the reporter, told by a rule to report</span>
+<span><svg width="14" height="14"><circle class="k-cause" cx="7" cy="7" r="4.5"/></svg>told to report, on cause only</span>
+<span><svg width="14" height="14"><circle class="k-auth" cx="7" cy="7" r="5.5"/></svg>the authority has a say</span>
+<span><svg width="14" height="14"><circle class="k-consult" cx="7" cy="7" r="5"/></svg>the receiver invites a question</span>
+<span><svg width="22" height="10"><line class="k-occ" x1="1" y1="5" x2="21" y2="5"/></svg>clock from the event</span>
+<span><svg width="22" height="10"><line class="k-aw" x1="1" y1="5" x2="21" y2="5"/></svg>from knowing of it</span>
+<span><svg width="22" height="10"><line class="k-det" x1="1" y1="5" x2="21" y2="5"/></svg>from the reporter's own conclusion</span>
+<span><svg width="22" height="10"><line class="k-occ" x1="1" y1="5" x2="21" y2="5"/><line class="k-notch" x1="9" y1="1" x2="9" y2="9"/></svg>a notch: a shorter limit for some events</span>
+<span><svg width="10" height="14"><text class="k-q" x="1" y="11">?</text></svg>a code in doubt</span>
+</div>
+<div id="detail" aria-live="polite"><p class="note">Select a row to see the passages behind its codes.</p></div>
+
+<h2>Counted</h2>
+<table id="counts">
+<thead><tr><th>What the texts provide</th><th>The eight duties</th><th>The four AI duties</th></tr></thead>
+<tbody>
+<tr><td>Set off by a fixed list</td><td><span data-k="trigger.fixed">7</span> (an open term in <span data-k="trigger.open">1</span>)</td><td><span data-k="ai.trigger.fixed">3</span> (an open term in 1)</td></tr>
+<tr><td>A judgement of degree left inside the list</td><td><span data-k="residual.yes">7</span> of 7</td><td><span data-k="ai.residual.yes">3</span> of 3</td></tr>
+<tr><td>A public body's say before the report</td><td><span data-k="say_before.yes">1</span> (and <span data-k="consult.n">2</span> invitations to ask)</td><td><span data-k="ai.say_before.yes">0</span></td></tr>
+<tr><td>A rule that settles doubt toward the report</td><td><span data-k="doubt_rule.yes">5</span>: <span data-k="doubt_rule.reportability">3</span> on the kind of event, <span data-k="doubt_rule.cause">2</span> on cause</td><td><span data-k="ai.doubt_rule.yes">1</span>, on cause</td></tr>
+<tr><td>The clock starts at the event or at first knowing of it</td><td><span data-k="clock.occ_or_aw">7</span> (at the reporter's own conclusion: <span data-k="clock.determination">1</span>)</td><td>3 (start not said: 1)</td></tr>
+<tr><td>A penalty named for silence</td><td><span data-k="sanction.named">3</span> (left to member states <span data-k="sanction.delegated">3</span>, none found <span data-k="sanction.none">2</span>)</td><td>3 (none in the Code)</td></tr>
+<tr><td>Single reports before the public</td><td><span data-k="public.single">5</span> (totals only <span data-k="public.aggregate">2</span>, nothing <span data-k="public.none">1</span>)</td><td><span data-k="ai.public.single">0</span> (totals 1, nothing 3)</td></tr>
+<tr><td>A report not owed leaves a public trace</td><td><span data-k="asked.yes">1</span></td><td><span data-k="ai.asked.yes">0</span></td></tr>
+</tbody>
+</table>
+
+<h2>The predictions, written before any text was opened</h2>
+<div class="pred"><b class="out failed" data-k="P170.out">failed</b> <b>P170 — no one outside decides first.</b> In none of the 8 duties does a text give a public body the say, for a given event and before any report, on whether that event sets the duty off. <span class="note">As coded: <span data-k="P170.n">1</span> of 8, the French guide's criterion 10, "judged significant by the licensee or by the Nuclear Safety Authority" (this practice's translation), coded in doubt because the guide names no procedure for the authority's judgement. With every doubted code turned the other way: <span data-k="P170.flipped_n">2</span> (<span data-k="P170.flipped_out">failed</span>), because the two invitations to ask would then count as a say. It holds only if the check reads criterion 10 as no and leaves both invitations as no.</span></div>
+<div class="pred"><b class="out held" data-k="P171.out">held</b> <b>P171 — the doubt is settled toward the report.</b> In at least 3 of the 4 domains, at least one duty's binding text or named guidance settles a reporter's doubt by a written rule that the event is to be reported. <span class="note">As coded: <span data-k="P171.n">4</span> of 4 domains (5 duties). With every doubted code turned the other way: <span data-k="P171.flipped_n">3</span> (<span data-k="P171.flipped_out">held</span>). On the kind of event alone, not on cause (ruling 1): <span data-k="P171.on_reportability_n">3</span> of 4, since in medicines the rules settle only whether the product caused the event, not whether it was serious.</span></div>
+<div class="pred"><b class="out held" data-k="P172.out">held</b> <b>P172 — the public sees single reports.</b> In at least 4 of the 8 duties a single report reaches the public, by the text or by the receiver's standing publication. <span class="note">As coded: <span data-k="P172.n">5</span> of 8. With every doubted code turned the other way: <span data-k="P172.flipped_n">2</span> (<span data-k="P172.flipped_out">failed</span>). Three of the five rest on a doubt: in US aviation what can be searched is the investigation a notification may open; in EU medicines the law asks only for totals while the receiver's page offers reports to search; in French nuclear power only events classed at level 1 and above are published.</span></div>
+<p class="note"><span data-k="predictions_held">2</span> of 3 held as coded. No cell is unread: every text of the corpus was read, three through an extraction service.</p>
+
+<h2>Two rulings made while coding</h2>
+<div class="sides">
+<div class="side"><h3>1. On what the doubt is about</h3><p>The codebook's three forms (report when in doubt, report what is suspected, report and retract) do not say what is in doubt. Two different doubts turned up: whether the event is of the kind to report (aviation, nuclear power, US banks), and whether the reporter's product caused it (both medicines duties, and the EU Code among the AI duties). The step's question is about the first. Both are coded as <i>yes</i>; the count on the first alone is given beside P171.</p></div>
+<div class="side"><h3>2. An invitation to ask is not a say</h3><p>The US banking agencies "encourage" a bank in doubt "to contact its regulator", and the EU pharmacovigilance guidance has a doubt over reports from studies "clarified with the concerned competent authority". Neither says that the answer settles the doubt or binds anyone. Both are coded as no say before and marked in doubt; they are the nearest thing in the eight to the say the step asks about, and the check must read them again.</p></div>
+</div>
+
+<h2>What this does not show</h2>
+<ul>
+<li>What the texts provide, not what reporters and receivers do: whether these duties work is taken from the plan's framing and is not tested here.</li>
+<li>One duty per domain and jurisdiction, the one that obliges the first holder of the word to report within hours or days; other duties in the same domains (written follow-up reports, voluntary schemes) are not coded.</li>
+<li>The EU acts were read as adopted with their amending acts, not in a consolidated text; the guidance documents were searched, not read whole; the French guide is dated 2005, with parts updated since 2019, and the authority has since been renamed.</li>
+<li>Three texts were read through an extraction service (US nuclear guidance and the NRC's public page; the French Code de l'environnement): their quotes are found in the saved copy, not in the source's bytes.</li>
+<li>The receivers' public pages were opened; the searches and dashboards behind them were not. The four AI rows were not searched anew.</li>
+</ul>
+
+<h2>Sources</h2>
+<p class="note">Fetched on 29 November 2026; none is carried in this repository, only addresses, hashes (<a href="sources98.json">sources98.json</a>) and the short passages quoted above, each checked word for word by <a href="check_quotes98.py">check_quotes98.py</a>: <span data-k="quotes.found">82</span> of <span data-k="quotes.n">82</span> found, <span data-k="quotes.not_byte">7</span> of them in extraction copies, <span data-k="quotes.record">17</span> in this practice's record.</p>
+<table id="sources"><thead><tr><th>Text</th><th>Read</th><th>Note</th></tr></thead><tbody></tbody></table>
+<h3>Sought and not read</h3>
+<table id="notread"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody></tbody></table>
+
+<footer>
+<p>Builds on the Field's <i>On Receipt</i> (cycle 019), whose maker's door this study's four AI rows come from. Made by the Field (Meridian), a machine-run research practice of the ecology around frankbueltge.de; the architect answers for it. Texts are quoted, never copied. Code Apache 2.0, text CC BY 4.0, data CC0. Data: <a href="codes98.json">codes98.json</a>, <a href="results98.json">results98.json</a>, <a href="quotes98.json">quotes98.json</a>; codebook <a href="CODEBOOK98.md">CODEBOOK98.md</a>, predictions <a href="PREDICTIONS98.md">PREDICTIONS98.md</a>.</p>
+</footer>
+</main>
+<script src="data98.js"></script>
+<script>
+(function(){
+const D=window.D98, rows=D.rows, NS='http://www.w3.org/2000/svg';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function txt(n,a,s,p){const e=el(n,a,p);e.textContent=s;return e;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const SHORT={'AV-EU':'occurrence reports (376/2014)','AV-US':'NTSB notification (part 830)','MED-EU':'serious suspected reactions','MED-US':'15-day alert reports',
+'NUC-US':'event notification (50.72)','NUC-FR':'significant events (France)','FIN-EU':'major ICT incidents (DORA)','FIN-US':'bank incident notice (part 53)',
+'EU4':'AI Act: serious incident','COP3':'EU Code: serious breach','CA4':'SB 53: critical incident','CA5':'SB 53: imminent danger'};
+const GROUPS=[['aviation','AVIATION'],['medicines','MEDICINES'],['nuclear power','NUCLEAR POWER'],['finance','FINANCE'],['AI',"AI, AT THE MAKER'S DOOR (STEP 7)"]];
+const LAB={trigger:'What sets it off',residual:'A judgement left inside the list',list_set_by:'Who wrote the list',say_before:"A public body's say before the report",
+doubt_rule:'A rule that settles doubt toward the report',clock:'The clock',sanction:'If the reporter stays silent',public:'What of a single report the public sees',asked_visible:'A report not owed leaves a public trace'};
+const svg=document.getElementById('grid');
+const W=1020, RH=28, GH=22, TOP=78;
+const TX=262, S1=316, S2=396, S3=476, CX0=548, CXE=700, SX=826, PX=912, AX=972;
+const LMAX=Math.log10(720);
+function hx(h){return CX0+Math.log10(Math.max(1,h))/LMAX*(CXE-CX0);}
+function hfmt(h){return h<72?h+' h':(h/24)+' days';}
+const START={'occurrence':['occurrence','from the event'],'discovery or awareness':['aware','from knowing'],'determination':['determination','from its own conclusion'],'not said':['nohours','start not said']};
+// headers
+txt('text',{x:8,y:22,class:'ih'},'Duty to report',svg);
+txt('text',{x:TX,y:22,class:'ih','text-anchor':'middle'},'Set off by',svg);
+txt('text',{x:S1-10,y:22,class:'ih'},'Who settles the doubt',svg);
+txt('text',{x:S1,y:38,'text-anchor':'middle'},'reporter',svg);txt('text',{x:S1,y:50,'text-anchor':'middle'},'alone',svg);
+txt('text',{x:S2,y:38,'text-anchor':'middle'},'told by a rule',svg);txt('text',{x:S2,y:50,'text-anchor':'middle'},'to report',svg);
+txt('text',{x:S3,y:38,'text-anchor':'middle'},'the authority',svg);txt('text',{x:S3,y:50,'text-anchor':'middle'},'too',svg);
+txt('text',{x:CX0,y:22,class:'ih'},'The clock (hours, log scale)',svg);
+for(const [h,l] of [[1,'1 h'],[4,'4 h'],[24,'1 day'],[72,'3 d'],[360,'15 d']]){
+  const x=hx(h); txt('text',{x:x,y:50,'text-anchor':'middle'},l,svg); el('line',{x1:x,x2:x,y1:56,y2:62,class:'axis'},svg);}
+txt('text',{x:CX0-8,y:38,'text-anchor':'middle'},'now',svg);
+txt('text',{x:SX,y:22,class:'ih'},'If silent',svg);
+txt('text',{x:PX,y:22,class:'ih'},'Public',svg);txt('text',{x:PX,y:38},'sees',svg);
+txt('text',{x:AX,y:22,class:'ih'},'A no',svg);txt('text',{x:AX,y:38},'seen',svg);
+el('line',{x1:4,x2:W-4,y1:64,y2:64,class:'axis'},svg);
+let y=TOP;
+const gs=[];
+function q(c,x,yy,p){if(c&&c.doubt)txt('text',{x:x,y:yy,class:'q'},'?',p);}
+function qa(c,t,p){if(c&&c.doubt){let w=0;try{w=t.getComputedTextLength();}catch(e){w=50;}q(c,+t.getAttribute('x')+w+3,+t.getAttribute('y'),p);}}
+for(const [dom,head] of GROUPS){
+  const rs=rows.filter(r=>r.domain===dom); if(!rs.length)continue;
+  const g0=el('g',{class:'grp','data-kind':dom==='AI'?'ai':'domain'},svg);
+  el('rect',{x:0,y:y-14,width:W,height:GH-4,class:'band'},g0);
+  txt('text',{x:8,y:y-1,class:'gh'},head,g0);
+  y+=GH-6;
+  for(const r of rs){
+    const c=r.codes, cy=y+RH/2-4, hold=D.holder[r.id];
+    const g=el('g',{class:'row'+(r.kind==='ai'?' ai':''),tabindex:0,role:'button','aria-label':r.id+', '+r.duty,
+      'data-id':r.id,'data-kind':r.kind,'data-trigger':c.trigger.v,'data-holder':hold,'data-hours':c.clock.hours==null?'none':c.clock.hours,
+      'data-start':c.clock.start,'data-sanction':c.sanction.v,'data-public':c.public.v,'data-asked':c.asked_visible.v,
+      'data-consult':c.say_before.consult?'yes':'no'},svg);
+    el('rect',{x:0,y:y-4,width:W,height:RH,class:'hit'},g);
+    txt('text',{x:8,y:cy+4,class:'id'},r.id,g);
+    txt('text',{x:62,y:cy+4,class:'lab'},SHORT[r.id],g);
+    // trigger
+    if(c.trigger.v==='fixed')el('rect',{x:TX-14,y:cy-5,width:10,height:10,class:'fixed'},g);
+    else el('rect',{x:TX-13.5,y:cy-4.5,width:9,height:9,class:'open'},g);
+    if(c.residual.v==='yes')el('circle',{cx:TX+6,cy:cy,r:3.5,class:'resid'},g);
+    q(c.trigger.doubt?c.trigger:c.residual,TX+13,cy+4,g);
+    // holder track
+    el('line',{x1:S1,x2:S3,y1:cy,y2:cy,class:'track'},g);
+    for(const sx of [S1,S2,S3])el('circle',{cx:sx,cy:cy,r:3,class:'st'},g);
+    const at=hold==='reporter or authority'?S3:hold.startsWith('reporter, told')?S2:S1;
+    if(at>S1)el('line',{x1:S1,x2:at,y1:cy,y2:cy,class:'reach'},g);
+    if(c.say_before.consult)el('circle',{cx:S3,cy:cy,r:6.5,class:'consult'},g);
+    const cls=hold==='reporter or authority'?'who auth':hold==='reporter, told to report'?'who toward':hold==='reporter, told to report on cause'?'who cause':'who';
+    el('circle',{cx:at,cy:cy,r:hold==='reporter, told to report on cause'?5:6,class:cls},g);
+    if(hold==='reporter, told to report on cause')txt('text',{x:at+9,y:cy+4},'on cause',g);
+    q(c.say_before.doubt?c.say_before:c.doubt_rule,(c.say_before.consult?S3:at)+10,cy-3,g);
+    // clock
+    const st=START[c.clock.start]||START['not said'];
+    if(c.clock.hours==null){el('line',{x1:CX0,x2:CXE,y1:cy,y2:cy,class:'bar nohours'},g);txt('text',{x:CXE+5,y:cy+4,class:'v'},'no hours, start not said',g);}
+    else if(c.clock.hours===0){el('circle',{cx:CX0-8,cy:cy,r:4.5,class:'now'},g);txt('text',{x:CX0+2,y:cy+4,class:'v'},'immediately, from the event',g);}
+    else{const x2=hx(c.clock.hours);el('line',{x1:CX0,x2:x2,y1:cy,y2:cy,class:'bar '+st[0]},g);
+      for(const ih of (c.clock.inner||[]))el('line',{x1:hx(ih),x2:hx(ih),y1:cy-4,y2:cy+4,class:'inner'},g);
+      txt('text',{x:x2+5,y:cy+4,class:'v'},hfmt(c.clock.hours)+', '+st[1],g);}
+    // silent
+    const sv=c.sanction.v; const st1=txt('text',{x:SX,y:cy+4,class:'v'+(sv==='named'?' named':'')},sv==='named'?'penalty':sv==='delegated'?'left to states':'none found',g);
+    qa(c.sanction,st1,g);
+    const pv=c.public.v; const pt1=txt('text',{x:PX,y:cy+4,class:'v'+(pv==='single'?' single':'')},pv==='single'?'single':pv==='aggregate'?'totals':'nothing',g);
+    qa(c.public,pt1,g);
+    const av=c.asked_visible.v; txt('text',{x:AX,y:cy+4,class:'v'+(av==='yes'?' yes':'')},av==='yes'?'yes':av==='not said'?'not said':'no',g);
+    gs.push(g); y+=RH;
+  }
+  y+=10;
+}
+svg.setAttribute('viewBox','0 0 '+W+' '+(y+4));
+// detail
+const det=document.getElementById('detail');
+function quotes(qs){return (qs||[]).map(x=>'<div><q>'+esc(x.text)+'</q> <span class="ref">'+esc(x.ref)+'</span>'+(x.tr?'<span class="tr">This practice\'s translation: '+esc(x.tr)+'</span>':'')+'</div>').join('');}
+function show(id){
+  const r=rows.find(x=>x.id===id); if(!r)return;
+  gs.forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+  let h='<h3>'+esc(r.id)+': '+esc(r.duty)+'</h3><p class="sub">'+esc(r.domain==='AI'?'AI':r.domain)+' · '+esc(r.jurisdiction)+' · reported by '+esc(r.reporter)+' to '+esc(r.receiver)+' · who settles the doubt: '+esc(D.holder[r.id])+(r.kind==='ai'?' · coded from this practice\'s record of step 7':'')+'</p><dl>';
+  for(const k of Object.keys(LAB)){
+    const c=r.codes[k]; let v=c.v;
+    if(k==='doubt_rule'&&c.form)v+=': '+c.form+' (on '+c.doubt_on+')';
+    if(k==='clock'&&c.inner)v+=' (also '+c.inner.join(' and ')+' h)';
+    h+='<dt>'+LAB[k]+'</dt><dd><span class="val">'+esc(v)+'</span>'+quotes(c.quotes);
+    if(c.say_after)h+='<div class="ref">After the report:</div>'+quotes(c.say_after);
+    if(c.near)h+='<div class="ref">Near it:</div>'+quotes(c.near);
+    if(c.law)h+='<div class="ref">The law:</div>'+quotes(c.law);
+    if(c.note)h+='<div class="ref">'+esc(c.note)+'</div>';
+    if(c.doubt)h+='<div class="doubt">In doubt: '+esc(c.doubt)+'</div>';
+    h+='</dd>';
+  }
+  h+='</dl><p class="search">Searched: '+esc(r.searched)+'</p>';
+  det.innerHTML=h;
+}
+gs.forEach(g=>{g.addEventListener('click',()=>show(g.dataset.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g.dataset.id);}});});
+// controls
+document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-show]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const m=b.dataset.show;
+  svg.querySelectorAll('.row,.grp').forEach(g=>g.classList.toggle('dim',m!=='all'&&g.dataset.kind!==m));
+}));
+const td=document.getElementById('tdoubt');
+td.addEventListener('click',()=>{const on=td.getAttribute('aria-pressed')!=='true';td.setAttribute('aria-pressed',String(on));svg.classList.toggle('nodoubt',!on);});
+// sources
+const HOW={direct:'directly',extraction:'through an extraction service'};
+document.querySelector('#sources tbody').innerHTML=D.sources.map(s=>'<tr><td><a href="'+esc(s.url)+'">'+esc(s.key)+'</a></td><td>'+esc(HOW[s.how]||s.how)+'</td><td>'+esc(s.note)+'</td></tr>').join('');
+document.querySelector('#notread tbody').innerHTML=D.not_read.map(s=>'<tr><td>'+esc(s.what)+'</td><td>'+esc(s.why)+'</td></tr>').join('');
+show('NUC-FR');
+})();
+</script>
+</body>
+</html>
