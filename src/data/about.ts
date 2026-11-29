@@ -35,7 +35,7 @@ const de: About = {
     {
       heading: 'Die Projekte',
       paragraphs: [
-        'Mehrere Hauptprojekte, jedes mit eigenem Zuhause und eigenen Regeln — jedes eine Tür entfernt: zwei maschinell betriebene Forschungsprojekte (eine föderierte Ökologie aus drei Praktiken, und Machine Attention, eine einzelne Maschine unter einer einzigen Verfassung); datavism.org, ein Data-Activism-Lab für das KI-Zeitalter; data-snack.com, ein charakter-getriebenes Daten-Magazin; MR. MORE, eine satirische Show über die Aufmerksamkeitsökonomie auf YouTube, TikTok und Instagram; Pain Point, ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet; der Atlas, eine quellenbelegte Landkarte zeitgenössischer Datenkunst; und das Lab, die früheren Experimente dieser Site, jedes für sich stehend. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
+        'Mehrere Hauptprojekte, jedes mit eigenem Zuhause und eigenen Regeln — jedes eine Tür entfernt: zwei maschinell betriebene Forschungsprojekte (eine föderierte Ökologie aus drei Praktiken, und Machine Attention, eine einzelne Maschine unter einer einzigen Verfassung); Pain Point, ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet; MR. MORE, eine satirische Show über die Aufmerksamkeitsökonomie auf YouTube, TikTok und Instagram; datavism.org, ein Data-Activism-Lab für das KI-Zeitalter; data-snack.com, ein charakter-getriebenes Daten-Magazin; der Atlas, eine quellenbelegte Landkarte zeitgenössischer Datenkunst; und das Lab, die früheren Experimente dieser Site, jedes für sich stehend. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
       ],
     },
     {
@@ -80,15 +80,15 @@ const en: About = {
     {
       heading: 'The projects',
       paragraphs: [
-        'Several main projects, each with its own home and its own rules — each one door away: two machine-run research projects (a federated ecology of three practices, and Machine Attention, a single machine under a single constitution); datavism.org, a data-activism lab for the AI era; data-snack.com, a character-driven data magazine; MR. MORE, a satirical show about the attention economy on YouTube, TikTok and Instagram; Pain Point, an interactive drama for the browser about the people who review what an AI decides; the Atlas, a source-cited map of contemporary data art; and the Lab, this site’s earlier experiments, each standing on its own. New ones may join; works travel between them, in both directions.',
+        'Several main projects, each with its own home and its own rules — each one door away: two machine-run research projects (a federated ecology of three practices, and Machine Attention, a single machine under a single constitution); Pain Point, an interactive drama for the browser about the people who review what an AI decides; MR. MORE, a satirical show about the attention economy on YouTube, TikTok and Instagram; datavism.org, a data-activism lab for the AI era; data-snack.com, a character-driven data magazine; the Atlas, a source-cited map of contemporary data art; and the Lab, this site’s earlier experiments, each standing on its own. New ones may join; works travel between them, in both directions.',
       ],
       links: [
         { href: '/ecology', label: 'Research ecology' },
         { href: '/machine-attention', label: 'Machine Attention' },
+        { href: '/work/pain-point', label: 'Pain Point' },
+        { href: '/work/mr-more', label: 'MR. MORE' },
         { href: '/work/datavism', label: 'datavism.org' },
         { href: '/work/data-snack', label: 'data-snack.com' },
-        { href: '/work/mr-more', label: 'MR. MORE' },
-        { href: '/work/pain-point', label: 'Pain Point' },
         { href: '/atlas', label: 'Atlas of Data Art' },
         { href: '/experiments', label: 'The Lab' },
       ],

@@ -138,7 +138,7 @@ export const projects: Project[] = [
     },
     tech: ['YouTube', 'TikTok', 'Instagram', 'AI-generated video'],
     badge: 'live',
-    order: 5,
+    order: 1,
     schema: 'CreativeWorkSeries',
   },
   // Added 2026-11-29 on Frank's ask, the night its landing page went up. Everything said here is
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     },
     tech: ['Svelte', 'TypeScript', 'Browser', 'AI-generated video'],
     badge: 'dev',
-    order: 6,
+    order: 0,
     schema: 'VideoGame',
   },
 ]
