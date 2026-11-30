@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-30",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-11-30T17:21:46Z",
+    "counts": {
+      "botwall": 11,
+      "gone_404": 2,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 286,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 1
+    },
+    "decided": 288,
+    "excluded_unverifiable": 12,
+    "gone": 2,
+    "gone_ci95": [
+      0.0019,
+      0.025
+    ],
+    "gone_rate": 0.0069,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0132
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-11-28",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "kwin.com",
+        "first_seen": "20261128090000",
+        "http_code": 404,
+        "title": "Feid and Snoop Dogg Celebrate Gratitude With New Single \"Gracias x Todo\"",
+        "url": "https://www.kwin.com/2026/11/27/feid-and-snoop-dogg-celebrate-gratitude-with-new-single-gracias-x-todo/"
+      },
+      {
+        "class": "gone_404",
+        "domain": "wxlo.com",
+        "first_seen": "20261128110000",
+        "http_code": 404,
+        "title": "Olivia Rodrigo Releases Holiday Ballad \"Miss This Christmas\"",
+        "url": "https://www.wxlo.com/2026/11/28/olivia-rodrigo-releases-holiday-ballad-miss-this-christmas/"
+      }
+    ],
+    "sample_drawn_at": "2026-11-29T14:29:12Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2638,
+      "replaced": 4445,
+      "trivial": 337,
+      "update": 265
+    },
+    "day": "2026-11-29",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "U",
+          "S",
+          "U",
+          "S"
+        ],
+        "after": "Should you stock up to prepare for outages? U.S. intel chief cites COVID as proof U.S. is resilient",
+        "before": "Should you stock up to prepare for outages? US intel chief cites COVID as proof America is resilient",
+        "detected": "2026-11-29T19:02:15Z",
+        "domain": "fortune.com",
+        "removed": [
+          "US",
+          "America"
+        ],
+        "similarity": 0.8,
+        "url": "https://fortune.com/2026/11/22/should-you-stock-up-to-prepare-for-outages-director-national-intelligence-jay-clayton-covid-resilience/",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Andrea",
+          "Corr"
+        ],
+        "after": "Jools Holland, Andrea Corr, Peter Kay, Bob Geldof and more pay tribute to Gilbert O'Sullivan on his 80th birthday – The Irish Times",
+        "before": "Jools Holland, Gary Barlow, Peter Kay, Bob Geldof and more pay tribute to Gilbert O'Sullivan on his 80th birthday – The Irish Times",
+        "detected": "2026-11-29T09:02:04Z",
+        "domain": "irishtimes.com",
+        "removed": [
+          "Gary",
+          "Barlow"
+        ],
+        "similarity": 0.84,
+        "url": "https://www.irishtimes.com/culture/music/2026/11/28/jools-holland-gary-barlow-peter-kay-bob-geldof-and-more-pay-tribute-to-gilbert-osullivan-on-his-80th-birthday/",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Cyber",
+          "Monday"
+        ],
+        "after": "You can still save $300 on a MacBook Air M5 this Cyber Monday and finally update your aging laptop",
+        "before": "You can still save $300 on a MacBook Air M5 this Black Friday and finally update your aging laptop",
+        "detected": "2026-11-29T19:49:05Z",
+        "domain": "techradar.com",
+        "removed": [
+          "Black",
+          "Friday"
+        ],
+        "similarity": 0.81,
+        "url": "https://www.techradar.com/computing/macbooks/you-can-still-save-usd300-on-a-macbook-air-m5-this-black-friday-and-finally-update-your-aging-laptop",
+        "weight": 8,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 9370,
+      "PAGE_TEXTCHANGE": 75567,
+      "PAGE_TITLECHANGE": 31254,
+      "UNCHANGED_CONTENT": 486471
+    },
+    "title_changes_en": 7685,
+    "trace": [
+      {
+        "bytes_billed": 16777216,
+        "created": "1796059044645",
+        "job_id": "world_gdg_counts_20261129",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 152043520,
+        "created": "1796059049944",
+        "job_id": "world_gdg_titles_20261129",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-11-30T17:21:46Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-11-29.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
