@@ -1,4 +1,7 @@
-// NOT REQUIRED (the Studio, cycle 020, step 8 of the programme). State 1, session 268, 2026-11-29.
+// NOT REQUIRED (the Studio, cycle 020, step 8 of the programme). State 1, session 268, 2026-11-29; state 2, session 269,
+// 2026-11-30: the rule's light (on the right, where the US nuclear rule would have hung the maker's three words, a model
+// hung as light and never as paper), notifications that reached the public already taken back arrive lying, and the
+// record corrected (21 retractions, not 20).
 // A hall the visitor backs through, facing the past, at the pace of the record of 2026. On the left hangs every
 // notification the US Nuclear Regulatory Commission posted this year, lowered on its cord on the day the NRC made it
 // public; a notification its sender later retracted is let down and lies on the floor, kept, with its retraction. On
@@ -20,6 +23,8 @@
   const fmt = (s, y) => { const d = new Date(iso(s) + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + (y ? ' ' + d.getUTCFullYear() : ''); };
   const fmtDay = (t) => { const d = new Date(DAY0 + Math.floor(t) * 864e5); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
   const nDays = (n) => n + (n === 1 ? ' day' : ' days');
+  // a span of two days: '28–30 May', '29 Jun–1 Jul'
+  const span = (a, b) => (a === b ? fmt(a) : (a.slice(0, 7) === b.slice(0, 7) ? String(+a.slice(8)) : fmt(a)) + '–' + fmt(b));
   const daysBetween = (a, b) => Math.round(dayOf(b) - dayOf(a));
   function hash(n) { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; x = Math.imul(x, 3266489917) >>> 0; x ^= x >>> 16; return (x >>> 0) / 4294967296; }
   const ease = (u) => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
@@ -42,6 +47,9 @@
       x: -0.8 - h1 * 3.8, z: zDay * M + (h2 - 0.5) * 0.5,
       appear: r.pub ? dayOf(r.pub) + 0.3 + h3 * 0.4 : -1e9,
       fall: r.ret && !r.ret.partial ? dayOf(r.ret.pub) + 0.35 + h2 * 0.3 : null,
+      // taken back before the public first read it: the retraction is on the report that first carries it, so the public
+      // never saw it hang; it arrives lying (the Field's critique of study 99 counted 7 of 15)
+      arrived: !!(r.ret && !r.ret.partial && r.pub && r.ret.pub <= r.pub), twist: 1,
       tilt: r.ret && r.ret.partial ? dayOf(r.ret.pub) + 0.4 : null,
       yaw0: (h2 - 0.5) * 0.9 - Math.PI / 4,       // faces the aisle and the one who comes, give or take
       ph: h1 * 6.283, ph2: h3 * 6.283,
@@ -58,6 +66,19 @@
     items.push({ side: 'R', a, n: 'R' + i, kind: 'ai', x: (a.c ? 3.1 : 1.55) + (h - 0.5) * 0.3, z: (dayOf(a.ev) + 0.5) * M, appear: dayOf(a.pub) + 0.45,
       fall: null, tilt: null, yaw0: 0, ph: 0, ph2: 0, landX: 0, landZ: 0, landYaw: (hash(2000 + i) - 0.5) * 0.9, laid: true });
   });
+  // the rule's light: were the maker inside the duty as the US nuclear rule fixes who is inside, each word would have been
+  // owed within the rule's clock and posted for the public as the NRC posts a reactor's call (the Field's model, study 99).
+  // It hangs from the first rail above the place where the paper of the same word is laid in August, as light: a model,
+  // not a record. Its cord, like every cord in the hall, is the time from the word to the call.
+  const RULE = D.right.rule, RAIL0 = 1.3;
+  RULE.lights.forEach((g, i) => {
+    const w = D.right.words.find((x) => x.id === g.id), h = hash(3000 + i);
+    const lagH = RULE.hours;   // the cord is the time from the word to the call: under the rule, its clock
+    items.push({ side: 'R', kind: 'rule', g, w, n: 'rule-' + g.id, lagH, top: clamp(3.0 - 0.42 * Math.log2(1 + lagH / 24), 0.6, 3.0),
+      x: RAIL0, z: (dayOf(g.ev) + 0.5) * M, appear: dayOf(g.pub) + 0.3 + h * 0.2, fall: null, tilt: null, arrived: false, twist: 0.3,
+      yaw0: Math.PI / 2 - 0.35 + (h - 0.5) * 0.1, ph: h * 6.283, ph2: hash(3100 + i) * 6.283, landX: 0, landZ: 0, landYaw: 0, laid: false });
+  });
+  const lights = items.filter((it) => it.kind === 'rule');
   const harmZ = dayOf(D.right.harm) * M, harmShown = dayOf(D.right.told.find((c) => c.case === 'escape').pub) + 0.45;
 
   // ------------------------------------------------------------------------------------------------ the state at a time
@@ -66,19 +87,22 @@
   function stateAt(it, t) {
     if (t < it.appear) return null;
     if (it.laid) return { mode: 'laid', u: clamp((t - it.appear) / 0.6, 0, 1) };
+    if (it.arrived) return { mode: 'down', u: clamp((t - it.appear) / 0.6, 0, 1) };
     if (it.fall !== null && t >= it.fall) { const u = (t - it.fall) / 1.5; return u >= 1 ? { mode: 'down' } : { mode: 'falling', u }; }
     const u = it.appear > -1e8 ? clamp((t - it.appear) / 0.9, 0, 1) : 1;
     return { mode: 'hanging', u, tilted: it.tilt !== null && t >= it.tilt ? clamp((t - it.tilt) / 0.6, 0, 1) : 0 };
   }
   function counts(t) {
-    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0;
+    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0;
     for (const it of items) {
       const s = stateAt(it, t); if (!s) continue;
+      if (it.kind === 'rule') { rule++; continue; }
+      if (it.arrived) arrived++;
       if (it.side === 'R') { if (s.mode === 'laid') laid++; else hangingR++; }
       else if (s.mode === 'hanging' || s.mode === 'falling') { hanging++; if (s.tilted) tilted++; }
       else down++;
     }
-    return { hanging, down, laid, tilted, hangingR };
+    return { hanging, down, laid, tilted, hangingR, rule, arrived };
   }
 
   // ------------------------------------------------------------------------------------------------ the faces
@@ -107,11 +131,18 @@
       foot = (r.pub ? 'SAID ' + fmt(r.nd).toUpperCase() + ' · POSTED ' + fmt(r.pub).toUpperCase() : 'SAID ' + fmt(r.nd, true).toUpperCase() + ' · ON THE RECORD');
       if (retracted) foot2 = 'RETRACTED ' + fmt(r.ret.on, true).toUpperCase();
       if (r.ret && r.ret.partial && retracted) foot2 = 'PARTLY RETRACTED ' + fmt(r.ret.on).toUpperCase();
+    } else if (it.kind === 'rule') {
+      const g = it.g;
+      top = 'UNDER THE NUCLEAR RULE · A MODEL';
+      const around = it.w.bound === 'around';
+      head = (around ? 'AROUND ' : '') + fmt(g.ev, true).toUpperCase() + ': ' + it.w.what;
+      foot = 'OWED ' + (around ? 'C. ' : 'BY ') + fmt(g.due).toUpperCase() + ' · POSTED ' + span(g.pub, g.pub_research).toUpperCase();
+      foot2 = 'HAD THE MAKER BEEN INSIDE THE DUTY';
     } else {
       const a = it.a;
       if (a.w) {
         top = 'THE MAKER · ITS OWN REPORT';
-        head = fmt(a.ev, true).toUpperCase() + ': ' + a.w.what;
+        head = (a.w.bound === 'around' ? 'AROUND ' : '') + fmt(a.ev, true).toUpperCase() + ': ' + a.w.what;
         foot = a.w.settled ? '“NOT REQUIRED” · SAID INSIDE ' + fmt(a.w.settled.on).toUpperCase() : 'SETTLED BY NO ONE';
         foot2 = 'MADE PUBLIC ' + fmt(a.pub).toUpperCase() + ' · ' + daysBetween(a.ev, a.pub) + ' DAYS LATER';
       } else {
@@ -155,7 +186,7 @@
       gl_Position = uVP * vec4(p, 1.0); }`,
   `#version 300 es
     precision highp float; ${COMMON}
-    in vec2 vUV; in vec3 vP; in vec3 vN; in float vCell; in float vA; in float vSel; uniform sampler2D uAtlas; out vec4 o;
+    in vec2 vUV; in vec3 vP; in vec3 vN; in float vCell; in float vA; in float vSel; uniform sampler2D uAtlas; uniform float uPass; out vec4 o;
     void main() {
       vec2 q = vUV * vec2(${CELL_W}.0, ${CELL_H}.0);
       vec2 e = min(q, vec2(${CELL_W}.0, ${CELL_H}.0) - q); if (min(e.x, e.y) < 0.0) discard;
@@ -167,8 +198,19 @@
       vec3 paper = vec3(0.86, 0.835, 0.78);
       vec3 n = gl_FrontFacing ? vN : -vN;
       float lit = 0.30 + 0.62 * sky(vP) * (0.55 + 0.45 * clamp(vP.y / 2.5, 0.0, 1.0)) + reading(vP) * (0.55 + 0.45 * abs(dot(n, normalize(uEye - vP))));
+      float ghost = step(1.5, vSel), sel = vSel - 2.0 * ghost;
+      if (abs(ghost - uPass) > 0.5) discard;   // paper in the first pass, light in the second
+      if (ghost > 0.5) {         // the rule's light: no paper, a sheet of light the size of the word's paper, the words in its shadow;
+                                 // added to what is behind it, as light is
+        float edge = 1.0 - smoothstep(0.0, 5.0, min(e.x, e.y));
+        float glow = 0.75 + 0.25 * (1.0 - length(vUV - 0.5) * 1.3);
+        float f = exp(-length(vP - uEye) * uFog * 0.35);
+        float k = (0.42 * glow + 0.5 * edge) * (1.0 - 0.78 * ink) * (1.0 + 0.3 * sel);
+        o = vec4(vec3(1.0, 0.86, 0.62) * k * f * vA, 1.0);
+        return;
+      }
       vec3 c = mix(paper, vec3(0.08, 0.075, 0.07), ink * 0.92) * lit;
-      c += vSel * vec3(0.10, 0.08, 0.04);
+      c += sel * vec3(0.10, 0.08, 0.04);
       o = vec4(fogged(c, vP), vA);
     }`);
   // floor, walls, ceiling, skylights, the harm line
@@ -177,7 +219,7 @@
     void main() { vP = aP; vK = aK; gl_Position = uVP * vec4(aP, 1.0); }`,
   `#version 300 es
     precision highp float; ${COMMON}
-    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; out vec4 o;
+    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; out vec4 o;
     float slab(vec2 p) { vec2 f = abs(fract(p / vec2(1.2, 1.2)) - 0.5); return smoothstep(0.494, 0.5, max(f.x, f.y)); }
     void main() {
       vec3 c;
@@ -187,6 +229,8 @@
         c *= 0.6 + 1.1 * sky(vP) + 1.6 * reading(vP);
         float hl = exp(-pow((vP.z - uHarm) / 0.05, 2.0)) * step(0.35, vP.x) * uHarmOn;
         c += hl * vec3(0.42, 0.36, 0.30);
+        // under each of the rule's lights, a pool on the floor: where the paper of the same word is laid in August
+        for (int i = 0; i < 3; i++) { vec2 d = vP.xz - uPool[i].xy; c += uPool[i].z * exp(-dot(d, d) / 0.7) * vec3(0.24, 0.19, 0.12); }
       } else if (vK < 1.5) {     // walls
         c = vec3(0.035, 0.037, 0.045) * (0.55 + 0.6 * reading(vP) + 0.25 * smoothstep(4.8, 2.0, vP.y));
         c *= 1.0 - 0.25 * smoothstep(0.49, 0.5, abs(fract(vP.z / 4.0) - 0.5));
@@ -204,7 +248,9 @@
   `#version 300 es
     precision highp float; ${COMMON}
     in vec3 vP; in float vA; out vec4 o;
-    void main() { vec3 c = vec3(0.55, 0.54, 0.5) * (0.25 + 0.9 * reading(vP) + 0.3 * sky(vP)); o = vec4(fogged(c, vP), vA); }`);
+    void main() {
+      if (vA > 1.5) { float f = exp(-length(vP - uEye) * uFog * 0.55); o = vec4(mix(vec3(0.018, 0.02, 0.026), vec3(1.0, 0.86, 0.6), f), (vA - 2.0) * (0.5 + 0.5 * f)); return; }
+      vec3 c = vec3(0.55, 0.54, 0.5) * (0.25 + 0.9 * reading(vP) + 0.3 * sky(vP)); o = vec4(fogged(c, vP), vA); }`);
   // floor text
   const labProg = prog(`#version 300 es
     layout(location=0) in vec3 aP; layout(location=1) in vec2 aT; uniform mat4 uVP; out vec3 vP; out vec2 vT;
@@ -344,25 +390,28 @@
   // centre, right and up vectors of the quad at record time t and clock time c (seconds)
   function pose(it, s, c) {
     if (s.mode === 'laid' || s.mode === 'down') {
-      const u = s.mode === 'laid' ? s.u : 1, yy = it.side === 'R' ? it.landYaw : it.landYaw;
+      const u = s.u !== undefined ? s.u : 1, yy = it.landYaw;
       const x = it.x + (it.side === 'L' ? it.landX : 0), z = it.z + (it.side === 'L' ? it.landZ : 0);
       // the AI side's few words are whole sheets, not tags: larger, so a visitor walked back to them can read them
       const S = it.side === 'R' ? 2.6 : 1;
       const r = [S * Math.cos(yy), 0, S * Math.sin(yy)], up = [S * Math.sin(yy), 0, -S * Math.cos(yy)];
       // a laid word: lowered the last few centimetres onto the floor, as if put down
-      return { C: [x, 0.006 + (1 - ease(u)) * 0.05 + (it.cell % 7) * 0.0004, z], R: r, U: up, A: s.mode === 'laid' ? ease(u) : 1, cord: null };
+      return { C: [x, 0.006 + (1 - ease(u)) * 0.05 + (it.cell % 7) * 0.0004, z], R: r, U: up, A: s.mode === 'laid' || it.arrived ? ease(u) : 1, cord: null };
     }
     if (s.mode === 'hanging') {
       const drop = it.appear > -1e8 ? ease(s.u) : 1;
       const topY = H_CEIL - 0.25 - (H_CEIL - 0.25 - it.top) * drop + Math.sin(s.u * 9) * 0.02 * (1 - s.u);
       const sw = 0.045 * Math.sin(c * 0.7 + it.ph) + 0.02 * Math.sin(c * 1.9 + it.ph2);
-      const tw = it.yaw0 + 0.55 * Math.sin(c * 0.11 + it.ph2) + 0.2 * Math.sin(c * 0.37 + it.ph);
+      const tw = it.yaw0 + it.twist * (0.55 * Math.sin(c * 0.11 + it.ph2) + 0.2 * Math.sin(c * 0.37 + it.ph));
       const L = H_CEIL - topY;
       const ax = it.x, az = it.z;
       const tx = ax + Math.sin(sw) * L * 0.15, tz = az + Math.sin(sw * 0.7 + 0.3) * L * 0.08;
-      let r = [Math.cos(tw), 0, Math.sin(tw)], up = [0, 1, 0];
+      // the rule's light is the size of the sheet of paper its word becomes on the floor in August
+      const S = it.kind === 'rule' ? 2.4 : 1;
+      let r = [S * Math.cos(tw), 0, S * Math.sin(tw)], up = [0, S, 0];
       // partly retracted: the tag slips on its cord and hangs askew
       if (s.tilted) { const a = 0.42 * ease(s.tilted), ca = Math.cos(a), sa = Math.sin(a); up = [-r[0] * sa, ca, -r[2] * sa]; r = [r[0] * ca, sa, r[2] * ca]; }
+      if (S !== 1) return { C: [tx, topY - S * TAG_H / 2, tz], R: r, U: up, A: 1, cord: [ax, H_CEIL, az, tx, topY, tz] };
       return { C: [tx - up[0] * TAG_H / 2, topY - up[1] * TAG_H / 2, tz - up[2] * TAG_H / 2], R: r, U: up, A: 1, cord: [ax, H_CEIL, az, tx, topY, tz] };
     }
     // falling: a sheet let go flutters down, swinging side to side as it loses height, and lands flat
@@ -422,6 +471,18 @@
       tap(now + 0.32 / Math.max(1, speed), gain, 600);
     }
   }
+  // the rule's light is lowered with a tone, not with paper: a model is heard as something other than the record
+  function tone(pos) {
+    if (!ac || ac.state !== 'running') return;
+    const e = view.eye, dx = pos[0] - e[0], dz = pos[2] - e[2], dist = Math.hypot(dx, dz);
+    const gain = Math.min(1, 2.6 / (1 + dist * 0.3)), now = ac.currentTime, pan = ac.createStereoPanner();
+    pan.pan.value = clamp((dx * Math.cos(yaw) + dz * Math.sin(yaw)) / 4, -1, 1); pan.connect(master);
+    for (const [f, a] of [[523.25, 0.05], [784, 0.028], [1046.5, 0.012]]) {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(a * gain, now + 0.7); g.gain.exponentialRampToValueAtTime(0.0001, now + 6);
+      o.connect(g); g.connect(pan); o.start(now); o.stop(now + 6.1);
+    }
+  }
   function tap(at, gain, f) {
     const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 0.4, at + 0.06);
     g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.12 * gain, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
@@ -443,7 +504,7 @@
         const target = visit.z + 2.2 - (Math.max(t, 0) * M + 2.2);
         walk += (Math.min(0, target) - walk) * k;
         const dx = visit.x - 0, dz = visit.z - view.eye[2];
-        yaw += (clamp(Math.atan2(dx, -dz), -1.4, 1.4) - yaw) * k; pitch += (-Math.atan2(EYE, Math.hypot(dx, dz)) - pitch) * k;
+        yaw += (clamp(Math.atan2(dx, -dz), -1.4, 1.4) - yaw) * k; pitch += (Math.atan2((visit.y || 0) - EYE, Math.hypot(dx, dz)) - pitch) * k;
       } else {
         walk += (0 - walk) * k; yaw += (-0.22 - yaw) * k; pitch += (-0.04 - pitch) * k;
         if (Math.abs(walk) < 0.05) { walk = 0; visit = null; }
@@ -468,6 +529,9 @@
     gl.uniform1f(gl.getUniformLocation(roomProg, 'uFog'), fog);
     gl.uniform1f(gl.getUniformLocation(roomProg, 'uHarm'), harmZ);
     gl.uniform1f(gl.getUniformLocation(roomProg, 'uHarmOn'), t >= harmShown ? 1 : 0);
+    const pool = new Float32Array(9);
+    lights.forEach((it, i) => { pool.set([it.x + 0.25, it.z, clamp((t - it.appear) / 0.9, 0, 1)], i * 3); });
+    gl.uniform3fv(gl.getUniformLocation(roomProg, 'uPool'), pool);
     gl.bindVertexArray(roomVAO); gl.drawArrays(gl.TRIANGLES, 0, roomArr.length / 4);
 
     // instances
@@ -475,14 +539,14 @@
     for (let i = 0; i < items.length; i++) {
       const it = items[i], s = stateAt(it, t); if (!s) continue;
       if (Math.abs(it.z - view.eye[2]) > 150) continue;
-      const wantRet = it.kind === 'nrc' && ((it.fall !== null && t >= it.fall + 0.6) || (it.tilt !== null && t >= it.tilt));
+      const wantRet = it.kind === 'nrc' && (it.arrived || (it.fall !== null && t >= it.fall + 0.6) || (it.tilt !== null && t >= it.tilt));
       if (wantRet !== !!it.faceRetracted) upload(it.cell, it, wantRet);
       const p = pose(it, s, c);
       it.pose = p;
       const o = k * 12;
-      INST.set(p.C, o); INST.set(p.R, o + 3); INST.set(p.U, o + 6); INST[o + 9] = it.cell; INST[o + 10] = p.A; INST[o + 11] = i === selected ? 1 : 0;
+      INST.set(p.C, o); INST.set(p.R, o + 3); INST.set(p.U, o + 6); INST[o + 9] = it.cell; INST[o + 10] = p.A; INST[o + 11] = (i === selected ? 1 : 0) + (it.kind === 'rule' ? 2 : 0);
       visible.push(i); k++;
-      if (p.cord) { LINES.set([p.cord[0], p.cord[1], p.cord[2], 0.55, p.cord[3], p.cord[4], p.cord[5], 0.75], nl * 8); nl++; }
+      if (p.cord) { const g = it.kind === 'rule' ? 2 : 0; LINES.set([p.cord[0], p.cord[1], p.cord[2], g + (g ? 0.15 : 0.55), p.cord[3], p.cord[4], p.cord[5], g + (g ? 0.6 : 0.75)], nl * 8); nl++; }
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(labProg);
@@ -506,7 +570,12 @@
     gl.uniform3fv(gl.getUniformLocation(tagProg, 'uEye'), view.eye); gl.uniform1f(gl.getUniformLocation(tagProg, 'uFog'), fog);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.uniform1i(gl.getUniformLocation(tagProg, 'uAtlas'), 0);
     gl.bindVertexArray(tagVAO); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, INST, 0, k * 12);
+    gl.uniform1f(gl.getUniformLocation(tagProg, 'uPass'), 0);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, k);
+    // the rule's light, added: no depth written, so the paper and the room behind it show through
+    gl.uniform1f(gl.getUniformLocation(tagProg, 'uPass'), 1); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, k);
+    gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.disable(gl.BLEND);
 
     status();
@@ -515,13 +584,12 @@
 
   // what the record did between two times: sound, and a turn of the head toward the right side's words
   function events(a, b) {
-    const laidNow = [];
+    const laidNow = [], ruleNow = [];
     for (const it of items) {
       if (it.appear > a && it.appear <= b) {
-        const s = stateAt(it, b);
-        paper(it.laid ? 'laid' : 'lower', [it.x, 1.5, it.z]);
+        if (it.kind === 'rule') { tone([it.x, it.top, it.z]); ruleNow.push(it); continue; }
+        paper(it.laid || it.arrived ? 'laid' : 'lower', [it.x, it.laid || it.arrived ? 0.2 : 1.5, it.z]);
         if (it.side === 'R') laidNow.push(it);
-        void s;
       }
       if (it.fall !== null && it.fall > a && it.fall <= b) { paper('fall', [it.x, 1.2, it.z]); if (!visit && Math.abs(it.z - view.eye[2]) < 40) look(it, 5); }
     }
@@ -529,6 +597,10 @@
       laidNow.sort((p, q) => p.z - q.z);
       const it = laidNow[Math.floor(laidNow.length / 2)];
       visit = { z: it.z, x: it.x, start: last, hold: 9 }; attn = null;
+    } else if (ruleNow.length && last - idleSince > 3) {
+      // the first thing ever to hang on the right is light: the head turns to it, and the record slows while it is lowered
+      const it = ruleNow[0];
+      visit = { z: it.z, x: it.x, y: it.top - TAG_H / 2, start: last, hold: 7 }; attn = null;
     }
   }
   function look(it, secs) {
@@ -542,13 +614,14 @@
   let lastStat = '';
   function status() {
     const k = counts(t);
-    const s = fmtDay(Math.max(0, t)) + '|' + k.hanging + '|' + k.down + '|' + k.laid + '|' + k.hangingR;
+    const s = fmtDay(Math.max(0, t)) + '|' + k.hanging + '|' + k.down + '|' + k.laid + '|' + k.hangingR + '|' + k.rule;
     if (s === lastStat) return; lastStat = s;
     stat.querySelector('[data-k="day"]').textContent = t < 0 ? 'Thu 1 Jan 2026' : fmtDay(Math.min(t, END - 0.01));
     stat.querySelector('[data-k="hanging"]').textContent = k.hanging;
     stat.querySelector('[data-k="down"]').textContent = k.down;
     stat.querySelector('[data-k="laid"]').textContent = k.laid;
     stat.querySelector('[data-k="hangingR"]').textContent = k.hangingR;
+    stat.querySelector('[data-k="rule"]').textContent = k.rule;
     const sc = $('#scrub'); if (document.activeElement !== sc) sc.value = String(Math.max(0, t).toFixed(2));
   }
   function syncPlay() { $('#play').textContent = playing ? 'pause' : (t >= END ? 'again' : 'play'); }
@@ -630,10 +703,25 @@
       if (ret) {
         h += '<h4>' + (ret.partial ? 'Partly retracted' : 'Retracted') + ', ' + fmt(ret.on, true) + ', by ' + esc(ret.by) + '</h4>';
         h += '<p><q>' + esc(ret.why) + '</q></p>';
-        h += '<p class="meta">On the public log from ' + fmt(ret.pub, true) + (r.pub ? ', ' + nDays(daysBetween(r.pub, ret.pub)) + ' after the notification was posted' : '') +
+        const arrived = !ret.partial && r.pub && ret.pub <= r.pub;
+        h += '<p class="meta">' + (arrived ? 'Taken back before the public first read it: the report of ' + fmt(r.pub, true) + ' that first carried the notification carried its retraction too, so it never hung in public. It arrives lying'
+          : 'On the public log from ' + fmt(ret.pub, true) + (r.pub ? ', ' + nDays(daysBetween(r.pub, ret.pub)) + ' after the notification was posted' : '')) +
           '. The NRC keeps a retracted notification on the record with its retraction (NUREG-1022, section 2.8).</p>';
       }
       h += '<p class="meta"><a href="' + page + '" rel="noopener">the NRC’s report for ' + fmt(r.pages[0], true) + '</a></p>';
+    } else if (it.kind === 'rule') {
+      const g = it.g, w = it.w;
+      h += '<p class="meta">Under the US nuclear rule · a model, not a record</p>';
+      h += '<h3>Had the maker been inside the duty</h3>';
+      h += '<p>' + fmt(g.ev, true) + (w.bound === 'around' ? ' (around)' : '') + ', by the maker’s own account: <q>' + esc(w.quote) + '</q></p>';
+      h += '<p>Were the maker inside a duty to report as the US nuclear rule fixes who is inside, by a public act and not by its own count, this word would have been owed within the rule’s ' + RULE.hours + ' hours, by ' + fmt(g.due, true) +
+        ', and posted for the public as the NRC posts a power reactor’s call, ' + nDays(RULE.post_lag_days) + ' after it (the median of this year’s log): ' + fmt(g.pub, true) + ', ' + nDays(daysBetween(g.pub, D.right.harm)) + ' before the harm. At the pace of a research reactor’s call (median ' + nDays(RULE.post_lag_research_days) + ', ' + RULE.research_reactor_n + ' calls this year) it would have been posted on ' + fmt(g.pub_research, true) +
+        (g.pub_research < D.right.harm ? ', still before the harm' : ', after the harm') + '. It hangs here as light because it was never said, lowered at the earlier pace.</p>';
+      h += '<table class="when"><tr><td>said, by the maker’s account</td><td data-v="ev">' + fmt(g.ev, true) + '</td></tr><tr><td>owed, in the model</td><td data-v="due">' + fmt(g.due, true) + '</td></tr>' +
+        '<tr><td>posted, in the model</td><td data-v="pub">' + fmt(g.pub, true) + ' to ' + fmt(g.pub_research, true) + '</td></tr><tr><td>made public, in fact</td><td>' + fmt(w.pub, true) + ', by the maker</td></tr></table>';
+      h += '<h4>The limit of the model</h4><p>The nuclear duty reaches an operating reactor; a reactor being built or used for research is licensed apart, and the first word came from a training run, the stage of research. So this light shows what the rule would do with the word, not that the rule would reach it (the Field’s critique of its own study 99). Of the eight duties the Field read, ' +
+        RULE.domains_owed_before_harm.length + ' would have made a word owed before the harm in this model and ' + RULE.domains_public_before_harm.length + ', the nuclear one, would have shown it to the public before the harm; the EU aviation rule would have made it owed by ' + fmt(RULE.aviation_first_due, true) + ' and published only counts.</p>';
+      h += '<p class="meta"><a href="' + esc(D.sources.results99.url) + '" rel="noopener">the Field’s results99.json</a> (study 99) · the NRC’s posting days in this work’s <a href="record.json">record.json</a></p>';
     } else {
       const a = it.a;
       if (a.w) {
@@ -643,6 +731,9 @@
         if (a.w.settled) h += '<h4>Settled inside, ' + fmt(a.w.settled.on, true) + ', by ' + esc(a.w.settled.who) + '</h4><p><q>' + esc(a.w.settled.quote) + '</q></p>';
         else h += '<h4>Settled by no one</h4><p>No text names anyone to settle whether this word set off a duty to report (the Atelier, <i>Cannot Be Ruled Out</i>).</p>';
         h += '<p class="meta">Said to no one outside before the harm of 8 July. Made public by the maker on ' + fmt(a.pub, true) + ', ' + daysBetween(a.ev, a.pub) + ' days after it was known and ' + daysBetween(D.right.harm, a.pub) + ' days after the harm.</p>';
+        const kp = D.right.kept.words[a.w.id];
+        if (kp) h += '<h4>Kept until then</h4><p>In ' + esc(kp.holder) + '’s file, ' + esc(kp.name) + ': ' + esc(kp.seal) + '. Opened ' + kp.openings.map((o) => fmt(o.date, true) + ' by ' + esc(o.by) + ' (' + esc(o.what) + ')').join('; ') +
+          '. <span class="meta">The Atelier, <a href="' + esc(D.sources.sealed.url) + '" rel="noopener">sealed.json</a>.</span></p>';
         h += '<p class="meta"><a href="' + esc(D.sources.doubt_texts.oaitr.url) + '" rel="noopener">the maker’s technical report</a> · as quoted in <a href="' + esc(D.sources.doubt.url) + '" rel="noopener">the Atelier’s doubt.json</a></p>';
       } else {
         h += '<p class="meta">' + esc(a.c.name) + ' · first told by ' + esc(a.c.who) + '</p>';
@@ -670,7 +761,7 @@
   // for the check: read the page, move the record
   Object.assign(api, {
     t: () => t, set: (x) => { t = x; }, visiting: () => (visit ? { z: visit.z, x: visit.x } : null), play: (p) => { playing = p; syncPlay(); }, counts: (x) => counts(x === undefined ? t : x),
-    items: () => items.map((it) => ({ n: it.n, side: it.side, appear: it.appear, fall: it.fall, tilt: it.tilt, z: it.z, x: it.x })),
+    items: () => items.map((it) => ({ n: it.n, side: it.side, kind: it.kind, arrived: !!it.arrived, appear: it.appear, fall: it.fall, tilt: it.tilt, z: it.z, x: it.x, top: it.top })),
     stateAt: (n, x) => { const it = items.find((i) => i.n === n); const s = it && stateAt(it, x); return s ? s.mode : null; },
     select: (n) => { const i = items.findIndex((x) => x.n === n); if (i >= 0) select(i); return i >= 0; }, close, walk: (m) => { walk = m; }, look: (y, p) => { yaw = y; pitch = p; attn = null; idleSince = 1e12; },
     screen: (n) => { const it = items.find((i) => i.n === n); return it && it.pose ? project(it.pose.C) : null; }, END,

@@ -36,6 +36,16 @@ PINNED = {
                 'artifacts/cycle-019/on-receipt/cases96.json',
                 "The Field, study 96, On Receipt, state 3 (2026-11-27): the two cases of 2026, each act with its date and "
                 "passage, and who first told the public."),
+    # state 2 (session 269): the rule's light and the files the words were kept in
+    'results99': ('https://raw.githubusercontent.com/frankbueltge/field-research/cf0dcb0d993412afa3b60fec83bd3bbcd735dbe5/'
+                  'artifacts/cycle-020/who-holds-the-doubt/results99.json',
+                  "The Field, study 99, Who Holds the Doubt, state 2 (2026-11-30): who is inside each of the twelve duties, "
+                  "and a model: the maker's three words under each domain duty's rules, with who is inside fixed as that "
+                  "domain fixes it; by when each word would have been owed, and what of it would have reached the public."),
+    'sealed': ('https://raw.githubusercontent.com/frankbueltge/ulysses/41a09b732eb9598f5d114e01428eba2c0a66e54b/'
+               'artifacts/cycle-020/cannot-be-ruled-out/data/sealed.json',
+               "The Atelier, Cannot Be Ruled Out, state 2 (2026-11-30): the nine files of the case, who held each, under "
+               "which seal, and when the public could first read anything of it, and by whose door."),
 }
 
 
@@ -128,10 +138,11 @@ MONTHS = {m: i + 1 for i, m in enumerate(['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL
 def retraction(text):
     """The retraction header as the NRC writes it, '* * * RETRACTION ON 1/6/2026 AT 1340 EST FROM ... * * *', and
     what follows it. The names in the header are left out of the work: who retracted is given by role."""
-    m = re.search(r'\*\s*\*\s*\*\s*RETRACTION ON ([^*]*?) AT (\d{3,4}) ?([A-Z]{2,4})', text)
+    # a header may read '* * * PARTIAL RETRACTION ON ...' (EN 58148): state 1 missed that form, and the Field found it
+    m = re.search(r'\*\s*\*\s*\*\s*(PARTIAL\s+)?RETRACTION ON ([^*]*?) AT (\d{3,4}) ?([A-Z]{2,4})', text)
     if not m:
         return None
-    raw = m.group(1).strip().rstrip(',')
+    raw = m.group(2).strip().rstrip(',')
     try:
         if re.match(r'\d', raw):
             d = dt.datetime.strptime(raw, '%m/%d/%Y').date()
@@ -156,10 +167,49 @@ def retraction(text):
     if len(why) < 60 and len(s) > 1:
         why = why + ' ' + s[1]
     why = why.rstrip('"').strip()
+    if m.group(1):   # a partial retraction: the sentence that says what is no longer reported, not the restated report
+        why = reason(re.split(SENT, s if isinstance(s, str) else ' '.join(s))) or why
     if len(why) > 300:
         why = why[:297].rsplit(' ', 1)[0] + ' …'
-    return {'on': d.isoformat(), 'at': m.group(2).zfill(4)[:2] + ':' + m.group(2).zfill(4)[2:] + ' ' + m.group(3),
-            'by': by, 'why': why}
+    return {'on': d.isoformat(), 'at': m.group(3).zfill(4)[:2] + ':' + m.group(3).zfill(4)[2:] + ' ' + m.group(4),
+            'by': by, 'why': why, 'partial_header': bool(m.group(1))}
+
+
+PARTLY = r'\[partially\] retracting|constitutes a retraction of'
+SENT = r'(?:(?<=\.)|(?<=\.\')|(?<=\.\"))\s+(?=[\"\'A-Z])'
+
+
+def reason(sents):
+    """Of a retraction's sentences, the one that says what was found not reportable: first one that says so outright,
+    then one that says what was determined."""
+    sents = [x.strip('"\' ') for x in sents if x.strip()]
+    for pat in (r'not reportable|not to meet|does not meet|did not meet', r'determined'):
+        hit = next((x for x in sents if re.search(pat, x)), None)
+        if hit:
+            return hit
+    return None
+
+
+def retraction_in_update(text):
+    """A retraction written inside an update rather than under a RETRACTION header (EN 58211): dated by the header of
+    the update that carries it, not by the first update on the page (state 1 took the first, 19 March, for the
+    retraction of 31 March). The reason is the sentence that says what was determined."""
+    k = re.search(PARTLY, text)
+    if not k:
+        return None
+    heads = list(re.finditer(r'\*\s*\*\s*\*\s*UPDATE ON (\d+/\d+/\d{4}) AT (\d{3,4}) ?([A-Z]{2,4})', text[:k.start()]))
+    if not heads:
+        return None
+    h = heads[-1]
+    body = text[h.end():]
+    nxt = re.search(r'\*\s*\*\s*\*\s*(UPDATE|RETRACTION)', body[3:])
+    body = ' '.join((body[:nxt.start() + 3] if nxt else body).replace('*', ' ').split())
+    sents = [x.strip('" ') for x in re.split(SENT, body)]
+    why = reason(sents) or (sents[0] if sents else '')
+    if len(why) > 300:
+        why = why[:297].rsplit(' ', 1)[0] + ' …'
+    return {'on': dt.datetime.strptime(h.group(1), '%m/%d/%Y').date().isoformat(),
+            'at': h.group(2).zfill(4)[:2] + ':' + h.group(2).zfill(4)[2:] + ' ' + h.group(3), 'by': 'the licensee', 'why': why}
 
 
 def headline(text):
@@ -199,15 +249,11 @@ def nrc_record(manifest):
         ed = dt.datetime.strptime(first['edate'], '%m/%d/%Y').date() if first['edate'] else nd
         nt, et = utc(first['ndate'], first['ntime']), utc(first['edate'], first['etime'])
         r = retraction(last['text'])
-        partial = bool(re.search(r'\[partially\] retracting|constitutes a retraction of', last['text']))
-        if partial and not r:
-            pm = re.search(r'\*\s*\*\s*\*\s*UPDATE ON (\d+/\d+/\d{4}) AT (\d{3,4}) ?([A-Z]{2,4})', last['text'])
-            if pm:
-                r = {'on': dt.datetime.strptime(pm.group(1), '%m/%d/%Y').date().isoformat(),
-                     'at': pm.group(2).zfill(4)[:2] + ':' + pm.group(2).zfill(4)[2:] + ' ' + pm.group(3), 'by': 'the licensee',
-                     'why': 'This update applies solely to the retraction of the unusual event declaration.'}
+        partial = bool(r and r.pop('partial_header')) or bool(re.search(PARTLY, last['text']))
+        if not r and partial:
+            r = retraction_in_update(last['text'])
         if r:
-            pubs = [e['page'] for e in es if retraction(e['text']) or (partial and 'retract' in e['text'].lower())]
+            pubs = [e['page'] for e in es if retraction(e['text']) or (partial and re.search(PARTLY, e['text']))]
             r['pub'] = dt.datetime.strptime(pubs[0], '%Y%m%d').date().isoformat() if pubs else None
             r['partial'] = partial
         rows.append({
@@ -255,6 +301,54 @@ def right_side(doubt, cases):
     return {'harm': doubt['harm'], 'words': words, 'told': told}
 
 
+def rule_light(res, rows, right):
+    """The Field's model of study 99, as the hall hangs it: were the maker inside the duty as the US nuclear rule fixes
+    who is inside (by a public act, not by its own count), each word owed by the day the model gives, and posted for the
+    public as the NRC posts a power reactor's notification, the median number of days after the call in this record.
+    A model, not a record: the hall hangs it as light, never as paper."""
+    nuc = res['transfer']['NUC-US']
+    lag = sorted((dt.date.fromisoformat(r['pub']) - dt.date.fromisoformat(r['nd'])).days
+                 for r in rows if r['kind'] == 'Power Reactor' and r['nd'] >= '2026-01-01')
+    lag = lag[len(lag) // 2]
+    # the research stage: a research or test reactor's call ('Non-Power Reactor') is posted later; the light's posting day
+    # is given as a span from a power reactor's pace to a research reactor's (the critique of state 2)
+    lag_r = sorted((dt.date.fromisoformat(r['pub']) - dt.date.fromisoformat(r['nd'])).days
+                   for r in rows if r['kind'] == 'Non-Power Reactor' and r['nd'] >= '2026-01-01')
+    lag_r_n, lag_r = len(lag_r), lag_r[len(lag_r) // 2]
+    out = []
+    for w in right['words']:
+        cells = [c for c in nuc['domain']['cells'] if c['word'] == w['id']]
+        due = min(c['due'] for c in cells if c['owed'])
+        out.append({'id': w['id'], 'ev': w['ev'], 'due': due, 'duties': [c['duty'] for c in cells if c['owed']],
+                    'pub': (dt.date.fromisoformat(due) + dt.timedelta(days=lag)).isoformat(),
+                    'pub_research': (dt.date.fromisoformat(due) + dt.timedelta(days=lag_r)).isoformat()})
+    av = res['transfer']['AV-EU']['domain']
+    return {'lights': out, 'post_lag_days': lag, 'post_lag_research_days': lag_r, 'research_reactor_n': lag_r_n, 'first_due': nuc['domain']['first_due'],
+            'first_public': nuc['domain']['public_first']['power_reactor'], 'hours': nuc['hours'], 'start': nuc['start'],
+            'domains_public_before_harm': res['transfer_summary']['public_before_harm'],
+            'domains_owed_before_harm': res['transfer_summary']['domain_before_harm'],
+            'aviation_first_due': av['first_due'], 'aviation_public': res['transfer']['AV-EU']['public'],
+            'texts_owed': res['transfer_summary']['texts_owed_any'],
+            'scope_domain_public_act': res['scope_counts']['domain']['public act'],
+            'scope_domains': sum(res['scope_counts']['domain'].values()),
+            'scope_ai_self': res['scope_counts']['ai']['self-assessed'], 'scope_ai': sum(res['scope_counts']['ai'].values())}
+
+
+def kept(sealed, right):
+    """Where each of the maker's words was kept until the public could read it, as the Atelier has the files."""
+    out = {}
+    for f in sealed['files']:
+        ws = [o for o in f['openings'] for p in o['passages'] if p.startswith('word:')]
+        for o in ws:
+            wid = [p for p in o['passages'] if p.startswith('word:')][0][5:]
+            out[wid] = {'file': f['id'], 'name': f['name'], 'holder': f['holder'], 'seal': f['seal'],
+                        'openings': [{'date': x['date'], 'door': x['door'], 'what': x['what'], 'by': x['by']} for x in f['openings']]}
+    assert set(out) == {w['id'] for w in right['words']}, out.keys()
+    return {'words': out, 'files': sealed['counts']['files'], 'openings_before_harm': sealed['counts']['openings_before_harm'],
+            'first_opening': sealed['counts']['first_opening'],
+            'first_opening_days_after_harm': sealed['counts']['first_opening_days_after_harm']}
+
+
 def field_counts(codes):
     rows = [r for r in codes['rows'] if r['kind'] == 'domain']
     ai = [r for r in codes['rows'] if r['kind'] != 'domain']
@@ -282,6 +376,10 @@ def main():
     cases, s_cases = pinned('cases96')
     right = right_side(doubt, cases)
     fc = field_counts(codes)
+    res, s_res = pinned('results99')
+    sealed, s_sealed = pinned('sealed')
+    right['rule'] = rule_light(res, rows, right)
+    right['kept'] = kept(sealed, right)
 
     y26 = [r for r in rows if r['nd'] >= '2026-01-01']
     ret = [r for r in rows if r['ret']]
@@ -295,6 +393,9 @@ def main():
         'events': len(rows), 'events_2026': len(y26), 'events_before_2026': len(rows) - len(y26),
         'retracted': len(full), 'retracted_partly': len(ret) - len(full),
         'retracted_2026': sum(1 for r in full if r['nd'] >= '2026-01-01'),
+        # taken back before the public first read them: the retraction is on the report that first carries the notification
+        'arrived_retracted': sum(1 for r in full if r['pub'] and r['ret']['pub'] <= r['pub']),
+        'retractions': len(ret),
         'kinds': {k: sum(1 for r in y26 if r['kind'] == k) for k in sorted(set(r['kind'] for r in y26))},
         'pub_lag_median_days': lag_pub[len(lag_pub) // 2],
         'pub_lag_within_7': sum(1 for x in lag_pub if x <= 7),
@@ -313,11 +414,16 @@ def main():
         'right_first_word_days_to_public': (dt.date.fromisoformat(right['words'][0]['pub']) - dt.date.fromisoformat(right['words'][0]['ev'])).days,
         'right_settled_days_to_public': (dt.date.fromisoformat(right['words'][1]['pub']) - dt.date.fromisoformat(right['words'][1]['settled']['on'])).days,
         'field': fc,
+        'rule_lights': len(right['rule']['lights']),
+        'rule_lights_before_harm': sum(1 for g in right['rule']['lights'] if g['pub'] < right['harm']),
+        'rule_lights_before_harm_research': sum(1 for g in right['rule']['lights'] if g['pub_research'] < right['harm']),
+        'rule_first_days_before_harm': (dt.date.fromisoformat(right['harm']) - dt.date.fromisoformat(right['rule']['lights'][0]['pub'])).days,
+        'rule_first_days_before_laid': (dt.date.fromisoformat(right['words'][0]['pub']) - dt.date.fromisoformat(right['rule']['lights'][0]['pub'])).days,
     }
     sources = {'nrc': {'url': NRC_YEAR, 'what': "US Nuclear Regulatory Commission, Event Notification Reports for 2026: "
                        "the year's index and every daily report on it, fetched directly on " + dt.date.today().isoformat() +
                        "; addresses and SHA-256 in pages.json.", 'index_sha256': man['index_sha256']},
-               'codes98': s_codes, 'doubt': s_doubt, 'cases96': s_cases,
+               'codes98': s_codes, 'doubt': s_doubt, 'cases96': s_cases, 'results99': s_res, 'sealed': s_sealed,
                'doubt_texts': {t['id']: {'url': t['url']} for t in doubt['texts']},
                'nureg1022': {'url': 'https://www.nrc.gov/docs/ML1303/ML13032A220.pdf',
                              'what': 'NUREG-1022 Rev. 3, Event Reporting Guidelines 10 CFR 50.72 and 50.73, sections 2.8 and '
