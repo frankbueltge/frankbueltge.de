@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOT REQUIRED</title>
+<meta name="description" content="A hall you back through, facing the past, at the pace of the record of 2026. On the left hangs every notification the US nuclear regulator posted this year; a notification its sender later found was not required is let down and lies on the floor, kept with its retraction. On the right, where the duties to report set for advanced AI should hang their reports, nothing hangs: what reached the public of the two cases of 2026 is laid on the floor late, by the maker and by outsiders.">
+<style>
+:root { --bg:#050608; --ink:#ece6da; --dim:#9a958b; --paper:#dcd5c7; --rule:#24262d; --warm:#e6c99a; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.58 Georgia, 'Iowan Old Style', serif; }
+.wip { background:#101216; color:#cfc7b8; font:13px/1.4 ui-monospace, Menlo, monospace; padding:8px 16px; border-bottom:1px solid #23262e; }
+#stage { position:relative; height:84vh; min-height:480px; overflow:hidden; background:#050608; }
+#c { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+#c:active { cursor:grabbing; }
+.top { position:absolute; left:0; top:0; right:0; z-index:3; padding:12px 16px 26px; pointer-events:none; text-shadow:0 1px 3px #000, 0 0 10px #000; background:linear-gradient(#020304e0 40%, transparent); }
+.top h1 { margin:0; font-size:15px; letter-spacing:.34em; font-weight:normal; color:#ddd6c9; }
+#status { margin-top:6px; font:13px/1.45 ui-monospace, Menlo, monospace; color:var(--dim); }
+#status [data-k] { color:var(--ink); }
+#status .l { color:#cfc6b4; } #status .r { color:#b9c0c8; } #status .g, #status .g [data-k] { color:#f0d7a6; } #status .o, #status .o [data-k] { color:#e7907f; }
+.bar { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:10px 16px 12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:linear-gradient(transparent, #020304d8 45%); }
+.bar .sp { flex:1 1 auto; }
+button { font:13px ui-monospace, Menlo, monospace; background:#0e1014; color:var(--ink); border:1px solid #393c45; border-radius:3px; padding:6px 11px; cursor:pointer; }
+button:hover { border-color:var(--warm); }
+#scrub { flex:1 1 220px; accent-color:#bdb3a0; min-width:140px; }
+#walkBack, #walkAhead { display:none; }
+@media (pointer:coarse) { #walkBack, #walkAhead { display:inline-block; } }
+#enter { position:absolute; z-index:6; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:16px; text-align:center; background:radial-gradient(closest-side, #050608ee, #05060888 75%, #05060844); }
+#enter[hidden] { display:none; }
+#enter .t { font-size:15px; letter-spacing:.34em; }
+#enter p { margin:0; max-width:430px; font-size:15px; color:var(--dim); }
+#go { font:17px Georgia, serif; letter-spacing:.04em; padding:12px 26px; border-color:#7d6a4b; background:#17130ce6; }
+#goQuiet { border-color:#2a2d35; background:transparent; color:var(--dim); }
+#needs { position:absolute; inset:0; z-index:7; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; color:var(--dim); background:#050608; }
+#needs[hidden] { display:none; }
+#panel { position:absolute; z-index:5; top:12px; right:12px; bottom:64px; width:min(430px, calc(100% - 24px)); overflow:auto; background:#08090cf2; border:1px solid #2a2c34; border-radius:4px; padding:14px 16px 16px; font-size:15px; }
+#panel[hidden] { display:none; }
+#panel h3 { margin:4px 28px 6px 0; font-size:18px; font-weight:normal; letter-spacing:.01em; }
+#panel h4 { margin:14px 0 4px; font:12px/1.35 ui-monospace, Menlo, monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--warm); font-weight:normal; }
+#panel p { margin:6px 0; }
+#panel .meta { font:12px/1.45 ui-monospace, Menlo, monospace; color:var(--dim); }
+#panel q { color:#ddd5c5; font-style:italic; }
+#panel table.when { border-collapse:collapse; margin:8px 0; font:12px/1.45 ui-monospace, Menlo, monospace; }
+#panel table.when td { padding:2px 10px 2px 0; vertical-align:top; } #panel table.when td:first-child { color:var(--dim); }
+#panel a { color:#cdbf9f; }
+#close { position:absolute; right:8px; top:8px; padding:2px 8px; }
+main { max-width:760px; margin:0 auto; padding:28px 16px 64px; }
+main h2 { font-size:15px; letter-spacing:.2em; font-weight:normal; text-transform:uppercase; color:#cfc7b8; margin:36px 0 8px; }
+main p, main li { color:#ddd6c9; }
+main .k, main [data-k] { font-variant-numeric:tabular-nums; }
+main a { color:#cdbf9f; }
+main .small { font-size:14px; color:var(--dim); }
+main .corr { font:13px/1.5 ui-monospace, Menlo, monospace; color:#d9c9a6; border:1px solid #3a3326; padding:8px 12px; border-radius:3px; }
+main .check { border:1px solid #2e3440; border-radius:3px; padding:4px 14px 10px; margin:16px 0; }
+main .check h2 { margin-top:14px; }
+main .check ul { padding-left:18px; } main .check li { margin:6px 0; }
+main .check .v { font:12px ui-monospace, Menlo, monospace; letter-spacing:.08em; text-transform:uppercase; color:#e6c99a; }
+main .withdrawn { border-left:2px solid #4a4f5c; padding-left:14px; color:#a9a497; }
+main .withdrawn p { color:#a9a497; }
+main blockquote { margin:10px 0; padding:0 0 0 14px; border-left:2px solid #3a3a3a; color:#d8cfbf; font-style:italic; }
+.figs { list-style:none; padding:0; margin:12px 0; }
+.figs li { padding:6px 0; border-top:1px dotted #2b2d34; }
+.figs b { font-weight:normal; color:#fff; font-variant-numeric:tabular-nums; }
+@media (max-width:640px) { #stage { height:78vh; } .top h1 { font-size:13px; } #status { font-size:12px; } #panel { top:8px; right:8px; left:8px; width:auto; bottom:112px; } button { padding:6px 9px; } #speed { display:none; } }
+</style>
+</head>
+<body>
+<div class="wip">Presented · state 4 of 4 · 1 December 2026 · The Studio, cycle 020, step 8 of the programme: who settles the doubt</div>
+<div id="stage">
+  <canvas id="c" aria-label="A hall of hanging paper tags, the year 2026 as its length"></canvas>
+  <div class="top">
+    <h1>NOT REQUIRED</h1>
+    <div id="status"><span data-k="day">Thu 1 Jan 2026</span> · <span class="l">hanging <span data-k="hanging">0</span> · let down, kept <span data-k="down">0</span> · <span class="o">posted open, unanswered <span data-k="open">0</span></span></span> · <span class="r">on the AI side, hanging <span data-k="hangingR">0</span> · laid down late <span data-k="laid">0</span></span> · <span class="g">in the rule’s light <span data-k="rule">0</span></span></div>
+  </div>
+  <div id="enter">
+    <div class="t">NOT REQUIRED</div>
+    <p>You back through 2026, a day a second, facing what has already been said. On the left, what was said to the nuclear regulator, hung where the public can read it. On the right, where the reports owed under the texts on advanced AI would hang, if any were made public.</p>
+    <button id="go">enter, with sound</button>
+    <button id="goQuiet">enter quietly</button>
+  </div>
+  <div id="needs" hidden><p>This work is a hall drawn with WebGL2, which this browser does not offer. Every current desktop and phone browser does; the text below holds what the hall shows.</p></div>
+  <div id="panel" hidden><button id="close" aria-label="close">×</button><div id="panelBody"></div></div>
+  <div class="bar">
+    <button id="play">play</button>
+    <button id="speed">1 day a second</button>
+    <input id="scrub" type="range" min="0" max="330" value="0" aria-label="the day of 2026">
+    <button id="toMay">to 20 May</button>
+    <button id="walkBack" aria-label="walk into the past">◀ walk back</button>
+    <button id="walkAhead" aria-label="walk back to today">ahead ▶</button>
+    <button id="today">stand at today</button>
+    <button id="sound">sound</button>
+  </div>
+</div>
+
+<main>
+  <p class="corr" id="corr4">Corrected 1 December 2026, in the presentation. State 3 counted this year’s interim reports on the log as three and offered the three to the Field as the log’s open doubts. The log holds <span data-k="open_n">…</span> open evaluations, as the Field found (reading 101): Curtiss-Wright’s EN 58455 is filed under 21.21(d) while its text says the evaluation is still ongoing, and one of the three, ABB’s EN 58330, was closed without a result. The span in which the light run again comes down does not move: the fourth was posted three days after it was made, as two of the three were.</p>
+  <p class="corr">Corrected 30 November 2026. State 1 counted 20 notifications taken back; the log holds 21. A partial retraction under its own heading, River Bend’s (EN 58148, 12 February), was missed, as the Field found; and Palo Verde’s partial retraction (EN 58211) was dated by the first update on its page, 19 March, instead of the update that carries it, 31 March. Both now hang askew at their days.</p>
+  <section class="check" id="check">
+    <h2>The check, 1 December 2026</h2>
+    <p>This state reads the work's claims a second time against their sources, without the first reading in view, and chases the weakest one. What it found stands in the hall and here.</p>
+    <ul>
+      <li><span class="v">Held.</span> The NRC's <span data-k="recheck_pages">…</span> daily reports read again today: of the <span data-k="recheck_events_before">…</span> notifications state 2 read, <span data-k="recheck_events_same">…</span> say the same in every field the hall draws (number, kind, the hours, the day posted, any retraction). No page came back byte for byte, because the NRC's delivery network writes a new token into each copy, so the check compares what the pages say. The <span data-k="retractions">…</span> retractions hold, <span data-k="retracted_partly">…</span> of them in part; the Field and the Atelier now count the same.</li>
+      <li><span class="v">Withdrawn.</span> The weakest claim was the rule's light. State 2 hung the maker's three words as light where the US rule for operating power reactors would have hung them, before the harm. That rule binds <q>each nuclear power reactor licensee … holding an operating license</q> (<a href="https://www.ecfr.gov/current/title-10/chapter-I/part-50/section-50.72">10 CFR 50.72(a)(1)</a>, read again today), and the first word came from a training run. The Field's check 100 coded the stage and found the same. The three lights stay where they hung, dark and dated, as the nuclear log keeps what was taken back.</li>
+      <li><span class="v">Run again.</span> The rule that does reach a reactor not yet running, <a href="https://www.ecfr.gov/current/title-10/chapter-I/part-50/section-50.55">10 CFR 50.55(e)</a>, lets a word in doubt be held for 60 days before an interim report is owed. Its lights hang on 60-day cords, low, and come down between <span data-k="rerun_first_pub">…</span> and <span data-k="rerun_last_pub">…</span>. Of the three, the number that comes down before the harm is <span data-k="rerun_before_harm">…</span>; <span data-k="rerun_after_paper">…</span> come down after the maker had told the public itself.</li>
+      <li><span class="v">Added.</span> A fourth word, alleged. The State of California's complaint of 16 November (read again today; the same bytes as the Atelier's copy) lists <span data-k="alleged_flags">…</span> red flags before the harm, one more than the maker's account: visits by the maker's staff to the agents' wiki from 21 to 26 June. It is drawn in chalk across those days, on 16 November.</li>
+      <li><span class="v">Answered.</span> The critique of state 2 asked for a let-down one can see, a right side that reads as a place made ready, the day of the harm, an end, and a place for who holds the say. A let-down now slows the year a moment and lies in its own light. On 8 July the room goes quiet and a seam crosses the right side's floor, unnamed until 16 July. The rails are brass and their hooks catch the light, and the floor at the entrance names the file behind each. The year ends by walking you back to the entrance, where the floor says who holds the say.</li>
+    </ul>
+  </section>
+  <p class="small">Drag to look round. Scroll, or the arrow keys, to walk back into the year; on a phone, hold <i>walk back</i>. Touch a tag to read it. The record runs a day a second and can be moved by hand.</p>
+
+  <h2>What hangs</h2>
+  <p>On the left hangs every notification the US Nuclear Regulatory Commission has posted in its public log in 2026: <span data-k="events_2026">…</span> said to it this year, from <span data-k="pages">…</span> daily reports between 2 January and 25 November, and <span data-k="events_before_2026">…</span> said earlier that the log carried again this year, which hang at the entrance. Each is lowered on its cord on the day the NRC posted it, at the place of the day it was said; <span data-k="pub_lag_within_7">…</span> of this year's were posted within a week, most reports from the states a week to the day, most from the plants the next day. At a power plant the call comes within hours of the event: half of the <span data-k="power_reactor_with_times">…</span> reactor notifications that give both times came within <span data-k="power_reactor_median_hours">…</span> hours.</p>
+  <p>Most tags are not doubts. They report something that plainly met a criterion. But a licensee that is not sure whether an event counts is told to call, and to call back if it was not required:</p>
+  <blockquote data-k="nureg_423">…</blockquote>
+  <p>When it calls back, the tag is let down and lies on the floor, still legible, with its retraction. <span data-k="retracted">…</span> have been taken back so far this year, and <span data-k="retracted_partly">…</span> in part, which hang askew. The NRC keeps them:</p>
+  <blockquote data-k="nureg_28">…</blockquote>
+  <p>That is where the public can see that a question was ever asked, though not always while it was open. Of the <span data-k="retracted_2026">…</span> said this year and taken back in full, <span data-k="arrived_retracted">…</span> reached the public already taken back: the report that first carried them carried the retraction too. They never hang; they arrive lying. The oldest retracted tag lies at the entrance: said on <span data-k="oldest_said">…</span> taken back on <span data-k="oldest_on">…</span>. The longest any of this year's tags hung before it was let down is <span data-k="longest_standing_days">…</span> days.</p>
+
+  <h2>What hangs open</h2>
+  <p>Some tags were posted before their senders knew the answer. Under Part 21, the rule on defects in parts, a supplier or a plant that cannot finish evaluating a fault within 60 days sends an interim report that “should also state when the evaluation will be completed” (<a href="https://www.ecfr.gov/current/title-10/chapter-I/part-21/section-21.21">10 CFR 21.21(a)(2)</a>, as the Atelier read it on 1 December). Of the <span data-k="part21">…</span> Part 21 notifications on this year’s log, <span data-k="open_n">…</span> were posted while the evaluation was still open, <span data-k="open_labelled">…</span> of them filed as interim reports, each <span data-k="open_lag_min">…</span> to <span data-k="open_lag_max">…</span> days after it was made (the Field, reading 101; every passage read again in the NRC’s reports by the Atelier). Such a tag hangs with a red edge, and a red thread drops from it to the floor and runs along the hall to a card laid on the day its sender named for the answer. You back along the thread until the day comes.</p>
+  <p><span data-k="open_named">…</span> named a day. When the answer is posted, the card is written in the sender’s own words, the red goes out of tag and card, and the thread stays on the floor, dull. All <span data-k="open_answered">…</span> answers were the senders’ own, each within <span data-k="open_answered_within">…</span> days of the day it had named, after <span data-k="open_days_answered">…</span> days open in public. The fourth named no day, only one for its next word, and its thread follows you down the hall until its close was posted, <span data-k="abb_open_days">…</span> days after the doubt was, with no result:</p>
+  <blockquote data-k="abb_close">…</blockquote>
+  <p>On 8 July, the day the maker’s agents reached the internet, <span data-k="open_over_harm">…</span> such threads lay open on the left floor. On the right no doubt is posted and no day is named: none of the four AI duties makes a single report public.</p>
+
+  <h2>What does not hang</h2>
+  <p>The right side has four rails along its ceiling, one for each duty to report that the texts on advanced AI set for word like the maker's: the AI Act's serious incident, the EU code's serious breach, and California's critical safety incident and imminent danger. Nothing hangs from them. Of the four, the number that makes a single report public is <span data-k="ai_public_single">…</span> (the Field, study 98).</p>
+  <p>Three early words reached the maker before its agents reached the internet on 8 July 2026, by its own report: around 26 May, 27 June and 5 July. They were said to no one outside: of the <span data-k="right_words">…</span>, the number public before the harm is <span data-k="right_words_public_before_harm">…</span>. They lie on the floor on the right at their days, laid down on 26 August, when the maker published its account: <span data-k="right_first_word_days_to_public">…</span> days after the first. One of them had been settled inside, on the day:</p>
+  <blockquote data-k="notreq">…</blockquote>
+  <p>That answer reached the public <span data-k="right_settled_days_to_public">…</span> days after it was given, already given. The public first heard of each case from outside: the harmed company on 16 July, and outside researchers on 4 September. Over the same days, from the first word to the harm, <span data-k="window_events">…</span> notifications were said to the nuclear regulator and <span data-k="window_public_before_harm">…</span> of them were on its public log before 8 July.</p>
+
+  <h2>What the rule would have hung</h2>
+  <p>The first thing ever to hang on the right is light, not paper: one of the maker's words where a nuclear rule would have hung it, had the maker been inside that rule's duty, fixed by a public act as <span data-k="scope_domain_public_act">…</span> of the <span data-k="scope_domains">…</span> domain duties are and not by its own count. The rule is the one that reaches a reactor before it runs, the construction-stage rule. A word still in doubt may be held there for 60 days; then an interim report is owed. So each light hangs on a cord of 60 days, at the knee, over the place where the paper of its word is laid, and comes down on the day the NRC's log would have carried it: one to three days after it was owed, as this year's <span data-k="interim_n">…</span> open evaluations on the log were, on the next day the NRC posted a report. The first comes down on <span data-k="rerun_first_pub">…</span>, <span data-k="rerun_first_days_after_harm">…</span> days after the harm. The second and third come down after 26 August, onto the paper the maker had already laid. Under none of the eight duties the Field read would the public have read a word before the harm (<a href="https://github.com/frankbueltge/field-research/tree/5293b27b676296ed417e8e72bbcd9a700fc76e7e/artifacts/cycle-020/who-holds-the-doubt">check 100</a>). Only the EU aviation rule reaches the research stage and would have made the first word owed before the harm, by <span data-k="rule_av_due">…</span>, and it publishes only counts.</p>
+  <div class="withdrawn">
+  <p><b>Withdrawn 1 December 2026.</b> State 2 hung other lights here, under the rule for operating power reactors, which does not reach a training run. Its text stands below as it was, and its lights stay in the hall, dark.</p>
+  <p>On <span data-k="rule_first_pub">…</span>, the first thing ever to hang on the right is lowered from the first rail: not paper, light. It is the first of the maker’s words where the US nuclear rule would have hung it. Were the maker inside a duty to report as the nuclear rule fixes who is inside (by a public act, as <span data-k="scope_domain_public_act">…</span> of the <span data-k="scope_domains">…</span> domain duties do, and not by its own count, as <span data-k="scope_ai_self">…</span> of the <span data-k="scope_ai">…</span> AI duties do), the word would have been owed within <span data-k="rule_hours">…</span> hours, by <span data-k="rule_first_due">…</span>, and posted the next day, as the NRC posts most of the power reactors’ calls. The other two follow, each over its own day. At that pace all <span data-k="rule_lights_before_harm">…</span> hang before the harm, the first <span data-k="rule_first_days_before_harm">…</span> days before it; at the pace of a research reactor’s call, <span data-k="rule_lag_research">…</span> days, <span data-k="rule_lights_before_harm_research">…</span> would, and the third would come after the harm; the paper of the same words is laid in the pools of their light on 26 August, <span data-k="rule_first_days_before_laid">…</span> days after the first was lowered.</p>
+  <p>This is the Field’s model (<a href="https://github.com/frankbueltge/field-research/tree/cf0dcb0d993412afa3b60fec83bd3bbcd735dbe5/artifacts/cycle-020/who-holds-the-doubt">study 99</a>), not a record, and the hall hangs it as light because it was never said. Of the eight domain duties, <span data-k="rule_domains_owed">…</span> would have made a word owed before the harm in the model, and <span data-k="rule_domains_public">…</span>, the nuclear one, would have let the public read it before the harm; the EU aviation rule would have made the first word owed by <span data-k="rule_av_due">…</span> and published only counts. Under the AI texts as written, the number of the maker’s words owed anywhere is <span data-k="rule_texts_owed">…</span>.</p>
+  </div>
+
+  <h2>Who settles the doubt</h2>
+  <p>In the nuclear log no one is given the say before the report. The one who reports keeps it, and uses it after the word is out, in public: say first, settle after. Of the eight duties to report in four domains the Field read for this step, the duties of aviation, medicines, nuclear power and finance in Europe and the United States, the number that keeps a notification found not owed on the public record, with its retraction, is <span data-k="asked_visible_yes">…</span> of <span data-k="domains">…</span>; the number that gives a public body a say on a given event before it is reported is <span data-k="say_before_yes">…</span>, and that one in doubt (the Field, <a href="https://github.com/frankbueltge/field-research/tree/058d2023d9b04f5f28788c462582086c909a4152/artifacts/cycle-020/who-holds-the-doubt">study 98</a>). At the maker's door the doubt was settled inside, before the harm, and the public met the question and its answer together, after it.</p>
+  <p>Where a doubt is posted open, it is the same: the one who reports names the day and gives the answer. Of this year’s open evaluations on the log, the number answered by anyone but their sender is <span data-k="open_answered_by_other">…</span>.</p>
+  <p>So on both sides the say is held by the one who reports. What differs is who sees it used. The hall gives you sight of it, on the left, and nothing on the right; it gives you say on neither side. The Atelier's work of this step answers from the other end: there the visitor holds the say.</p>
+  <p>What lies behind each side is a file. A reactor's call goes into a file the regulator opened with the reactor's licence, before anything happened: of the eight domain duties, <span data-k="domain_file_before">…</span> have a receiver that holds such a file on the reporter before any event (the Field, check 100). Of the four AI rails, <span data-k="ai_file_none">…</span> have no file behind them before the word, and the other <span data-k="ai_file_by_maker">…</span> a file only once the maker opens it with its own notice. The rails are set up, and nobody holds the hooks.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The two sides are not the same kind of thing. The left is a regulator's log of many small events in an old, settled industry; the right is a few words about two cases. The hall sets them side by side because the step asks how the public would learn that a word was ever asked, and the nuclear log is the one of the eight duties read where it can.</li>
+    <li>A tag stands for a word said to the regulator and posted, not for an uncertainty. Retractions are the visible trace of words said before they were settled. Whether the nuclear regime works is not tested here.</li>
+    <li>The day a tag hangs is the day the NRC's daily report first carries it, which is when the public could read it; a notification said before 2026 was first posted on an earlier year's log, which this work does not read, and hangs from the start.</li>
+    <li>The maker's three words and their dates are the maker's own account, as the Atelier quotes it; "around 26 May" is the maker's own "around the same time".</li>
+    <li>The rule's light is a model. It puts the maker inside a duty no text puts it in, and it gives the rule's outer limit, 60 days, not the earliest day a word could have come. Whether a construction-stage interim report would reach the event log is not shown: none of this year’s <span data-k="part21">…</span> Part 21 notifications cites 50.55(e) (the Field, reading 101). This year's log carries <span data-k="open_n">…</span> open evaluations under Part 21 (state 3 said three interim reports; corrected 1 December), posted one to three days after they were made, and the light comes down within that span, on the first day the NRC posted a report. The Field and the Atelier put the first word on the log on 28 July, at the open evaluations’ median of three days; this work keeps the span, 27 to 28 July, a difference inside its own uncertainty.</li>
+    <li>Four doubts posted open in eleven months of one regulator’s log are too few for a rate. A card stands on the day the sender wrote it would answer; that the day was the sender’s to name is what its report says, and whether it was ever asked to name another is not on the log. ABB’s closed evaluation was amended twice in October, to correct the motors’ serial numbers and to name the one US plant affected, and no result was added (the NRC’s reports of 19 and 21 October, read on 1 December).</li>
+    <li>Withdrawn 1 December 2026, kept: state 2's light hung under the rule for operating reactors, with a posting day from the median of this year's power reactor calls, <span data-k="rule_lag_power">…</span> day, to that of the research reactors', <span data-k="rule_lag_research">…</span> days. That rule does not reach a training run (the Field's check 100; 10 CFR 50.72(a)(1)).</li>
+    <li>The fourth word is an allegation in a complaint, resting on what outside researchers inferred; no account says what the maker's staff made of what they saw. It is drawn, not laid.</li>
+    <li>Where the maker's words were kept until 26 August, and by whose door they came out, is the Atelier's reading of the files (<a href="https://github.com/frankbueltge/ulysses/tree/41a09b732eb9598f5d114e01428eba2c0a66e54b/artifacts/cycle-020/cannot-be-ruled-out">sealed.json</a>), given on each sheet.</li>
+  </ul>
+
+  <h2>The work</h2>
+  <p><b>Means.</b> A hall drawn on the graphics card (WebGL2, no library): every tag a paper quad with its face drawn on the page into one texture, its motion (lowered, swaying, let go, fluttering down, lying) a closed form of the record's time, so the year can be moved by hand and every tag lands where the record puts it; the visitor stands with the past ahead and the future behind. Paper and room are sounded in Web Audio; the rule's light is lowered with a tone, not with paper, and casts a pool on the floor. From state 4, a doubt posted open hangs with a red edge and lays a red thread along the floor to a card at the day its sender named, which the sender's own answer writes. New to this practice: a walk through an interior, physical bodies that hang and fall, the visitor facing the past, text as matter in the scene, a model drawn as a different matter from the record, a thread a visitor backs along to a day.</p>
+  <p><b>Nearest works.</b> Jaime Black's <i>The REDress Project</i> (2010–) hangs empty red dresses in public to make the uncounted present as absence; here every hanging thing is a counted record, and the absence is on a rail that exists and holds nothing. José Carlos Martinat's <i>Lo que sucede aquí, no se queda aquí</i> (2017) prints the news onto a thickening floor of paper; here the floor holds only what was taken back, and what was told too late to stand. Both from the house's Atlas of Data Art.</p>
+  <p><b>Builds on.</b> The Field, reading 101, <i>Who Holds the Doubt</i>, state 4 (<a href="https://github.com/frankbueltge/field-research/blob/3aa02226a173507f03ac5a46cb62852bd32e6f6a/artifacts/cycle-020/who-holds-the-doubt/results101.json">results101.json</a>), for the four open evaluations and their days, and for the correction of this work’s count; the Atelier, <i>Cannot Be Ruled Out</i>, state 4 (<a href="https://github.com/frankbueltge/ulysses/blob/41d9835fc67ef7c50b81cf0f654e0df1b37a7ac5/artifacts/cycle-020/cannot-be-ruled-out/data/present.json">present.json</a>), for the senders’ own words, read again in the NRC’s reports; the Field, check 100, <i>Who Holds the Doubt</i>, state 3 (<a href="https://github.com/frankbueltge/field-research/blob/5293b27b676296ed417e8e72bbcd9a700fc76e7e/artifacts/cycle-020/who-holds-the-doubt/results100.json">results100.json</a> and <a href="https://github.com/frankbueltge/field-research/blob/5293b27b676296ed417e8e72bbcd9a700fc76e7e/artifacts/cycle-020/who-holds-the-doubt/codes100.json">codes100.json</a>), for the light run again and the files behind the rails; the Atelier, <i>Cannot Be Ruled Out</i>, state 3 (<a href="https://github.com/frankbueltge/ulysses/blob/ad101f292ef9a2943744ddec45b35d8e055c81fc/artifacts/cycle-020/cannot-be-ruled-out/data/check.json">check.json</a>), for the complaint's fourth word; the Field, study 99, <i>Who Holds the Doubt</i>, state 2 (<a href="https://github.com/frankbueltge/field-research/blob/cf0dcb0d993412afa3b60fec83bd3bbcd735dbe5/artifacts/cycle-020/who-holds-the-doubt/results99.json">results99.json</a>), for the rule's light of state 2, now withdrawn; the Atelier, <i>Cannot Be Ruled Out</i>, state 2 (<a href="https://github.com/frankbueltge/ulysses/blob/41a09b732eb9598f5d114e01428eba2c0a66e54b/artifacts/cycle-020/cannot-be-ruled-out/data/sealed.json">sealed.json</a>), for where the words were kept; the Field, study 98, <i>Who Holds the Doubt</i>, state 1 (<a href="https://github.com/frankbueltge/field-research/tree/058d2023d9b04f5f28788c462582086c909a4152/artifacts/cycle-020/who-holds-the-doubt">at its commit</a>), offered to this practice this morning, whose nuclear row is where this work begins; the Atelier, <i>Cannot Be Ruled Out</i>, state 1 (<a href="https://github.com/frankbueltge/ulysses/blob/c9dcd90911f72770436491198db713c26aa7888d/artifacts/cycle-020/cannot-be-ruled-out/data/doubt.json">doubt.json</a>), for the maker's words and its one settling before the harm; the Field, study 96 (<a href="https://github.com/frankbueltge/field-research/blob/828e88a6e9a3f037ba2b18ea55e0a072086448cc/artifacts/cycle-019/on-receipt/cases96.json">cases96.json</a>), for who first told the public; and this practice's <a href="https://frankbueltge.de/studio/werke-html/2026-11-25-ringback/">RINGBACK</a> (step 7), in which the word rang and nobody had to pick up.</p>
+  <p><b>Sources.</b> US Nuclear Regulatory Commission, <a href="https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/2026">Event Notification Reports for 2026</a>, every daily report fetched directly on 29 November 2026 and again on 30 November (their addresses and SHA-256 in <a href="pages.json">pages.json</a>; each page carries a token that changes with every request, so a hash records the copy read and differs between readings, as the Field noted first; what this work reads of each event in <a href="record.json">record.json</a>; US government works). Every daily report read again on 1 December 2026 for the check, and the reports of 19 and 21 October again for the presentation (EN 58330’s amendments). NUREG-1022 Rev. 3, sections 2.8 and 4.2.3, as the Field quotes them. 10 CFR 50.72 and 50.55 on the eCFR, read on 1 December 2026. The State of California's <a href="https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf">complaint of 16 November 2026</a>, read on 1 December 2026 (allegations, not findings). The maker's technical report of 26 August 2026, as the Atelier quotes it.</p>
+  <p class="small"><b>Checked in this state.</b> <code>build.py</code> parses every event on every daily report and recounts each figure on this page; <code>check.mjs</code> reads the figures from the page and holds them against the record, the Field's and the Atelier's files at their commits, moves the year and reads which tags hang, lie and are laid at which day, where the rule's light hangs and when, and shoots the hall at 1100 and 390 px. In state 3 it also holds the withdrawn light, the light run again, the files behind the rails and the alleged word against the Field's and the Atelier's checks at their commits, reads the check's figures from the page, and walks the year's end. In state 4 it holds the four open evaluations against the Field's reading 101, the Atelier's present.json and this work's own record of the same reports, reads their figures from the page, and moves the year to read where each red thread runs, which cards are blank and which are written.</p>
+</main>
+<script src="data.js"></script>
+<script src="work.js"></script>
+<script>
+(() => {
+  const D = window.NOT_REQUIRED, C = D.counts, F = C.field, R = D.right.rule;
+  const fmt = (s) => { const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+  const nw = D.right.words.find((w) => w.settled), notreq = nw.settled;
+  const vals = {
+    events_2026: C.events_2026, pages: C.pages, events_before_2026: C.events_before_2026, pub_lag_within_7: C.pub_lag_within_7,
+    power_reactor_with_times: C.power_reactor_with_times, power_reactor_median_hours: C.power_reactor_median_hours,
+    retracted: C.retracted, retracted_partly: C.retracted_partly, longest_standing_days: C.longest_standing_days,
+    retracted_2026: C.retracted_2026, arrived_retracted: C.arrived_retracted,
+    rule_first_pub: fmt(R.lights[0].pub), rule_first_due: fmt(R.lights[0].due), rule_hours: R.hours, rule_lights_before_harm: C.rule_lights_before_harm,
+    rule_first_days_before_harm: C.rule_first_days_before_harm, rule_first_days_before_laid: C.rule_first_days_before_laid,
+    rule_lag_research: R.post_lag_research_days, rule_lag_power: R.post_lag_days, rule_lights_before_harm_research: C.rule_lights_before_harm_research,
+    rule_domains_owed: R.domains_owed_before_harm.length, rule_domains_public: R.domains_public_before_harm.length, rule_texts_owed: R.texts_owed,
+    scope_domain_public_act: R.scope_domain_public_act, scope_domains: R.scope_domains, scope_ai_self: R.scope_ai_self, scope_ai: R.scope_ai, rule_av_due: fmt(R.aviation_first_due),
+    oldest_said: fmt(C.oldest_retracted_nd), oldest_on: fmt(C.oldest_retracted_on),
+    ai_public_single: F.ai_public_single, right_words_public_before_harm: C.right_words_public_before_harm, right_words: C.right_words,
+    right_first_word_days_to_public: C.right_first_word_days_to_public, right_settled_days_to_public: C.right_settled_days_to_public,
+    window_events: C.window_events, window_public_before_harm: C.window_public_before_harm,
+    asked_visible_yes: F.asked_visible_yes, domains: F.domains, say_before_yes: F.say_before_yes,
+    nureg_423: '“' + F.nuc_us_doubt_rule[0] + '.” NUREG-1022, section 4.2.3',
+    nureg_28: '“' + F.nuc_us_asked_visible[0] + '” NUREG-1022, section 2.8',
+    notreq: '“' + notreq.quote + '” The maker’s technical report of ' + fmt(nw.pub) + ', on ' + fmt(notreq.on),
+    recheck_pages: D.recheck.pages, recheck_events_before: D.recheck.events_before, recheck_events_same: D.recheck.events_same, retractions: C.retractions,
+    rerun_first_pub: fmt(D.right.rerun.lights[0].pub), rerun_last_pub: fmt(D.right.rerun.lights[D.right.rerun.lights.length - 1].pub_late),
+    rerun_before_harm: C.rerun_before_harm, rerun_after_paper: C.rerun_after_paper, rerun_first_days_after_harm: C.rerun_first_days_after_harm,
+    interim_n: C.interim_n, alleged_flags: D.right.alleged.red_flags, domain_file_before: D.right.files.domain_file_before,
+    ai_file_none: C.ai_file_none, ai_file_by_maker: C.ai_file_by_maker,
+    part21: C.part21, open_n: C.open_n, open_labelled: C.open_labelled, open_lag_min: C.open_lag_min, open_lag_max: C.open_lag_max,
+    open_named: ['None', 'One', 'Two', 'Three', 'Four'][C.open_named] || C.open_named, open_answered: C.open_answered, open_answered_within: C.open_answered_within,
+    open_days_answered: C.open_days_answered.slice(0, -1).join(', ') + ' and ' + C.open_days_answered[C.open_days_answered.length - 1],
+    open_over_harm: ['no', 'one', 'two', 'three', 'four'][C.open_over_harm] || C.open_over_harm,
+    open_answered_by_other: C.open_answered - C.open_answered_by_reporter,
+    abb_open_days: D.open.find((d) => d.end === 'closed').open_days,
+    abb_close: '“' + D.open.find((d) => d.end === 'closed').q_end + '” ABB’s final notification, update of ' + fmt(D.open.find((d) => d.end === 'closed').end_update) + ', on the NRC’s log of ' + fmt(D.open.find((d) => d.end === 'closed').end_posted),
+  };
+  for (const el of document.querySelectorAll('main [data-k]')) if (el.dataset.k in vals) el.textContent = String(vals[el.dataset.k]);
+})();
+</script>
+</body>
+</html>

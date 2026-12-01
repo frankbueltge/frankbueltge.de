@@ -6,7 +6,10 @@
 // and where the maker's words were kept (the Atelier's sealed.json). State 3 (session 270, the check): the same reports read
 // again event by event; the light of state 2 withdrawn and kept dark; the light run again under the construction-stage
 // rule (the Field's check 100); the files behind the rails (codes100.json); the fourth word, alleged (the Atelier's
-// check.json and the complaint itself); the harm's day, the let-down slowed, and the year's end.
+// check.json and the complaint itself); the harm's day, the let-down slowed, and the year's end. State 4 (session 271, the
+// presentation): the four open evaluations held against the Field's reading 101, the Atelier's present.json and this work's
+// own record; their figures read from the page; where each red thread runs on given days, which cards are blank and which
+// written, the turn to an answer, and the correction of this work's count (four open evaluations, not three).
 // Run with a static server on this folder:  python3 -m http.server 8790 --bind 127.0.0.1   then   node check.mjs [url] [shot.png]
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -92,6 +95,7 @@ async function pinned(key) {
 const codes = await pinned('codes98'), doubt = await pinned('doubt'), cases = await pinned('cases96');
 const res = await pinned('results99'), sealed = await pinned('sealed');
 const res100 = await pinned('results100'), codes100 = await pinned('codes100'), chk = await pinned('check');
+const res101 = await pinned('results101'), pres = await pinned('present');
 const rows = codes.rows.filter((r) => r.kind === 'domain'), ai = codes.rows.filter((r) => r.kind !== 'domain');
 const cnt = (rs, k, v) => rs.filter((r) => r.codes[k].v === v).length;
 const F = C.field;
@@ -158,8 +162,12 @@ ok(D.right.kept.openings_before_harm === sealed.counts.openings_before_harm && s
 const RR = D.right.rerun, nuc100 = res100.transfer['NUC-US'];
 ok(nuc100.domain.owed === 0 && RR.domain_owed === 0 && res100.new_cells.research_no.includes('NUC-US'), 'the operating-reactor rule owes nothing: it does not reach the research stage (check 100)');
 ok(same(res100.transfer_summary.public_before_harm, []) && same(RR.public_before_harm, []), 'under none of the eight duties would the public have read a word before the harm');
-const interim = y26.filter((r) => /Interim/.test(r.cfr || '')).map((r) => days(r.nd, r.pub)).sort((a, b) => a - b);
-ok(RR.interim_n === interim.length && interim.length === 3 && RR.interim_lag_min === interim[0] && RR.interim_lag_max === interim[interim.length - 1], 'this year\'s interim reports on the log: ' + interim.join(', ') + ' days to posting');
+// state 3 took the span from the three reports filed as interim; the presentation from the four open evaluations the
+// Field's reading 101 found (the correction of 1 December). The fourth was posted three days after it was made: the span holds
+const labelled = y26.filter((r) => /Interim/.test(r.cfr || '')).map((r) => days(r.nd, r.pub)).sort((a, b) => a - b);
+const interim = res101.interim.map((f) => days(en(f.n).nd, en(f.n).pub)).sort((a, b) => a - b);
+ok(labelled.length === 3 && RR.interim_labelled_n === 3 && same(labelled, [1, 3, 3]), 'three reports filed as interim, posted ' + labelled.join(', ') + ' days after');
+ok(RR.interim_n === interim.length && interim.length === 4 && same(RR.interim_lags, interim) && RR.interim_lag_min === interim[0] && RR.interim_lag_max === interim[interim.length - 1] && interim[0] === labelled[0] && interim[3] === labelled[2], 'this year\'s four open evaluations on the log: ' + interim.join(', ') + ' days to posting; the span as before');
 const nextReport = (d) => { const x = d.replace(/-/g, ''); const q = P.find((p) => p.day >= x); return q ? q.day.slice(0, 4) + '-' + q.day.slice(4, 6) + '-' + q.day.slice(6) : null; };
 ok(RR.lights.length === 3 && same(RR.lights.map((g) => g.id), ['W1', 'W2', 'W3']), 'a light run again for each of the three words');
 for (const g of RR.lights) {
@@ -187,6 +195,41 @@ ok(/June 21-26, 2026/.test(AL.quote) && AL.from === '2026-06-21' && AL.to === '2
   ok(createHash('sha256').update(b2).digest('hex') === AL.src.sha256, 'the complaint, read again: the same bytes as the Atelier\'s copy');
 }
 
+// ---------------------------------------------------------------- the doubts the log shows open (state 4)
+const O = D.open;
+ok(O.length === 4 && res101.interim_n === 4 && pres.counts.log_n === 4 && same(O.map((d) => d.n), res101.interim.map((f) => f.n)), 'four open evaluations, as the Field and the Atelier count them');
+ok(C.part21 === REC.filter((r) => r.kind === 'Part 21').length && C.part21 === res101.events && C.part21 === pres.counts.events_2026, 'the Part 21 notifications on the log: ' + C.part21 + ', as the Field and the Atelier count them');
+for (const d of O) {
+  const f = res101.interim.find((x) => x.n === d.n), a = pres.log.find((x) => x.n === d.n), r = en(d.n);
+  ok(d.said === r.nd && d.said === f.notified && d.said === a.notified, d.n + ': said on ' + d.said + ' in all three readings');
+  ok(d.posted === r.pub && d.posted === f.first_posted && d.posted === a.posted && d.lag === days(r.nd, r.pub), d.n + ': posted on ' + d.posted + ', ' + d.lag + ' days after');
+  ok(d.named === f.completion_date && d.named === a.named, d.n + ': the day named ' + d.named);
+  ok(d.end_posted === (f.outcome_posted || f.closed_posted) && d.end_posted === a.end_posted && r.pages.includes(d.end_posted.replace(/-/g, '')), d.n + ': its end on the log ' + d.end_posted + ', on a report this work read');
+  ok(d.open_days === days(d.posted, d.end_posted) && (f.open_in_public === null || f.open_in_public === d.open_days) && a.open_in_public === d.open_days, d.n + ': open in public ' + d.open_days + ' days');
+  ok(d.late === f.late_against_named && (d.named ? d.late === days(d.named, d.end_update) : d.late === null), d.n + ': against the day named ' + d.late);
+  ok(d.q_open === pres.passages[a.passages.open].text && d.q_end === pres.passages[a.passages.end].text && /word for word/.test(pres.passages[a.passages.end].found), d.n + ': the sender\'s words as the Atelier read them, word for word');
+  ok(d.reporter === f.reporter && ['supplier', 'licensee'].includes(d.reporter), d.n + ': answered or closed by its sender, a ' + d.reporter);
+}
+const ans = O.filter((d) => d.end === 'answered');
+ok(C.open_named === 3 && C.open_answered === 3 && C.open_closed === 1 && C.open_answered_by_reporter === 3 && pres.counts.answered_by_reporter === 3, 'three named a day; three answered, every one by its sender; one closed');
+ok(C.open_answered_within === Math.max(...ans.map((d) => Math.abs(d.late))) && C.open_answered_within === pres.counts.late_max && C.open_answered_within === 6, 'each answered within six days of the day named');
+ok(same(C.open_days_answered, ans.map((d) => d.open_days).sort((a, b) => a - b)) && same(C.open_days_answered, [26, 64, 101]) && pres.counts.open_days === '26, 64, 101', 'open in public 26, 64 and 101 days');
+ok(C.open_lag_min === 1 && C.open_lag_max === 3 && C.open_lag_median === res101.posting_lag_interim.median && C.open_labelled === res101.labelled_interim_n, 'posted 1 to 3 days after they were made');
+ok(C.open_over_harm === O.filter((d) => d.posted < D.right.harm && d.end_posted > D.right.harm).length && C.open_over_harm === 2, 'two doubts open on the log on the day of the harm');
+const closed = O.find((d) => d.end === 'closed');
+ok(closed.n === 58330 && closed.q_end.endsWith('This is the final notification report.') && closed.q_outcome === 'This is the final notification report.' && !/substantial safety hazard|is a defect|not a defect/.test(closed.q_end) && !closed.named, 'ABB\'s closed without a result and named no day');
+{
+  const L = D.open_later['58330'];
+  ok(!!L && same(L.pages.map((x) => x.day), en(58330).pages.filter((x) => x > '20260817')) && same(L.quotes, ['This is an amended final notification report.', 'Palo Verde is the only US unit affected.']), 'ABB\'s amendments of October, as the NRC\'s pages carry them');
+  for (const pg of L.pages) {
+    const t = Buffer.from(await (await fetch(pg.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; studio research check)' } })).arrayBuffer()).toString('utf8');
+    const i = t.indexOf('id="en58330"'), blk = t.slice(i, i + 40000);
+    ok(i > 0 && (pg.day === '20261019' ? blk.includes('This is an amended final notification report.') : L.quotes.every((q) => blk.includes(q))), 'the NRC\'s report of ' + pg.day + ' read again: EN 58330 amended, no result');
+  }
+}
+// the correction of this work's count, on the work
+ok(Object.keys(O).length && C.interim_n === 4, 'the correction: four open evaluations, where state 3 said three');
+
 // ---------------------------------------------------------------- the page, run
 const expectAt = (x) => {   // closed forms, recounted without the page's own code: a tag is lowered 0.3 to 0.7 of a day
   // after the morning of its posting, let down 0.35 to 0.65 of a day after its retraction's, and lies 1.5 days later
@@ -209,9 +252,11 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(url); await p.waitForTimeout(900);
   ok(await p.evaluate(() => window.__nr && window.__nr.path === 'webgl2'), w + ': the hall draws on WebGL2');
-  ok(await p.locator('.wip').count() === 1 && /state 3 of 4, the check/.test(await p.locator('.wip').textContent()), w + ': in progress, state 3 of 4, the check, at the top');
+  ok(await p.locator('.wip').count() === 1 && /^Presented · state 4 of 4 · 1 December 2026/.test(await p.locator('.wip').textContent()), w + ': presented, state 4 of 4, at the top');
   ok(/The check, 1 December 2026/.test(await p.locator('main .check').textContent()), w + ': what the check found stands on the work, dated');
-  ok(/Corrected 30 November 2026/.test(await p.locator('main .corr').textContent()) && (await p.locator('main .corr').textContent()).includes('the log holds ' + C.retractions), w + ': the correction stands on the work, dated');
+  const corrs = await p.locator('main .corr').allTextContents();
+  ok(corrs.length === 2 && /Corrected 30 November 2026/.test(corrs[1]) && corrs[1].includes('the log holds ' + C.retractions), w + ': the correction of 30 November stands on the work, dated');
+  ok(/^Corrected 1 December 2026, in the presentation/.test(corrs[0]) && corrs[0].includes('holds 4 open evaluations') && corrs[0].includes('EN 58455') && corrs[0].includes('EN 58330'), w + ': the correction of 1 December stands on the work, dated');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), w + ': no sideways scroll');
   // every figure the prose prints
   const shownVals = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('main [data-k]')].map((e) => [e.dataset.k + '#' + Math.random().toString(36).slice(2, 6), e.textContent])));
@@ -237,7 +282,14 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
       rerun_first_days_after_harm: days(doubt.harm, nextReport(addD(nuc100.research.first_due, interim[0]))), interim_n: interim.length,
       alleged_flags: chk.counts.red_flags_complaint, domain_file_before: Object.entries(codes100.rows).filter(([k, c]) => !['EU4', 'COP3', 'CA4', 'CA5'].includes(k) && c.file_before === 'yes').length,
       ai_file_none: ['EU4', 'COP3', 'CA4', 'CA5'].filter((k) => codes100.rows[k].file_before !== 'yes').length,
-      ai_file_by_maker: ['EU4', 'COP3', 'CA4', 'CA5'].filter((k) => codes100.rows[k].file_before === 'yes' && codes100.rows[k].opened_by === 'reporter').length }[k];
+      ai_file_by_maker: ['EU4', 'COP3', 'CA4', 'CA5'].filter((k) => codes100.rows[k].file_before === 'yes' && codes100.rows[k].opened_by === 'reporter').length,
+      // state 4: the doubts the log shows open, from the Field's and the Atelier's files, not from data.js
+      part21: res101.events, open_n: res101.interim_n, open_labelled: res101.labelled_interim_n,
+      open_lag_min: Math.min(...res101.posting_lag_interim.values), open_lag_max: Math.max(...res101.posting_lag_interim.values),
+      open_named: ['None', 'One', 'Two', 'Three', 'Four'][pres.counts.named_n], open_answered: pres.counts.answered_n, open_answered_within: pres.counts.late_max,
+      open_days_answered: pres.counts.open_days.replace(/, (\d+)$/, ' and $1'),
+      open_over_harm: ['no', 'one', 'two', 'three'][pres.log.filter((d) => d.posted < pres.harm && d.end_posted > pres.harm).length],
+      open_answered_by_other: pres.counts.answered_n - pres.counts.answered_by_reporter, abb_open_days: pres.log.find((d) => d.n === 58330).open_in_public }[k];
     if (want !== undefined) ok(String(want) === v, w + ': the page prints ' + k + ' = ' + want + ' (got ' + v + ')');
     else ok(v.length > 20 && v.startsWith('“'), w + ': the page quotes ' + k);
   }
@@ -255,7 +307,18 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
     ok(k.alleged === e.alleged, w + ' day ' + x + ': the alleged word drawn ' + e.alleged);
     ok(k.hanging + k.down >= e.shownMin && k.hanging + k.down <= e.shownMax, w + ' day ' + x + ': what is up or down is what the log carries (' + (k.hanging + k.down) + ', ' + e.shownMin + ' to ' + e.shownMax + ')');
     const s = await p.locator('#status').textContent();
-    ok(s.includes('hanging ' + k.hanging) && s.includes('laid down late ' + k.laid) && s.includes('in the rule’s light ' + k.rule), w + ' day ' + x + ': the status reads the hall');
+    ok(s.includes('hanging ' + k.hanging) && s.includes('laid down late ' + k.laid) && s.includes('in the rule’s light ' + k.rule) && s.includes('posted open, unanswered ' + k.open), w + ' day ' + x + ': the status reads the hall');
+    // the red threads: open from the day a doubt is posted until its answer or close is posted, recounted from the files
+    const oMin = O.filter((d) => x >= dayOf(d.posted) + 0.7 && x < dayOf(d.end_posted) + 0.45).length, oMax = O.filter((d) => x >= dayOf(d.posted) + 0.3 && x < dayOf(d.end_posted) + 0.45).length;
+    ok(k.open >= oMin && k.open <= oMax, w + ' day ' + x + ': doubts posted open and unanswered ' + oMin + ' to ' + oMax + ' (got ' + k.open + ')');
+    const ths = await p.evaluate((x) => window.__nr.threads(x), x);
+    for (const th of ths) {
+      const d = O.find((o) => o.n === th.n);
+      if (!th.s) { ok(x < dayOf(d.posted) + 0.7, w + ' day ' + x + ': ' + d.n + ' has no thread before it is posted'); continue; }
+      const endZ = (dayOf(d.end_posted) + 0.5) * 0.35, cardZ = d.named ? (dayOf(d.named) + 0.5) * 0.35 : null, nowZ = (x + 0.5) * 0.35;
+      const want = th.s.open ? (cardZ !== null ? Math.max(cardZ, nowZ) : nowZ) : Math.max(cardZ || 0, endZ);
+      ok(Math.abs(th.s.z1 - want) < 1e-6 && th.s.open === (x < dayOf(d.end_posted) + 0.45), w + ' day ' + x + ': ' + d.n + '\'s thread runs to ' + want.toFixed(2) + ' m' + (th.s.open ? ', open' : ', answered'));
+    }
   }
   // a retracted tag: up before its retraction is posted, down after; the partial one askew, never down
   for (const r of full.filter((r) => !arrived.includes(r)).slice(0, 6)) {
@@ -337,7 +400,40 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
     ok(await p.evaluate(([n, x]) => window.__nr.stateAt(n, x), [it.n, dayOf('2026-07-08')]) === null, w + ': ' + it.n + ' not on the floor at the harm');
     ok(await p.evaluate(([n]) => window.__nr.stateAt(n, 330), [it.n]) === 'laid', w + ': ' + it.n + ' laid by the end');
   }
-  // a panel
+  // the doubts' cards: blank but for the day until the answer is posted, then the sender's words; ABB's only once closed
+  for (const d of O) {
+    const f0 = await p.evaluate(([n, x]) => window.__nr.stateAt(n, x), ['day-' + d.n, dayOf(d.posted) + 0.8]);
+    ok(d.named ? f0 === 'laid' : f0 === null, w + ': ' + d.n + '\'s card ' + (d.named ? 'lies at the day named from the day the doubt is posted' : 'is not there while no day is named'));
+    const fc = await p.evaluate((n) => window.__nr.face(n), 'day-' + d.n);
+    ok(Math.abs(fc.z - (dayOf(d.named || d.end_posted) + 0.5) * 0.35) < 1e-9 && fc.answer >= dayOf(d.end_posted) + 0.4 && fc.answer <= dayOf(d.end_posted) + 0.5, w + ': ' + d.n + '\'s card at ' + (d.named || d.end_posted) + ', written on ' + d.end_posted);
+  }
+  {
+    const d = O.find((o) => o.n === 58455);
+    ok(await p.evaluate((n) => { window.__nr.set(320.0); return window.__nr.select(n); }, 'day-' + d.n), w + ': a card can be opened');
+    await p.waitForTimeout(250);
+    const cp = await p.locator('#panel').innerText();
+    ok(cp.includes('The day Curtiss-Wright named for its answer: ' + fmtS(d.named)) && cp.includes('posted open, not yet answered') && cp.includes(d.q_named.slice(0, 40)), w + ': the card, before its answer: the day named, not yet answered');
+    await p.evaluate(() => window.__nr.close());
+    await p.evaluate((n) => { window.__nr.set(330.0); return window.__nr.select(n); }, 'day-' + d.n); await p.waitForTimeout(300);
+    const cq = await p.locator('#panel').innerText(), fv = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#panel [data-v]')].map((e) => [e.dataset.v, e.textContent])));
+    ok(cq.includes('answered by the sender') && cq.includes(d.q_end.slice(0, 40)) && fv.named === fmtS(d.named) && fv.end_posted === fmtS(d.end_posted) && fv.open_days === d.open_days + ' days' && cq.includes('6 days late'), w + ': the card, answered: the sender\'s words, its days read from the panel');
+    await p.evaluate(() => window.__nr.close());
+    ok(await p.evaluate((n) => window.__nr.face(n).answered, 'day-' + d.n), w + ': its face is written');
+    const a = O.find((o) => o.n === 58330);
+    await p.evaluate((n) => { window.__nr.set(300.0); return window.__nr.select(n); }, 'day-' + a.n); await p.waitForTimeout(250);
+    const ap2 = await p.locator('#panel').innerText();
+    ok(ap2.includes('closed by the sender, no result') && ap2.includes('It named no day for its answer') && ap2.includes('Palo Verde is the only US unit affected.'), w + ': ABB\'s card: closed, no day named, no result, amended in October');
+    await p.evaluate(() => window.__nr.close());
+    // an answer posted while the visitor has let go: the head turns to its card
+    const c0 = await p.evaluate((n) => window.__nr.face(n), 'day-58249');
+    await p.evaluate(() => window.__nr.stop()); await p.waitForTimeout(3300);
+    await p.evaluate((x) => { window.__nr.set(x); window.__nr.play(true); }, c0.answer - 0.2);
+    await p.waitForTimeout(1300);
+    const v = await p.evaluate(() => window.__nr.visiting());
+    await p.evaluate(() => window.__nr.play(false));
+    ok(!!v && Math.abs(v.z - c0.z) < 1e-6 && Math.abs(v.x - c0.x) < 1e-6, w + ': when Fisher\'s answer is posted, the visitor is turned to its card');
+    await p.evaluate(() => window.__nr.stop());
+  }
   // a panel: the oldest notification taken back, with who took it back and why
   ok(await p.evaluate((n) => { window.__nr.set(200); return window.__nr.select(n); }, oldest.n), w + ': the oldest retracted tag can be opened');
   await p.waitForTimeout(300);
@@ -349,7 +445,7 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const eye = await p.evaluate(() => window.__nr.eye());
   ok(await p.evaluate(() => window.__nr.inCoda()) && Math.abs(eye[2] - 2.05) < 0.05, w + ': at the year\'s end the visitor is walked back to the entrance (z ' + eye[2].toFixed(2) + ')');
   await p.evaluate(() => window.__nr.stop());
-  await p.evaluate(() => { window.__nr.set(240.5); window.__nr.look(0.62, -0.42); window.__nr.walk(-20); });
+  await p.evaluate(() => { window.__nr.set(188.6); window.__nr.look(-0.5, -0.3); window.__nr.walk(0); });
   await p.waitForTimeout(700);
   if (shot) await p.locator('#stage').screenshot({ path: shot.replace('.png', w === 1100 ? '.png' : '-' + w + '.png') });
   ok(errs.length === 0, w + ': no page error ' + errs.join('; '));

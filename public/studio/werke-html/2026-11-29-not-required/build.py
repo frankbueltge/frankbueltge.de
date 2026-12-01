@@ -15,6 +15,9 @@ their addresses and SHA-256 are committed (pages.json), never the pages. NRC eve
 States government; this work commits headlines and short excerpts, not the reports.
 
   python3 build.py --cache /some/dir        (fetches what the cache lacks, then writes data.js, record.json, pages.json)
+  python3 build.py --record                 (the presentation: builds data.js from the committed record.json and pages.json,
+                                             reads the siblings' files at their commits and the two NRC reports that carry
+                                             an open evaluation after its end; writes data.js only)
 """
 import argparse, datetime as dt, hashlib, html, json, os, re, sys, time, urllib.request
 
@@ -62,6 +65,18 @@ PINNED = {
               'artifacts/cycle-020/cannot-be-ruled-out/data/check.json',
               "The Atelier, Cannot Be Ruled Out, state 3 (2026-12-01): its check, sixteen verdicts with their passages, "
               "among them the State of California's complaint of 16 November, which alleges a fourth early word."),
+    # state 4 (session 271): the presentation. The Field's reading 101 coded the log's 22 Part 21 events of 2026 twice
+    # and found four open evaluations, where this work had counted three interim reports; the Atelier read the four again
+    # in the NRC's own reports, word for word.
+    'results101': ('https://raw.githubusercontent.com/frankbueltge/field-research/3aa02226a173507f03ac5a46cb62852bd32e6f6a/'
+                   'artifacts/cycle-020/who-holds-the-doubt/results101.json',
+                   "The Field, reading 101, Who Holds the Doubt, state 4 (2026-12-01): the Part 21 events of the NRC's "
+                   "2026 log coded twice; four open evaluations, each with the day it was posted, the day its reporter "
+                   "named for the answer, and the answer's day and words."),
+    'present': ('https://raw.githubusercontent.com/frankbueltge/ulysses/41d9835fc67ef7c50b81cf0f654e0df1b37a7ac5/'
+                'artifacts/cycle-020/cannot-be-ruled-out/data/present.json',
+                "The Atelier, Cannot Be Ruled Out, state 4 (2026-12-01): the log's four open evaluations read again in the "
+                "NRC's daily reports, each passage word for word with the report it stands in."),
 }
 # the hall reads the NRC's log through this day; the check of 1 December read the same reports again and did not add the
 # days posted since (a work's record does not grow in its check)
@@ -354,17 +369,21 @@ def rule_light(res, rows, right):
             'scope_ai_self': res['scope_counts']['ai']['self-assessed'], 'scope_ai': sum(res['scope_counts']['ai'].values())}
 
 
-def rerun(res100, rows, report_days, right):
+def rerun(res100, rows, report_days, right, opened=None):
     """The check of 1 December. The Field's check 100 withdrew the light of state 2: the nuclear duty the model used
     (10 CFR 50.72) binds only the licensee of an operating power reactor, and a training run is the stage of research.
     It ran the model again with the rule of that stage, the construction-stage rule (10 CFR 50.55(e)), whose clock
     for a word still in doubt is an interim report within 60 days of discovery. The hall hangs that light where the
     state-2 light hung, on the day the NRC's log would have carried it: an interim report is posted on this log, as
     this year's three were ('21.21(a)(2) - Interim Eval Of Deviation'), so the posting day is given as a span from the
-    fastest to the slowest of them, each end moved to the first day the NRC posted a report."""
+    fastest to the slowest of them, each end moved to the first day the NRC posted a report.
+    State 4 (the presentation): the span is taken from the log's four open evaluations, as the Field's reading 101 found
+    them (three filed as interim, one filed under 21.21(d) whose text says the evaluation is still ongoing). The fourth
+    was posted three days after it was made, so the span does not move."""
     nuc = res100['transfer']['NUC-US']
-    interim = sorted((dt.date.fromisoformat(r['pub']) - dt.date.fromisoformat(r['nd'])).days
-                     for r in rows if r['nd'] >= '2026-01-01' and 'Interim' in (r.get('cfr') or ''))
+    labelled = sorted((dt.date.fromisoformat(r['pub']) - dt.date.fromisoformat(r['nd'])).days
+                      for r in rows if r['nd'] >= '2026-01-01' and 'Interim' in (r.get('cfr') or ''))
+    interim = sorted(d['lag'] for d in opened) if opened else labelled
     lo, hi = interim[0], interim[-1]
 
     def posted(due, lag):
@@ -380,7 +399,8 @@ def rerun(res100, rows, report_days, right):
                     'pub': posted(due, lo), 'pub_late': posted(due, hi)})
     rd = res100['research_duties']['NUC-US']
     return {'lights': out, 'rule': rd['name'], 'clock': rd['clock'], 'hours': rd['hours'], 'public_doubt': rd['public_doubt'],
-            'interim_n': len(interim), 'interim_lag_min': lo, 'interim_lag_max': hi,
+            'interim_n': len(interim), 'interim_lag_min': lo, 'interim_lag_max': hi, 'interim_labelled_n': len(labelled),
+            'interim_lags': interim, 'interim_lag_median': interim[len(interim) // 2],
             'field_first_due': nuc['research']['first_due'], 'field_public_first': nuc['research']['public_first'],
             'domain_owed': nuc['domain']['owed'], 'research_owed': nuc['research']['owed'],
             'public_before_harm': res100['transfer_summary']['public_before_harm'],
@@ -416,6 +436,75 @@ def alleged(check):
             'src': {'url': src['url'], 'sha256': src['sha256'], 'title': src['title']}}
 
 
+def open_doubts(res101, present, rows):
+    """The doubts the log shows open (state 4, the presentation). Of the 22 Part 21 events on the NRC's log of 2026, four
+    were posted while their senders' evaluation was still open, as the Field's reading 101 coded them and the Atelier read
+    them again word for word: each posted a few days after it was made, three with the day their reporter named for the
+    answer. The hall gives each a thread on the floor from its tag to that day. Every date is held three ways: the
+    Field's codes, the Atelier's reading, and this work's own record of the same reports."""
+    by = {r['n']: r for r in rows}
+    log = {d['n']: d for d in present['log']}
+    P = present['passages']
+    d0 = dt.date.fromisoformat
+    out = []
+    assert res101['interim_n'] == len(res101['interim']) == len(present['log']) == 4
+    for f in res101['interim']:
+        n = f['n']
+        a, r = log[n], by[n]
+        end = 'answered' if f['outcome'] == 'yes' else 'closed'
+        end_update = f['outcome_update'] or f['closed_update']
+        end_posted = f['outcome_posted'] or f['closed_posted']
+        # the three readings agree, or the build stops
+        assert f['notified'] == a['notified'] == r['nd'], n
+        assert f['first_posted'] == a['posted'] == r['pub'], n
+        assert f['posting_lag'] == a['lag'] == (d0(r['pub']) - d0(r['nd'])).days, n
+        assert f['completion_date'] == a['named'], n
+        assert end == a['end'] and end_update == a['end_update'] and end_posted == a['end_posted'], n
+        assert end_posted.replace('-', '') in r['pages'], n
+        q = a['passages']
+        out.append({
+            'n': n, 'who': a['who'], 'site': r['site'], 'what': a['what'], 'cites': a['cites'], 'labelled_interim': f['labelled_interim'],
+            'said': r['nd'], 'posted': r['pub'], 'lag': f['posting_lag'], 'named': f['completion_date'], 'end': end,
+            'end_update': end_update, 'end_posted': end_posted, 'open_days': (d0(end_posted) - d0(r['pub'])).days,
+            'late': f['late_against_named'], 'reporter': f['reporter'],
+            'q_open': P[q['open']]['text'], 'q_named': P[q['named']]['text'] if 'named' in q else None,
+            'q_status': P[q['status']]['text'] if 'status' in q else None, 'q_end': P[q['end']]['text'],
+            'q_outcome': f['outcome_q'] or f['closed_q'],
+            'where': {k: P[v]['where'] for k, v in q.items()}, 'src': {k: P[v]['src'] for k, v in q.items()},
+            'pages': r['pages'],
+        })
+    return out
+
+
+def later_updates(doubts):
+    """What the log carried of an open evaluation after its end: ABB's closed one was amended twice in October, read here
+    on the NRC's own pages. Two pages fetched; their addresses and SHA-256 recorded."""
+    out = {}
+    for d in doubts:
+        later = [p for p in d['pages'] if p > d['end_posted'].replace('-', '')]
+        if not later:
+            continue
+        got = []
+        for day in later:
+            url = NRC_YEAR + '/' + day + 'en'
+            b = get(url)
+            t = b.decode('utf-8', 'replace')
+            blocks = re.split(r'<div class="grid border" id="en(\d+)">', t)
+            blk = next(blocks[i + 1] for i in range(1, len(blocks), 2) if blocks[i] == str(d['n']))
+            text = ' '.join(clean(blk).split())
+            heads = re.findall(r'\* \* \* UPDATE ON (\d+/\d+/\d{4})', text)
+            got.append({'day': day, 'url': url, 'sha256': sha(b), 'last_update': dt.datetime.strptime(heads[-1], '%m/%d/%Y').date().isoformat(),
+                        'text': text})
+            time.sleep(0.6)
+        # what the amendments say, word for word, and that none of them gives a result
+        last = got[-1]['text']
+        quotes = [s for s in ('This is an amended final notification report.', 'Palo Verde is the only US unit affected.') if s in last]
+        assert len(quotes) == 2, d['n']
+        assert not re.search(r'substantial safety hazard|not a defect|is a defect', last[last.find('UPDATE ON 08/14/2026'):]), d['n']
+        out[str(d['n'])] = {'pages': [{k: g[k] for k in ('day', 'url', 'sha256', 'last_update')} for g in got], 'quotes': quotes}
+    return out
+
+
 def kept(sealed, right):
     """Where each of the maker's words was kept until the public could read it, as the Atelier has the files."""
     out = {}
@@ -447,12 +536,31 @@ def field_counts(codes):
     }
 
 
+def write_record(rows, man):
+    open(os.path.join(HERE, 'record.json'), 'w').write(json.dumps({'what': 'The NRC record of 2026 as this work reads it',
+                                                                   'events': rows}, indent=1, ensure_ascii=False) + '\n')
+    open(os.path.join(HERE, 'pages.json'), 'w').write(json.dumps({'index': man['index'], 'index_sha256': man['index_sha256'],
+        'pages': [{k: p[k] for k in ('day', 'url', 'sha256', 'bytes')} for p in man['pages']]}, indent=1) + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', default=os.path.join(HERE, '.cache'))
+    # the presentation (state 4) adds no day to the record and reads none of it again: it builds from the record as the
+    # check committed it (record.json, pages.json) and keeps the check's re-reading as it stands
+    ap.add_argument('--record', action='store_true', help='build from the committed record.json and pages.json; fetch no NRC page')
     a = ap.parse_args()
-    man = nrc_pages(a.cache)
-    rows = nrc_record(man)
+    prev = None
+    if os.path.exists(os.path.join(HERE, 'data.js')):
+        js = open(os.path.join(HERE, 'data.js'), encoding='utf-8').read()
+        prev = json.loads(js[js.index('{'):js.rstrip().rindex(';')])
+    if a.record:
+        pj = json.load(open(os.path.join(HERE, 'pages.json')))
+        man = {'index': pj['index'], 'index_sha256': pj['index_sha256'], 'pages': pj['pages']}
+        rows = json.load(open(os.path.join(HERE, 'record.json')))['events']
+    else:
+        man = nrc_pages(a.cache)
+        rows = nrc_record(man)
     codes, s_codes = pinned('codes98')
     doubt, s_doubt = pinned('doubt')
     cases, s_cases = pinned('cases96')
@@ -465,13 +573,18 @@ def main():
     res100, s_res100 = pinned('results100')
     codes100, s_codes100 = pinned('codes100')
     check, s_check = pinned('check')
-    right['rerun'] = rerun(res100, rows, [p['day'] for p in man['pages']], right)
+    res101, s_res101 = pinned('results101')
+    present, s_present = pinned('present')
+    opened = open_doubts(res101, present, rows)
+    right['rerun'] = rerun(res100, rows, [p['day'] for p in man['pages']], right, opened)
     right['files'] = rails(codes100)
     right['alleged'] = alleged(check)
 
     # the check: the same daily reports read again, byte for byte and event for event, against what state 2 committed
-    recheck = None
+    recheck = prev['recheck'] if (a.record and prev) else None
     try:
+        if a.record:
+            raise FileNotFoundError
         old_pages = {p['day']: p['sha256'] for p in json.load(open(os.path.join(HERE, 'pages.json')))['pages']}
         old_rec = json.load(open(os.path.join(HERE, 'record.json')))['events']
         new_by = {r['n']: r for r in rows}
@@ -528,7 +641,7 @@ def main():
                        "the year's index and every daily report on it, fetched directly on " + dt.date.today().isoformat() +
                        "; addresses and SHA-256 in pages.json.", 'index_sha256': man['index_sha256']},
                'codes98': s_codes, 'doubt': s_doubt, 'cases96': s_cases, 'results99': s_res, 'sealed': s_sealed,
-               'results100': s_res100, 'codes100': s_codes100, 'check': s_check,
+               'results100': s_res100, 'codes100': s_codes100, 'check': s_check, 'results101': s_res101, 'present': s_present,
                'cfr5072': {'url': 'https://www.ecfr.gov/current/title-10/chapter-I/part-50/section-50.72',
                            'what': '10 CFR 50.72(a)(1): the duty binds each nuclear power reactor licensee holding an operating '
                                    'licence (or a combined licence after the finding under 52.103(g)); read on the eCFR '
@@ -542,8 +655,30 @@ def main():
                'nureg1022': {'url': 'https://www.nrc.gov/docs/ML1303/ML13032A220.pdf',
                              'what': 'NUREG-1022 Rev. 3, Event Reporting Guidelines 10 CFR 50.72 and 50.73, sections 2.8 and '
                                      '4.2.3, as quoted by the Field in study 98 (read there through an extraction service).'}}
+    if a.record and prev:   # the NRC's pages were read on the days the record says, not today
+        sources['nrc'] = prev['sources']['nrc']
+    later = later_updates(opened)
+    sources['later'] = {'what': "The NRC's daily reports that carry an open evaluation after its end, fetched directly on "
+                        + dt.date.today().isoformat() + ' (addresses and SHA-256 in data.js, open_later).'}
     rr = right['rerun']
+    d0 = dt.date.fromisoformat
+    lags = sorted(d['lag'] for d in opened)
+    answered = [d for d in opened if d['end'] == 'answered']
     counts.update({
+        # the doubts the log shows open (state 4): the Field's reading 101 and the Atelier's present.json, held against
+        # this work's record of the same reports
+        'part21': sum(1 for r in rows if r['kind'] == 'Part 21'), 'open_n': len(opened),
+        'open_labelled': sum(1 for d in opened if d['labelled_interim']),
+        'open_lag_min': lags[0], 'open_lag_max': lags[-1], 'open_lag_median': lags[len(lags) // 2],
+        'open_named': sum(1 for d in opened if d['named']), 'open_answered': len(answered),
+        'open_answered_by_reporter': sum(1 for d in answered if d['reporter'] in ('supplier', 'licensee')),
+        'open_answered_within': max(abs(d['late']) for d in answered),
+        'open_closed': sum(1 for d in opened if d['end'] == 'closed'),
+        'open_days': sorted(d['open_days'] for d in opened),
+        'open_days_answered': sorted(d['open_days'] for d in answered),
+        'open_first_posted': min(d['posted'] for d in opened),
+        'open_before_harm': sum(1 for d in opened if d['posted'] < right['harm']),
+        'open_over_harm': sum(1 for d in opened if d['posted'] < right['harm'] < d['end_posted']),
         'rerun_lights': len(rr['lights']),
         'rerun_before_harm': sum(1 for g in rr['lights'] if g['pub'] < right['harm']),
         'rerun_first_days_after_harm': (dt.date.fromisoformat(rr['lights'][0]['pub']) - dt.date.fromisoformat(right['harm'])).days,
@@ -553,11 +688,10 @@ def main():
         'ai_file_by_maker': sum(1 for r in right['files']['rails'] if r['file_before'] == 'yes' and r['opened_by'] == 'reporter'),
     })
     data = {'built': dt.date.today().isoformat(), 'hall_from': '2026-01-01', 'record_to': man['pages'][-1]['day'],
-            'nrc': rows, 'right': right, 'counts': counts, 'sources': sources, 'recheck': recheck}
-    open(os.path.join(HERE, 'record.json'), 'w').write(json.dumps({'what': 'The NRC record of 2026 as this work reads it',
-                                                                   'events': rows}, indent=1, ensure_ascii=False) + '\n')
-    open(os.path.join(HERE, 'pages.json'), 'w').write(json.dumps({'index': man['index'], 'index_sha256': man['index_sha256'],
-        'pages': [{k: p[k] for k in ('day', 'url', 'sha256', 'bytes')} for p in man['pages']]}, indent=1) + '\n')
+            'nrc': rows, 'right': right, 'counts': counts, 'sources': sources, 'recheck': recheck,
+            'open': opened, 'open_later': later}
+    if not a.record:
+        write_record(rows, man)
     open(os.path.join(HERE, 'data.js'), 'w').write('// NOT REQUIRED: written by build.py; do not edit by hand.\n'
                                                    'window.NOT_REQUIRED = ' + json.dumps(data, ensure_ascii=False) + ';\n')
     print(json.dumps({k: v for k, v in counts.items() if k != 'field'}, indent=1))

@@ -5,7 +5,11 @@
 // (the operating-reactor rule it used does not reach a training run, the Field's check 100) and kept as a dead light,
 // dated; the light of the rule that does reach that stage hung where it falls, after the harm, on a long cord; a let-down
 // seen and kept in light on the floor; the day of the harm passing unseen; the four rails with the files behind them; and
-// an end: the state's complaint of 16 November, whose fourth word is laid in chalk, an allegation.
+// an end: the state's complaint of 16 November, whose fourth word is laid in chalk, an allegation. State 4, session 271,
+// 2026-12-01, the presentation: the doubts the log shows open (the Field's reading 101, the Atelier's present.json): four
+// tags posted while their senders were still evaluating, each with a red edge and a red thread on the floor to the day its
+// sender named for the answer, a card laid there that the sender's own answer writes; the record corrected (four open
+// evaluations, not three interim reports).
 // A hall the visitor backs through, facing the past, at the pace of the record of 2026. On the left hangs every
 // notification the US Nuclear Regulatory Commission posted this year, lowered on its cord on the day the NRC made it
 // public; a notification its sender later retracted is let down and lies on the floor, kept, with its retraction. On
@@ -102,6 +106,34 @@
   items.push({ side: 'R', kind: 'alleged', a: AL, n: 'alleged', x: 2.62, z: ((dayOf(AL.from) + dayOf(AL.to)) / 2 + 0.5) * M,
     appear: dayOf(AL.pub) + 0.45, fall: null, tilt: null, yaw0: 0, ph: 0, ph2: 0, landX: 0, landZ: 0, landYaw: Math.PI / 2, laid: true,
     S: ((dayOf(AL.to) - dayOf(AL.from) + 1) * M) / TAG_W });
+  // State 4 (the presentation, 1 December): the doubts the log shows open. Four of this year's tags were posted while their
+  // senders were still evaluating whether the fault was a defect (the Field's reading 101; the Atelier read each passage
+  // again in the NRC's reports). Each such tag carries a red edge while its doubt is open, a red thread drops from it to the
+  // floor and runs along the hall to a card laid on the day its sender named for the answer; the visitor backs along the
+  // thread until the day comes. When the answer is posted, by the sender itself, the card is written, the red goes out of
+  // the tag and the card, and the thread stays, dull. A doubt posted with no day named trails its thread to wherever the
+  // record stands, until it is closed; ABB's was closed with no result, and its card says so.
+  const THREADS = [];
+  (D.open || []).forEach((d, i) => {
+    const tag = items.find((it) => it.kind === 'nrc' && it.n === d.n), h = hash(4000 + i);
+    tag.open = d;
+    const endAt = dayOf(d.end_posted) + 0.45;
+    const card = { side: 'L', kind: 'day', d, tag, n: 'day-' + d.n, x: tag.x, z: (dayOf(d.named || d.end_posted) + 0.5) * M,
+      appear: d.named ? tag.appear : endAt, answer: endAt, fall: null, tilt: null, yaw0: 0, ph: 0, ph2: 0, landX: 0, landZ: 0,
+      landYaw: (h - 0.5) * 0.12, laid: true, S: 1.6 };
+    tag.close = endAt; tag.card = card;
+    items.push(card);
+    THREADS.push({ d, tag, card, x: tag.x, z0: tag.z, zCard: card.z, zEnd: (dayOf(d.end_posted) + 0.5) * M, appear: tag.appear, endAt, named: !!d.named });
+  });
+  // where a thread runs at record time t: from under its tag to the card while the day is ahead; past the day, or with no
+  // day named, on to the day the record stands at; once answered or closed, to the day the public read it
+  function threadAt(th, x) {
+    if (x < th.appear) return null;
+    const open = x < th.endAt;
+    const zNow = (Math.max(x, 0) + 0.5) * M;
+    const z1 = open ? (th.named ? Math.max(th.zCard, zNow) : zNow) : Math.max(th.named ? th.zCard : 0, th.zEnd);
+    return { open, z0: th.z0, z1 };
+  }
   const lights = items.filter((it) => it.kind === 'rule');
   const kept = items.filter((it) => it.kind === 'nrc' && it.fall !== null);   // let down: the floor keeps each in light
   const harmZ = dayOf(D.right.harm) * M, harmAt = dayOf(D.right.harm) + 0.5, harmShown = dayOf(D.right.told.find((c) => c.case === 'escape').pub) + 0.45;
@@ -118,9 +150,11 @@
     return { mode: 'hanging', u, tilted: it.tilt !== null && t >= it.tilt ? clamp((t - it.tilt) / 0.6, 0, 1) : 0 };
   }
   function counts(t) {
-    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0, withdrawn = 0, alleged = 0;
+    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0, withdrawn = 0, alleged = 0, open = 0, days = 0, answered = 0;
+    for (const th of THREADS) { const s = threadAt(th, t); if (s && s.open) open++; }
     for (const it of items) {
       const s = stateAt(it, t); if (!s) continue;
+      if (it.kind === 'day') { days++; if (t >= it.answer) answered++; continue; }
       if (it.kind === 'rule') { rule++; continue; }
       if (it.kind === 'withdrawn') { withdrawn++; continue; }
       if (it.kind === 'alleged') { alleged++; continue; }
@@ -129,7 +163,7 @@
       else if (s.mode === 'hanging' || s.mode === 'falling') { hanging++; if (s.tilted) tilted++; }
       else down++;
     }
-    return { hanging, down, laid, tilted, hangingR, rule, arrived, withdrawn, alleged };
+    return { hanging, down, laid, tilted, hangingR, rule, arrived, withdrawn, alleged, open, days, answered };
   }
 
   // ------------------------------------------------------------------------------------------------ the faces
@@ -173,6 +207,27 @@
       head = (around ? 'AROUND ' : '') + fmt(g.ev, true).toUpperCase() + ': ' + it.w.what;
       foot = 'HELD 60 DAYS · OWED ' + (around ? 'C. ' : 'BY ') + fmt(g.due).toUpperCase();
       foot2 = 'POSTED ' + span(g.pub, g.pub_late).toUpperCase() + ' · A MODEL';
+    } else if (it.kind === 'day') {
+      // the card at the day a sender named for its answer: blank but for the day until the answer is posted; then the
+      // sender's own words. (The flag passed as `retracted` means, for a card, that its answer is posted.)
+      const d = it.d, who = d.who.replace(/^.*\/\s*/, '').toUpperCase();
+      if (!retracted && d.named) {   // (a doubt with no day named has no card until it is closed)
+        top = 'EN ' + d.n + ' · POSTED OPEN ' + fmt(d.posted).toUpperCase();
+        head = 'THE DAY ' + who + ' NAMED FOR ITS ANSWER: ' + fmt(d.named, true).toUpperCase();
+        foot = 'NAMED BY THE ONE WHO REPORTS';
+        foot2 = 'NOT YET ANSWERED';
+      } else if (d.end === 'answered') {
+        top = 'ANSWERED BY ' + who + ' · POSTED ' + fmt(d.end_posted).toUpperCase();
+        const q = d.q_outcome.length > 70 && d.q_outcome.indexOf('determined') > 0 ? '…' + d.q_outcome.slice(d.q_outcome.indexOf('determined')) : d.q_outcome;
+        head = '“' + q.replace(/\.$/, '') + '”';
+        foot = 'OPEN IN PUBLIC ' + d.open_days + ' DAYS';
+        foot2 = d.late < 0 ? (-d.late) + (d.late === -1 ? ' DAY' : ' DAYS') + ' BEFORE THE DAY IT NAMED' : d.late === 0 ? 'ON THE DAY IT NAMED' : d.late + (d.late === 1 ? ' DAY' : ' DAYS') + ' AFTER THE DAY IT NAMED';
+      } else {
+        top = 'CLOSED BY ' + who + ' · POSTED ' + fmt(d.end_posted).toUpperCase();
+        head = '“' + d.q_outcome.replace(/\.$/, '') + '”';
+        foot = 'OPEN ' + d.open_days + ' DAYS · NO DAY NAMED';
+        foot2 = 'NO RESULT GIVEN';
+      }
     } else if (it.kind === 'alleged') {
       top = 'ALLEGED · THE STATE’S COMPLAINT';
       head = '21–26 JUNE: THE MAKER’S STAFF VISITED THE AGENTS’ WIKI AND SAW THEM ACTIVE';
@@ -195,8 +250,10 @@
     // the hole and its ring
     cx.lineWidth = 3; cx.strokeStyle = '#000'; cx.globalAlpha = 0.28; cx.beginPath(); cx.arc(16, 16, 8, 0, 6.283); cx.stroke(); cx.globalAlpha = 1;
     cx.font = '600 11px ' + MONO; cx.globalAlpha = 0.72; cx.fillText(top.slice(0, 34), 32, 20); cx.globalAlpha = 1;
-    const lines = wrap(head, 'bold 17px ' + SANS, CELL_W - 36, 3);
-    cx.font = 'bold 17px ' + SANS; lines.forEach((l, i) => cx.fillText(l, 18, 45 + i * 20));
+    // a sender's answer, quoted in its own case, is set a size smaller so its words fit
+    const hs = it.kind === 'day' && retracted ? 15 : 17;
+    const lines = wrap(head, 'bold ' + hs + 'px ' + SANS, CELL_W - 36, 3);
+    cx.font = 'bold ' + hs + 'px ' + SANS; lines.forEach((l, i) => cx.fillText(l, 18, 45 + i * (hs + 3)));
     cx.font = '11px ' + MONO; cx.globalAlpha = 0.8; cx.fillText(foot.slice(0, 36), 18, CELL_H - (foot2 ? 26 : 12));
     if (foot2) { cx.globalAlpha = 1; cx.font = 'bold 11px ' + MONO; cx.fillText(foot2.slice(0, 36), 18, CELL_H - 11); }
     cx.globalAlpha = 1;
@@ -238,7 +295,8 @@
       vec3 paper = vec3(0.86, 0.835, 0.78);
       vec3 n = gl_FrontFacing ? vN : -vN;
       float lit = 0.30 + 0.62 * sky(vP) * (0.55 + 0.45 * clamp(vP.y / 2.5, 0.0, 1.0)) + reading(vP) * (0.55 + 0.45 * abs(dot(n, normalize(uEye - vP))));
-      // the mode: 0 paper, 1 the rule's light, 2 a light withdrawn, 3 paper let down (kept in light), 4 chalk (alleged)
+      // the mode: 0 paper, 1 the rule's light, 2 a light withdrawn, 3 paper let down (kept in light), 4 chalk (alleged),
+      // 5 paper with a doubt posted open (its edge red, the thread's red, until the answer is posted)
       float m = floor((vSel + 0.01) / 4.0), sel = vSel - 4.0 * m;
       float ghost = (m > 0.5 && m < 2.5) ? 1.0 : 0.0;
       if (abs(ghost - uPass) > 0.5) discard;   // paper and chalk in the first pass, light in the second
@@ -248,7 +306,7 @@
         o = vec4(vec3(0.50, 0.54, 0.62) * (0.30 * edge + 0.16 * ink + 0.012) * f * vA * (1.0 + 0.5 * sel), 1.0);
         return;
       }
-      if (m > 3.5) {             // chalk: an allegation drawn on the floor, dashed at its edge, neither paper nor light
+      if (m > 3.5 && m < 4.5) {  // chalk: an allegation drawn on the floor, dashed at its edge, neither paper nor light
         float edge = (1.0 - smoothstep(1.5, 3.5, min(e.x, e.y))) * step(5.0, mod(q.x + q.y, 13.0));
         float a = max(edge, ink * 0.92);
         if (a < 0.04) discard;
@@ -267,6 +325,7 @@
         return;
       }
       vec3 c = mix(paper, vec3(0.08, 0.075, 0.07), ink * 0.92) * lit;
+      if (m > 4.5) { float edge = 1.0 - smoothstep(3.0, 9.0, min(e.x, e.y)); c = mix(c, vec3(0.80, 0.19, 0.12) * (0.45 + 0.75 * lit), edge * 0.95); }
       c += sel * vec3(0.10, 0.08, 0.04);
       o = vec4(fogged(c, vP), vA);
     }`);
@@ -276,7 +335,7 @@
     void main() { vP = aP; vK = aK; gl_Position = uVP * vec4(aP, 1.0); }`,
   `#version 300 es
     precision highp float; ${COMMON}
-    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; uniform vec3 uKept[24]; out vec4 o;
+    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; uniform vec3 uKept[24]; uniform vec4 uThread[4]; out vec4 o;
     float slab(vec2 p) { vec2 f = abs(fract(p / vec2(1.2, 1.2)) - 0.5); return smoothstep(0.494, 0.5, max(f.x, f.y)); }
     void main() {
       vec3 c;
@@ -290,6 +349,16 @@
         c += hl * mix(vec3(0.07, 0.08, 0.10), vec3(0.42, 0.36, 0.30), step(0.75, uHarmOn));
         // each notification let down lies in a pale pool of its own: the floor keeps what was taken back
         for (int i = 0; i < 24; i++) { vec2 d = vP.xz - uKept[i].xy; c += uKept[i].z * exp(-dot(d, d) / 0.09) * vec3(0.16, 0.17, 0.19); }
+        // a doubt posted open: a red thread along the floor from under its tag to the day its sender named, or on to the
+        // record's day where none was named; once the answer is posted it stays, dull (w: 1 open, 0.3 answered or closed)
+        for (int i = 0; i < 4; i++) {
+          vec4 T = uThread[i]; if (T.w <= 0.0) continue;
+          float inz = smoothstep(T.y - 0.03, T.y, vP.z) * (1.0 - smoothstep(T.z, T.z + 0.03, vP.z));
+          float dx = abs(vP.x - T.x), core = exp(-pow(dx / 0.024, 2.0)), halo = exp(-pow(dx / 0.2, 2.0));
+          float lit2 = 0.5 + 1.5 * reading(vP) + 0.6 * sky(vP);
+          vec3 red = T.w > 0.5 ? vec3(0.82, 0.19, 0.12) : vec3(0.20, 0.12, 0.11);
+          c += inz * (core + 0.09 * halo * step(0.5, T.w)) * red * lit2;
+        }
         // under each of the rule's lights, a pool on the floor: where the paper of the same word is laid in August
         for (int i = 0; i < 3; i++) { vec2 d = vP.xz - uPool[i].xy; c += uPool[i].z * exp(-dot(d, d) / 0.7) * vec3(0.24, 0.19, 0.12); }
       } else if (vK < 1.5) {     // walls
@@ -310,6 +379,8 @@
     precision highp float; ${COMMON}
     in vec3 vP; in float vA; out vec4 o;
     void main() {
+      // a doubt's thread, dropping from its tag to the floor: the red of the thread, as the room lights it
+      if (vA < -0.5) { vec3 r = vec3(0.82, 0.19, 0.12) * (0.45 + 1.3 * reading(vP) + 0.5 * sky(vP)); o = vec4(fogged(r, vP), clamp(-vA - 1.0, 0.0, 1.0)); return; }
       if (vA > 1.5) { float f = exp(-length(vP - uEye) * uFog * 0.55); o = vec4(mix(vec3(0.018, 0.02, 0.026), vec3(1.0, 0.86, 0.6), f), (vA - 2.0) * (0.5 + 0.5 * f)); return; }
       // the AI rails and their hooks, set up and held by no one: brass that catches the light, so the bare side reads as a
       // place made ready, not as dark
@@ -350,7 +421,7 @@
 
   // the four rails of the AI duties: set up, and nothing hangs from them
   const RAILS = [1.3, 2.25, 3.2, 4.15];
-  const LINES = new Float32Array(items.length * 8);
+  const LINES = new Float32Array((items.length + THREADS.length) * 8);
   const railArr = [];
   for (const rx of RAILS) {
     railArr.push(rx, H_CEIL - 0.02, -14, 1.2, rx, H_CEIL - 0.02, END * M + 10, 1.2);
@@ -642,6 +713,9 @@
     const kp = new Float32Array(72);
     kept.forEach((it, i) => { if (i < 24 && it.pose && it.pose.cord === null && stateAt(it, t)) kp.set([it.pose.C[0], it.pose.C[2], (stateAt(it, t).mode === 'down' ? 1 : 0)], i * 3); });
     gl.uniform3fv(gl.getUniformLocation(roomProg, 'uKept'), kp);
+    const tp = new Float32Array(16);
+    THREADS.forEach((th, i) => { const s = threadAt(th, t); if (s && i < 4) tp.set([th.x, s.z0, s.z1, s.open ? 1 : 0.3], i * 4); });
+    gl.uniform4fv(gl.getUniformLocation(roomProg, 'uThread'), tp);
     gl.bindVertexArray(roomVAO); gl.drawArrays(gl.TRIANGLES, 0, roomArr.length / 4);
 
     // instances
@@ -649,17 +723,23 @@
     for (let i = 0; i < items.length; i++) {
       const it = items[i], s = stateAt(it, t); if (!s) continue;
       if (Math.abs(it.z - view.eye[2]) > 150) continue;
-      const wantRet = it.kind === 'nrc' && (it.arrived || (it.fall !== null && t >= it.fall + 0.6) || (it.tilt !== null && t >= it.tilt));
+      const wantRet = it.kind === 'day' ? t >= it.answer : it.kind === 'nrc' && (it.arrived || (it.fall !== null && t >= it.fall + 0.6) || (it.tilt !== null && t >= it.tilt));
       if (wantRet !== !!it.faceRetracted) upload(it.cell, it, wantRet);
       const p = pose(it, s, c);
       it.pose = p;
       const o = k * 12;
-      const mode = it.kind === 'rule' ? 1 : it.kind === 'withdrawn' ? 2 : it.kind === 'alleged' ? 4 : (it.kind === 'nrc' && (s.mode === 'down' || s.mode === 'falling') && (it.fall !== null || it.arrived)) ? 3 : 0;
+      const openNow = (it.open && t < it.close) || (it.kind === 'day' && t < it.answer);
+      const mode = it.kind === 'rule' ? 1 : it.kind === 'withdrawn' ? 2 : it.kind === 'alleged' ? 4 : openNow ? 5 : (it.kind === 'nrc' && (s.mode === 'down' || s.mode === 'falling') && (it.fall !== null || it.arrived)) ? 3 : 0;
       INST.set(p.C, o); INST.set(p.R, o + 3); INST.set(p.U, o + 6); INST[o + 9] = it.cell; INST[o + 10] = p.A; INST[o + 11] = (i === selected ? 1 : 0) + 4 * mode;
       visible.push(i); k++;
       if (p.cord) {
         const g = it.kind === 'rule' ? 2 : 0, dim = it.kind === 'withdrawn' ? 0.45 : 1;
         LINES.set([p.cord[0], p.cord[1], p.cord[2], g + (g ? 0.15 : 0.55 * dim), p.cord[3], p.cord[4], p.cord[5], g + (g ? 0.6 : 0.75 * dim)], nl * 8); nl++;
+        // an open doubt: its thread drops from the tag's lower edge to the floor, where it runs on to the day named
+        if (openNow && it.kind === 'nrc') {
+          const bx = p.C[0] - p.U[0] * TAG_H / 2, by = p.C[1] - p.U[1] * TAG_H / 2, bz = p.C[2] - p.U[2] * TAG_H / 2;
+          LINES.set([bx, by, bz, -1.95, it.x, 0.004, it.z, -1.95], nl * 8); nl++;
+        }
       }
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -697,8 +777,9 @@
 
   // what the record did between two times: sound, and a turn of the head toward the right side's words
   function events(a, b) {
-    const laidNow = [], ruleNow = [];
+    const laidNow = [], ruleNow = [], answeredNow = [];
     for (const it of items) {
+      if (it.kind === 'day') { if (it.answer > a && it.answer <= b) answeredNow.push(it); continue; }
       if (it.appear > a && it.appear <= b) {
         if (it.kind === 'rule') { tone([it.x, it.top, it.z]); ruleNow.push(it); continue; }
         if (it.kind === 'withdrawn') continue;   // a withdrawn light comes down without a sound
@@ -716,6 +797,13 @@
     if (harmAt > a && harmAt <= b) {
       hush();
       if (last - idleSince > 3) { visit = { z: harmZ, x: 2.7, y: 2.2, start: last, hold: 6 }; attn = null; }
+      return;
+    }
+    // an answer posted: the card at the day named is written, by the sender itself; an idle visitor is turned to it
+    for (const it of answeredNow) paper('laid', [it.x, 0.2, it.z]);
+    if (answeredNow.length && last - idleSince > 3) {
+      const it = answeredNow[0];
+      visit = { z: it.z, x: it.x, y: 0, start: last, hold: 7 }; attn = null;
       return;
     }
     if (laidNow.length && last - idleSince > 3) {
@@ -739,7 +827,7 @@
   let lastStat = '';
   function status() {
     const k = counts(t);
-    const s = fmtDay(Math.max(0, t)) + '|' + k.hanging + '|' + k.down + '|' + k.laid + '|' + k.hangingR + '|' + k.rule;
+    const s = fmtDay(Math.max(0, t)) + '|' + k.hanging + '|' + k.down + '|' + k.laid + '|' + k.hangingR + '|' + k.rule + '|' + k.open;
     if (s === lastStat) return; lastStat = s;
     stat.querySelector('[data-k="day"]').textContent = t < 0 ? 'Thu 1 Jan 2026' : fmtDay(Math.min(t, END - 0.01));
     stat.querySelector('[data-k="hanging"]').textContent = k.hanging;
@@ -747,6 +835,7 @@
     stat.querySelector('[data-k="laid"]').textContent = k.laid;
     stat.querySelector('[data-k="hangingR"]').textContent = k.hangingR;
     stat.querySelector('[data-k="rule"]').textContent = k.rule;
+    stat.querySelector('[data-k="open"]').textContent = k.open;
     const sc = $('#scrub'); if (document.activeElement !== sc) sc.value = String(Math.max(0, t).toFixed(2));
   }
   function syncPlay() { $('#play').textContent = playing ? 'pause' : (t >= END ? 'again' : 'play'); }
@@ -833,7 +922,14 @@
           : 'On the public log from ' + fmt(ret.pub, true) + (r.pub ? ', ' + nDays(daysBetween(r.pub, ret.pub)) + ' after the notification was posted' : '')) +
           '. The NRC keeps a retracted notification on the record with its retraction (NUREG-1022, section 2.8).</p>';
       }
+      if (it.open) h += openHtml(it.open);
       h += '<p class="meta"><a href="' + page + '" rel="noopener">the NRC’s report for ' + fmt(r.pages[0], true) + '</a></p>';
+    } else if (it.kind === 'day') {
+      const d = it.d;
+      h += '<p class="meta">EN ' + d.n + ' · ' + esc(d.site) + ' · ' + (t >= it.answer ? (d.end === 'answered' ? 'answered by the sender' : 'closed by the sender, no result') : 'posted open, not yet answered') + '</p>';
+      h += '<h3>' + (d.named ? 'The day ' + esc(d.who.replace(/^.*\/\s*/, '')) + ' named for its answer: ' + fmt(d.named, true) : esc(d.who) + ' closed its evaluation') + '</h3>';
+      h += '<p class="meta">' + esc(d.what) + '</p>';
+      h += openHtml(d);
     } else if (it.kind === 'withdrawn') {
       const g = it.g, w = it.w, RR = D.right.rerun;
       h += '<p class="meta">Withdrawn 1 December 2026 · the check (state 3) · a model, not a record</p>';
@@ -847,12 +943,12 @@
       h += '<p class="meta">The rule for a reactor not yet running · a model, not a record</p>';
       h += '<h3>Had the maker been inside the duty that reaches its stage</h3>';
       h += '<p>' + fmt(g.ev, true) + (w.bound === 'around' ? ' (around)' : '') + ', by the maker’s own account: <q>' + esc(w.quote) + '</q></p>';
-      h += '<p>The US nuclear rule that reaches a reactor before it runs, the construction-stage rule (10 CFR 50.55(e)), lets a holder evaluate a deviation for up to 60 days from discovery; a word still in doubt then is owed as an interim report. Were the maker inside it, by a public act and not by its own count, this word would have been owed by ' + fmt(g.due, true) + ', ' + nDays(Math.abs(daysBetween(D.right.harm, g.due))) + ' after the harm, and carried on the public log between ' + fmt(g.pub, true) + ' and ' + fmt(g.pub_late, true) + ', as this year’s ' + RR.interim_n + ' interim reports on the log were, ' + RR.interim_lag_min + ' to ' + RR.interim_lag_max + ' days after they were made, on the next day the NRC posted a report.' +
+      h += '<p>The US nuclear rule that reaches a reactor before it runs, the construction-stage rule (10 CFR 50.55(e)), lets a holder evaluate a deviation for up to 60 days from discovery; a word still in doubt then is owed as an interim report. Were the maker inside it, by a public act and not by its own count, this word would have been owed by ' + fmt(g.due, true) + ', ' + nDays(Math.abs(daysBetween(D.right.harm, g.due))) + ' after the harm, and carried on the public log between ' + fmt(g.pub, true) + ' and ' + fmt(g.pub_late, true) + ', as this year’s ' + RR.interim_n + ' open evaluations on the log were, ' + RR.interim_lag_min + ' to ' + RR.interim_lag_max + ' days after they were made, on the next day the NRC posted a report.' +
         (g.pub > w.pub ? ' By then the maker had told the public itself, on ' + fmt(w.pub, true) + '.' : '') + '</p>';
       h += '<p>Its cord, like every cord in the hall, is the time the word could be held before it was owed: sixty days, so it hangs at the knee. It hangs as light because it was never said.</p>';
       h += '<table class="when"><tr><td>said, by the maker’s account</td><td data-v="ev">' + fmt(g.ev, true) + '</td></tr><tr><td>owed, in the model</td><td data-v="due">' + fmt(g.due, true) + '</td></tr>' +
         '<tr><td>on the log, in the model</td><td data-v="pub">' + fmt(g.pub, true) + ' to ' + fmt(g.pub_late, true) + '</td></tr><tr><td>made public, in fact</td><td>' + fmt(w.pub, true) + ', by the maker</td></tr></table>';
-      h += '<h4>The limit of the model</h4><p>It puts the maker inside a duty no text puts it in, and gives the rule’s outer limit, not the earliest day a word could have come. Whether a 50.55(e) interim report reaches the event log at all was not opened by the Field one by one; this work found three interim reports under Part 21 on this year’s log. Of the eight duties the Field read, only the EU aviation rule reaches the research stage and would have made a word owed before the harm (by ' + fmt(RR.aviation_first_due, true) + '), and it publishes only counts. Under none of the eight would the public have read a word before the harm (check 100).</p>';
+      h += '<h4>The limit of the model</h4><p>It puts the maker inside a duty no text puts it in, and gives the rule’s outer limit, not the earliest day a word could have come. Whether a 50.55(e) interim report would reach the event log is not shown: none of this year’s ' + D.counts.part21 + ' Part 21 events on the log cites 50.55(e), whose interim clause repeats Part 21’s word for word, so the light comes down as Part 21’s open evaluations were posted (the Field, reading 101). Corrected 1 December: this year’s log holds ' + RR.interim_n + ' open evaluations under Part 21, ' + RR.interim_labelled_n + ' of them filed as interim reports (the Field, reading 101), where this panel said three; the span does not move. Of the eight duties the Field read, only the EU aviation rule reaches the research stage and would have made a word owed before the harm (by ' + fmt(RR.aviation_first_due, true) + '), and it publishes only counts. Under none of the eight would the public have read a word before the harm (check 100).</p>';
       h += '<p class="meta"><a href="' + esc(D.sources.results100.url) + '" rel="noopener">the Field’s results100.json</a> (check 100) · <a href="' + esc(D.sources.cfr5055e.url) + '" rel="noopener">10 CFR 50.55(e)</a> · the log’s interim reports in this work’s <a href="record.json">record.json</a></p>';
     } else if (it.kind === 'alleged') {
       const al = it.a;
@@ -885,6 +981,30 @@
     }
     pb.innerHTML = h; panel.hidden = false; panel.dataset.item = String(it.n);
   }
+  // a doubt posted open, as the panel of its tag and of its card gives it: the sender's own words as the NRC posted them
+  // (the Atelier's reading, word for word), the days (the Field's reading 101, held against this work's record)
+  function openHtml(d) {
+    const pg = (day) => 'https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/' + day.slice(0, 4) + '/' + day + 'en';
+    const late = d.late === null || d.late === undefined ? null : d.late;
+    let h = '<h4>Posted open, ' + fmt(d.posted, true) + '</h4>';
+    h += '<p>Under ' + esc(d.cites) + ', ' + nDays(d.lag) + ' after it was said, while its sender was still evaluating it. As first posted: <q>' + esc(d.q_open) + '</q></p>';
+    if (d.q_named && d.q_named !== d.q_open) h += '<p><q>' + esc(d.q_named) + '</q></p>';
+    if (!d.named) h += '<p>It named no day for its answer' + (d.q_status ? ', only one for its next word: <q>' + esc(d.q_status) + '</q>' : '') + '.</p>';
+    h += '<h4>' + (d.end === 'answered' ? 'Answered by the sender, ' : 'Closed by the sender, no result, ') + fmt(d.end_update, true) + '</h4>';
+    h += '<p><q>' + esc(d.q_end) + '</q></p>';
+    const lt = (D.open_later || {})[String(d.n)];
+    if (lt) h += '<p>Amended after the close, with no result added (updates of ' + lt.pages.map((x) => fmt(x.last_update, true)).join(' and ') + '): ' + lt.quotes.map((q) => '<q>' + esc(q) + '</q>').join(' ') + '</p>';
+    h += '<table class="when"><tr><td>said to the NRC</td><td>' + fmt(d.said, true) + '</td></tr>' +
+      '<tr><td>posted open</td><td data-v="posted">' + fmt(d.posted, true) + '</td></tr>' +
+      '<tr><td>the day it named</td><td data-v="named">' + (d.named ? fmt(d.named, true) : 'none') + '</td></tr>' +
+      '<tr><td>' + (d.end === 'answered' ? 'answered' : 'closed') + ', posted</td><td data-v="end_posted">' + fmt(d.end_posted, true) + '</td></tr>' +
+      '<tr><td>open in public</td><td data-v="open_days">' + nDays(d.open_days) + '</td></tr>' +
+      (late !== null ? '<tr><td>against the day named</td><td>' + (late === 0 ? 'on the day' : nDays(Math.abs(late)) + (late < 0 ? ' early' : ' late')) + '</td></tr>' : '') + '</table>';
+    h += '<p class="meta">No one but the sender settled it: the answer is its own (the Field, reading 101). The red thread runs from the tag to the day named; past it, or where none was named, to the day the record stands at.</p>';
+    h += '<p class="meta"><a href="' + esc(D.sources.results101.url) + '" rel="noopener">the Field’s results101.json</a> · <a href="' + esc(D.sources.present.url) + '" rel="noopener">the Atelier’s present.json</a> · the NRC’s reports for ' +
+      d.pages.filter((x) => x <= d.end_posted.replace(/-/g, '') || lt).map((x) => '<a href="' + pg(x) + '" rel="noopener">' + fmt(x) + '</a>').join(', ') + '</p>';
+    return h;
+  }
   function close() { selected = -1; panel.hidden = true; delete panel.dataset.item; }
   $('#close').addEventListener('click', close);
 
@@ -907,6 +1027,8 @@
     screen: (n) => { const it = items.find((i) => i.n === n); return it && it.pose ? project(it.pose.C) : null; }, END,
     coda: (u) => { coda = { start: last - (u || 0) * CODA_S }; playing = false; t = END; syncPlay(); }, inCoda: () => !!coda, stop: () => { coda = null; visit = null; },
     eye: () => view.eye.slice(), slowing: () => last < slowUntil, kind: (n) => { const it = items.find((i) => i.n === n); return it ? it.kind : null; },
+    threads: (x) => THREADS.map((th) => { const s = threadAt(th, x === undefined ? t : x); return { n: th.d.n, x: th.x, appear: th.appear, endAt: th.endAt, zCard: th.zCard, s }; }),
+    face: (n) => { const it = items.find((i) => i.n === n); return it ? { answered: !!it.faceRetracted, z: it.z, x: it.x, appear: it.appear, answer: it.answer } : null; },
   });
   syncPlay();
   requestAnimationFrame(frame);
