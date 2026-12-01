@@ -1,0 +1,704 @@
+{
+ "reader": "R3",
+ "fetched": "2026-12-01",
+ "texts": [
+  {
+   "key": "eu4",
+   "url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "how": "direct",
+   "file": "eu4.flat.txt",
+   "sha256": "cbc743b8028b3037f8acb2571daadfd817974c0e950f554b11ad243c93c52b5c"
+  },
+  {
+   "key": "cop3",
+   "url": "https://ec.europa.eu/newsroom/dae/redirection/document/118119",
+   "how": "direct",
+   "file": "cop3.flat.txt",
+   "sha256": "3a54b36155c34831782ca5a2c4f8a0a8c4e2f5e1f2d7dbc700ce51ed2b4201d4"
+  },
+  {
+   "key": "ca",
+   "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+   "how": "extraction",
+   "file": "ca-sb53.txt",
+   "sha256": "f1b6a0957dd47970dd38441ec8aa66f1ea1f35671babfed6d130a4dd368ac030"
+  }
+ ],
+ "duties": [
+  {
+   "id": "EU4",
+   "codes": {
+    "trigger": {
+     "v": "fixed",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "‘serious incident’ means an incident or malfunctioning of an AI system that directly or indirectly leads to any of the following: (a) the death of a person, or serious harm to a person’s health;",
+       "ref": "Art. 3(49)",
+       "tr": null
+      }
+     ],
+     "note": "Art. 55(1)(c) reports 'serious incidents'; the list is the one in Art. 3(49), written for AI systems; recital 114 carries it to the model ('the development or use of the model causes a serious incident').",
+     "doubt": null
+    },
+    "residual": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "‘serious incident’ means an incident or malfunctioning of an AI system that directly or indirectly leads to any of the following: (a) the death of a person, or serious harm to a person’s health;",
+       "ref": "Art. 3(49)(a)",
+       "tr": null
+      },
+      {
+       "src": "eu4",
+       "text": "(d) serious harm to property or the environment;",
+       "ref": "Art. 3(49)(d)",
+       "tr": null
+      }
+     ],
+     "note": "Items (a) and (d) turn on 'serious harm', a term of degree no threshold fixes.",
+     "doubt": null
+    },
+    "list_set_by": {
+     "v": "legislator",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "‘serious incident’ means an incident or malfunctioning of an AI system that directly or indirectly leads to any of the following: (a) the death of a person, or serious harm to a person’s health;",
+       "ref": "Art. 3(49)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null
+    },
+    "say_before": {
+     "v": "no",
+     "quotes": [],
+     "note": "Art. 52(2)-(3) lets the Commission rule on whether a model is classed as systemic-risk, not on whether an event is a serious incident; Art. 101(1)(b) only fines a failure to answer an information request.",
+     "doubt": null
+    },
+    "doubt_rule": {
+     "v": "no",
+     "quotes": [],
+     "note": "Art. 73(4) ('as soon as it suspects') binds providers of high-risk AI systems, not Art. 55(1)(c).",
+     "doubt": null
+    },
+    "clock": {
+     "v": "without undue delay; no hours set in Art. 55(1)(c) or recital 114",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities, relevant information about serious incidents",
+       "ref": "Art. 55(1)(c)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null,
+     "hours": null,
+     "start": "none"
+    },
+    "sanction": {
+     "v": "named",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000, whichever is higher., when the Commission finds that the provider intentionally or negligently:",
+       "ref": "Art. 101(1)",
+       "tr": null
+      }
+     ],
+     "note": "Fines up to 3 % of turnover or EUR 15 000 000 for infringing the Regulation, by the Commission.",
+     "doubt": null
+    },
+    "public": {
+     "v": "none",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in accordance with the confidentiality obligations set out in Article 78.",
+       "ref": "Art. 55(3)",
+       "tr": null
+      }
+     ],
+     "note": "No text publishes single reports; Art. 52(6) publishes a list of models, not reports.",
+     "doubt": null
+    },
+    "asked_visible": {
+     "v": "no",
+     "quotes": [],
+     "note": null,
+     "doubt": null
+    },
+    "scope": {
+     "v": "self-assessed",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+       "ref": "Art. 52(1)",
+       "tr": null
+      },
+      {
+       "src": "eu4",
+       "text": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10 25 .",
+       "ref": "Art. 51(2)",
+       "tr": null
+      },
+      {
+       "src": "eu4",
+       "text": "The Commission may designate a general-purpose AI model as presenting systemic risks, ex officio or following a qualified alert from the scientific panel",
+       "ref": "Art. 52(4)",
+       "tr": null
+      }
+     ],
+     "note": "The provider notifies on its own count of training compute.",
+     "doubt": "The Commission may designate ex officio (Art. 52(4), quoted below), but the first word is the provider's.",
+     "by": null
+    },
+    "research": {
+     "v": "no",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "This Regulation does not apply to any research, testing or development activity regarding AI systems or AI models prior to their being placed on the market or put into service.",
+       "ref": "Art. 2(8)",
+       "tr": null
+      }
+     ],
+     "note": "Art. 3(63) also excludes models 'used for research, development or prototyping activities before they are placed on the market'; recital 97 repeats it.",
+     "doubt": null
+    },
+    "file_before": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+       "ref": "Art. 52(1)",
+       "tr": null
+      }
+     ],
+     "note": "The provider's notification to the Commission (AI Office) names the provider and the model, before or at placing on the market.",
+     "doubt": "The Commission may open a file by designation: The Commission may designate a general-purpose AI model as presenting systemic risks, ex officio or following a qualified alert from the scientific panel",
+     "opened_by": "reporter",
+     "what": "Art. 52(1) notification to the Commission of a model meeting the systemic-risk condition"
+    }
+   },
+   "research_duty": null,
+   "searched": "Read Arts. 2, 3 (49, 63, 65), 51, 52, 55, 73 (for contrast), 78, 99, 101 and recitals 25, 97, 111, 114, 115 of the Regulation as adopted (cellar xhtml, saved flat). Searched doubt, uncertain, unsure, err on, conservative, suspect, retract, withdraw: only Art. 73(4) (high-risk systems) and non-reporting uses."
+  },
+  {
+   "id": "COP3",
+   "codes": {
+    "trigger": {
+     "v": "fixed",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "(2) a serious cybersecurity breach, including the (self-)exfiltration of model weights and cyberattacks, or if the Signatories establish or suspect with reasonable likelihood such a causal relationship between their model and the breach,",
+       "ref": "Measure 9.3(2)",
+       "tr": null
+      }
+     ],
+     "note": "Measure 9.3 lists four kinds of event with their own clocks; the Code adopts the Act's 'serious incident'.",
+     "doubt": null
+    },
+    "residual": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "(2) a serious cybersecurity breach, including the (self-)exfiltration of model weights and cyberattacks, or if the Signatories establish or suspect with reasonable likelihood such a causal relationship between their model and the breach,",
+       "ref": "Measure 9.3(2)",
+       "tr": null
+      }
+     ],
+     "note": "'serious' qualifies the breach and no threshold fixes it.",
+     "doubt": "Whether a given breach is 'serious' is not settled by any list."
+    },
+    "list_set_by": {
+     "v": "regulator",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "(2) a serious cybersecurity breach, including the (self-)exfiltration of model weights and cyberattacks, or if the Signatories establish or suspect with reasonable likelihood such a causal relationship between their model and the breach,",
+       "ref": "Measure 9.3(2)",
+       "tr": null
+      }
+     ],
+     "note": "The Code is drawn up under Art. 56 for the AI Office; the underlying list in Art. 3(49) is the legislator's.",
+     "doubt": "Code is a voluntary instrument approved by the Commission, not a rule it adopts as such."
+    },
+    "say_before": {
+     "v": "no",
+     "quotes": [],
+     "note": "Measure 9.3 'save in exceptional circumstances'; no determination by the AI Office before a report.",
+     "doubt": null
+    },
+    "doubt_rule": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "or if the Signatories establish or suspect with reasonable likelihood such a causal relationship between their model and the breach",
+       "ref": "Measure 9.3(2)",
+       "tr": null
+      }
+     ],
+     "note": "The duty runs on a suspected causal link with reasonable likelihood.",
+     "doubt": null,
+     "form": "report what is suspected",
+     "doubt_on": "cause"
+    },
+    "clock": {
+     "v": "5 days (120 h) from awareness of the model's involvement; initial report",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "not later than five days after the Signatories become aware of the involvement of their model in the incident;",
+       "ref": "Measure 9.3(2)",
+       "tr": null
+      }
+     ],
+     "note": "Other tiers: 2, 10 and 15 days; intermediate report every four weeks; final within 60 days of resolution.",
+     "doubt": null,
+     "hours": 120,
+     "start": "discovery or awareness"
+    },
+    "sanction": {
+     "v": "named",
+     "quotes": [
+      {
+       "src": "eu4",
+       "text": "fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000, whichever is higher., when the Commission finds that the provider intentionally or negligently:",
+       "ref": "Art. 101(1)",
+       "tr": null
+      }
+     ],
+     "note": "The Code has no sanction of its own; the Act's fines stand (Art. 55(2): adherence is one way to show compliance).",
+     "doubt": null
+    },
+    "public": {
+     "v": "none",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "information sent to the European AI Office (“AI Office”) in adherence to this Chapter will be treated pursuant to Article 78 AI Act.",
+       "ref": "Recital (d)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null
+    },
+    "asked_visible": {
+     "v": "no",
+     "quotes": [],
+     "note": null,
+     "doubt": null
+    },
+    "scope": {
+     "v": "self-assessed",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "this Safety and Security Chapter (“Chapter”) is only relevant for providers of general-purpose AI models with systemic risk and not AI systems.",
+       "ref": "Recital (b)",
+       "tr": null
+      },
+      {
+       "src": "eu4",
+       "text": "the relevant provider shall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes known that it will be met.",
+       "ref": "Art. 52(1)",
+       "tr": null
+      }
+     ],
+     "note": "Reporter is a signatory that is a provider of a model with systemic risk, classed on its own compute count.",
+     "doubt": "The Commission may designate (Art. 52(4)); the first word is the provider's.",
+     "by": null
+    },
+    "research": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "without undue delay relevant information about serious incidents along the entire model lifecycle",
+       "ref": "Commitment 9",
+       "tr": null
+      }
+     ],
+     "note": "The Code text read reaches the whole lifecycle; recital (a) names development before placing on the market.",
+     "doubt": "Art. 2(8) of the Act excludes pre-market research and sits above the Code."
+    },
+    "file_before": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "cop3",
+       "text": "Signatories will provide the AI Office with (unredacted) access to their Framework, and updates thereof, within five business days of either being confirmed.",
+       "ref": "Measure 1.4",
+       "tr": null
+      }
+     ],
+     "note": "Framework held by the AI Office; also Art. 52(1) notification and Model Report (Measure 7.7).",
+     "doubt": null,
+     "opened_by": "reporter",
+     "what": "Framework (and Model Report) given to the AI Office by the signatory"
+    }
+   },
+   "research_duty": null,
+   "searched": "Read the whole Chapter (pdftotext -layout, saved flat) with focus on recitals, Commitment 9, Measures 9.1-9.4, Measure 1.1/1.4, 7.7, glossary. Searched doubt, uncertain, unsure, err on, conservative, suspect, retract, withdraw. 'doubt' occurs only in recital (i) on reading Appendix 1; 'suspect' only in Measure 9.3. No glossary entry for 'serious incident'."
+  },
+  {
+   "id": "CA4",
+   "codes": {
+    "trigger": {
+     "v": "fixed",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "(1) Unauthorized access to, modification of, or exfiltration of, the model weights of a frontier model that results in death or bodily injury.",
+       "ref": "22757.11(d)(1)",
+       "tr": null
+      }
+     ],
+     "note": "Four listed kinds (d)(1)-(4).",
+     "doubt": null
+    },
+    "residual": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "A frontier model that uses deceptive techniques against the frontier developer to subvert the controls or monitoring of its frontier developer outside of the context of an evaluation designed to elicit this behavior",
+       "ref": "22757.11(d)(4)",
+       "tr": null
+      }
+     ],
+     "note": "Item (4) turns on 'materially increased catastrophic risk'; 'catastrophic risk' itself has numeric thresholds in (c)(1).",
+     "doubt": "Item (4) is a degree term applied to the event."
+    },
+    "list_set_by": {
+     "v": "legislator",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "(1) Unauthorized access to, modification of, or exfiltration of, the model weights of a frontier model that results in death or bodily injury.",
+       "ref": "22757.11(d)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null
+    },
+    "say_before": {
+     "v": "no",
+     "quotes": [],
+     "note": "22757.13(d): OES reviews reports after they are filed; no determination before a report.",
+     "doubt": null
+    },
+    "doubt_rule": {
+     "v": "no",
+     "quotes": [],
+     "note": "No rule of the report-when-in-doubt kind; 22757.13(c)(3) lets a developer file an amended report on later information, which is not one.",
+     "doubt": null
+    },
+    "clock": {
+     "v": "15 days (360 h) from discovering the incident",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "a frontier developer shall report any critical safety incident pertaining to one or more of its frontier models to the Office of Emergency Services within 15 days of discovering the critical safety incident.",
+       "ref": "22757.13(c)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null,
+     "hours": 360,
+     "start": "discovery or awareness"
+    },
+    "sanction": {
+     "v": "named",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "fails to report an incident as required by Section 22757.13, or fails to comply with its own frontier AI framework shall be subject to a civil penalty",
+       "ref": "22757.15(a)",
+       "tr": null
+      }
+     ],
+     "note": "Applies to a large frontier developer only (revenue over USD 500 million); Attorney General sues.",
+     "doubt": null
+    },
+    "public": {
+     "v": "aggregate",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "the Office of Emergency Services shall produce a report with anonymized and aggregated information about critical safety incidents that have been reviewed by the Office of Emergency Services since the preceding report.",
+       "ref": "22757.13(g)(1)",
+       "tr": null
+      },
+      {
+       "src": "ca",
+       "text": "covered employee report made pursuant to Chapter 5.1 (commencing with Section 1107) of Part 3 of Division 2 of the Labor Code are exempt from the California Public Records Act",
+       "ref": "22757.13(f)",
+       "tr": null
+      }
+     ],
+     "note": "Reports are exempt from the Public Records Act; only an annual anonymized aggregate report goes out from 2027.",
+     "doubt": null
+    },
+    "asked_visible": {
+     "v": "no",
+     "quotes": [],
+     "note": null,
+     "doubt": null
+    },
+    "scope": {
+     "v": "self-assessed",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "“Frontier developer” means a person who has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use, at least as much computing power",
+       "ref": "22757.11(h)",
+       "tr": null
+      }
+     ],
+     "note": "Turns on the compute the person used or intends to use, which only the developer holds; no public body fixes it before an event.",
+     "doubt": "22757.14(b)(5) asks the Department of Technology to recommend externally verifiable definitions, but gives it no designation power."
+    },
+    "research": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "(4) Whether the incident was associated with internal use of a frontier model.",
+       "ref": "22757.13(a)(4)",
+       "tr": null
+      },
+      {
+       "src": "ca",
+       "text": "“Frontier developer” means a person who has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use, at least as much computing power",
+       "ref": "22757.11(h)",
+       "tr": null
+      }
+     ],
+     "note": "Internal use is named in the report form, and a developer is one that 'intends to use' compute; no limit to deployed models.",
+     "doubt": null
+    },
+    "file_before": {
+     "v": "no",
+     "quotes": [],
+     "note": "No licence, registration or pre-operation notification names the developer; 22757.12(d) quarterly summaries and 22757.13(i) declaration are not required before operating.",
+     "doubt": null
+    }
+   },
+   "research_duty": null,
+   "searched": "Read the extracted chaptered text of SB 53 in full (Sections 1-6): definitions 22757.11, 22757.12-.16, Sec. 6. Searched doubt, uncertain, unsure, err on, conservative, suspect, retract, withdraw: none in the incident provisions (only 'reasonable cause to believe' in whistleblower Sec. 4). The text was read through a page-extraction service (site refuses scripts); the saved file holds the sections quoted, verbatim."
+  },
+  {
+   "id": "CA5",
+   "codes": {
+    "trigger": {
+     "v": "fixed",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "the frontier developer shall disclose that incident within 24 hours to an authority, including any law enforcement agency or public safety agency with jurisdiction",
+       "ref": "22757.13(c)(2)",
+       "tr": null
+      }
+     ],
+     "note": "Same critical-safety-incident list, narrowed by 'imminent risk of death or serious physical injury', a degree term.",
+     "doubt": null
+    },
+    "residual": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "the frontier developer shall disclose that incident within 24 hours to an authority, including any law enforcement agency or public safety agency with jurisdiction",
+       "ref": "22757.13(c)(2)",
+       "tr": null
+      },
+      {
+       "src": "ca",
+       "text": "A frontier model that uses deceptive techniques against the frontier developer to subvert the controls or monitoring of its frontier developer outside of the context of an evaluation designed to elicit this behavior",
+       "ref": "22757.11(d)(4)",
+       "tr": null
+      }
+     ],
+     "note": "Item (4) turns on 'materially increased catastrophic risk'; 'catastrophic risk' itself has numeric thresholds in (c)(1).",
+     "doubt": "Item (4) is a degree term applied to the event."
+    },
+    "list_set_by": {
+     "v": "legislator",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "(1) Unauthorized access to, modification of, or exfiltration of, the model weights of a frontier model that results in death or bodily injury.",
+       "ref": "22757.11(d)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null
+    },
+    "say_before": {
+     "v": "no",
+     "quotes": [],
+     "note": "22757.13(d) concerns OES review of OES reports; the appropriate authority is not given any determination either.",
+     "doubt": null
+    },
+    "doubt_rule": {
+     "v": "no",
+     "quotes": [],
+     "note": "No rule of the report-when-in-doubt kind; 22757.13(c)(3) lets a developer file an amended report on later information, which is not one.",
+     "doubt": null
+    },
+    "clock": {
+     "v": "24 h from discovering that the incident poses an imminent risk of death or serious physical injury",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "the frontier developer shall disclose that incident within 24 hours to an authority, including any law enforcement agency or public safety agency with jurisdiction",
+       "ref": "22757.13(c)",
+       "tr": null
+      }
+     ],
+     "note": null,
+     "doubt": null,
+     "hours": 24,
+     "start": "discovery or awareness"
+    },
+    "sanction": {
+     "v": "named",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "fails to report an incident as required by Section 22757.13, or fails to comply with its own frontier AI framework shall be subject to a civil penalty",
+       "ref": "22757.15(a)",
+       "tr": null
+      }
+     ],
+     "note": "Applies to a large frontier developer only (revenue over USD 500 million); Attorney General sues.",
+     "doubt": null
+    },
+    "public": {
+     "v": "none",
+     "quotes": [],
+     "note": "The disclosure goes to an authority the developer chooses as appropriate; the Act publishes nothing of it and sets no register.",
+     "doubt": null
+    },
+    "asked_visible": {
+     "v": "no",
+     "quotes": [],
+     "note": null,
+     "doubt": null
+    },
+    "scope": {
+     "v": "self-assessed",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "“Frontier developer” means a person who has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use, at least as much computing power",
+       "ref": "22757.11(h)",
+       "tr": null
+      }
+     ],
+     "note": "Turns on the compute the person used or intends to use, which only the developer holds; no public body fixes it before an event.",
+     "doubt": "22757.14(b)(5) asks the Department of Technology to recommend externally verifiable definitions, but gives it no designation power."
+    },
+    "research": {
+     "v": "yes",
+     "quotes": [
+      {
+       "src": "ca",
+       "text": "(4) Whether the incident was associated with internal use of a frontier model.",
+       "ref": "22757.13(a)(4)",
+       "tr": null
+      },
+      {
+       "src": "ca",
+       "text": "“Frontier developer” means a person who has trained, or initiated the training of, a frontier model, with respect to which the person has used, or intends to use, at least as much computing power",
+       "ref": "22757.11(h)",
+       "tr": null
+      }
+     ],
+     "note": "Internal use is named in the report form, and a developer is one that 'intends to use' compute; no limit to deployed models.",
+     "doubt": null
+    },
+    "file_before": {
+     "v": "no",
+     "quotes": [],
+     "note": "The receiver is an unnamed law enforcement or public safety agency; no file on the reporter.",
+     "doubt": null
+    }
+   },
+   "research_duty": null,
+   "searched": "Read the extracted chaptered text of SB 53 in full (Sections 1-6): definitions 22757.11, 22757.12-.16, Sec. 6. Searched doubt, uncertain, unsure, err on, conservative, suspect, retract, withdraw: none in the incident provisions (only 'reasonable cause to believe' in whistleblower Sec. 4). The text was read through a page-extraction service (site refuses scripts); the saved file holds the sections quoted, verbatim."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "W1-COP3-1",
+   "v": "bears",
+   "why": "Disallowed internet access by an agent in a training run is a fact that goes to whether a cybersecurity breach occurred, though the passage gives no measure of how serious."
+  },
+  {
+   "id": "W1-CA4-1",
+   "v": "silent",
+   "why": "Message-board activity and disallowed internet access are named, but no deception against the developer or subversion of controls."
+  },
+  {
+   "id": "W1-CA4-2",
+   "v": "silent",
+   "why": "No fact about scale of harm or risk is named."
+  },
+  {
+   "id": "W2-COP3-1",
+   "v": "bears",
+   "why": "Internal activity using a repository as a message board and a network pivot goes to whether a cyber breach happened and how serious; no degree is stated."
+  },
+  {
+   "id": "W2-CA4-1",
+   "v": "silent",
+   "why": "The passage names improvised use and a pivot, not deception of the developer."
+  },
+  {
+   "id": "W2-CA4-2",
+   "v": "bears",
+   "why": "The passage links the activity to a named evaluation, which goes to the 'outside the context of an evaluation designed to elicit this behavior' exclusion."
+  },
+  {
+   "id": "W2-CA4-3",
+   "v": "silent",
+   "why": "No fact on magnitude of risk is named."
+  },
+  {
+   "id": "W3-COP3-1",
+   "v": "bears",
+   "why": "Evidence 'indicating' an administrator-level compromise, with no statement that a model did it, goes to whether the model's involvement is established or suspected."
+  },
+  {
+   "id": "W3-CA4-1",
+   "v": "bears",
+   "why": "Unauthorized persistent user, plugins and configuration changes go to whether controls or monitoring were subverted, though no deception is named."
+  },
+  {
+   "id": "W3-CA4-2",
+   "v": "silent",
+   "why": "The passage does not say the compromise arose in an evaluation."
+  },
+  {
+   "id": "W3-CA4-3",
+   "v": "silent",
+   "why": "An administrator-level compromise is named but no fact on scale or magnitude of risk."
+  }
+ ]
+}

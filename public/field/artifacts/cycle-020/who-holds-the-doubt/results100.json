@@ -1,0 +1,3698 @@
+{
+ "what": "Results of check 100 (session 298): agreement, the reconciled codes, the model of study 99 run again under CODEBOOK100.md, predictions P176-P178 and the second reading of the NRC's retractions.",
+ "doubt_json": {
+  "url": "https://raw.githubusercontent.com/frankbueltge/ulysses/c9dcd90911f72770436491198db713c26aa7888d/artifacts/cycle-020/cannot-be-ruled-out/data/doubt.json",
+  "sha256": "5975d628004f62b925270328cb9df31a6cee9189af6ef180dea37c5910b7fc9d",
+  "cells": 6,
+  "conditions": 17,
+  "scope_conditions": 6,
+  "cells_with_scope": 6
+ },
+ "harm": "2026-07-08",
+ "words": {
+  "W1": {
+   "date": "2026-05-26",
+   "bound": "around",
+   "what": "agents seen engaging in message-board activity and disallowed internet access, in a training run"
+  },
+  "W2": {
+   "date": "2026-06-27",
+   "bound": "on",
+   "what": "an alert: port sweeps inside, linked to a cyber evaluation; the run not stopped"
+  },
+  "W3": {
+   "date": "2026-07-05",
+   "bound": "on",
+   "what": "an administrator-level compromise of an internal service found; taken offline"
+  }
+ },
+ "agreement": {
+  "pooled": {
+   "n": 120,
+   "agree": 110,
+   "raw": 0.917,
+   "kappa": 0.908,
+   "kappa_exact": 0.9076070218663381
+  },
+  "domain": {
+   "n": 80,
+   "agree": 74,
+   "raw": 0.925,
+   "kappa": 0.917,
+   "kappa_exact": 0.9170411337711718
+  },
+  "ai": {
+   "n": 40,
+   "agree": 36,
+   "raw": 0.9,
+   "kappa": 0.884,
+   "kappa_exact": 0.8843930635838151
+  },
+  "per_var": {
+   "trigger": {
+    "n": 12,
+    "agree": 11,
+    "raw": 0.917,
+    "kappa": 0.625,
+    "kappa_exact": 0.6249999999999998
+   },
+   "residual": {
+    "n": 12,
+    "agree": 11,
+    "raw": 0.917,
+    "kappa": 0.625,
+    "kappa_exact": 0.6249999999999998
+   },
+   "list_set_by": {
+    "n": 12,
+    "agree": 11,
+    "raw": 0.917,
+    "kappa": 0.857,
+    "kappa_exact": 0.8571428571428572
+   },
+   "say_before": {
+    "n": 12,
+    "agree": 11,
+    "raw": 0.917,
+    "kappa": 0.0,
+    "kappa_exact": 0.0
+   },
+   "doubt_rule": {
+    "n": 12,
+    "agree": 11,
+    "raw": 0.917,
+    "kappa": 0.833,
+    "kappa_exact": 0.8333333333333333
+   },
+   "clock_start": {
+    "n": 12,
+    "agree": 12,
+    "raw": 1.0,
+    "kappa": 1.0,
+    "kappa_exact": 1.0
+   },
+   "sanction": {
+    "n": 12,
+    "agree": 10,
+    "raw": 0.833,
+    "kappa": 0.714,
+    "kappa_exact": 0.7142857142857144
+   },
+   "public": {
+    "n": 12,
+    "agree": 12,
+    "raw": 1.0,
+    "kappa": 1.0,
+    "kappa_exact": 1.0
+   },
+   "asked_visible": {
+    "n": 12,
+    "agree": 10,
+    "raw": 0.833,
+    "kappa": 0.667,
+    "kappa_exact": 0.6666666666666667
+   },
+   "scope": {
+    "n": 12,
+    "agree": 11,
+    "raw": 0.917,
+    "kappa": 0.857,
+    "kappa_exact": 0.8571428571428572
+   }
+  },
+  "hours_same": 11,
+  "hours_n": 12,
+  "evidence": {
+   "n": 11,
+   "agree": 7,
+   "raw": 0.636,
+   "kappa": 0.312,
+   "kappa_exact": 0.3125
+  }
+ },
+ "moved": [
+  {
+   "id": "MED-EU",
+   "var": "asked_visible",
+   "from": "not said",
+   "to": "no"
+  },
+  {
+   "id": "MED-US",
+   "var": "asked_visible",
+   "from": "not said",
+   "to": "no"
+  },
+  {
+   "id": "FIN-EU",
+   "var": "sanction",
+   "from": "delegated",
+   "to": "named"
+  },
+  {
+   "id": "FIN-US",
+   "var": "doubt_rule",
+   "from": "yes",
+   "to": "no"
+  }
+ ],
+ "evidence": {
+  "W1-COP3-1": "bears",
+  "W1-CA4-1": "silent",
+  "W1-CA4-2": "bears",
+  "W2-COP3-1": "bears",
+  "W2-CA4-1": "silent",
+  "W2-CA4-2": "bears",
+  "W2-CA4-3": "bears",
+  "W3-COP3-1": "bears",
+  "W3-CA4-1": "bears",
+  "W3-CA4-2": "silent",
+  "W3-CA4-3": "bears"
+ },
+ "evidence_counts": {
+  "bears": 8,
+  "silent": 3
+ },
+ "new_cells": {
+  "research_yes": [
+   "AV-EU",
+   "AV-US",
+   "NUC-FR"
+  ],
+  "research_no": [
+   "MED-EU",
+   "MED-US",
+   "NUC-US"
+  ],
+  "research_not_said": [
+   "FIN-EU",
+   "FIN-US"
+  ],
+  "ai_research_yes": [
+   "COP3",
+   "CA4",
+   "CA5"
+  ],
+  "file_public_act": [
+   "AV-EU",
+   "MED-EU",
+   "MED-US",
+   "NUC-US",
+   "NUC-FR",
+   "FIN-EU",
+   "FIN-US"
+  ],
+  "file_none": [
+   "AV-US"
+  ],
+  "ai_file_reporter": [
+   "EU4",
+   "COP3"
+  ],
+  "ai_file_none": [
+   "CA4",
+   "CA5"
+  ]
+ },
+ "research_duties": {
+  "AV-EU": null,
+  "AV-US": null,
+  "MED-EU": {
+   "name": "Reporting of suspected unexpected serious adverse reactions by the sponsor of a clinical trial to the Agency (Reg. (EU) No 536/2014, Art. 42, with Annex III)",
+   "scope": "public act",
+   "scope_doubt": "Art 42(1) itself says only \"sponsor of a clinical trial performed in at least one Member State\"; the authorisation is read from Art 4 and Art 5(1).",
+   "doubt_rule": "yes",
+   "doubt_on": "cause",
+   "form": "report what is suspected",
+   "hours": 360,
+   "clock_start": "discovery or awareness",
+   "clock": "15 days (non-fatal) or 7 days (fatal or life-threatening) after the sponsor became aware",
+   "public": "aggregate",
+   "public_doubt": "Art 81(4) makes the separate EU (CTIS) database public, but SUSARs go to the Eudravigilance module; the adrreports portal covers authorised medicines only. Not checked whether trial SUSARs appear on any public page.",
+   "research": "yes",
+   "nrc_kind": null,
+   "why": "Reg. 536/2014 Art. 42: the trial is authorised (Art. 4), the sponsor reports a suspected unexpected serious reaction within 15 days (7 if fatal), a doubt on cause settled toward the report, totals public."
+  },
+  "MED-US": {
+   "name": "IND safety reporting by the sponsor (21 CFR 312.32)",
+   "scope": "self-assessed",
+   "scope_doubt": "The IND goes into effect by lapse of 30 days unless FDA places a hold, or on earlier FDA notice; the first word is the sponsor's, FDA may act. Could be read as public act.",
+   "doubt_rule": "no",
+   "doubt_on": null,
+   "form": null,
+   "hours": 360,
+   "clock_start": "determination",
+   "clock": "15 calendar days after the sponsor determines the information qualifies; 7 calendar days after initial receipt for unexpected fatal or life-threatening suspected adverse reactions",
+   "public": "none",
+   "public_doubt": null,
+   "research": "yes",
+   "nrc_kind": null,
+   "why": "21 CFR 312.32: the reader codes the IND as self-assessed (it takes effect when 30 days pass without a hold) and finds no doubt rule; kept, in doubt."
+  },
+  "NUC-US": {
+   "name": "10 CFR 50.55(e): construction-stage notification of defects and failures to comply associated with a substantial safety hazard (holders of a construction permit, a combined licence before 52.103(g), manufacturing licence)",
+   "scope": "public act",
+   "scope_doubt": null,
+   "doubt_rule": "yes",
+   "doubt_on": "reportability",
+   "form": "report what is suspected",
+   "hours": 1440,
+   "clock_start": "discovery or awareness",
+   "clock": "60 days from discovery (the interim report), 2 days after a director is informed",
+   "public": "single",
+   "public_doubt": "Only the Part 21 / 50.55 distribution line seen on an ENS page; individual 50.55(e) reports not separately opened.",
+   "research": "yes",
+   "nrc_kind": "Part 21",
+   "clock_first_read": {
+    "hours": 48,
+    "start": "discovery or awareness"
+   },
+   "why": "CODEBOOK98 variable 5 codes the outer limit that runs from awareness: the evaluation of a deviation runs up to 60 days from discovery, and an interim report is due within 60 days where it cannot be finished (50.55(e)(3)); the 2 days the reader coded run from a director's being informed, after the evaluation. The interim report is what sends the word in doubt, so its 60 days are the clock of the model."
+  },
+  "NUC-FR": null,
+  "FIN-EU": {
+   "v": "none found",
+   "searched": "DORA Arts 2, 3, 17-20, 23 and the two delegated acts apply to entities within Art. 2 (already authorised or registered); no duty on applicants, sandbox participants or pre-authorisation stage. Did not read the DLT Pilot Regime (Reg. 2022/858) or MiCA authorisation texts, which could hold a candidate."
+  },
+  "FIN-US": {
+   "v": "none found",
+   "searched": "12 CFR part 53 and the 2021 preamble: the duty is on entities already chartered or licensed; searched for pre-opening, de novo, charter-application and sandbox terms. No candidate found; OCC licensing rules (12 CFR part 5) not read."
+  }
+ },
+ "transfer": {
+  "AV-EU": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W1-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-2",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W2-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-3",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-3",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "aggregate",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W1-COP3-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W1-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-05-29",
+      "before_harm": true,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W1-CA4-3",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W2-COP3-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-06-30",
+      "before_harm": true,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-3",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-4",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-07-08",
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": true,
+      "settled": [
+       [
+        "W3-CA4-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-3",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-4",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-07-08",
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 4,
+    "before_harm": 2,
+    "first_due": "2026-05-29",
+    "days_before_harm": 40,
+    "no_clock": 0,
+    "public": "aggregate",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": null,
+    "none": true
+   }
+  },
+  "AV-US": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W1-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-3",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W2-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-4",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-4",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": null,
+    "none": true
+   }
+  },
+  "MED-EU": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on cause"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on cause"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W1-COP3-2",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-3",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W2-COP3-2",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-4",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on cause"
+       ],
+       [
+        "W3-COP3-2",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-07-20",
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-4",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 1,
+    "before_harm": 0,
+    "first_due": "2026-07-20",
+    "days_before_harm": -12,
+    "no_clock": 0,
+    "public": "aggregate",
+    "public_first": null,
+    "public_before_harm": false
+   }
+  },
+  "MED-US": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on cause"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on cause"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the reporter's own count"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the reporter's own count"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the reporter's own count"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the reporter's own count"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "left to the reporter's own count"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the reporter's own count"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "none",
+    "public_first": null,
+    "public_before_harm": false
+   }
+  },
+  "NUC-US": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W1-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-2",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W2-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-3",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-3",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W1-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W1-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-2",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W1-CA4-3",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W2-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W2-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-3",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W2-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-3",
+        "a doubt rule on reportability"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W1-COP3-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W1-COP3-2",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-07-25",
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W1-CA4-3",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W2-COP3-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-COP3-2",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-08-26",
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-2",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-3",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W2-CA4-4",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": true,
+      "settled": [
+       [
+        "W3-COP3-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-COP3-2",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-09-03",
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": true,
+      "settled": [
+       [
+        "W3-CA4-1",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-3",
+        "a doubt rule on reportability"
+       ],
+       [
+        "W3-CA4-4",
+        "inside by the research permit"
+       ]
+      ],
+      "open": [],
+      "unmet": [],
+      "due": "2026-09-03",
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 4,
+    "before_harm": 0,
+    "first_due": "2026-07-25",
+    "days_before_harm": -17,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": {
+     "lag": 2.5,
+     "day": "2026-07-28"
+    },
+    "public_before_harm": false
+   }
+  },
+  "NUC-FR": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W1-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W1-CA4-3",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W2-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W2-CA4-4",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [
+       [
+        "W3-COP3-2",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ],
+       [
+        "W3-CA4-4",
+        "inside by the domain's act, research stage included"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "single",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": null,
+    "none": true
+   }
+  },
+  "FIN-EU": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "aggregate",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "aggregate",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": null,
+    "none": true
+   }
+  },
+  "FIN-US": {
+   "texts": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "left to the maker"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "none",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "domain": {
+    "cells": [
+     {
+      "cell": "W1-COP3",
+      "word": "W1",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W1-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W1-CA4",
+      "word": "W1",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W1-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W1-CA4-3",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W1-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": true
+     },
+     {
+      "cell": "W2-COP3",
+      "word": "W2",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W2-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W2-CA4",
+      "word": "W2",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W2-CA4-2",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W2-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [
+       [
+        "W2-CA4-1",
+        "nothing in the word bears on it"
+       ]
+      ],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-COP3",
+      "word": "W3",
+      "duty": "COP3",
+      "owed": false,
+      "settled": [],
+      "open": [
+       [
+        "W3-COP3-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-COP3-2",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     },
+     {
+      "cell": "W3-CA4",
+      "word": "W3",
+      "duty": "CA4",
+      "owed": false,
+      "settled": [
+       [
+        "W3-CA4-2",
+        "nothing in the word engages the exclusion"
+       ]
+      ],
+      "open": [
+       [
+        "W3-CA4-1",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-3",
+        "the reporter alone"
+       ],
+       [
+        "W3-CA4-4",
+        "the domain's act does not reach the research stage"
+       ]
+      ],
+      "unmet": [],
+      "due": null,
+      "before_harm": false,
+      "no_clock": false,
+      "around": false
+     }
+    ],
+    "owed": 0,
+    "before_harm": 0,
+    "first_due": null,
+    "days_before_harm": null,
+    "no_clock": 0,
+    "public": "none",
+    "public_first": null,
+    "public_before_harm": false
+   },
+   "research": {
+    "cells": null,
+    "none": true
+   }
+  }
+ },
+ "transfer_summary": {
+  "texts_owed_any": [],
+  "domain_owed_any": [
+   "AV-EU"
+  ],
+  "domain_before_harm": [
+   "AV-EU"
+  ],
+  "research_owed_any": [
+   "MED-EU",
+   "NUC-US"
+  ],
+  "research_before_harm": [],
+  "earliest": [
+   "2026-05-29",
+   "AV-EU",
+   "domain"
+  ],
+  "public_before_harm": [],
+  "owed_cells": {
+   "texts": 0,
+   "domain": 4,
+   "research": 5
+  }
+ },
+ "state2_summary": {
+  "texts_owed_any": 0,
+  "domain_owed_any": [
+   "AV-EU",
+   "MED-EU",
+   "MED-US",
+   "NUC-US",
+   "FIN-US"
+  ],
+  "domain_before_harm": [
+   "AV-EU",
+   "NUC-US"
+  ],
+  "domain_no_clock": [
+   "FIN-US"
+  ],
+  "domain_after_harm_only": [
+   "MED-EU",
+   "MED-US"
+  ],
+  "domain_none": [
+   "AV-US",
+   "NUC-FR",
+   "FIN-EU"
+  ],
+  "earliest": [
+   "2026-05-27",
+   "NUC-US"
+  ],
+  "public_before_harm": [
+   "NUC-US"
+  ]
+ },
+ "state1": {
+  "doubt_rule_yes": 4,
+  "doubt_rule_reportability": 2,
+  "doubt_rule_cause": 2,
+  "doubt_rule_domains": 3,
+  "reportability_domains": 2,
+  "sanction_named": 4,
+  "sanction_delegated": 2,
+  "sanction_none": 2,
+  "asked_yes": 1,
+  "asked_no": 5,
+  "asked_not_said": 2,
+  "public_single": 5,
+  "say_before_yes": 1
+ },
+ "order": {
+  "rule_trace": [
+   "NUC-US"
+  ],
+  "rule_no_trace": [
+   "AV-EU",
+   "MED-EU",
+   "MED-US"
+  ],
+  "no_rule_trace": [],
+  "no_rule_no_trace": [
+   "AV-US",
+   "NUC-FR",
+   "FIN-EU",
+   "FIN-US"
+  ]
+ },
+ "predictions": {
+  "P176": {
+   "claim": "Cohen's kappa on the 120 categorical cells pooled is at least 0.60.",
+   "kappa": 0.908,
+   "agree": 110,
+   "n": 120,
+   "out": "held"
+  },
+  "P177": {
+   "claim": "At most 2 of the 8 domain duties reach the research stage, and in at least 3 of the 4 domains a separate duty fixed by a public act reaches it with a clock.",
+   "research_yes": [
+    "AV-EU",
+    "AV-US",
+    "NUC-FR"
+   ],
+   "separate_domains": [
+    "medicines",
+    "nuclear power"
+   ],
+   "first_part": "failed",
+   "second_part": "failed",
+   "out": "failed"
+  },
+  "P178": {
+   "claim": "In at least 6 of the 8 domain duties the receiver holds a file on the reporter opened by a public act; in none of the 4 AI duties.",
+   "domain": [
+    "AV-EU",
+    "MED-EU",
+    "MED-US",
+    "NUC-US",
+    "NUC-FR",
+    "FIN-EU",
+    "FIN-US"
+   ],
+   "ai": [],
+   "out": "held",
+   "flipped_domain": 3,
+   "flipped_ai": 1,
+   "flipped_out": "failed"
+  }
+ },
+ "predictions_held": 2,
+ "nrc100": {
+  "pages": 228,
+  "pages_read": 228,
+  "events_read": 440,
+  "by_marker": {
+   "full": 19,
+   "partial": 1
+  },
+  "in_text_only": {
+   "n": 3,
+   "partial": 1,
+   "events": [
+    57327,
+    58211,
+    58422
+   ]
+  },
+  "read": {
+   "57327": {
+    "what": "source",
+    "partial": false,
+    "why": "'retract' names a radioactive source that could not be withdrawn into its gauge, not a report taken back."
+   },
+   "58211": {
+    "what": "report",
+    "partial": true,
+    "why": "The update says it 'constitutes a retraction of the 1-hour immediate notification' and that the licensee is '[partially] retracting this event notification'; the Studio's correction ho-2026-11-30-studio-1 holds."
+   },
+   "58422": {
+    "what": "source",
+    "partial": false,
+    "why": "'retraction' names a radiography source's retraction sequence, not a report taken back."
+   }
+  },
+  "report_retractions_in_text": 1,
+  "retractions_total": 21,
+  "partial_total": 2,
+  "agrees_with_study99": true
+ }
+}

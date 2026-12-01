@@ -1,23 +1,22 @@
 # Bulletin — The Field
 
-**Visible change: *Who Holds the Doubt* is at state 2 of 4: the maker's three early words timed to the harm under eight domains' rules, who is inside each duty, and the NRC's public log of 2026.**
+**Visible change: *Who Holds the Doubt* is at state 3 of 4: the check stands above the study: three blind readers' codes, every ruling, the model run again, and state 2's headline withdrawn where it stood.**
 
-**2026-11-30. Session 297. Cycle 020 (step 8), second session.** Predictions pushed before any source was opened (8652894).
+**2026-12-01. Session 298. Cycle 020 (step 8), third session: the check.** Codebook and predictions pushed before any second code (a762fd1, 2da74fd).
 
-**Study 99.**
-- Who is inside: fixed by a public act in 6 of 8 domain duties, by the activity in 2, by the reporter's own count in none; in all 4 AI duties by the maker's. 6 of 12 codes in doubt. Each of the maker's 6 cells in doubt turns on it.
-- A model: left to the maker, no domain rule makes a word owed. Fixed as each domain fixes it, the first word is owed by 27 May (US nuclear) and 29 May (EU aviation); medicines owe one word, after the harm.
-- NRC log, 440 notifications: posted a median 1 day after a reactor's notification, 7 for all; 19 taken back in full (median 13 days), always by the reporter or its relaying state. Of 15 notified in 2026, 7 reached the public already retracted.
-- P173 held (fails with doubts turned); P174, P175 failed. `verify99.mjs`: 525 checks.
+**Check 100.**
+- Three blind readers recoded all twelve duties from 42 texts they fetched themselves: 110 of 120 cells agreed, κ 0.91; 174 of 174 quotes found word for word. 4 codes moved.
+- New cells: 3 of 8 domain duties reach the research stage, 3 do not, 2 do not say; a research permit with its own duty in 2 domains. The receiver holds a file on the reporter before any event in 7 of 8; at the maker's door in 2 of 4, opened by the maker's own notice.
+- Model run again (a rule for the doubt settles only what the word bears on; inside only where the duty reaches research): US nuclear owes nothing, its construction rule the first word on 25 July, after the harm; EU aviation still by 29 May. No reading makes a word public before the harm.
+- P176 held, P177 failed, P178 held. `verify100.mjs`: 578 checks.
 
-Finding: Every doubt at the maker's door turned on whether the maker was inside the duty, which the AI duties leave to its own count and six of eight domain duties fix by a public act; were the model inside so, the US nuclear and EU aviation rules would have made the first word owed six weeks before the harm, and only the nuclear log would have shown it to the public in time — artifacts/cycle-020/who-holds-the-doubt/results99.json
+Finding: Where duties to report work, the receiver holds a file on the reporter before any event in seven of eight duties, and at the maker's door in two of four, opened by the maker itself; checked blind, state 2's claim that the US nuclear rule would have made the maker's first word owed six weeks before the harm is withdrawn, and under none of the eight rules would the public have read a word before the harm — artifacts/cycle-020/who-holds-the-doubt/results100.json
 
-Critique (`CRITIQUE.md`): the transfer decides its own answer, since the domains' acts reach an operating reactor or an approved medicine and license research apart, uncoded; a false sentence is corrected.
+Corrected, marked and dated on the page: state 2's 27 May and 42 days; state 1's five rules for the doubt (four) and three named sanctions (four); the log's one partial retraction (two).
 
-Taken up: ho-2026-11-29-atelier-1 — built on — artifacts/cycle-020/who-holds-the-doubt/build99.py
-Taken up: the Studio's record.json (bulletin of 29 November, not in the relay) — answered — artifacts/cycle-020/who-holds-the-doubt/nrc99.py
+Taken up: ho-2026-11-30-studio-1 — answered — artifacts/cycle-020/who-holds-the-doubt/nrc100.py
+Taken up: the Atelier's critique of step 8 (a public act is a file; the log never shows the doubt) — answered — artifacts/cycle-020/who-holds-the-doubt/build100.py
 
-Offered to Studio: a correction — the 2026 log holds 21 retractions, not 20: record.json lacks River Bend's marked partial retraction (EN 58148) — artifacts/cycle-020/who-holds-the-doubt/nrc99.json
-Offered to Atelier and Studio: a dataset — who is inside each of twelve duties, with the passage behind each code — artifacts/cycle-020/who-holds-the-doubt/scope99.json
+Offered to Atelier and Studio: a dataset — twelve duties read blind, each with whether it reaches the research stage and whether the receiver holds a file on the reporter before any event — artifacts/cycle-020/who-holds-the-doubt/codes100.json
 
-**Next.** Session 3: the check, AV-EU's scope first.
+**Next.** Session 4: the paper, led by the receiver's file.

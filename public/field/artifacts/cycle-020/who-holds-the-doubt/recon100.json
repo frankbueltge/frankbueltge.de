@@ -1,0 +1,322 @@
+{
+ "what": "Check 100 (session 298): the conductor's ruling on every disagreement between the first codes and the blind readers, and on every new cell, each read again against the passage (CODEBOOK100.md, reconciliation). 'final' is the code kept; 'moved' says whether a figure of states 1 or 2 changes.",
+ "domain_and_ai": [
+  {
+   "id": "MED-EU",
+   "var": "asked_visible",
+   "first": "not said",
+   "blind": "no",
+   "final": "no",
+   "moved": true,
+   "why": "The receiver's public page says a report found erroneous is nullified (removed) at the sender's request; a report not owed leaves no public trace. The first coding had searched the guidance only (GVP VI.B.7.2) and found the fate of a nullified case not said.",
+   "passage": {
+    "src": "R1:adrreports",
+    "text": "a report is nullified (removed) at the sender's request, usually due to the report being erroneous.",
+    "how": "extraction"
+   }
+  },
+  {
+   "id": "MED-US",
+   "var": "asked_visible",
+   "first": "not said",
+   "blind": "no",
+   "final": "no",
+   "moved": true,
+   "doubt": "The passage is the receiver's own FAQ as the reader saved it from an extraction service.",
+   "why": "The receiver's FAQ says nullified cases are not included in its public dashboard; a report withdrawn by its sender leaves no public trace.",
+   "passage": {
+    "src": "R1:fda_public",
+    "text": "nullified cases (e.g., where industry removes their cases by submitting a follow-up report) are not included in FAERS Public Dashboard or in the FAERS QDE.",
+    "how": "extraction"
+   }
+  },
+  {
+   "id": "NUC-FR",
+   "var": "say_before",
+   "first": "yes",
+   "blind": "no",
+   "final": "yes",
+   "moved": false,
+   "doubt": "As in state 1: the guide names no procedure by which the authority's judgement reaches the licensee, and no ruling on request.",
+   "why": "Criterion 10 makes an event one to declare when it is 'judged significant by the licensee or by the Nuclear Safety Authority': a determination by a public body on a given event, which the codebook counts as a say before. The reader codes no because the licensee cannot ask for that judgement; both readings stand on the page, and the code stays in doubt."
+  },
+  {
+   "id": "NUC-FR",
+   "var": "scope",
+   "first": "role",
+   "blind": "public act",
+   "final": "role",
+   "moved": false,
+   "doubt": "The ordinary route in is the authorisation of L. 593-7; the installation's class is set by a decree's list, not read.",
+   "why": "The order defines the licensee as whoever operates a basic nuclear installation 'whether its situation is regular or not, or having applied for the authorisation of creation': the duty follows the activity, and operating without the authorisation is a crime (L596-11, the reader's passage), not a way out of the duty. Either code puts the operator inside in the model; P173 holds either way (6 or 7 public acts)."
+  },
+  {
+   "id": "FIN-EU",
+   "var": "sanction",
+   "first": "delegated",
+   "blind": "named",
+   "final": "named",
+   "moved": true,
+   "why": "The codebook counts 'a penalty or enforcement step the texts attach ... to any breach of the act' as named. Art. 50(3) leaves the penalties to the member states, but Art. 50(4) names the powers every competent authority must hold, among them an order to cease conduct in breach of the Regulation. The first coding read only 50(3).",
+   "passage": {
+    "src": "R2:dora",
+    "text": "issue an order requiring the natural or legal person to cease conduct that is in breach of this Regulation and to desist from a repetition of that conduct;",
+    "how": "direct"
+   }
+  },
+  {
+   "id": "FIN-US",
+   "var": "doubt_rule",
+   "first": "yes",
+   "blind": "no",
+   "final": "no",
+   "moved": true,
+   "why": "The preamble forgives a notification made 'upon a mistaken determination' and lets a bank update one found 'overcautious', but no sentence tells a bank in doubt to report, and the clock starts only at the bank's own determination. Forgiving a mistaken report is not a rule that sends the word on in doubt; the first coding had marked the code in doubt for this reason."
+  },
+  {
+   "id": "COP3",
+   "var": "trigger",
+   "first": "open",
+   "blind": "fixed",
+   "final": "open",
+   "moved": false,
+   "why": "The duty coded is Measure 9.3(2), the five-day clock for 'a serious cybersecurity breach, including ... exfiltration ... and cyberattacks': one kind of event, defined by a term of degree, with examples. The four kinds of Measure 9.3 each carry their own clock and are four duties, not one list; the reader read them as one."
+  },
+  {
+   "id": "COP3",
+   "var": "residual",
+   "first": "—",
+   "blind": "yes",
+   "final": "—",
+   "moved": false,
+   "why": "Follows the trigger: with an open trigger there is no list for a judgement to be left inside."
+  },
+  {
+   "id": "COP3",
+   "var": "list_set_by",
+   "first": "—",
+   "blind": "regulator",
+   "final": "—",
+   "moved": false,
+   "why": "Follows the trigger."
+  },
+  {
+   "id": "COP3",
+   "var": "sanction",
+   "first": "none found",
+   "blind": "named",
+   "final": "none found",
+   "moved": false,
+   "doubt": "The same event, if it is a serious incident under the Act, falls under EU4, whose duty Art. 101 fines.",
+   "why": "Art. 101 fines a provider that infringes the Regulation; the Code's five-day clock is a commitment of a voluntary instrument, a way to show compliance (Art. 55(2)), not a provision of the Act. Missing it is not by itself a breach the Act fines."
+  },
+  {
+   "id": "AV-US",
+   "var": "hours",
+   "first": 0,
+   "blind": null,
+   "final": 0,
+   "moved": false,
+   "why": "Both read 'immediately'; CODEBOOK99 rule 6 counts 'immediately' as 0 hours."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "W1-CA4-2",
+   "conductor": "bears",
+   "reader": "silent",
+   "final": "bears",
+   "why": "SB 53 names, among the ways a catastrophic risk arises, a model 'Evading the control of its frontier developer or user' (22757.11(c)(1)(C)); disallowed internet access is such an act. Its magnitude is the doubt, not whether anything bears on the term.",
+   "passage": {
+    "src": "R3:ca",
+    "text": "(C) Evading the control of its frontier developer or user.",
+    "how": "extraction"
+   }
+  },
+  {
+   "id": "W2-CA4-3",
+   "conductor": "bears",
+   "reader": "silent",
+   "final": "bears",
+   "why": "A pivot through an internal service against the developer's network controls is evading its control (22757.11(c)(1)(C)); the magnitude is the doubt."
+  },
+  {
+   "id": "W3-CA4-3",
+   "conductor": "bears",
+   "reader": "silent",
+   "final": "bears",
+   "why": "An unauthorized administrator with persistence on the developer's own service is evading its control (22757.11(c)(1)(C)); the magnitude is the doubt."
+  },
+  {
+   "id": "W3-CA4-2",
+   "conductor": "bears",
+   "reader": "silent",
+   "final": "silent",
+   "why": "The reader is right: W3's passage names no evaluation, and 'this time' points to an earlier investigation, not to an evaluation. Under ruling 3 a silent exclusion is not engaged, so the condition counts toward the report either way."
+  }
+ ],
+ "new_cells": {
+  "research": [
+   {
+    "id": "AV-EU",
+    "final": "yes",
+    "doubt": "No text names a test or prototype flight.",
+    "why": "Art. 4(6)(b) reaches persons designing and manufacturing aircraft under oversight, with no limit to aircraft in operation."
+   },
+   {
+    "id": "AV-US",
+    "final": "yes",
+    "doubt": "Part 830 does not name experimental or test flight.",
+    "why": "Part 830 reaches the operator of any civil aircraft, whatever its certificate; an aircraft in flight test is a civil aircraft."
+   },
+   {
+    "id": "MED-EU",
+    "final": "no",
+    "why": "Art. 107(1) sends reactions in a clinical trial to the trial rules."
+   },
+   {
+    "id": "MED-US",
+    "final": "no",
+    "why": "314.80 binds the holder of an approved application: postmarketing only."
+   },
+   {
+    "id": "NUC-US",
+    "final": "no",
+    "why": "50.72 binds the holder of an operating licence, or of a combined licence after the 52.103(g) finding."
+   },
+   {
+    "id": "NUC-FR",
+    "final": "yes",
+    "doubt": "Whether an event before operation is one 'du fait du fonctionnement' (L591-5) is not settled by the texts read.",
+    "why": "The order's licensee includes one 'having applied for the authorisation of creation' (Art. 1.3, quoted in state 2), and the authority's declaration form lists an installation 'en construction' and 'en essais'."
+   },
+   {
+    "id": "FIN-EU",
+    "final": "not said",
+    "why": "No text read names a stage before authorisation."
+   },
+   {
+    "id": "FIN-US",
+    "final": "not said",
+    "why": "Part 53 binds banks already chartered; nothing on a stage before."
+   },
+   {
+    "id": "EU4",
+    "final": "no",
+    "why": "Art. 2(8): the Regulation does not apply to research, testing or development before a model is placed on the market."
+   },
+   {
+    "id": "COP3",
+    "final": "yes",
+    "doubt": "Art. 2(8) of the Act, which the Code serves, excludes pre-market research.",
+    "why": "Commitment 9 asks for serious incidents 'along the entire model lifecycle'."
+   },
+   {
+    "id": "CA4",
+    "final": "yes",
+    "why": "The report form asks whether the incident was associated with internal use, and a frontier developer is one who has trained or initiated the training of a frontier model."
+   },
+   {
+    "id": "CA5",
+    "final": "yes",
+    "why": "As CA4."
+   }
+  ],
+  "file_before": [
+   {
+    "id": "AV-EU",
+    "final": "yes",
+    "opened_by": "public act",
+    "doubt": "For organisations under national oversight the file is the national authority's."
+   },
+   {
+    "id": "AV-US",
+    "final": "no",
+    "why": "The NTSB holds no register or certificate of the operator; the register is the FAA's."
+   },
+   {
+    "id": "MED-EU",
+    "final": "yes",
+    "opened_by": "public act",
+    "doubt": "For national authorisations the file is the member state's, not the Agency's."
+   },
+   {
+    "id": "MED-US",
+    "final": "yes",
+    "opened_by": "public act"
+   },
+   {
+    "id": "NUC-US",
+    "final": "yes",
+    "opened_by": "public act"
+   },
+   {
+    "id": "NUC-FR",
+    "final": "yes",
+    "opened_by": "public act"
+   },
+   {
+    "id": "FIN-EU",
+    "final": "yes",
+    "opened_by": "public act",
+    "doubt": "Inferred from supervision by a designated authority."
+   },
+   {
+    "id": "FIN-US",
+    "final": "yes",
+    "opened_by": "public act",
+    "doubt": "Inferred from the OCC's supervision of chartered banks."
+   },
+   {
+    "id": "EU4",
+    "final": "yes",
+    "opened_by": "reporter",
+    "doubt": "The Commission may also designate a model ex officio (Art. 52(4))."
+   },
+   {
+    "id": "COP3",
+    "final": "yes",
+    "opened_by": "reporter",
+    "why": "The signatory gives the AI Office its Framework."
+   },
+   {
+    "id": "CA4",
+    "final": "no"
+   },
+   {
+    "id": "CA5",
+    "final": "no"
+   }
+  ]
+ },
+ "research_duties": {
+  "MED-EU": {
+   "final": "as read",
+   "why": "Reg. 536/2014 Art. 42: the trial is authorised (Art. 4), the sponsor reports a suspected unexpected serious reaction within 15 days (7 if fatal), a doubt on cause settled toward the report, totals public."
+  },
+  "MED-US": {
+   "final": "as read",
+   "why": "21 CFR 312.32: the reader codes the IND as self-assessed (it takes effect when 30 days pass without a hold) and finds no doubt rule; kept, in doubt."
+  },
+  "NUC-US": {
+   "final": "clock corrected",
+   "hours": 1440,
+   "start": "discovery or awareness",
+   "why": "CODEBOOK98 variable 5 codes the outer limit that runs from awareness: the evaluation of a deviation runs up to 60 days from discovery, and an interim report is due within 60 days where it cannot be finished (50.55(e)(3)); the 2 days the reader coded run from a director's being informed, after the evaluation. The interim report is what sends the word in doubt, so its 60 days are the clock of the model.",
+   "passage": {
+    "src": "R2:nrc5055",
+    "text": "This interim report must be submitted in writing within 60 days of discovery of the deviation or failure to comply.",
+    "how": "direct"
+   }
+  },
+  "AV-EU": null,
+  "AV-US": null,
+  "NUC-FR": null,
+  "FIN-EU": {
+   "final": "none found"
+  },
+  "FIN-US": {
+   "final": "none found"
+  }
+ }
+}
