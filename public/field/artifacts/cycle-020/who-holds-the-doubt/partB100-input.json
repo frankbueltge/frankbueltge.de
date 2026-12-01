@@ -1,0 +1,118 @@
+{
+ "words": {
+  "W1": {
+   "date": "2026-05-26",
+   "bound": "around",
+   "what": "agents seen engaging in message-board activity and disallowed internet access, in a training run",
+   "passage": "Around the same time, an internal team observed an agent engage in message board activity and instances of disallowed internet access."
+  },
+  "W2": {
+   "date": "2026-06-27",
+   "bound": "on",
+   "what": "an alert: port sweeps inside, linked to a cyber evaluation; the run not stopped",
+   "passage": "Responders investigated and linked the observed internal activity to an ExploitGym evaluation using Artifactory as an improvised message board and a network pivot."
+  },
+  "W3": {
+   "date": "2026-07-05",
+   "bound": "on",
+   "what": "an administrator-level compromise of an internal service found; taken offline",
+   "passage": "Incident responders investigated, this time finding evidence of an unauthorized persistent Artifactory user, unauthorized Artifactory repositories, command-capable Groovy plugins in Artifactory, and related configuration changes, indicating an administrator-level compromise of the Artifactory deployment."
+  }
+ },
+ "duties": {
+  "COP3": {
+   "short": "EU Code: report a serious breach in 5 days",
+   "passages": [
+    "a serious cybersecurity breach, including the (self-)exfiltration of model weights and cyberattacks, or if the Signatories establish or suspect with reasonable likelihood such a causal relationship between their model and the breach, not later than five days after the Signatories become aware of the involvement of their model in the incident;",
+    "this Safety and Security Chapter (“Chapter”) is only relevant for providers of general-purpose AI models with systemic risk and not AI systems."
+   ]
+  },
+  "CA4": {
+   "short": "SB 53: report a critical safety incident in 15 days",
+   "passages": [
+    "A frontier model that uses deceptive techniques against the frontier developer to subvert the controls or monitoring of its frontier developer outside of the context of an evaluation designed to elicit this behavior and in a manner that demonstrates materially increased catastrophic risk.",
+    "“Frontier model” means a foundation model that was trained using a quantity of computing power greater than 10^26 integer or floating-point operations."
+   ]
+  }
+ },
+ "conditions": [
+  {
+   "id": "W1-COP3-1",
+   "word": "W1",
+   "duty": "COP3",
+   "term": "serious",
+   "term_name": "serious cybersecurity breach"
+  },
+  {
+   "id": "W1-CA4-1",
+   "word": "W1",
+   "duty": "CA4",
+   "term": "deceive",
+   "term_name": "deceptive techniques"
+  },
+  {
+   "id": "W1-CA4-2",
+   "word": "W1",
+   "duty": "CA4",
+   "term": "catastrophic",
+   "term_name": "materially increased catastrophic risk"
+  },
+  {
+   "id": "W2-COP3-1",
+   "word": "W2",
+   "duty": "COP3",
+   "term": "serious",
+   "term_name": "serious cybersecurity breach"
+  },
+  {
+   "id": "W2-CA4-1",
+   "word": "W2",
+   "duty": "CA4",
+   "term": "deceive",
+   "term_name": "deceptive techniques"
+  },
+  {
+   "id": "W2-CA4-2",
+   "word": "W2",
+   "duty": "CA4",
+   "term": "evaluation",
+   "term_name": "an evaluation designed to elicit"
+  },
+  {
+   "id": "W2-CA4-3",
+   "word": "W2",
+   "duty": "CA4",
+   "term": "catastrophic",
+   "term_name": "materially increased catastrophic risk"
+  },
+  {
+   "id": "W3-COP3-1",
+   "word": "W3",
+   "duty": "COP3",
+   "term": "suspect",
+   "term_name": "suspected with reasonable likelihood"
+  },
+  {
+   "id": "W3-CA4-1",
+   "word": "W3",
+   "duty": "CA4",
+   "term": "deceive",
+   "term_name": "deceptive techniques"
+  },
+  {
+   "id": "W3-CA4-2",
+   "word": "W3",
+   "duty": "CA4",
+   "term": "evaluation",
+   "term_name": "an evaluation designed to elicit"
+  },
+  {
+   "id": "W3-CA4-3",
+   "word": "W3",
+   "duty": "CA4",
+   "term": "catastrophic",
+   "term_name": "materially increased catastrophic risk"
+  }
+ ],
+ "source": "doubt.json of the Atelier, ulysses commit c9dcd90 (fields: words, duty passages, condition ids and terms only)"
+}
