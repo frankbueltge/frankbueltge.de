@@ -3,7 +3,10 @@
 // WebGL2, move the record's year and read which tags hang, lie and are laid on given days, open a panel, and shoot it.
 // State 1 (session 268): the build. State 2 (session 269): the rule's light, the notifications that arrive already taken
 // back, the record corrected (21 retractions: EN 58148's partial retraction, EN 58211's dated by the update that carries it),
-// and where the maker's words were kept (the Atelier's sealed.json).
+// and where the maker's words were kept (the Atelier's sealed.json). State 3 (session 270, the check): the same reports read
+// again event by event; the light of state 2 withdrawn and kept dark; the light run again under the construction-stage
+// rule (the Field's check 100); the files behind the rails (codes100.json); the fourth word, alleged (the Atelier's
+// check.json and the complaint itself); the harm's day, the let-down slowed, and the year's end.
 // Run with a static server on this folder:  python3 -m http.server 8790 --bind 127.0.0.1   then   node check.mjs [url] [shot.png]
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -23,12 +26,17 @@ const ok = (c, what) => { if (c) pass++; else fails.push(what); };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const days = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
 const dayOf = (s) => days('2026-01-01', s);
+const fmtS = (s) => { const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };   // as the panels print a day
 const fmtL = (s) => { const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 
 // ---------------------------------------------------------------- the NRC's record, as the build wrote it
 ok(same(D.nrc, REC), 'data.js carries record.json event for event');
 const P = PAGES.pages || PAGES;
 ok(P.length === C.pages && C.pages === 228, '228 daily reports');
+// the check of 1 December: the same reports, read again, say the same of every notification
+const RC = D.recheck;
+ok(!!RC && RC.read_on === '2026-12-01' && RC.pages === 228 && RC.events_before === 440 && RC.events_same === 440 && RC.events_changed.length === 0, 'read again on 1 December: 440 of 440 notifications the same');
+ok(D.record_to === '20261125' && P[P.length - 1].day === '20261125', 'the record still ends on 25 November: a check does not grow it');
 ok(P.every((p, i) => i === 0 || p.day > P[i - 1].day), 'daily reports in order, none twice');
 ok(P.every((p) => /^https:\/\/www\.nrc\.gov\/.+\/2026\/\d{8}en(\.html)?$/.test(p.url) && /^[0-9a-f]{64}$/.test(p.sha256)), 'every report has its NRC address and a sha256');
 ok(P[0].day === C.first_page && P[P.length - 1].day === C.last_page, 'first and last report as counted');
@@ -83,6 +91,7 @@ async function pinned(key) {
 }
 const codes = await pinned('codes98'), doubt = await pinned('doubt'), cases = await pinned('cases96');
 const res = await pinned('results99'), sealed = await pinned('sealed');
+const res100 = await pinned('results100'), codes100 = await pinned('codes100'), chk = await pinned('check');
 const rows = codes.rows.filter((r) => r.kind === 'domain'), ai = codes.rows.filter((r) => r.kind !== 'domain');
 const cnt = (rs, k, v) => rs.filter((r) => r.codes[k].v === v).length;
 const F = C.field;
@@ -145,6 +154,39 @@ for (const w of D.right.words) {
 }
 ok(D.right.kept.openings_before_harm === sealed.counts.openings_before_harm && sealed.counts.openings_before_harm === 0, 'no file opened before the harm');
 
+// ---------------------------------------------------------------- the check: the light withdrawn, the light run again
+const RR = D.right.rerun, nuc100 = res100.transfer['NUC-US'];
+ok(nuc100.domain.owed === 0 && RR.domain_owed === 0 && res100.new_cells.research_no.includes('NUC-US'), 'the operating-reactor rule owes nothing: it does not reach the research stage (check 100)');
+ok(same(res100.transfer_summary.public_before_harm, []) && same(RR.public_before_harm, []), 'under none of the eight duties would the public have read a word before the harm');
+const interim = y26.filter((r) => /Interim/.test(r.cfr || '')).map((r) => days(r.nd, r.pub)).sort((a, b) => a - b);
+ok(RR.interim_n === interim.length && interim.length === 3 && RR.interim_lag_min === interim[0] && RR.interim_lag_max === interim[interim.length - 1], 'this year\'s interim reports on the log: ' + interim.join(', ') + ' days to posting');
+const nextReport = (d) => { const x = d.replace(/-/g, ''); const q = P.find((p) => p.day >= x); return q ? q.day.slice(0, 4) + '-' + q.day.slice(4, 6) + '-' + q.day.slice(6) : null; };
+ok(RR.lights.length === 3 && same(RR.lights.map((g) => g.id), ['W1', 'W2', 'W3']), 'a light run again for each of the three words');
+for (const g of RR.lights) {
+  const cells = nuc100.research.cells.filter((c) => c.word === g.id && c.owed);
+  ok(cells.length > 0 && g.due === cells.map((c) => c.due).sort()[0], g.id + ': owed by ' + g.due + ' under the construction-stage rule, as check 100 has it');
+  ok(g.due === addD(g.ev, 60), g.id + ': sixty days from the word, as 50.55(e)(3)(ii) gives');
+  ok(g.pub === nextReport(addD(g.due, RR.interim_lag_min)) && g.pub_late === nextReport(addD(g.due, RR.interim_lag_max)), g.id + ': on the log ' + g.pub + ' to ' + g.pub_late);
+  ok(g.pub > D.right.harm, g.id + ': after the harm');
+}
+ok(RR.lights[0].due === nuc100.research.first_due && RR.lights[0].due === '2026-07-25', 'the first word owed on 25 July, after the harm, as the Field has it');
+ok(RR.lights[0].pub <= nuc100.research.public_first.day && nuc100.research.public_first.day <= RR.lights[0].pub_late, 'the Field\'s day of posting (' + nuc100.research.public_first.day + ') falls in this work\'s span');
+ok(C.rerun_before_harm === 0 && C.rerun_after_paper === 2 && C.rerun_first_days_after_harm === days(D.right.harm, RR.lights[0].pub), 'none before the harm; two after the maker told the public itself');
+ok(RR.hours === 1440 && RR.aviation_first_due === res100.transfer['AV-EU'].domain.first_due && RR.aviation_public === 'aggregate', 'sixty days; the aviation rule owed by ' + RR.aviation_first_due + ', counts only');
+// the files behind the rails
+const FL = D.right.files;
+for (const r of FL.rails) { const c = codes100.rows[r.id]; ok(c && c.file_before === r.file_before && c.opened_by === r.opened_by, r.id + ': file before the word ' + r.file_before + (r.opened_by ? ', opened by the ' + r.opened_by : '')); }
+ok(same(FL.rails.map((r) => r.id), ['EU4', 'COP3', 'CA4', 'CA5']) && C.ai_file_none === 2 && C.ai_file_by_maker === 2, 'two rails with no file, two with a file the maker opens itself');
+ok(FL.domain_file_before === 7 && codes100.rows['NUC-US'].file_before === 'yes' && codes100.rows['NUC-US'].opened_by === 'public act', 'seven of eight domain duties: a file before any event; the nuclear one opened by a public act');
+// the fourth word, alleged
+const AL = D.right.alleged, three = chk.items.find((i) => i.id === 'three');
+ok(AL.quote === chk.passages['c-wiki-flag'].text && AL.quote_ip === chk.passages['c-wiki-ip'].text && AL.red_flags === chk.counts.red_flags_complaint && AL.red_flags === 4, 'the complaint\'s fourth red flag, as the Atelier quotes it');
+ok(/June 21-26, 2026/.test(AL.quote) && AL.from === '2026-06-21' && AL.to === '2026-06-26' && AL.pub === '2026-11-16' && three.verdict === 'corrected', 'drawn across 21 to 26 June, on 16 November');
+{
+  const b2 = Buffer.from(await (await fetch(AL.src.url)).arrayBuffer());
+  ok(createHash('sha256').update(b2).digest('hex') === AL.src.sha256, 'the complaint, read again: the same bytes as the Atelier\'s copy');
+}
+
 // ---------------------------------------------------------------- the page, run
 const expectAt = (x) => {   // closed forms, recounted without the page's own code: a tag is lowered 0.3 to 0.7 of a day
   // after the morning of its posting, let down 0.35 to 0.65 of a day after its retraction's, and lies 1.5 days later
@@ -157,8 +199,9 @@ const expectAt = (x) => {   // closed forms, recounted without the page's own co
     if (!r.pub || x >= dayOf(r.pub) + 0.3) shownMax++;
   }
   const laid = [...D.right.words, ...D.right.told].filter((a) => x >= dayOf(a.pub) + 0.45).length;
-  const ruleMin = R.lights.filter((g) => x >= dayOf(g.pub) + 0.5).length, ruleMax = R.lights.filter((g) => x >= dayOf(g.pub) + 0.3).length;
-  return { downMin, downMax, tilted, laid, shownMin, shownMax, ruleMin, ruleMax };
+  const ruleMin = RR.lights.filter((g) => x >= dayOf(g.pub) + 0.5).length, ruleMax = RR.lights.filter((g) => x >= dayOf(g.pub) + 0.3).length;
+  const wdMin = R.lights.filter((g) => x >= dayOf(g.pub) + 0.5).length, wdMax = R.lights.filter((g) => x >= dayOf(g.pub) + 0.3).length;
+  return { downMin, downMax, tilted, laid, shownMin, shownMax, ruleMin, ruleMax, wdMin, wdMax, alleged: x >= dayOf(AL.pub) + 0.45 ? 1 : 0 };
 };
 const b = await chromium.launch();
 for (const [w, h] of [[1100, 700], [390, 800]]) {
@@ -166,7 +209,8 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(url); await p.waitForTimeout(900);
   ok(await p.evaluate(() => window.__nr && window.__nr.path === 'webgl2'), w + ': the hall draws on WebGL2');
-  ok(await p.locator('.wip').count() === 1 && /state 2 of 4/.test(await p.locator('.wip').textContent()), w + ': in progress, state 2 of 4, at the top');
+  ok(await p.locator('.wip').count() === 1 && /state 3 of 4, the check/.test(await p.locator('.wip').textContent()), w + ': in progress, state 3 of 4, the check, at the top');
+  ok(/The check, 1 December 2026/.test(await p.locator('main .check').textContent()), w + ': what the check found stands on the work, dated');
   ok(/Corrected 30 November 2026/.test(await p.locator('main .corr').textContent()) && (await p.locator('main .corr').textContent()).includes('the log holds ' + C.retractions), w + ': the correction stands on the work, dated');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), w + ': no sideways scroll');
   // every figure the prose prints
@@ -186,7 +230,14 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
       scope_domain_public_act: res.scope_counts.domain['public act'], scope_domains: Object.values(res.scope_counts.domain).reduce((a, b) => a + b, 0),
       scope_ai_self: res.scope_counts.ai['self-assessed'], scope_ai: Object.values(res.scope_counts.ai).reduce((a, b) => a + b, 0),
       rule_av_due: fmtL(res.transfer['AV-EU'].domain.first_due), rule_lag_power: prl[prl.length >> 1], rule_lag_research: nprl[nprl.length >> 1],
-      rule_lights_before_harm_research: R.lights.filter((g) => addD(g.due, nprl[nprl.length >> 1]) < doubt.harm).length }[k];
+      rule_lights_before_harm_research: R.lights.filter((g) => addD(g.due, nprl[nprl.length >> 1]) < doubt.harm).length,
+      recheck_pages: 228, recheck_events_before: REC.length, recheck_events_same: REC.length, retractions: full.length + part.length,
+      rerun_first_pub: fmtL(nextReport(addD(nuc100.research.first_due, interim[0]))),
+      rerun_last_pub: fmtL(nextReport(addD(RR.lights[2].due, interim[interim.length - 1]))), rerun_before_harm: 0, rerun_after_paper: 2,
+      rerun_first_days_after_harm: days(doubt.harm, nextReport(addD(nuc100.research.first_due, interim[0]))), interim_n: interim.length,
+      alleged_flags: chk.counts.red_flags_complaint, domain_file_before: Object.entries(codes100.rows).filter(([k, c]) => !['EU4', 'COP3', 'CA4', 'CA5'].includes(k) && c.file_before === 'yes').length,
+      ai_file_none: ['EU4', 'COP3', 'CA4', 'CA5'].filter((k) => codes100.rows[k].file_before !== 'yes').length,
+      ai_file_by_maker: ['EU4', 'COP3', 'CA4', 'CA5'].filter((k) => codes100.rows[k].file_before === 'yes' && codes100.rows[k].opened_by === 'reporter').length }[k];
     if (want !== undefined) ok(String(want) === v, w + ': the page prints ' + k + ' = ' + want + ' (got ' + v + ')');
     else ok(v.length > 20 && v.startsWith('“'), w + ': the page quotes ' + k);
   }
@@ -200,6 +251,8 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
     ok(k.laid === e.laid, w + ' day ' + x + ': laid on the right ' + e.laid + ' (got ' + k.laid + ')');
     ok(k.hangingR === 0, w + ' day ' + x + ': nothing hangs on the AI side');
     ok(k.rule >= e.ruleMin && k.rule <= e.ruleMax, w + ' day ' + x + ': in the rule\'s light ' + e.ruleMin + ' to ' + e.ruleMax + ' (got ' + k.rule + ')');
+    ok(k.withdrawn >= e.wdMin && k.withdrawn <= e.wdMax, w + ' day ' + x + ': withdrawn lights hanging dark ' + e.wdMin + ' to ' + e.wdMax + ' (got ' + k.withdrawn + ')');
+    ok(k.alleged === e.alleged, w + ' day ' + x + ': the alleged word drawn ' + e.alleged);
     ok(k.hanging + k.down >= e.shownMin && k.hanging + k.down <= e.shownMax, w + ' day ' + x + ': what is up or down is what the log carries (' + (k.hanging + k.down) + ', ' + e.shownMin + ' to ' + e.shownMax + ')');
     const s = await p.locator('#status').textContent();
     ok(s.includes('hanging ' + k.hanging) && s.includes('laid down late ' + k.laid) && s.includes('in the rule’s light ' + k.rule), w + ' day ' + x + ': the status reads the hall');
@@ -216,18 +269,24 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
     const seen = await p.evaluate(([n, a, b]) => { const out = new Set(); for (let x = a; x <= b; x += 0.05) out.add(window.__nr.stateAt(n, x)); return [...out]; }, [r.n, dayOf(r.pub) - 1, dayOf(r.pub) + 3]);
     ok(!seen.includes('hanging') && !seen.includes('falling') && seen.includes('down'), w + ': ' + r.n + ' arrives lying, never hangs (' + seen.join(',') + ')');
   }
-  // the rule's light: lowered on its posting day, over the day of its word, and still hanging when the paper is laid
+  // the withdrawn light: still where state 2 hung it, dark, over the day of its word
   const its = await p.evaluate(() => window.__nr.items());
   for (const g of R.lights) {
-    const it = its.find((i) => i.n === 'rule-' + g.id), paperIt = its.find((i) => i.side === 'R' && i.kind === 'ai' && Math.abs(i.z - it.z) < 1e-9);
-    ok(!!it && it.appear >= dayOf(g.pub) + 0.3 && it.appear <= dayOf(g.pub) + 0.5, w + ': ' + it.n + ' lowered on ' + g.pub);
+    const it = its.find((i) => i.n === 'rule-' + g.id);
+    ok(!!it && it.kind === 'withdrawn' && it.appear >= dayOf(g.pub) + 0.3 && it.appear <= dayOf(g.pub) + 0.5, w + ': ' + it.n + ' withdrawn, still lowered on ' + g.pub);
+    ok(await p.evaluate(([n]) => window.__nr.stateAt(n, 330), [it.n]) === 'hanging', w + ': ' + it.n + ' still hangs at the end, dark');
+  }
+  // the light run again: lowered after the harm, over the place of its word, on a cord of sixty days, low
+  for (const g of RR.lights) {
+    const it = its.find((i) => i.n === 'rerun-' + g.id), old = its.find((i) => i.n === 'rule-' + g.id), paperIt = its.find((i) => i.side === 'R' && i.kind === 'ai' && Math.abs(i.z - old.z) < 1e-9);
+    ok(!!it && it.kind === 'rule' && it.appear >= dayOf(g.pub) + 0.3 && it.appear <= dayOf(g.pub) + 0.5 && it.appear > dayOf(D.right.harm), w + ': ' + it.n + ' lowered on ' + g.pub + ', after the harm');
     ok(await p.evaluate(([n, x]) => window.__nr.stateAt(n, x), [it.n, dayOf(g.pub) + 0.25]) === null && await p.evaluate(([n, x]) => window.__nr.stateAt(n, x), [it.n, dayOf(g.pub) + 0.6]) === 'hanging', w + ': ' + it.n + ' not before, hanging after');
-    ok(await p.evaluate(([n]) => window.__nr.stateAt(n, 330), [it.n]) === 'hanging', w + ': ' + it.n + ' still hangs at the end');
-    ok(!!paperIt && Math.abs(paperIt.x - it.x) < 0.6, w + ': ' + it.n + ' hangs over the place where the paper of its word is laid');
+    ok(it.top < old.top - 1.5 && Math.abs(it.top - 0.6) < 1e-9, w + ': ' + it.n + ' hangs at the knee, on a cord of sixty days (top ' + it.top.toFixed(2) + ' m against ' + old.top.toFixed(2) + ')');
+    ok(!!paperIt && Math.abs(paperIt.x - it.x) < 0.6 && Math.abs(paperIt.z - it.z) < 0.3, w + ': ' + it.n + ' hangs over the place where the paper of its word is laid');
   }
   // when the first light is lowered and the visitor has let go, the record slows and the head turns to it
   {
-    const g0 = its.find((i) => i.n === 'rule-W1');
+    const g0 = its.find((i) => i.n === 'rerun-W1');
     await p.waitForTimeout(3300);   // a visitor who has let go for three seconds
     await p.evaluate((x) => { window.__nr.close(); window.__nr.set(x); window.__nr.play(true); }, g0.appear - 0.3);
     await p.waitForTimeout(1400);
@@ -235,11 +294,39 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
     await p.evaluate(() => window.__nr.play(false));
     ok(!!v && Math.abs(v.z - g0.z) < 1e-6 && Math.abs(v.x - g0.x) < 1e-6, w + ': the visitor is turned to the first light as it is lowered');
   }
-  ok(await p.evaluate((n) => { window.__nr.set(200); return window.__nr.select(n); }, 'rule-W1'), w + ': the first light can be opened');
+  // the day of the harm: an idle visitor is turned to the right, where nothing is
+  {
+    await p.evaluate(() => window.__nr.stop()); await p.waitForTimeout(3300);
+    await p.evaluate((x) => { window.__nr.close(); window.__nr.set(x); window.__nr.play(true); }, dayOf(D.right.harm) + 0.2);
+    await p.waitForTimeout(1200);
+    const v = await p.evaluate(() => window.__nr.visiting());
+    await p.evaluate(() => window.__nr.play(false));
+    ok(!!v && Math.abs(v.z - dayOf(D.right.harm) * 0.35) < 1e-6 && v.x > 2, w + ': on 8 July the visitor is turned to the bare right side');
+  }
+  // a let-down in view: the record slows a moment
+  {
+    const r = full.find((r) => r.n === 58316), it = its.find((i) => i.n === r.n);
+    await p.evaluate(() => window.__nr.stop()); await p.waitForTimeout(3300);
+    await p.evaluate((x) => { window.__nr.set(x); window.__nr.walk(0); window.__nr.play(true); }, it.fall - 0.15);
+    await p.waitForTimeout(700);
+    const slowing = await p.evaluate(() => window.__nr.slowing());
+    await p.evaluate(() => window.__nr.play(false));
+    ok(slowing, w + ': EN 58316 let down in view, and the record slows to show it');
+  }
+  ok(await p.evaluate((n) => { window.__nr.set(200); return window.__nr.select(n); }, 'rerun-W1'), w + ': the light run again can be opened');
   await p.waitForTimeout(250);
   const gp = await p.locator('#panel').innerText();
-  ok(gp.includes('(around)') && gp.includes(fmtL(R.lights[0].pub_research)) && gp.includes('research reactor'), w + ': the first light\'s panel keeps "around" and gives the research reactors\' pace');
-  ok(gp.includes('a model, not a record') && gp.includes(fmtL(R.lights[0].due)) && gp.includes(fmtL(R.lights[0].pub)) && gp.includes('training run'), w + ': its panel says it is a model, its days and its limit');
+  ok(gp.includes('(around)') && gp.includes(fmtS(RR.lights[0].due)) && gp.includes(fmtS(RR.lights[0].pub)) && gp.includes(fmtS(RR.lights[0].pub_late)) && gp.includes('60 days') && gp.includes('a model, not a record'), w + ': its panel gives the rule, its days and that it is a model');
+  await p.evaluate(() => window.__nr.close());
+  ok(await p.evaluate((n) => { window.__nr.set(200); return window.__nr.select(n); }, 'rule-W1'), w + ': the withdrawn light can be opened');
+  await p.waitForTimeout(250);
+  const wp = await p.locator('#panel').innerText();
+  ok(wp.includes('Withdrawn 1 December 2026') && wp.includes('training run') && wp.includes('50.72'), w + ': its panel says it is withdrawn, when and why');
+  await p.evaluate(() => window.__nr.close());
+  ok(await p.evaluate((n) => { window.__nr.set(330); return window.__nr.select(n); }, 'alleged'), w + ': the alleged word can be opened');
+  await p.waitForTimeout(250);
+  const ap = await p.locator('#panel').innerText();
+  ok(ap.includes('Alleged, not found') && ap.includes(AL.quote.slice(0, 40)) && ap.includes(fmtS(AL.pub)), w + ': its panel quotes the complaint and says it is an allegation');
   await p.evaluate(() => window.__nr.close());
   ok(await p.evaluate((n) => { window.__nr.set(300); return window.__nr.select(n); }, 'R0'), w + ': the first laid sheet can be opened');
   await p.waitForTimeout(250);
@@ -257,6 +344,11 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const ph = await p.locator('#panel').innerText();
   ok(ph.includes(String(oldest.n)) && ph.includes(oldest.ret.why.slice(0, 40)) && ph.includes(oldest.ret.by), w + ': its panel gives the retraction, by whom and why');
   await p.evaluate(() => window.__nr.close());
+  // the end: walked back to the entrance, looking down where the floor says who holds the say
+  await p.evaluate(() => window.__nr.coda(0.999)); await p.waitForTimeout(600);
+  const eye = await p.evaluate(() => window.__nr.eye());
+  ok(await p.evaluate(() => window.__nr.inCoda()) && Math.abs(eye[2] - 2.05) < 0.05, w + ': at the year\'s end the visitor is walked back to the entrance (z ' + eye[2].toFixed(2) + ')');
+  await p.evaluate(() => window.__nr.stop());
   await p.evaluate(() => { window.__nr.set(240.5); window.__nr.look(0.62, -0.42); window.__nr.walk(-20); });
   await p.waitForTimeout(700);
   if (shot) await p.locator('#stage').screenshot({ path: shot.replace('.png', w === 1100 ? '.png' : '-' + w + '.png') });

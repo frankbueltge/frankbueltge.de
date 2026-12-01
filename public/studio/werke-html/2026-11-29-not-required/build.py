@@ -46,7 +46,26 @@ PINNED = {
                'artifacts/cycle-020/cannot-be-ruled-out/data/sealed.json',
                "The Atelier, Cannot Be Ruled Out, state 2 (2026-11-30): the nine files of the case, who held each, under "
                "which seal, and when the public could first read anything of it, and by whose door."),
+    # state 3 (session 270): the check. The Field's check 100 withdrew the model state 2 hung as light and ran it again;
+    # the Atelier's check read the state's complaint, which alleges a fourth early word.
+    'results100': ('https://raw.githubusercontent.com/frankbueltge/field-research/5293b27b676296ed417e8e72bbcd9a700fc76e7e/'
+                   'artifacts/cycle-020/who-holds-the-doubt/results100.json',
+                   "The Field, check 100, Who Holds the Doubt, state 3 (2026-12-01): the twelve duties read again blind, "
+                   "whether each reaches the research stage, and the model of study 99 run again: the nuclear duty for "
+                   "operating reactors does not reach a training run; the construction-stage rule that does would have "
+                   "owed the first word on 25 July, after the harm."),
+    'codes100': ('https://raw.githubusercontent.com/frankbueltge/field-research/5293b27b676296ed417e8e72bbcd9a700fc76e7e/'
+                 'artifacts/cycle-020/who-holds-the-doubt/codes100.json',
+                 "The Field, check 100 (2026-12-01): the reconciled codes of the twelve duties, among them whether the "
+                 "receiver holds a file on the reporter before any event, and who opened it."),
+    'check': ('https://raw.githubusercontent.com/frankbueltge/ulysses/ad101f292ef9a2943744ddec45b35d8e055c81fc/'
+              'artifacts/cycle-020/cannot-be-ruled-out/data/check.json',
+              "The Atelier, Cannot Be Ruled Out, state 3 (2026-12-01): its check, sixteen verdicts with their passages, "
+              "among them the State of California's complaint of 16 November, which alleges a fourth early word."),
 }
+# the hall reads the NRC's log through this day; the check of 1 December read the same reports again and did not add the
+# days posted since (a work's record does not grow in its check)
+RECORD_TO = '20261125'
 
 
 def get(url, tries=4):
@@ -68,6 +87,7 @@ def nrc_pages(cache):
     os.makedirs(cache, exist_ok=True)
     idx = get(NRC_YEAR)
     days = sorted(set(re.findall(r'event-notification-reports/2026/(2026\d{4}en)', idx.decode('utf-8', 'replace'))))
+    days = [d for d in days if d[:8] <= RECORD_TO]
     pages = []
     for d in days:
         p = os.path.join(cache, d + '.html')
@@ -334,6 +354,68 @@ def rule_light(res, rows, right):
             'scope_ai_self': res['scope_counts']['ai']['self-assessed'], 'scope_ai': sum(res['scope_counts']['ai'].values())}
 
 
+def rerun(res100, rows, report_days, right):
+    """The check of 1 December. The Field's check 100 withdrew the light of state 2: the nuclear duty the model used
+    (10 CFR 50.72) binds only the licensee of an operating power reactor, and a training run is the stage of research.
+    It ran the model again with the rule of that stage, the construction-stage rule (10 CFR 50.55(e)), whose clock
+    for a word still in doubt is an interim report within 60 days of discovery. The hall hangs that light where the
+    state-2 light hung, on the day the NRC's log would have carried it: an interim report is posted on this log, as
+    this year's three were ('21.21(a)(2) - Interim Eval Of Deviation'), so the posting day is given as a span from the
+    fastest to the slowest of them, each end moved to the first day the NRC posted a report."""
+    nuc = res100['transfer']['NUC-US']
+    interim = sorted((dt.date.fromisoformat(r['pub']) - dt.date.fromisoformat(r['nd'])).days
+                     for r in rows if r['nd'] >= '2026-01-01' and 'Interim' in (r.get('cfr') or ''))
+    lo, hi = interim[0], interim[-1]
+
+    def posted(due, lag):
+        d = (dt.date.fromisoformat(due) + dt.timedelta(days=lag)).strftime('%Y%m%d')
+        nxt = [x for x in report_days if x >= d]
+        return (nxt[0][:4] + '-' + nxt[0][4:6] + '-' + nxt[0][6:]) if nxt else None
+
+    out = []
+    for w in right['words']:
+        cells = [c for c in nuc['research']['cells'] if c['word'] == w['id'] and c['owed']]
+        due = min(c['due'] for c in cells)
+        out.append({'id': w['id'], 'ev': w['ev'], 'due': due, 'duties': [c['duty'] for c in cells],
+                    'pub': posted(due, lo), 'pub_late': posted(due, hi)})
+    rd = res100['research_duties']['NUC-US']
+    return {'lights': out, 'rule': rd['name'], 'clock': rd['clock'], 'hours': rd['hours'], 'public_doubt': rd['public_doubt'],
+            'interim_n': len(interim), 'interim_lag_min': lo, 'interim_lag_max': hi,
+            'field_first_due': nuc['research']['first_due'], 'field_public_first': nuc['research']['public_first'],
+            'domain_owed': nuc['domain']['owed'], 'research_owed': nuc['research']['owed'],
+            'public_before_harm': res100['transfer_summary']['public_before_harm'],
+            'domain_before_harm': res100['transfer_summary']['domain_before_harm'],
+            'aviation_first_due': res100['transfer']['AV-EU']['domain']['first_due'],
+            'aviation_public': res100['transfer']['AV-EU']['domain']['public'],
+            'nuc_research': next(k for k, v in res100['new_cells'].items() if 'NUC-US' in v and k.startswith('research_')),
+            'withdrawn_on': '2026-12-01'}
+
+
+def rails(codes100):
+    """The four rails of the AI duties, in the hall's order, and whether the receiver holds a file on the maker before
+    any word: the Field's codes of check 100."""
+    out = []
+    for rid in ('EU4', 'COP3', 'CA4', 'CA5'):
+        c = codes100['rows'][rid]
+        out.append({'id': rid, 'duty': c['duty'], 'receiver': c['receiver'], 'file_before': c['file_before'],
+                    'opened_by': c['opened_by'], 'public': c['public']})
+    nuc = codes100['rows']['NUC-US']
+    return {'rails': out, 'nuc_file_before': nuc['file_before'], 'nuc_opened_by': nuc['opened_by'],
+            'domain_file_before': sum(1 for k, c in codes100['rows'].items() if k not in ('EU4', 'COP3', 'CA4', 'CA5') and c['file_before'] == 'yes')}
+
+
+def alleged(check):
+    """The fourth word, alleged: the State of California's complaint of 16 November lists four red flags before the harm,
+    the maker's account three. The fourth is the wiki: visits by the maker's staff from 21 to 26 June. An allegation,
+    not a finding; the Atelier's check quotes it from the complaint, and this work read the complaint again."""
+    it = next(i for i in check['items'] if i['id'] == 'three')
+    src = check['sources']['complaint']
+    return {'from': '2026-06-21', 'to': '2026-06-26', 'pub': '2026-11-16', 'quote': check['passages']['c-wiki-flag']['text'],
+            'quote_ip': check['passages']['c-wiki-ip']['text'], 'heed': check['passages']['c-heed']['text'],
+            'red_flags': check['counts']['red_flags_complaint'], 'verdict': it['verdict'],
+            'src': {'url': src['url'], 'sha256': src['sha256'], 'title': src['title']}}
+
+
 def kept(sealed, right):
     """Where each of the maker's words was kept until the public could read it, as the Atelier has the files."""
     out = {}
@@ -380,6 +462,28 @@ def main():
     sealed, s_sealed = pinned('sealed')
     right['rule'] = rule_light(res, rows, right)
     right['kept'] = kept(sealed, right)
+    res100, s_res100 = pinned('results100')
+    codes100, s_codes100 = pinned('codes100')
+    check, s_check = pinned('check')
+    right['rerun'] = rerun(res100, rows, [p['day'] for p in man['pages']], right)
+    right['files'] = rails(codes100)
+    right['alleged'] = alleged(check)
+
+    # the check: the same daily reports read again, byte for byte and event for event, against what state 2 committed
+    recheck = None
+    try:
+        old_pages = {p['day']: p['sha256'] for p in json.load(open(os.path.join(HERE, 'pages.json')))['pages']}
+        old_rec = json.load(open(os.path.join(HERE, 'record.json')))['events']
+        new_by = {r['n']: r for r in rows}
+        recheck = {'read_on': dt.date.today().isoformat(), 'pages': len(man['pages']),
+                   'pages_same_bytes': sum(1 for p in man['pages'] if old_pages.get(p['day']) == p['sha256']),
+                   # the NRC's pages carry a token their delivery network changes with every request, so no page comes
+                   # back byte for byte; what the check compares is what they say, event by event
+                   'pages_changed_bytes': sum(1 for p in man['pages'] if old_pages.get(p['day']) != p['sha256']),
+                   'events_before': len(old_rec), 'events_same': sum(1 for r in old_rec if new_by.get(r['n']) == r),
+                   'events_changed': [r['n'] for r in old_rec if new_by.get(r['n']) != r]}
+    except FileNotFoundError:
+        pass
 
     y26 = [r for r in rows if r['nd'] >= '2026-01-01']
     ret = [r for r in rows if r['ret']]
@@ -424,12 +528,32 @@ def main():
                        "the year's index and every daily report on it, fetched directly on " + dt.date.today().isoformat() +
                        "; addresses and SHA-256 in pages.json.", 'index_sha256': man['index_sha256']},
                'codes98': s_codes, 'doubt': s_doubt, 'cases96': s_cases, 'results99': s_res, 'sealed': s_sealed,
+               'results100': s_res100, 'codes100': s_codes100, 'check': s_check,
+               'cfr5072': {'url': 'https://www.ecfr.gov/current/title-10/chapter-I/part-50/section-50.72',
+                           'what': '10 CFR 50.72(a)(1): the duty binds each nuclear power reactor licensee holding an operating '
+                                   'licence (or a combined licence after the finding under 52.103(g)); read on the eCFR '
+                                   'on 1 December 2026 (as amended to 25 November 2026).'},
+               'cfr5055e': {'url': 'https://www.ecfr.gov/current/title-10/chapter-I/part-50/section-50.55',
+                            'what': '10 CFR 50.55(e)(3)(ii): where the evaluation of a deviation cannot be completed '
+                                    'within 60 days from discovery, an interim report is submitted; (e)(4)(i): the two-day '
+                                    'initial notification does not apply to interim reports. Read on the eCFR on 1 December '
+                                    '2026 (as amended to 25 November 2026).'},
                'doubt_texts': {t['id']: {'url': t['url']} for t in doubt['texts']},
                'nureg1022': {'url': 'https://www.nrc.gov/docs/ML1303/ML13032A220.pdf',
                              'what': 'NUREG-1022 Rev. 3, Event Reporting Guidelines 10 CFR 50.72 and 50.73, sections 2.8 and '
                                      '4.2.3, as quoted by the Field in study 98 (read there through an extraction service).'}}
+    rr = right['rerun']
+    counts.update({
+        'rerun_lights': len(rr['lights']),
+        'rerun_before_harm': sum(1 for g in rr['lights'] if g['pub'] < right['harm']),
+        'rerun_first_days_after_harm': (dt.date.fromisoformat(rr['lights'][0]['pub']) - dt.date.fromisoformat(right['harm'])).days,
+        'rerun_after_paper': sum(1 for g in rr['lights'] if g['pub'] > right['words'][0]['pub']),
+        'interim_n': rr['interim_n'],
+        'ai_file_none': sum(1 for r in right['files']['rails'] if r['file_before'] != 'yes'),
+        'ai_file_by_maker': sum(1 for r in right['files']['rails'] if r['file_before'] == 'yes' and r['opened_by'] == 'reporter'),
+    })
     data = {'built': dt.date.today().isoformat(), 'hall_from': '2026-01-01', 'record_to': man['pages'][-1]['day'],
-            'nrc': rows, 'right': right, 'counts': counts, 'sources': sources}
+            'nrc': rows, 'right': right, 'counts': counts, 'sources': sources, 'recheck': recheck}
     open(os.path.join(HERE, 'record.json'), 'w').write(json.dumps({'what': 'The NRC record of 2026 as this work reads it',
                                                                    'events': rows}, indent=1, ensure_ascii=False) + '\n')
     open(os.path.join(HERE, 'pages.json'), 'w').write(json.dumps({'index': man['index'], 'index_sha256': man['index_sha256'],

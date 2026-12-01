@@ -1,7 +1,11 @@
 // NOT REQUIRED (the Studio, cycle 020, step 8 of the programme). State 1, session 268, 2026-11-29; state 2, session 269,
 // 2026-11-30: the rule's light (on the right, where the US nuclear rule would have hung the maker's three words, a model
 // hung as light and never as paper), notifications that reached the public already taken back arrive lying, and the
-// record corrected (21 retractions, not 20).
+// record corrected (21 retractions, not 20). State 3, session 270, 2026-12-01, the check: the light of state 2 withdrawn
+// (the operating-reactor rule it used does not reach a training run, the Field's check 100) and kept as a dead light,
+// dated; the light of the rule that does reach that stage hung where it falls, after the harm, on a long cord; a let-down
+// seen and kept in light on the floor; the day of the harm passing unseen; the four rails with the files behind them; and
+// an end: the state's complaint of 16 November, whose fourth word is laid in chalk, an allegation.
 // A hall the visitor backs through, facing the past, at the pace of the record of 2026. On the left hangs every
 // notification the US Nuclear Regulatory Commission posted this year, lowered on its cord on the day the NRC made it
 // public; a notification its sender later retracted is let down and lies on the floor, kept, with its retraction. On
@@ -70,16 +74,37 @@
   // owed within the rule's clock and posted for the public as the NRC posts a reactor's call (the Field's model, study 99).
   // It hangs from the first rail above the place where the paper of the same word is laid in August, as light: a model,
   // not a record. Its cord, like every cord in the hall, is the time from the word to the call.
-  const RULE = D.right.rule, RAIL0 = 1.3;
+  // State 3 (the check, 1 December): that light is withdrawn. The rule it used binds the licensee of an operating power
+  // reactor (10 CFR 50.72(a)(1)), and the first word came from a training run. It stays where it hung, dated, as a dead
+  // light: an outline with no glow, no tone and no pool. The Field ran the model again with the rule that does reach a
+  // reactor before it operates (10 CFR 50.55(e)): a word still in doubt is owed as an interim report within 60 days. That
+  // light hangs over the same place, on a cord of 60 days, so at the knee, and is lowered on the day the log would have
+  // carried it: after the harm, and for the second and third words after the maker had told the public itself.
+  const RULE = D.right.rule, RERUN = D.right.rerun, RAIL0 = 1.3;
   RULE.lights.forEach((g, i) => {
     const w = D.right.words.find((x) => x.id === g.id), h = hash(3000 + i);
-    const lagH = RULE.hours;   // the cord is the time from the word to the call: under the rule, its clock
-    items.push({ side: 'R', kind: 'rule', g, w, n: 'rule-' + g.id, lagH, top: clamp(3.0 - 0.42 * Math.log2(1 + lagH / 24), 0.6, 3.0),
+    const lagH = RULE.hours;
+    items.push({ side: 'R', kind: 'withdrawn', g, w, n: 'rule-' + g.id, lagH, top: clamp(3.0 - 0.42 * Math.log2(1 + lagH / 24), 0.6, 3.0),
       x: RAIL0, z: (dayOf(g.ev) + 0.5) * M, appear: dayOf(g.pub) + 0.3 + h * 0.2, fall: null, tilt: null, arrived: false, twist: 0.3,
       yaw0: Math.PI / 2 - 0.35 + (h - 0.5) * 0.1, ph: h * 6.283, ph2: hash(3100 + i) * 6.283, landX: 0, landZ: 0, landYaw: 0, laid: false });
   });
+  RERUN.lights.forEach((g, i) => {
+    const w = D.right.words.find((x) => x.id === g.id), h = hash(3200 + i);
+    const lagH = RERUN.hours;  // the cord is the time from the word to the call: under this rule, its sixty days
+    items.push({ side: 'R', kind: 'rule', g, w, n: 'rerun-' + g.id, lagH, top: clamp(3.0 - 0.42 * Math.log2(1 + lagH / 24), 0.6, 3.0),
+      x: RAIL0 - 0.12, z: (dayOf(g.ev) + 0.5) * M + 0.15, appear: dayOf(g.pub) + 0.3 + h * 0.2, fall: null, tilt: null, arrived: false, twist: 0.25,
+      yaw0: Math.PI / 2 - 0.35 + (h - 0.5) * 0.1, ph: h * 6.283, ph2: hash(3300 + i) * 6.283, landX: 0, landZ: 0, landYaw: 0, laid: false });
+  });
+  // the fourth word, alleged: the state's complaint of 16 November lists visits by the maker's staff to the agents' wiki
+  // from 21 to 26 June. Neither the record's paper nor the model's light: laid in chalk on the day the complaint was filed,
+  // across the six days it names
+  const AL = D.right.alleged;
+  items.push({ side: 'R', kind: 'alleged', a: AL, n: 'alleged', x: 2.62, z: ((dayOf(AL.from) + dayOf(AL.to)) / 2 + 0.5) * M,
+    appear: dayOf(AL.pub) + 0.45, fall: null, tilt: null, yaw0: 0, ph: 0, ph2: 0, landX: 0, landZ: 0, landYaw: Math.PI / 2, laid: true,
+    S: ((dayOf(AL.to) - dayOf(AL.from) + 1) * M) / TAG_W });
   const lights = items.filter((it) => it.kind === 'rule');
-  const harmZ = dayOf(D.right.harm) * M, harmShown = dayOf(D.right.told.find((c) => c.case === 'escape').pub) + 0.45;
+  const kept = items.filter((it) => it.kind === 'nrc' && it.fall !== null);   // let down: the floor keeps each in light
+  const harmZ = dayOf(D.right.harm) * M, harmAt = dayOf(D.right.harm) + 0.5, harmShown = dayOf(D.right.told.find((c) => c.case === 'escape').pub) + 0.45;
 
   // ------------------------------------------------------------------------------------------------ the state at a time
   // every motion is a closed form of the record's time t (in days) and, for the idle sway, of the clock: scrubbing the
@@ -93,16 +118,18 @@
     return { mode: 'hanging', u, tilted: it.tilt !== null && t >= it.tilt ? clamp((t - it.tilt) / 0.6, 0, 1) : 0 };
   }
   function counts(t) {
-    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0;
+    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0, withdrawn = 0, alleged = 0;
     for (const it of items) {
       const s = stateAt(it, t); if (!s) continue;
       if (it.kind === 'rule') { rule++; continue; }
+      if (it.kind === 'withdrawn') { withdrawn++; continue; }
+      if (it.kind === 'alleged') { alleged++; continue; }
       if (it.arrived) arrived++;
       if (it.side === 'R') { if (s.mode === 'laid') laid++; else hangingR++; }
       else if (s.mode === 'hanging' || s.mode === 'falling') { hanging++; if (s.tilted) tilted++; }
       else down++;
     }
-    return { hanging, down, laid, tilted, hangingR, rule, arrived };
+    return { hanging, down, laid, tilted, hangingR, rule, arrived, withdrawn, alleged };
   }
 
   // ------------------------------------------------------------------------------------------------ the faces
@@ -129,15 +156,28 @@
       top = 'No. ' + r.n + ' · ' + (r.kind || '').toUpperCase() + (r.st ? ' · ' + r.st : '');
       head = (r.head || '').replace(/^AGREEMENT STATE REPORT\s*-\s*/, '');
       foot = (r.pub ? 'SAID ' + fmt(r.nd).toUpperCase() + ' · POSTED ' + fmt(r.pub).toUpperCase() : 'SAID ' + fmt(r.nd, true).toUpperCase() + ' · ON THE RECORD');
-      if (retracted) foot2 = 'RETRACTED ' + fmt(r.ret.on, true).toUpperCase();
-      if (r.ret && r.ret.partial && retracted) foot2 = 'PARTLY RETRACTED ' + fmt(r.ret.on).toUpperCase();
+      // who let it down: the one who said it holds the say, and uses it in public
+      const by = r.ret && /licensee/.test(r.ret.by) ? 'THE LICENSEE' : 'THE STATE';
+      if (retracted) foot2 = 'TAKEN BACK BY ' + by + ' · ' + fmt(r.ret.on).toUpperCase();
+      if (r.ret && r.ret.partial && retracted) foot2 = 'PARTLY TAKEN BACK · ' + fmt(r.ret.on).toUpperCase();
+    } else if (it.kind === 'withdrawn') {
+      const g = it.g;
+      top = 'WITHDRAWN 1 DEC · A MODEL';
+      head = 'THE OPERATING-REACTOR RULE: OWED ' + (it.w.bound === 'around' ? 'C. ' : 'BY ') + fmt(g.due).toUpperCase() + '. IT DOES NOT REACH A TRAINING RUN';
+      foot = 'HUNG HERE 30 NOV, STATE 2';
+      foot2 = 'WITHDRAWN 1 DEC, THE CHECK';
     } else if (it.kind === 'rule') {
       const g = it.g;
-      top = 'UNDER THE NUCLEAR RULE · A MODEL';
+      top = 'THE RULE FOR A REACTOR NOT YET RUNNING';
       const around = it.w.bound === 'around';
       head = (around ? 'AROUND ' : '') + fmt(g.ev, true).toUpperCase() + ': ' + it.w.what;
-      foot = 'OWED ' + (around ? 'C. ' : 'BY ') + fmt(g.due).toUpperCase() + ' · POSTED ' + span(g.pub, g.pub_research).toUpperCase();
-      foot2 = 'HAD THE MAKER BEEN INSIDE THE DUTY';
+      foot = 'HELD 60 DAYS · OWED ' + (around ? 'C. ' : 'BY ') + fmt(g.due).toUpperCase();
+      foot2 = 'POSTED ' + span(g.pub, g.pub_late).toUpperCase() + ' · A MODEL';
+    } else if (it.kind === 'alleged') {
+      top = 'ALLEGED · THE STATE’S COMPLAINT';
+      head = '21–26 JUNE: THE MAKER’S STAFF VISITED THE AGENTS’ WIKI AND SAW THEM ACTIVE';
+      foot = 'A FOURTH WORD, IF IT WAS ONE';
+      foot2 = 'FILED 16 NOV · NOT A FINDING';
     } else {
       const a = it.a;
       if (a.w) {
@@ -198,9 +238,26 @@
       vec3 paper = vec3(0.86, 0.835, 0.78);
       vec3 n = gl_FrontFacing ? vN : -vN;
       float lit = 0.30 + 0.62 * sky(vP) * (0.55 + 0.45 * clamp(vP.y / 2.5, 0.0, 1.0)) + reading(vP) * (0.55 + 0.45 * abs(dot(n, normalize(uEye - vP))));
-      float ghost = step(1.5, vSel), sel = vSel - 2.0 * ghost;
-      if (abs(ghost - uPass) > 0.5) discard;   // paper in the first pass, light in the second
-      if (ghost > 0.5) {         // the rule's light: no paper, a sheet of light the size of the word's paper, the words in its shadow;
+      // the mode: 0 paper, 1 the rule's light, 2 a light withdrawn, 3 paper let down (kept in light), 4 chalk (alleged)
+      float m = floor((vSel + 0.01) / 4.0), sel = vSel - 4.0 * m;
+      float ghost = (m > 0.5 && m < 2.5) ? 1.0 : 0.0;
+      if (abs(ghost - uPass) > 0.5) discard;   // paper and chalk in the first pass, light in the second
+      if (m > 1.5 && m < 2.5) {  // withdrawn: the outline of the light that hung here, no glow, its words cold and faint
+        float edge = 1.0 - smoothstep(0.0, 3.5, min(e.x, e.y));
+        float f = exp(-length(vP - uEye) * uFog * 0.5);
+        o = vec4(vec3(0.50, 0.54, 0.62) * (0.30 * edge + 0.16 * ink + 0.012) * f * vA * (1.0 + 0.5 * sel), 1.0);
+        return;
+      }
+      if (m > 3.5) {             // chalk: an allegation drawn on the floor, dashed at its edge, neither paper nor light
+        float edge = (1.0 - smoothstep(1.5, 3.5, min(e.x, e.y))) * step(5.0, mod(q.x + q.y, 13.0));
+        float a = max(edge, ink * 0.92);
+        if (a < 0.04) discard;
+        vec3 chalk = vec3(0.86, 0.86, 0.82) * (0.55 + 0.9 * reading(vP) + 0.4 * sky(vP)) * (1.0 + 0.3 * sel);
+        o = vec4(fogged(chalk, vP), a * vA * 0.85);
+        return;
+      }
+      if (m > 2.5) lit += 0.62;  // let down: the floor keeps it in light
+      if (m > 0.5 && m < 1.5) {  // the rule's light: no paper, a sheet of light the size of the word's paper, the words in its shadow;
                                  // added to what is behind it, as light is
         float edge = 1.0 - smoothstep(0.0, 5.0, min(e.x, e.y));
         float glow = 0.75 + 0.25 * (1.0 - length(vUV - 0.5) * 1.3);
@@ -219,7 +276,7 @@
     void main() { vP = aP; vK = aK; gl_Position = uVP * vec4(aP, 1.0); }`,
   `#version 300 es
     precision highp float; ${COMMON}
-    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; out vec4 o;
+    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; uniform vec3 uKept[24]; out vec4 o;
     float slab(vec2 p) { vec2 f = abs(fract(p / vec2(1.2, 1.2)) - 0.5); return smoothstep(0.494, 0.5, max(f.x, f.y)); }
     void main() {
       vec3 c;
@@ -227,8 +284,12 @@
         float g = 0.045 + 0.012 * sin(vP.z * 0.37 + vP.x * 1.3) * sin(vP.x * 2.1 - vP.z * 0.11);
         c = vec3(g, g * 1.02, g * 1.08) * (1.0 - 0.35 * slab(vP.xz));
         c *= 0.6 + 1.1 * sky(vP) + 1.6 * reading(vP);
-        float hl = exp(-pow((vP.z - uHarm) / 0.05, 2.0)) * step(0.35, vP.x) * uHarmOn;
-        c += hl * vec3(0.42, 0.36, 0.30);
+        // the harm: from 8 July a cold faint seam across the right, unnamed, while nobody outside knows; from 16 July, when
+        // the harmed company told, lit and named
+        float hl = exp(-pow((vP.z - uHarm) / 0.05, 2.0)) * step(0.35, vP.x) * step(0.25, uHarmOn);
+        c += hl * mix(vec3(0.07, 0.08, 0.10), vec3(0.42, 0.36, 0.30), step(0.75, uHarmOn));
+        // each notification let down lies in a pale pool of its own: the floor keeps what was taken back
+        for (int i = 0; i < 24; i++) { vec2 d = vP.xz - uKept[i].xy; c += uKept[i].z * exp(-dot(d, d) / 0.09) * vec3(0.16, 0.17, 0.19); }
         // under each of the rule's lights, a pool on the floor: where the paper of the same word is laid in August
         for (int i = 0; i < 3; i++) { vec2 d = vP.xz - uPool[i].xy; c += uPool[i].z * exp(-dot(d, d) / 0.7) * vec3(0.24, 0.19, 0.12); }
       } else if (vK < 1.5) {     // walls
@@ -250,6 +311,9 @@
     in vec3 vP; in float vA; out vec4 o;
     void main() {
       if (vA > 1.5) { float f = exp(-length(vP - uEye) * uFog * 0.55); o = vec4(mix(vec3(0.018, 0.02, 0.026), vec3(1.0, 0.86, 0.6), f), (vA - 2.0) * (0.5 + 0.5 * f)); return; }
+      // the AI rails and their hooks, set up and held by no one: brass that catches the light, so the bare side reads as a
+      // place made ready, not as dark
+      if (vA > 0.95) { vec3 b = vec3(0.80, 0.70, 0.52) * (0.22 + 1.2 * reading(vP) + 0.55 * sky(vP)); o = vec4(fogged(b, vP), 0.9); return; }
       vec3 c = vec3(0.55, 0.54, 0.5) * (0.25 + 0.9 * reading(vP) + 0.3 * sky(vP)); o = vec4(fogged(c, vP), vA); }`);
   // floor text
   const labProg = prog(`#version 300 es
@@ -289,8 +353,12 @@
   const LINES = new Float32Array(items.length * 8);
   const railArr = [];
   for (const rx of RAILS) {
-    railArr.push(rx, H_CEIL - 0.02, -14, 0.6, rx, H_CEIL - 0.02, END * M + 10, 0.6);
-    for (let z = -14; z < END * M + 10; z += 0.7) railArr.push(rx, H_CEIL - 0.02, z, 0.55, rx, H_CEIL - 0.17, z, 0.55);   // hooks, empty
+    railArr.push(rx, H_CEIL - 0.02, -14, 1.2, rx, H_CEIL - 0.02, END * M + 10, 1.2);
+    // hooks, empty, every day's width: a place made ready for each day's word, and a little ring at each hook's end
+    for (let z = -14; z < END * M + 10; z += 0.7) {
+      railArr.push(rx, H_CEIL - 0.02, z, 1.1, rx, H_CEIL - 0.21, z, 1.1);
+      railArr.push(rx - 0.035, H_CEIL - 0.21, z, 1.1, rx + 0.035, H_CEIL - 0.21, z, 1.1);
+    }
   }
   const railVAO = gl.createVertexArray(); gl.bindVertexArray(railVAO);
   const rlb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, rlb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(railArr), gl.STATIC_DRAW);
@@ -320,16 +388,17 @@
   items.forEach((it, i) => { it.cell = i; upload(i, it, false); });
 
   // ---- floor words: the months, the two sides at the entrance, the harm
-  const LW = 2048, LH = 1024, lab = document.createElement('canvas'); lab.width = LW; lab.height = LH;
+  const LW = 2048, LH = 2048, lab = document.createElement('canvas'); lab.width = LW; lab.height = LH;
   const lx = lab.getContext('2d'); lx.fillStyle = '#000'; lx.fillRect(0, 0, LW, LH); lx.fillStyle = '#fff'; lx.textBaseline = 'middle';
   const labels = [];   // {u0,v0,u1,v1, x, z, w, h}
   let slotY = 0;
-  function label(text, font, x, z, w, rot) {
-    lx.font = font; const tw = Math.ceil(lx.measureText(text).width) + 16, th = 64;
+  function label(text, font, x, z, w, from) {
+    lx.font = font; const tw = Math.min(LW, Math.ceil(lx.measureText(text).width) + 16), th = 64;
     if (slotY + th > LH) return;
     lx.fillText(text, 8, slotY + th / 2);
+    if (w < 0) w = tw * -w;   // a negative width is metres per pixel of type, so rows of one size read alike
     const h = w * th / tw;
-    labels.push({ u0: 0, v0: slotY / LH, u1: tw / LW, v1: (slotY + th) / LH, x, z, w, h, rot: rot || 0 });
+    labels.push({ u0: 0, v0: slotY / LH, u1: tw / LW, v1: (slotY + th) / LH, x, z, w, h, from: from === undefined ? -1e9 : from });
     slotY += th;
   }
   for (let m = 0; m < 12; m++) {
@@ -338,8 +407,17 @@
   }
   label('SAID TO THE NUCLEAR REGULATOR · ITS PUBLIC LOG', '600 30px ' + SANS, -2.7, 0.9, 3.6);
   label('THE AI TEXTS · FOUR DUTIES TO REPORT · NONE MAKES A REPORT PUBLIC', '600 30px ' + SANS, 2.75, 0.9, 3.6);
-  label('8 JULY 2026 · THE MAKER’S AGENTS REACH THE INTERNET', '600 28px ' + SANS, 0.1, harmZ + 0.25, 2.3);
-  const harmLabel = labels.length - 1;
+  // the files behind the two sides (the Field's codes of check 100): a reactor's call goes into a file the regulator opened
+  // with its licence, before anything happened; of the four rails, two have a file only once the maker opens it itself
+  const FL = D.right.files;
+  label('A REACTOR’S CALL GOES INTO A FILE THE REGULATOR OPENED WITH ITS LICENCE, BEFORE ANYTHING HAPPENED', '500 26px ' + SANS, -2.7, 0.5, -0.0029);
+  const RAIL_NAME = { EU4: 'AI ACT · SERIOUS INCIDENT', COP3: 'EU CODE · SERIOUS BREACH', CA4: 'CALIFORNIA · CRITICAL SAFETY INCIDENT', CA5: 'CALIFORNIA · IMMINENT DANGER' };
+  FL.rails.forEach((r, i) => label(RAIL_NAME[r.id] + ' · ' + (r.file_before === 'yes' ? 'A FILE ONLY ONCE THE MAKER OPENS IT ITSELF' : 'NO FILE BEFORE THE WORD'),
+    '500 26px ' + SANS, 2.75, 0.52 - i * 0.2, -0.0036));
+  // in the aisle, at the visitor's feet where the hall begins and ends
+  label('ON BOTH SIDES THE ONE WHO REPORTS HOLDS THE SAY', '600 30px ' + SANS, 0, 1.1, 1.75);
+  label('THIS HALL GIVES YOU SIGHT OF IT, NOT SAY', '600 30px ' + SANS, 0, 1.32, 1.75);
+  label('8 JULY 2026 · THE MAKER’S AGENTS REACH THE INTERNET', '600 28px ' + SANS, 0.1, harmZ + 0.25, 2.3, harmShown);
   const labTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, labTex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, LW, LH, 0, gl.RED, gl.UNSIGNED_BYTE, (() => { const d = lx.getImageData(0, 0, LW, LH).data, o = new Uint8Array(LW * LH); for (let k = 0, j = 0; k < o.length; k++, j += 4) o[k] = d[j]; return o; })());
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -348,17 +426,20 @@
     const x0 = L.x - L.w / 2, x1 = L.x + L.w / 2, z0 = L.z - L.h / 2, z1 = L.z + L.h / 2;
     // read standing in the hall facing the past: the text runs left to right across, its top toward the past
     const v = [[x0, z0, L.u0, L.v0], [x1, z0, L.u1, L.v0], [x1, z1, L.u1, L.v1], [x0, z0, L.u0, L.v0], [x1, z1, L.u1, L.v1], [x0, z1, L.u0, L.v1]];
-    for (const p of v) labArr.push(p[0], i === harmLabel ? 0.0045 : 0.004, p[1], p[2], p[3]);
+    for (const p of v) labArr.push(p[0], 0.004 + (L.from > -1e8 ? 0.0005 : 0), p[1], p[2], p[3]);
   });
   const labVAO = gl.createVertexArray(); gl.bindVertexArray(labVAO);
   const lbb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, lbb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(labArr), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
-  const labCount = labels.length * 6, harmFirst = harmLabel * 6;
+  const labCount = labels.length * 6;
 
   // ------------------------------------------------------------------------------------------------ the camera
   let t = -0.6, playing = false, speed = 1, walk = 0, yaw = -0.22, pitch = -0.04, last = 0, idleSince = 0, selected = -1;
   let attn = null;           // a turn of the head toward something the record just did
+  let slowUntil = 0;         // a let-down in view slows the record a moment, so it can be seen
+  let coda = null;           // the end
+  const CODA_S = 48, ENTRANCE = 2.05;
   let visit = null;          // when words are laid on the right, an idle visitor is walked back to where they lie
   const view = { eye: [0, EYE, 2.2], fwd: [0, 0, -1] };
   function camera(w, h) {
@@ -393,10 +474,10 @@
       const u = s.u !== undefined ? s.u : 1, yy = it.landYaw;
       const x = it.x + (it.side === 'L' ? it.landX : 0), z = it.z + (it.side === 'L' ? it.landZ : 0);
       // the AI side's few words are whole sheets, not tags: larger, so a visitor walked back to them can read them
-      const S = it.side === 'R' ? 2.6 : 1;
+      const S = it.S || (it.side === 'R' ? 2.6 : 1);
       const r = [S * Math.cos(yy), 0, S * Math.sin(yy)], up = [S * Math.sin(yy), 0, -S * Math.cos(yy)];
       // a laid word: lowered the last few centimetres onto the floor, as if put down
-      return { C: [x, 0.006 + (1 - ease(u)) * 0.05 + (it.cell % 7) * 0.0004, z], R: r, U: up, A: s.mode === 'laid' || it.arrived ? ease(u) : 1, cord: null };
+      return { C: [x, (it.kind === 'alleged' ? 0.003 : 0.006 + (1 - ease(u)) * 0.05) + (it.cell % 7) * 0.0004, z], R: r, U: up, A: s.mode === 'laid' || it.arrived ? ease(u) : 1, cord: null };
     }
     if (s.mode === 'hanging') {
       const drop = it.appear > -1e8 ? ease(s.u) : 1;
@@ -407,7 +488,7 @@
       const ax = it.x, az = it.z;
       const tx = ax + Math.sin(sw) * L * 0.15, tz = az + Math.sin(sw * 0.7 + 0.3) * L * 0.08;
       // the rule's light is the size of the sheet of paper its word becomes on the floor in August
-      const S = it.kind === 'rule' ? 2.4 : 1;
+      const S = it.kind === 'withdrawn' ? 2.4 : it.kind === 'rule' ? 1.6 : 1;
       let r = [S * Math.cos(tw), 0, S * Math.sin(tw)], up = [0, S, 0];
       // partly retracted: the tag slips on its cord and hangs askew
       if (s.tilted) { const a = 0.42 * ease(s.tilted), ca = Math.cos(a), sa = Math.sin(a); up = [-r[0] * sa, ca, -r[2] * sa]; r = [r[0] * ca, sa, r[2] * ca]; }
@@ -428,7 +509,7 @@
   }
 
   // ------------------------------------------------------------------------------------------------ sound
-  let ac = null, master = null, bed = null;
+  let ac = null, master = null, bed = null, bedGain = null;
   function startSound() {
     if (ac) return;
     try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; return; }
@@ -437,7 +518,7 @@
     for (let i = 0; i < d.length; i++) { b = 0.985 * b + 0.015 * (Math.random() * 2 - 1); d[i] = b * 3; }
     bed = ac.createBufferSource(); bed.buffer = n; bed.loop = true;
     const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
-    const g = ac.createGain(); g.gain.value = 0.05; bed.connect(lp); lp.connect(g); g.connect(master); bed.start();
+    const g = ac.createGain(); g.gain.value = 0.05; bed.connect(lp); lp.connect(g); g.connect(master); bed.start(); bedGain = g;
     api.noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const nd = api.noise.getChannelData(0);
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   }
@@ -483,6 +564,24 @@
       o.connect(g); g.connect(pan); o.start(now); o.stop(now + 6.1);
     }
   }
+  // the day of the harm: the room's sound drops away for a few seconds, and nothing else happens
+  function hush() {
+    if (!ac || !bedGain) return;
+    const now = ac.currentTime;
+    bedGain.gain.cancelScheduledValues(now); bedGain.gain.setValueAtTime(bedGain.gain.value, now);
+    bedGain.gain.linearRampToValueAtTime(0.0001, now + 0.8); bedGain.gain.setValueAtTime(0.0001, now + 5); bedGain.gain.linearRampToValueAtTime(0.05, now + 9);
+  }
+  // the allegation is drawn, not laid: a dry scrape, as chalk on stone
+  function chalk(pos) {
+    if (!ac || ac.state !== 'running') return;
+    const e = view.eye, dist = Math.hypot(pos[0] - e[0], pos[2] - e[2]), gain = Math.min(1, 2.4 / (1 + dist * 0.3)), now = ac.currentTime;
+    for (let k = 0; k < 4; k++) {
+      const src = ac.createBufferSource(); src.buffer = api.noise; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3800 + k * 300; bp.Q.value = 2.2;
+      const g = ac.createGain(), at = now + k * 0.55;
+      g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.09 * gain, at + 0.05); g.gain.linearRampToValueAtTime(0.0001, at + 0.42);
+      src.connect(bp); bp.connect(g); g.connect(master); src.start(at, Math.random() * 0.4, 0.5);
+    }
+  }
   function tap(at, gain, f) {
     const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 0.4, at + 0.06);
     g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(0.12 * gain, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
@@ -494,11 +593,19 @@
   function frame(now) {
     const c = now / 1000, dt = last ? Math.min(0.1, c - last) : 0; last = c;
     const t0 = t;
-    const vs = visit ? 0.25 : 1;      // the record slows while the visitor is walked back
-    if (playing) { t = Math.min(END, t + dt * speed * vs); if (t >= END) { playing = false; syncPlay(); } }
+    // the record slows while the visitor is walked back, and for a moment when a notification is let down in view
+    const vs = visit ? 0.25 : (c < slowUntil ? 0.3 : 1);
+    if (playing) { t = Math.min(END, t + dt * speed * vs); if (t >= END) { playing = false; syncPlay(); if (c - idleSince > 3) coda = { start: c }; } }
     if (playing && t > t0) events(t0, t);
     // the head turns toward what the record just did, when the visitor has let go
-    if (visit) {
+    if (coda) {
+      // the end: the year has run. The visitor is walked back through it along the right, past every empty hook, to the
+      // entrance, and looks down at the floor where the hall says what it gave
+      const u = clamp((c - coda.start) / CODA_S, 0, 1), k = 1 - Math.exp(-dt * 0.8);
+      walk = (ENTRANCE - (END * M + 2.2)) * (0.5 - 0.5 * Math.cos(Math.PI * u));
+      const wantYaw = u < 0.8 ? 0.42 : 0.0, wantPitch = u < 0.85 ? 0.12 : -0.95;
+      yaw += (wantYaw - yaw) * k; pitch += (wantPitch - pitch) * k;
+    } else if (visit) {
       const k = 1 - Math.exp(-dt * 0.9), u = c - visit.start;
       if (u < visit.hold) {
         const target = visit.z + 2.2 - (Math.max(t, 0) * M + 2.2);
@@ -528,10 +635,13 @@
     gl.uniform3fv(gl.getUniformLocation(roomProg, 'uEye'), view.eye);
     gl.uniform1f(gl.getUniformLocation(roomProg, 'uFog'), fog);
     gl.uniform1f(gl.getUniformLocation(roomProg, 'uHarm'), harmZ);
-    gl.uniform1f(gl.getUniformLocation(roomProg, 'uHarmOn'), t >= harmShown ? 1 : 0);
+    gl.uniform1f(gl.getUniformLocation(roomProg, 'uHarmOn'), t >= harmShown ? 1 : t >= harmAt ? 0.5 : 0);
     const pool = new Float32Array(9);
     lights.forEach((it, i) => { pool.set([it.x + 0.25, it.z, clamp((t - it.appear) / 0.9, 0, 1)], i * 3); });
     gl.uniform3fv(gl.getUniformLocation(roomProg, 'uPool'), pool);
+    const kp = new Float32Array(72);
+    kept.forEach((it, i) => { if (i < 24 && it.pose && it.pose.cord === null && stateAt(it, t)) kp.set([it.pose.C[0], it.pose.C[2], (stateAt(it, t).mode === 'down' ? 1 : 0)], i * 3); });
+    gl.uniform3fv(gl.getUniformLocation(roomProg, 'uKept'), kp);
     gl.bindVertexArray(roomVAO); gl.drawArrays(gl.TRIANGLES, 0, roomArr.length / 4);
 
     // instances
@@ -544,9 +654,13 @@
       const p = pose(it, s, c);
       it.pose = p;
       const o = k * 12;
-      INST.set(p.C, o); INST.set(p.R, o + 3); INST.set(p.U, o + 6); INST[o + 9] = it.cell; INST[o + 10] = p.A; INST[o + 11] = (i === selected ? 1 : 0) + (it.kind === 'rule' ? 2 : 0);
+      const mode = it.kind === 'rule' ? 1 : it.kind === 'withdrawn' ? 2 : it.kind === 'alleged' ? 4 : (it.kind === 'nrc' && (s.mode === 'down' || s.mode === 'falling') && (it.fall !== null || it.arrived)) ? 3 : 0;
+      INST.set(p.C, o); INST.set(p.R, o + 3); INST.set(p.U, o + 6); INST[o + 9] = it.cell; INST[o + 10] = p.A; INST[o + 11] = (i === selected ? 1 : 0) + 4 * mode;
       visible.push(i); k++;
-      if (p.cord) { const g = it.kind === 'rule' ? 2 : 0; LINES.set([p.cord[0], p.cord[1], p.cord[2], g + (g ? 0.15 : 0.55), p.cord[3], p.cord[4], p.cord[5], g + (g ? 0.6 : 0.75)], nl * 8); nl++; }
+      if (p.cord) {
+        const g = it.kind === 'rule' ? 2 : 0, dim = it.kind === 'withdrawn' ? 0.45 : 1;
+        LINES.set([p.cord[0], p.cord[1], p.cord[2], g + (g ? 0.15 : 0.55 * dim), p.cord[3], p.cord[4], p.cord[5], g + (g ? 0.6 : 0.75 * dim)], nl * 8); nl++;
+      }
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(labProg);
@@ -554,8 +668,7 @@
     gl.uniform3fv(gl.getUniformLocation(labProg, 'uEye'), view.eye); gl.uniform1f(gl.getUniformLocation(labProg, 'uFog'), fog);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, labTex); gl.uniform1i(gl.getUniformLocation(labProg, 'uLab'), 0);
     gl.bindVertexArray(labVAO); gl.depthMask(false);
-    gl.drawArrays(gl.TRIANGLES, 0, t >= harmShown ? labCount : harmFirst);
-    if (t >= harmShown && harmFirst + 6 < labCount) gl.drawArrays(gl.TRIANGLES, harmFirst + 6, labCount - harmFirst - 6);
+    labels.forEach((L, i) => { if (t >= (L.from || -1e9)) gl.drawArrays(gl.TRIANGLES, i * 6, 6); });
     gl.depthMask(true);
 
     gl.useProgram(lineProg);
@@ -588,10 +701,22 @@
     for (const it of items) {
       if (it.appear > a && it.appear <= b) {
         if (it.kind === 'rule') { tone([it.x, it.top, it.z]); ruleNow.push(it); continue; }
+        if (it.kind === 'withdrawn') continue;   // a withdrawn light comes down without a sound
+        if (it.kind === 'alleged') { chalk([it.x, 0.1, it.z]); laidNow.push(it); continue; }
         paper(it.laid || it.arrived ? 'laid' : 'lower', [it.x, it.laid || it.arrived ? 0.2 : 1.5, it.z]);
         if (it.side === 'R') laidNow.push(it);
       }
-      if (it.fall !== null && it.fall > a && it.fall <= b) { paper('fall', [it.x, 1.2, it.z]); if (!visit && Math.abs(it.z - view.eye[2]) < 40) look(it, 5); }
+      if (it.fall !== null && !it.arrived && it.fall > a && it.fall <= b) {
+        paper('fall', [it.x, 1.2, it.z]);
+        // a let-down in view: the record slows a moment and the head turns to it, so the step's hinge is seen
+        if (!visit && Math.abs(it.z - view.eye[2]) < 40) { look(it, 6); if (last - idleSince > 3) slowUntil = last + 2.6; }
+      }
+    }
+    // the day of the harm passes unseen: the room goes quiet, and an idle visitor is turned to the right, where nothing is
+    if (harmAt > a && harmAt <= b) {
+      hush();
+      if (last - idleSince > 3) { visit = { z: harmZ, x: 2.7, y: 2.2, start: last, hold: 6 }; attn = null; }
+      return;
     }
     if (laidNow.length && last - idleSince > 3) {
       laidNow.sort((p, q) => p.z - q.z);
@@ -625,23 +750,23 @@
     const sc = $('#scrub'); if (document.activeElement !== sc) sc.value = String(Math.max(0, t).toFixed(2));
   }
   function syncPlay() { $('#play').textContent = playing ? 'pause' : (t >= END ? 'again' : 'play'); }
-  $('#play').addEventListener('click', () => { if (t >= END) t = -0.6; playing = !playing; syncPlay(); });
+  $('#play').addEventListener('click', () => { if (t >= END) { t = -0.6; walk = 0; yaw = -0.22; pitch = -0.04; } coda = null; playing = !playing; syncPlay(); });
   $('#speed').addEventListener('click', () => { speed = speed === 1 ? 4 : speed === 4 ? 0.5 : 1; $('#speed').textContent = speed === 0.5 ? '½ day a second' : speed + (speed === 1 ? ' day a second' : ' days a second'); });
-  $('#toMay').addEventListener('click', () => { t = dayOf('2026-05-20'); walk = 0; idleSince = 0; });
-  $('#today').addEventListener('click', () => { walk = 0; yaw = -0.22; pitch = -0.04; });
+  $('#toMay').addEventListener('click', () => { t = dayOf('2026-05-20'); walk = 0; idleSince = 0; coda = null; });
+  $('#today').addEventListener('click', () => { walk = 0; yaw = -0.22; pitch = -0.04; coda = null; });
   const sc = $('#scrub'); sc.max = String(END); sc.step = '0.05';
-  sc.addEventListener('input', () => { t = +sc.value; idleSince = last; });
+  sc.addEventListener('input', () => { t = +sc.value; idleSince = last; coda = null; });
 
   // looking and walking
   let drag = null;
-  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; canvas.setPointerCapture(e.pointerId); idleSince = last; attn = null; visit = null; });
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; canvas.setPointerCapture(e.pointerId); idleSince = last; attn = null; visit = null; coda = null; });
   canvas.addEventListener('pointermove', (e) => {
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
     yaw = drag.yaw + dx * 0.005; pitch = clamp(drag.pitch + dy * 0.004, -0.9, 0.7); idleSince = last;
   });
   canvas.addEventListener('pointerup', (e) => { if (drag && !drag.moved) pick(e); drag = null; });
-  canvas.addEventListener('wheel', (e) => { e.preventDefault(); visit = null; walk = clamp(walk + e.deltaY * 0.01, -(Math.max(t, 0) * M + 14), 0); idleSince = last; }, { passive: false });
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); visit = null; coda = null; walk = clamp(walk + e.deltaY * 0.01, -(Math.max(t, 0) * M + 14), 0); idleSince = last; }, { passive: false });
   window.addEventListener('keydown', (e) => {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     const k = e.key;
@@ -652,10 +777,10 @@
     else if (k === ' ') { playing = !playing; syncPlay(); }
     else if (k === 'Escape') close();
     else return;
-    idleSince = last; attn = null; visit = null; e.preventDefault();
+    idleSince = last; attn = null; visit = null; coda = null; e.preventDefault();
   });
   let hold = null;
-  const holdWalk = (dir) => (e) => { e.preventDefault(); clearInterval(hold); hold = setInterval(() => { walk = clamp(walk + dir * 0.35, -(Math.max(t, 0) * M + 14), 0); idleSince = last; }, 40); };
+  const holdWalk = (dir) => (e) => { e.preventDefault(); clearInterval(hold); coda = null; hold = setInterval(() => { walk = clamp(walk + dir * 0.35, -(Math.max(t, 0) * M + 14), 0); idleSince = last; }, 40); };
   for (const [id, dir] of [['#walkBack', -1], ['#walkAhead', 1]]) {
     const b = $(id); b.addEventListener('pointerdown', holdWalk(dir)); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => clearInterval(hold));
   }
@@ -709,19 +834,34 @@
           '. The NRC keeps a retracted notification on the record with its retraction (NUREG-1022, section 2.8).</p>';
       }
       h += '<p class="meta"><a href="' + page + '" rel="noopener">the NRC’s report for ' + fmt(r.pages[0], true) + '</a></p>';
+    } else if (it.kind === 'withdrawn') {
+      const g = it.g, w = it.w, RR = D.right.rerun;
+      h += '<p class="meta">Withdrawn 1 December 2026 · the check (state 3) · a model, not a record</p>';
+      h += '<h3>The light that hung here in state 2</h3>';
+      h += '<p>On 30 November this place held a light: the maker’s word of ' + fmt(g.ev, true) + (w.bound === 'around' ? ' (around)' : '') + ' as the US rule for operating power reactors would have hung it, owed within ' + RULE.hours + ' hours, by ' + fmt(g.due, true) + ', and posted from ' + fmt(g.pub, true) + ', before the harm. It was the Field’s model of study 99.</p>';
+      h += '<h4>Why it is withdrawn</h4><p>That rule binds <q>' + esc('each nuclear power reactor licensee … holding an operating license') + '</q> (10 CFR 50.72(a)(1)), and the word came from a training run, the stage of research. The Field’s check 100 coded the stage and found the rule does not reach it; this work read the rule again on 1 December and found the same. The light stays where it hung, dark, so that what was shown and taken back can be seen, as the nuclear log keeps its retractions. The light that does reach this stage hangs lower over the same place (open it).</p>';
+      h += '<table class="when"><tr><td>owed, in the withdrawn model</td><td>' + fmt(g.due, true) + '</td></tr><tr><td>posted, in the withdrawn model</td><td>' + fmt(g.pub, true) + ' to ' + fmt(g.pub_research, true) + '</td></tr><tr><td>withdrawn</td><td>' + fmt(RR.withdrawn_on, true) + '</td></tr></table>';
+      h += '<p class="meta"><a href="' + esc(D.sources.results99.url) + '" rel="noopener">results99.json</a> (study 99, the model) · <a href="' + esc(D.sources.results100.url) + '" rel="noopener">results100.json</a> (check 100, the withdrawal) · <a href="' + esc(D.sources.cfr5072.url) + '" rel="noopener">10 CFR 50.72</a></p>';
     } else if (it.kind === 'rule') {
-      const g = it.g, w = it.w;
-      h += '<p class="meta">Under the US nuclear rule · a model, not a record</p>';
-      h += '<h3>Had the maker been inside the duty</h3>';
+      const g = it.g, w = it.w, RR = D.right.rerun;
+      h += '<p class="meta">The rule for a reactor not yet running · a model, not a record</p>';
+      h += '<h3>Had the maker been inside the duty that reaches its stage</h3>';
       h += '<p>' + fmt(g.ev, true) + (w.bound === 'around' ? ' (around)' : '') + ', by the maker’s own account: <q>' + esc(w.quote) + '</q></p>';
-      h += '<p>Were the maker inside a duty to report as the US nuclear rule fixes who is inside, by a public act and not by its own count, this word would have been owed within the rule’s ' + RULE.hours + ' hours, by ' + fmt(g.due, true) +
-        ', and posted for the public as the NRC posts a power reactor’s call, ' + nDays(RULE.post_lag_days) + ' after it (the median of this year’s log): ' + fmt(g.pub, true) + ', ' + nDays(daysBetween(g.pub, D.right.harm)) + ' before the harm. At the pace of a research reactor’s call (median ' + nDays(RULE.post_lag_research_days) + ', ' + RULE.research_reactor_n + ' calls this year) it would have been posted on ' + fmt(g.pub_research, true) +
-        (g.pub_research < D.right.harm ? ', still before the harm' : ', after the harm') + '. It hangs here as light because it was never said, lowered at the earlier pace.</p>';
+      h += '<p>The US nuclear rule that reaches a reactor before it runs, the construction-stage rule (10 CFR 50.55(e)), lets a holder evaluate a deviation for up to 60 days from discovery; a word still in doubt then is owed as an interim report. Were the maker inside it, by a public act and not by its own count, this word would have been owed by ' + fmt(g.due, true) + ', ' + nDays(Math.abs(daysBetween(D.right.harm, g.due))) + ' after the harm, and carried on the public log between ' + fmt(g.pub, true) + ' and ' + fmt(g.pub_late, true) + ', as this year’s ' + RR.interim_n + ' interim reports on the log were, ' + RR.interim_lag_min + ' to ' + RR.interim_lag_max + ' days after they were made, on the next day the NRC posted a report.' +
+        (g.pub > w.pub ? ' By then the maker had told the public itself, on ' + fmt(w.pub, true) + '.' : '') + '</p>';
+      h += '<p>Its cord, like every cord in the hall, is the time the word could be held before it was owed: sixty days, so it hangs at the knee. It hangs as light because it was never said.</p>';
       h += '<table class="when"><tr><td>said, by the maker’s account</td><td data-v="ev">' + fmt(g.ev, true) + '</td></tr><tr><td>owed, in the model</td><td data-v="due">' + fmt(g.due, true) + '</td></tr>' +
-        '<tr><td>posted, in the model</td><td data-v="pub">' + fmt(g.pub, true) + ' to ' + fmt(g.pub_research, true) + '</td></tr><tr><td>made public, in fact</td><td>' + fmt(w.pub, true) + ', by the maker</td></tr></table>';
-      h += '<h4>The limit of the model</h4><p>The nuclear duty reaches an operating reactor; a reactor being built or used for research is licensed apart, and the first word came from a training run, the stage of research. So this light shows what the rule would do with the word, not that the rule would reach it (the Field’s critique of its own study 99). Of the eight duties the Field read, ' +
-        RULE.domains_owed_before_harm.length + ' would have made a word owed before the harm in this model and ' + RULE.domains_public_before_harm.length + ', the nuclear one, would have shown it to the public before the harm; the EU aviation rule would have made it owed by ' + fmt(RULE.aviation_first_due, true) + ' and published only counts.</p>';
-      h += '<p class="meta"><a href="' + esc(D.sources.results99.url) + '" rel="noopener">the Field’s results99.json</a> (study 99) · the NRC’s posting days in this work’s <a href="record.json">record.json</a></p>';
+        '<tr><td>on the log, in the model</td><td data-v="pub">' + fmt(g.pub, true) + ' to ' + fmt(g.pub_late, true) + '</td></tr><tr><td>made public, in fact</td><td>' + fmt(w.pub, true) + ', by the maker</td></tr></table>';
+      h += '<h4>The limit of the model</h4><p>It puts the maker inside a duty no text puts it in, and gives the rule’s outer limit, not the earliest day a word could have come. Whether a 50.55(e) interim report reaches the event log at all was not opened by the Field one by one; this work found three interim reports under Part 21 on this year’s log. Of the eight duties the Field read, only the EU aviation rule reaches the research stage and would have made a word owed before the harm (by ' + fmt(RR.aviation_first_due, true) + '), and it publishes only counts. Under none of the eight would the public have read a word before the harm (check 100).</p>';
+      h += '<p class="meta"><a href="' + esc(D.sources.results100.url) + '" rel="noopener">the Field’s results100.json</a> (check 100) · <a href="' + esc(D.sources.cfr5055e.url) + '" rel="noopener">10 CFR 50.55(e)</a> · the log’s interim reports in this work’s <a href="record.json">record.json</a></p>';
+    } else if (it.kind === 'alleged') {
+      const al = it.a;
+      h += '<p class="meta">Alleged, not found · the State of California’s complaint, filed ' + fmt(al.pub, true) + '</p>';
+      h += '<h3>A fourth word, if it was one</h3>';
+      h += '<p>The maker’s own report gives three early words before the harm. The state’s complaint lists ' + al.red_flags + ' red flags, and one the maker does not give:</p>';
+      h += '<p><q>' + esc(al.quote) + '</q></p><p><q>' + esc(al.quote_ip) + '</q> …</p>';
+      h += '<p>It is an allegation, resting on what outside researchers inferred, and no account says what the maker’s staff made of what they saw. So it is drawn in chalk across the six days it names, neither the record’s paper nor the model’s light, on the day the complaint made it public. The complaint’s own word for all four: <q>' + esc(al.heed) + '</q>.</p>';
+      h += '<p class="meta"><a href="' + esc(al.src.url) + '" rel="noopener">the complaint</a> (read again on 1 December 2026, the same bytes as the Atelier’s copy) · the Atelier’s <a href="' + esc(D.sources.check.url) + '" rel="noopener">check.json</a>, item “three”</p>';
     } else {
       const a = it.a;
       if (a.w) {
@@ -765,6 +905,8 @@
     stateAt: (n, x) => { const it = items.find((i) => i.n === n); const s = it && stateAt(it, x); return s ? s.mode : null; },
     select: (n) => { const i = items.findIndex((x) => x.n === n); if (i >= 0) select(i); return i >= 0; }, close, walk: (m) => { walk = m; }, look: (y, p) => { yaw = y; pitch = p; attn = null; idleSince = 1e12; },
     screen: (n) => { const it = items.find((i) => i.n === n); return it && it.pose ? project(it.pose.C) : null; }, END,
+    coda: (u) => { coda = { start: last - (u || 0) * CODA_S }; playing = false; t = END; syncPlay(); }, inCoda: () => !!coda, stop: () => { coda = null; visit = null; },
+    eye: () => view.eye.slice(), slowing: () => last < slowUntil, kind: (n) => { const it = items.find((i) => i.n === n); return it ? it.kind : null; },
   });
   syncPlay();
   requestAnimationFrame(frame);
