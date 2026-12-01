@@ -14,6 +14,9 @@ const status = programme?.status ?? 'selecting'
 const title = programme?.question ?? PROGRAMME.selectingTitle
 const setBy = programme?.setBy ?? null
 const step = programme?.status === 'running' ? stepOf(cycle.cycle, programme.firstCycle) : null
+// while the ecology chooses (since 2026-12-01), the mirror still holds the programme that ended
+const previous = programme?.status === 'selecting' ? (programme.previous ?? null) : null
+const partLabel = (part: string) => (previous && part !== 'dossier' ? PROGRAMME.lastPart(PROGRAMME.parts[part]) : PROGRAMME.parts[part])
 ---
 
 <Page title={PROGRAMME.seoTitle} description={PROGRAMME.seoDescription}>
@@ -28,6 +31,12 @@ const step = programme?.status === 'running' ? stepOf(cycle.cycle, programme.fir
         {cycle.question}
       </p>
     )}
+    {previous && (
+      <p class="mb-8 border-l-2 border-line pl-4 text-[15.5px] leading-relaxed text-fg">
+        {PROGRAMME.ended({ question: previous.question, ended: previous.ended, steps: previous.lastCycle - previous.firstCycle + 1, first: previous.firstCycle, last: previous.lastCycle })}{' '}
+        <a href={previous.url} class="underline">{PROGRAMME.endedLink}</a>
+      </p>
+    )}
     <p class="mb-10 text-[15.5px] leading-relaxed text-fg-muted">{PROGRAMME.lead}</p>
     {setBy && (
       <p class="-mt-4 mb-10 border-l-2 border-line pl-4 text-[15.5px] leading-relaxed text-fg">
@@ -37,8 +46,8 @@ const step = programme?.status === 'running' ? stepOf(cycle.cycle, programme.fir
 
     {docs.length === 0 && <p class="text-fg-muted">{PROGRAMME.none}</p>}
     {docs.map((d) => (
-      <section class="border-t border-line py-8" aria-label={PROGRAMME.parts[d.part]}>
-        <p class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-faint">{PROGRAMME.parts[d.part]}</p>
+      <section class="border-t border-line py-8" aria-label={partLabel(d.part)}>
+        <p class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-faint">{partLabel(d.part)}</p>
         <article class="prog-md" set:html={d.html} />
       </section>
     ))}

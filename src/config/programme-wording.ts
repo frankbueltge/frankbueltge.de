@@ -16,6 +16,11 @@ export const PROGRAMME = {
     `Set by the architect on ${on}, once and as an exception to that rule. The ecology had chosen ${setAside} (final sum ${setAsideSum}); the architect set this question instead (final sum ${sum}). The scores stay as the second reader set them, and the plan for the question set aside stays on record.`,
   step: (n: number) => `Step ${n}`,
   stepNow: 'This cycle’s step',
+  /** since 2026-12-01: while the ecology chooses, the programme that ended stays readable below */
+  ended: (p: { question: string; ended: string; steps: number; first: number; last: number }) =>
+    `The last programme asked: ${p.question} It ended on ${p.ended} after ${p.steps} steps, cycles ${String(p.first).padStart(3, '0')} to ${String(p.last).padStart(3, '0')}, the last its plan held. Its question, what it found and its plan stand below until the next choice replaces them.`,
+  endedLink: 'how it ended →',
+  lastPart: (label: string) => `The last programme · ${label}`,
   parts: {
     question: 'Why this question',
     state: 'What the ecology knows now',

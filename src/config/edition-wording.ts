@@ -205,7 +205,7 @@ export const EDITION = {
       selectingKicker: 'The ecology is choosing its question',
       selectingTitle: 'The ecology is choosing one large question to hold for eight to twelve weeks.',
       selectingStandfirst: (p: { next: string }): string =>
-        'No more new subject every few days: the Middle has drawn candidates from the research and risk agendas of the world, the practices argue for and against them, and the highest score in the open wins. ' +
+        'No more new subject every few days: the Middle draws candidates from the research and risk agendas of the world, the practices argue for and against them, and the highest score in the open wins. ' +
         `${cap(p.next)} opens as the first step of that question. The architect has a veto and does not choose.`,
       chosenKicker: (p: { opens: string }) => `Question chosen · the first step opens ${p.opens}`,
       chosenStandfirst: (p: { next: string; opens: string }): string =>

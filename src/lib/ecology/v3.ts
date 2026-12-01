@@ -101,6 +101,19 @@ export interface ProgrammeState {
   firstCycle: number | null
   /** when the architect set the question himself instead of the ecology's choice (once, 2026-11-08) */
   setBy: ProgrammeSetBy | null
+  /** the programme before this one, once its plan is done (since 2026-12-01): its question and the
+   *  cycles that were its steps, so the record keeps calling them steps while the next is chosen */
+  previous: ProgrammePrevious | null
+}
+
+/** A programme that has ended: what it asked, which cycles were its steps, the day it ended and
+ *  its closing section, pinned to the commit that checked it so a later programme cannot move it. */
+export interface ProgrammePrevious {
+  question: string
+  firstCycle: number
+  lastCycle: number
+  ended: string
+  url: string
 }
 
 /** The architect's exception: the question he set, and the ecology's choice he set aside, with both
@@ -190,6 +203,16 @@ export function loadCycle(root: string = process.cwd()): CycleState {
       if (!Number.isInteger(s.set_aside_sum) || !Number.isInteger(s.sum))
         throw new Error('cycle.json: programme.set_by requires both final sums as integers')
     }
+    const pr = programme.previous
+    if (pr != null) {
+      if (typeof pr.question !== 'string' || pr.question.trim().length === 0)
+        throw new Error('cycle.json: programme.previous requires its question')
+      if (!Number.isInteger(pr.first_cycle) || !Number.isInteger(pr.last_cycle) || pr.first_cycle > pr.last_cycle)
+        throw new Error('cycle.json: programme.previous requires its first and last cycle, in order')
+      if (!DATE.test(pr.ended)) throw new Error(`cycle.json: programme.previous.ended must be a date, got "${pr.ended}"`)
+      if (typeof pr.url !== 'string' || !pr.url.startsWith('https://'))
+        throw new Error('cycle.json: programme.previous.url must be an https link')
+    }
   }
   return {
     cycle: raw.cycle,
@@ -219,6 +242,15 @@ export function loadCycle(root: string = process.cwd()): CycleState {
       firstCycle: typeof programme.first_cycle === 'number' ? programme.first_cycle : null,
       setBy: programme.set_by
         ? { on: programme.set_by.on, setAside: programme.set_by.set_aside, setAsideSum: programme.set_by.set_aside_sum, sum: programme.set_by.sum }
+        : null,
+      previous: programme.previous
+        ? {
+            question: programme.previous.question,
+            firstCycle: programme.previous.first_cycle,
+            lastCycle: programme.previous.last_cycle,
+            ended: programme.previous.ended,
+            url: programme.previous.url,
+          }
         : null,
     },
   }

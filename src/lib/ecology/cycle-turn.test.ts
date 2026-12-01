@@ -382,6 +382,23 @@ describe('the programme (rules of 2026-11-08)', () => {
     expect(loadCycle(dir).programme).toMatchObject({ status: 'running', question: 'Q', firstStep: 'S', setBy: null })
   })
 
+  it('keeps the programme that ended while the next is chosen, and carries it into the next one', () => {
+    const previous = { question: 'Q1', first_cycle: 13, last_cycle: 20, ended: '2026-12-01', url: 'https://github.com/frankbueltge/research-ecology/blob/abc/programme/STATE.md#the-end-of-the-programme' }
+    const selecting = withProgramme({ ...base, status: 'selecting', question: null, previous })
+    expect(planTurn(selecting, true, [], '2026-12-02')).toBeNull()
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'programme-'))
+    fs.mkdirSync(path.join(dir, 'src/data/ecology'), { recursive: true })
+    fs.writeFileSync(path.join(dir, 'src/data/ecology/cycle.json'), JSON.stringify(selecting))
+    expect(loadCycle(dir).programme?.previous).toEqual({ question: 'Q1', firstCycle: 13, lastCycle: 20, ended: '2026-12-01', url: previous.url })
+    const turn = planTurn(withProgramme({ ...base, status: 'chosen', question: 'Q2', chosen_on: '2026-12-05', first_step: 'S', go: '2026-12-05', previous }), true, [], '2026-12-05')!
+    fs.writeFileSync(path.join(dir, 'src/data/ecology/cycle.json'), JSON.stringify(turn.next))
+    expect(loadCycle(dir).programme).toMatchObject({ status: 'running', question: 'Q2', previous: { firstCycle: 13, lastCycle: 20 } })
+    for (const bad of [{ ...previous, last_cycle: 12 }, { ...previous, question: ' ' }, { ...previous, ended: '1 Dec' }, { ...previous, url: 'http://x' }]) {
+      fs.writeFileSync(path.join(dir, 'src/data/ecology/cycle.json'), JSON.stringify(withProgramme({ ...base, status: 'selecting', question: null, previous: bad })))
+      expect(() => loadCycle(dir)).toThrow(/programme\.previous/)
+    }
+  })
+
   it("says so when the architect set the question, and the site loads both choices with their sums", () => {
     const set_by = { who: 'architect', on: '2026-10-12', set_aside: '2 — Tipping points', set_aside_sum: 19, sum: 17 }
     const raw = withProgramme({ ...base, status: 'chosen', question: 'Q', chosen_on: '2026-10-12', first_step: 'S', go: '2026-10-12', set_by })
