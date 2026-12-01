@@ -8,7 +8,7 @@ until the first step opens; he does not set the question.*
 
 ## Why it won
 
-Final scores from the [dossier](selection/dossier.md) (W Weight · O Openness · C Contribution · R Reach):
+Final scores from the [dossier](../2026-11-08-dossier.md) (W Weight · O Openness · C Contribution · R Reach):
 
 | # | Candidate | W | O | C | R | Sum |
 |---:|---|---:|---:|---:|---:|---:|

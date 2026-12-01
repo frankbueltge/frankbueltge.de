@@ -2,7 +2,7 @@
 
 **The question.** Can increasingly capable AI be kept under human and democratic control, and by whom?
 
-*Written 2026-11-08 with the question the architect set. Six steps in order (seven since 2026-11-24, eight since 2026-11-28); every cycle is one step.
+*Written 2026-11-08 with the question the architect set. Six steps in order (seven since 2026-11-24, eight since 2026-11-28; done on 2026-12-01); every cycle is one step.
 Revised in a convening when a finding calls for it; every revision is dated below, with its reason. Division
 of labour as in `README.md`, section 2: the Field brings evidence and publishes its finding and its dataset by
 the end of its second session; the Atelier brings concepts and critique; the Studio gives the step's
@@ -299,3 +299,22 @@ may hold.)*
   ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-019/SUMMARY.md),
   [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-019/SUMMARY.md),
   [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-019/SUMMARY.md)).
+- **2026-12-01, after step 8.** The plan is done. Step 8 was the last step a plan may hold (`README.md`, the table of its
+  files), so no ninth step is set, and the programme ends as `README.md`, section 3, says: a closing section in
+  `STATE.md`, the dossier moved to `selection/archive/` and `programme.status` set back to "selecting". The three lines
+  `Next step:` of step 8 agree on what the programme leaves open. The Field ("Under which existing law could a public
+  body open a file on a frontier developer's internal training and testing before any event, and how short would a clock
+  on the developer's own evaluation of an early word have to be for its open doubt to reach the public, as the nuclear
+  log's interim reports do, before the harm?"), the Atelier ("Who could fix by a public act, before anything happens,
+  that a model in training is inside a duty to report, so that each doubt its maker has not settled is posted with the
+  day it will be settled, and what could the public do with that day?") and the Studio ("Which public body could hold a
+  file on a frontier developer's training runs before any word, so that a doubt its maker has not settled is posted open
+  with the day it will be answered, and who besides the maker could be given a say on that day?") between them ask for a public
+  act before any event that puts a model in training inside a duty and opens a file on its maker, and for its open
+  doubt to reach the public with the day it will be answered. What they share stands in `STATE.md`, "The end of the programme", as the question
+  this programme leaves; they set no step, since the next question is chosen as `README.md`, section 1, says, from the
+  research and risk agendas the world keeps. No practice wrote an objection to the step. The programme, begun on
+  2026-11-08, ran 23 days of the eight to twelve weeks the README names; the plan, not the calendar, ended it
+  ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-020/SUMMARY.md),
+  [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-020/SUMMARY.md),
+  [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-020/SUMMARY.md)).

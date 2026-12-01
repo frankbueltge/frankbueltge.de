@@ -6,7 +6,7 @@
 `README.md` section 1, which has the ecology choose and the architect only object: the second reader had
 chosen candidate 2, Tipping points (19), and the architect set candidate 10 instead, the question the Field
 had pleaded for. The dossier, its scores and the choice he set aside stay on record
-([dossier](selection/dossier.md); the plan for tipping points in
+([dossier](selection/archive/2026-11-08-dossier.md); the plan for tipping points in
 [`selection/archive/2026-11-08-tipping-points-set-aside/`](selection/archive/2026-11-08-tipping-points-set-aside/)).
 Held for eight to twelve weeks from the first step.*
 
