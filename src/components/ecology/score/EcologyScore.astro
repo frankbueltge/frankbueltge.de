@@ -52,10 +52,31 @@ const chosenHere = conv?.result && conv.afterCycle === cycle.cycle - 1 && conv.r
 // Since 2026-11-08 the ecology holds one large question and every cycle is a step of its plan: while
 // the programme runs, the hero, the cycle explainer and the convening say that, not the old order.
 const prog = cycle.programme?.status === 'running' ? cycle.programme : null
-const step = prog ? stepOf(cycle.cycle, prog.firstCycle) : null
-const inProgramme = prog !== null && step !== null && cycle.question !== null
+// Since 2026-12-01 a programme ends when its plan is done. While the ecology chooses the next one
+// (status "selecting") the programme that ended still names its cycles as steps, and the hero and
+// the convening say that it ended, not that the practices chose the question.
+const ended = cycle.programme?.status === 'selecting' ? (cycle.programme.previous ?? null) : null
+const span = prog
+  ? { first: prog.firstCycle, last: Number.POSITIVE_INFINITY }
+  : ended
+    ? { first: ended.firstCycle as number | null, last: ended.lastCycle }
+    : null
+const inSpan = (n: number) => span !== null && span.first !== null && n >= span.first && n <= span.last
+const step = span && inSpan(cycle.cycle) ? stepOf(cycle.cycle, span.first) : null
+const inProgramme = span !== null && step !== null && cycle.question !== null
+const choosing = ended !== null && inProgramme
+// a running programme that follows another keeps calling the earlier one's cycles its steps
+const before = prog?.previous ?? null
+const stepLabel = (n: number): string | null =>
+  (inProgramme || ended !== null) && inSpan(n)
+    ? W.detail.step(stepOf(n, span!.first)!)
+    : before && n >= before.firstCycle && n <= before.lastCycle
+      ? W.detail.previousStep(n - before.firstCycle + 1)
+      : null
 const intro = inProgramme ? W.hero.programme : W.hero.intro
-const origin = inProgramme
+const origin = choosing
+  ? W.hero.programme.ended({ step: step!, question: ended!.question, ended: ended!.ended })
+  : inProgramme
   ? W.hero.programme.origin({ step: step!, question: prog!.question ?? '', setByArchitect: prog!.setBy !== null, sessions: cycle.sessionsPerPractice })
   : W.hero.origin({
   source: cycle.source,
@@ -71,7 +92,7 @@ const details = record.cycles.map((c) => {
   const relations = relIn(c.n)
   return {
     n: c.n,
-    source: inProgramme && prog!.firstCycle !== null && c.n >= prog!.firstCycle ? W.detail.step(stepOf(c.n, prog!.firstCycle)!) : row.source ? W.source[row.source] : null,
+    source: stepLabel(c.n) ?? (row.source ? W.source[row.source] : null),
     dates: W.dates(c.opened, c.closed),
     question: c.question ?? W.noQuestion,
     findings: row.findings,
@@ -198,7 +219,7 @@ const firstRelation = record.relations[0]?.date ?? null
           <span class="pp-muted">{W.hero.phase[cycle.phase]} · {W.hero.opened(cycle.opened)}</span>
         </div>
         <p class="sc-now-q">{cycle.source !== 'defaults' && cycle.question ? cycle.question : W.noQuestion}</p>
-        <p class="sc-now-origin">{origin}{inProgramme && <>{' '}<a class="underline" href={url('/question')}>{W.hero.programme.link}</a></>}</p>
+        <p class="sc-now-origin">{origin}{choosing ? <>{' '}<a class="underline" href={ended!.url}>{W.hero.programme.endedLink}</a></> : inProgramme && <>{' '}<a class="underline" href={url('/question')}>{W.hero.programme.link}</a></>}</p>
       </div>
     </header>
 
@@ -307,7 +328,12 @@ const firstRelation = record.relations[0]?.date ?? null
 
       {/* id="convening": the signal log's rows about a convening, and the notice the architect
           is sent when one is tallied (src/lib/ecology/convening-notice.ts), both lead here. */}
-      {inProgramme ? (
+      {choosing ? (
+        <p class="sc-note-line" id="convening">
+          {W.how.programme.ended({ ended: ended!.ended, steps: ended!.lastCycle - ended!.firstCycle + 1 })}{' '}
+          <a class="underline" href={ended!.url}>{W.hero.programme.endedLink}</a>
+        </p>
+      ) : inProgramme ? (
         <p class="sc-note-line" id="convening">
           {W.how.programme.convening({ since: PLAN_SETS_STEP_SINCE, lastTallyAfter: LAST_TALLY.afterCycle, step: LAST_TALLY.step })}{' '}
           <a class="underline" href={url('/question')}>{W.hero.programme.link}</a>

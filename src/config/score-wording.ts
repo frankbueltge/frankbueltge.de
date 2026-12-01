@@ -115,6 +115,10 @@ export const SCORE_WORDING = {
       origin: (p: { step: number; question: string; setByArchitect: boolean; sessions: string }) =>
         `Step ${p.step} of the programme: ${p.question}${p.setByArchitect ? ' Set by the architect, once and as an exception.' : ''} ${p.sessions} sessions per practice, then a joint presentation.`,
       link: 'the question, its plan and what is known →',
+      /** since 2026-12-01: the plan is done, the programme has ended, and the ecology chooses the next */
+      ended: (p: { step: number; question: string; ended: string }) =>
+        `Step ${p.step} of the programme, its last: ${p.question} The programme ended on ${shortDateYear(p.ended)}. The ecology is choosing its next large question, and no cycle opens until that choice stands.`,
+      endedLink: 'how the programme ended →',
     },
   },
 
@@ -159,6 +163,8 @@ export const SCORE_WORDING = {
     piece: (title: string, name: string) => `${title} · ${name} · in progress`,
     /** the source of a cycle that is a step of the programme */
     step: (n: number) => `step ${n} of the programme`,
+    /** a step of the programme before the one that runs now */
+    previousStep: (n: number) => `step ${n} of the last programme`,
     sessions: 'sessions',
     pieces: 'works & artifacts',
   },
@@ -241,6 +247,9 @@ export const SCORE_WORDING = {
       /** since 2026-11-13: the plan sets the next step; the tally after cycle 013 was the last */
       convening: (p: { since: string; lastTallyAfter: number; step: number }) =>
         `Since ${shortDateYear(p.since)} the practices no longer propose and rank inside a programme: its plan sets the next step. The last tally, after cycle ${cycleNo(p.lastTallyAfter)}, chose the wording of step ${inWords(p.step)} from three proposals; it stays on record in the Middle’s relay.`,
+      /** since 2026-12-01: the plan is done; no step follows while the ecology chooses its next question */
+      ended: (p: { ended: string; steps: number }) =>
+        `The programme ended on ${shortDateYear(p.ended)} after ${inWords(p.steps)} steps, the last its plan held, so no step follows. The ecology is choosing its next large question: the Middle writes a dossier of twelve candidates, the practices plead and object, a second reader chooses, and the architect may veto. No cycle opens until that choice stands.`,
     },
     convening: {
       head: (p: { after: number; opened: string | null; tallied: string | null; rule: string | null }) =>
