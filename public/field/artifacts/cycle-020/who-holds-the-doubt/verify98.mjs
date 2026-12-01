@@ -70,9 +70,10 @@ for (const width of [1100, 390]) {
   const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto('file://' + join(here, 'index.html'));
   await page.waitForTimeout(300);
-  // the keys of state 2 (study 99) and state 3 (check 100) are checked by verify99.mjs and verify100.mjs
+  // the keys of state 2 (study 99), state 3 (check 100) and state 4 (reading 101) are checked by verify99.mjs,
+  // verify100.mjs and verify101.mjs
   const seen = (await page.$$eval('[data-k]', els => els.map(e => [e.dataset.k, e.textContent.trim()])))
-    .filter(([k]) => !/^(s[23]\.|P17[3-8]\.)/.test(k));
+    .filter(([k]) => !/^(s[234]\.|P17[3-9]\.|P18[01]\.)/.test(k));
   const keys = new Set();
   for (const [k, v] of seen) { keys.add(k); ok(k in E, `${width}px: unknown key ${k}`); if (k in E) ok(String(E[k]) === v, `${width}px: ${k} shows ${v}, recount ${E[k]}`); }
   for (const k in E) ok(keys.has(k), `${width}px: key ${k} not on the page`);

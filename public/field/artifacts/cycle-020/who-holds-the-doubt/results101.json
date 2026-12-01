@@ -1,0 +1,668 @@
+{
+ "what": "Results of reading 101 (session 299): the Part 21 events of the NRC's 2026 log, coded twice.",
+ "events": 22,
+ "pages_citing_50_55_e": [],
+ "quotes": {
+  "conductor": {
+   "n": 57,
+   "found": 57,
+   "missing": []
+  },
+  "blind": {
+   "n": 57,
+   "found": 57,
+   "missing": []
+  }
+ },
+ "agreement": {
+  "form": {
+   "n": 22,
+   "agree": 21,
+   "kappa": 0.861,
+   "differ": [
+    {
+     "n": "58118",
+     "conductor": "notification",
+     "blind": "interim"
+    }
+   ]
+  },
+  "reporter": {
+   "n": 22,
+   "agree": 22,
+   "kappa": 1.0,
+   "differ": []
+  },
+  "rule": {
+   "n": 22,
+   "agree": 22,
+   "kappa": 1.0,
+   "differ": []
+  },
+  "completion": {
+   "n": 4,
+   "agree": 4,
+   "kappa": 1.0,
+   "differ": []
+  },
+  "outcome_in_log": {
+   "n": 4,
+   "agree": 3,
+   "kappa": 0.0,
+   "differ": [
+    {
+     "n": "58330",
+     "conductor": "yes",
+     "blind": "no"
+    }
+   ]
+  },
+  "discovered": {
+   "n": 22,
+   "agree": 21,
+   "kappa": 0.908,
+   "differ": [
+    {
+     "n": "58455",
+     "conductor": "not said",
+     "blind": "2026-07"
+    }
+   ]
+  },
+  "pooled_categorical": {
+   "n": 66,
+   "agree": 65,
+   "kappa": 0.98
+  }
+ },
+ "rulings": [
+  {
+   "n": "58118",
+   "var": "form",
+   "conductor": "notification",
+   "blind": "interim",
+   "ruled": "conductor",
+   "why": "The text reports one reel 'found non-compliant' under 21.21(d)(3)(i), titled 'PART 21 REPORT - NON-COMPLIANT INSULATED CONDUCTOR'; what its monthly updates call 'the evaluation' is the testing of other customers' samples ('awaiting samples from customers'), that is, the extent of a non-compliance already stated as found. Ruling 1 of codes101.json, fixed before the second reader's codes were seen, reads the evaluation of variable 1 as the evaluation of whether the deviation is a defect. The codebook's own words ('the text says the evaluation ... is not complete') admit the second reader's reading; under it the log carries a fifth open evaluation, with no completion date and no result by 25 November. Both readings are reported."
+  },
+  {
+   "n": "58330",
+   "var": "outcome_in_log",
+   "conductor": "yes",
+   "blind": "no",
+   "ruled": "blind",
+   "why": "Variable 4 asks whether the log 'says whether it is a defect or reportable'. The update of 14 August says that the extent-of-condition determination found which motors 'could be affected' and that 'This is the final notification report.'; the updates of 16 and 20 October amend serial numbers and say 'Palo Verde is the only US unit affected.' None says whether the condition is a defect, a substantial safety hazard or reportable. The log carries the end of the evaluation, not its result. The conductor read the close of an interim report as its result; the text does not say so."
+  },
+  {
+   "n": "58455",
+   "var": "discovered",
+   "conductor": "not said",
+   "blind": "2026-07",
+   "ruled": "conductor",
+   "why": "The text gives 'In early July 2026', a month without a day. Variable 5 asks for a date; ruling 3 of codes101.json codes a month alone as not said and keeps it in the note. The two readers agree on what the text says and differ only on whether a month is a date."
+  }
+ ],
+ "interim": [
+  {
+   "n": 58249,
+   "rep_org": "Emerson Process Management, Fisher",
+   "title": "PART 21 - MATERIAL DEGRADATION INTERIM REPORT",
+   "closed_q": null,
+   "closed_update": null,
+   "closed_posted": null,
+   "labelled_interim": true,
+   "notified": "2026-04-21",
+   "first_posted": "2026-04-22",
+   "posting_lag": 1,
+   "completion": "yes",
+   "completion_date": "2026-05-17",
+   "outcome": "yes",
+   "outcome_update": "2026-05-15",
+   "outcome_posted": "2026-05-18",
+   "open_in_public": 26,
+   "late_against_named": -2,
+   "reporter": "supplier",
+   "outcome_q": "Fisher completed an engineering evaluation and determined that this condition does not represent a substantial safety hazard.",
+   "form_q": "Fisher has not yet determined that the issue constitutes a defect or reportable failure to comply but will provide additional notification if reportability changes.",
+   "completion_q": "The evaluation is expected to be completed by May 17, 2026."
+  },
+  {
+   "n": 58325,
+   "rep_org": "Westinghouse Electric Company",
+   "title": "PART 21 - FUEL POOL STORAGE CRITICALITY CALCULATION ERROR",
+   "closed_q": null,
+   "closed_update": null,
+   "closed_posted": null,
+   "labelled_interim": true,
+   "notified": "2026-06-19",
+   "first_posted": "2026-06-22",
+   "posting_lag": 3,
+   "completion": "yes",
+   "completion_date": "2026-09-30",
+   "outcome": "yes",
+   "outcome_update": "2026-09-30",
+   "outcome_posted": "2026-10-01",
+   "open_in_public": 101,
+   "late_against_named": 0,
+   "reporter": "supplier",
+   "outcome_q": "could potentially result in a substantial safety hazard",
+   "form_q": "Westinghouse expects to complete its 10 CFR Part 21 evaluation on or before September 30, 2026.",
+   "completion_q": "Westinghouse expects to complete its 10 CFR Part 21 evaluation on or before September 30, 2026."
+  },
+  {
+   "n": 58330,
+   "rep_org": "ABB Motors and Mechanical",
+   "title": "INTERIM PART 21 REPORT - VALVE ASSEMBLY MOTOR FAILURE",
+   "closed_q": "This is the final notification report.",
+   "closed_update": "2026-08-14",
+   "closed_posted": "2026-08-17",
+   "labelled_interim": true,
+   "notified": "2026-06-26",
+   "first_posted": "2026-06-29",
+   "posting_lag": 3,
+   "completion": "no",
+   "completion_date": null,
+   "outcome": "no",
+   "outcome_update": null,
+   "outcome_posted": null,
+   "open_in_public": null,
+   "late_against_named": null,
+   "reporter": "supplier",
+   "outcome_q": null,
+   "form_q": "INTERIM PART 21 REPORT - VALVE ASSEMBLY MOTOR FAILURE",
+   "completion_q": null
+  },
+  {
+   "n": 58455,
+   "rep_org": "Curtiss Wright Flow Control Co.",
+   "title": "PART 21 - RELAY CONTACTS SLOW TO CHANGE STATE",
+   "closed_q": null,
+   "closed_update": null,
+   "closed_posted": null,
+   "labelled_interim": false,
+   "notified": "2026-09-18",
+   "first_posted": "2026-09-21",
+   "posting_lag": 3,
+   "completion": "yes",
+   "completion_date": "2026-11-17",
+   "outcome": "yes",
+   "outcome_update": "2026-11-23",
+   "outcome_posted": "2026-11-24",
+   "open_in_public": 64,
+   "late_against_named": 6,
+   "reporter": "supplier",
+   "outcome_q": "TE Connectivity determined that this is not a systemic failure",
+   "form_q": "This evaluation is still ongoing, however Curtiss-Wright intends to have the final evaluation and report completed by November 17, 2026.",
+   "completion_q": "Curtiss-Wright intends to have the final evaluation and report completed by November 17, 2026."
+  }
+ ],
+ "interim_n": 4,
+ "labelled_interim_n": 3,
+ "edge": [
+  {
+   "n": 58118,
+   "rep_org": "RSCC dba Marmon",
+   "title": "PART 21 REPORT - NON-COMPLIANT INSULATED CONDUCTOR",
+   "notified": "2024-07-25",
+   "days_2026": [
+    "20260508",
+    "20260608",
+    "20260814",
+    "20260910"
+   ],
+   "final_form": "notification",
+   "conductor": "notification",
+   "blind": "interim",
+   "form_q_conductor": "A reel of insulated conductor was found non-compliant due to failure of insulation tensile and elongation at break test following air oven aging.",
+   "form_q_blind": "RSCC is awaiting samples from customers to complete our evaluation. As such, the evaluation is ongoing."
+  }
+ ],
+ "reporters": {
+  "named": 22,
+  "supplier": 17,
+  "licensee": 5
+ },
+ "rules": {
+  "21.21": 22,
+  "50.55(e)": 0,
+  "both": 0,
+  "not said": 0
+ },
+ "posting_lag_2026": {
+  "n": 20,
+  "median": 2.5,
+  "max": 7
+ },
+ "posting_lag_interim": {
+  "values": [
+   1,
+   3,
+   3,
+   3
+  ],
+  "median": 3.0
+ },
+ "open_in_public_median": 64,
+ "dated_discovery": {
+  "events": [
+   {
+    "n": 57959,
+    "discovered": "2025-09-19",
+    "notified": "2025-09-30",
+    "first_posted_2026": "2026-04-28",
+    "to_notification": 11
+   },
+   {
+    "n": 58249,
+    "discovered": "2026-02-17",
+    "notified": "2026-04-21",
+    "first_posted_2026": "2026-04-22",
+    "to_notification": 63
+   },
+   {
+    "n": 58321,
+    "discovered": "2026-01-26",
+    "notified": "2026-06-16",
+    "first_posted_2026": "2026-06-17",
+    "to_notification": 141
+   },
+   {
+    "n": 58409,
+    "discovered": "2026-07-17",
+    "notified": "2026-08-13",
+    "first_posted_2026": "2026-08-14",
+    "to_notification": 27
+   },
+   {
+    "n": 58447,
+    "discovered": "2026-07-09",
+    "notified": "2026-09-11",
+    "first_posted_2026": "2026-09-18",
+    "to_notification": 64
+   },
+   {
+    "n": 58480,
+    "discovered": "2026-07-29",
+    "notified": "2026-10-06",
+    "first_posted_2026": "2026-10-07",
+    "to_notification": 69
+   }
+  ],
+  "n": 6,
+  "median_to_notification": 63.5
+ },
+ "model": {
+  "word": "2026-05-26",
+  "interim_due": "2026-07-25",
+  "public_from": "2026-07-28",
+  "harm": "2026-07-08",
+  "days_due_after_harm": 17,
+  "rule": "10 CFR 50.55(e)(3)(ii), whose interim clause repeats 21.21(a)(2) word for word"
+ },
+ "predictions": {
+  "P179": {
+   "interim": 4,
+   "completion_named": 3,
+   "out": "failed"
+  },
+  "P180": {
+   "interim": 4,
+   "outcome_in_log": 3,
+   "out": "failed"
+  },
+  "P181": {
+   "named": 22,
+   "supplier": 17,
+   "out": "held"
+  }
+ },
+ "predictions_blind": {
+  "P179": {
+   "interim": 5,
+   "completion_named": 3,
+   "out": "failed"
+  },
+  "P180": {
+   "interim": 5,
+   "outcome_in_log": 3,
+   "out": "failed"
+  },
+  "P181": {
+   "named": 22,
+   "supplier": 17,
+   "out": "held"
+  }
+ },
+ "predictions_held": 1,
+ "final": {
+  "57959": {
+   "form": "notification",
+   "form_q": "testing showed that these parts contain a defective bottom insert seal",
+   "reporter": "supplier",
+   "reporter_q": "Forty incorrectly assembled solenoid valve assemblies were sent to Trillium Flow Technologies (TFT).",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "2025-09-19",
+   "discovered_q": "On September 19, 2025, following a report by TFT that one of their customers was experiencing functionality issues",
+   "note": "Notified 30 September 2025; it reaches the 2026 log with an update of 27 April 2026."
+  },
+  "58118": {
+   "form": "notification",
+   "form_q": "A reel of insulated conductor was found non-compliant due to failure of insulation tensile and elongation at break test following air oven aging.",
+   "reporter": "supplier",
+   "reporter_q": "Wire from the non-compliant reel was delivered to nine plants.",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "Continues EN 57243. Monthly updates say the customers' samples are still being tested ('the evaluation is ongoing'); the non-compliance itself is stated as found (ruling 1)."
+  },
+  "58123": {
+   "form": "notification",
+   "form_q": "The evaluation determined that a defect existed for these basic components.",
+   "reporter": "licensee",
+   "reporter_q": "On January 20, 2026, TVA Sequoyah Nuclear Plant completed a Part 21 evaluation concerning two Flowserve Limitorque actuator/motor assemblies.",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "20 January is the day the evaluation was completed, not the day of discovery."
+  },
+  "58135": {
+   "form": "notification",
+   "form_q": "This condition, if left uncorrected, could contribute to a safety hazard.",
+   "reporter": "supplier",
+   "reporter_q": "Paragon identified that precipitate particles from the lubricating oil can collect in the space between the small motor rotor and the stator",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": ""
+  },
+  "58139": {
+   "form": "notification",
+   "form_q": "If the leakage goes undetected, there is the long-term possibility of lube oil dilution that could prevent the engine from fulfilling its safety-related function.",
+   "reporter": "supplier",
+   "reporter_q": "For future shipments, ESI will ensure all cylinder heads have a cast date after August",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "The text dates the castings (May 2023 to August 2025), not the discovery."
+  },
+  "58249": {
+   "form": "interim",
+   "form_q": "Fisher has not yet determined that the issue constitutes a defect or reportable failure to comply but will provide additional notification if reportability changes.",
+   "reporter": "supplier",
+   "reporter_q": "The material was procured from the Curtiss-Wright Nuclear Division (Middleburg Heights, OH) under multiple safety-related purchase orders.",
+   "rule": "21.21",
+   "completion": "yes",
+   "completion_date": "2026-05-17",
+   "completion_q": "The evaluation is expected to be completed by May 17, 2026.",
+   "outcome_in_log": "yes",
+   "outcome_q": "Fisher completed an engineering evaluation and determined that this condition does not represent a substantial safety hazard.",
+   "discovered": "2026-02-17",
+   "discovered_q": "Emerson/Fisher Controls International LLC identified a potential deviation on February 17, 2026",
+   "note": "Fisher makes valves and actuators for the plants it names; settled not a hazard, update of 15 May."
+  },
+  "58290": {
+   "form": "notification",
+   "form_q": "provided initial notification, per 10 CFR 21.21(d)(3)(i), of a defect found in P-10 PCTFE (polychlorotrifluoroethylene) subsample tubes.",
+   "reporter": "supplier",
+   "reporter_q": "Purchasers, Los Alamos National Lab and Global Laser Enrichment, have been contacted to check for non-conformance in delivered tubes",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "Root cause still open in an update (ruling 1)."
+  },
+  "58295": {
+   "form": "notification",
+   "form_q": "The evaluation of the deviation determined that a substantial safety hazard could have been created by the incorrect lengths",
+   "reporter": "licensee",
+   "reporter_q": "Southern Nuclear Operating Company (SNC) has determined there is evidence of two Pawling Engineered Products (Pawling EP) spent fuel pool transfer canal seals",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": ""
+  },
+  "58321": {
+   "form": "notification",
+   "form_q": "Curtiss Wright (CW) is submitting an evaluation report of a potential defect of a CW supplied relay",
+   "reporter": "supplier",
+   "reporter_q": "On January 26, 2026, Constellation notified Curtiss-Wright about the failure of a relay that was provided to Constellation on July 18, 2025.",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "2026-01-26",
+   "discovered_q": "On January 26, 2026, Constellation notified Curtiss-Wright about the failure of a relay",
+   "note": "The relay reached the supplier on 14 May 2026; the report is an evaluation report, not an open evaluation."
+  },
+  "58325": {
+   "form": "interim",
+   "form_q": "Westinghouse expects to complete its 10 CFR Part 21 evaluation on or before September 30, 2026.",
+   "reporter": "supplier",
+   "reporter_q": "Westinghouse has discovered a deviation in its fuel data management system that has potential to affect the criticality calculations",
+   "rule": "21.21",
+   "completion": "yes",
+   "completion_date": "2026-09-30",
+   "completion_q": "Westinghouse expects to complete its 10 CFR Part 21 evaluation on or before September 30, 2026.",
+   "outcome_in_log": "yes",
+   "outcome_q": "could potentially result in a substantial safety hazard",
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "Westinghouse supplies the software to the eleven plants named; settled toward a hazard, update of 30 September, under 21.21(d)."
+  },
+  "58330": {
+   "form": "interim",
+   "form_q": "INTERIM PART 21 REPORT - VALVE ASSEMBLY MOTOR FAILURE",
+   "reporter": "supplier",
+   "reporter_q": "Potential defects were identified in safety-related motors supplied via Flowserve.",
+   "rule": "21.21",
+   "completion": "no",
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": "no",
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "Second interim of 31 July names 14 August for 'a follow-up notification of evaluation status' (ruling 2); final report 14 August, amended 16 and 20 October."
+  },
+  "58376": {
+   "form": "notification",
+   "form_q": "The defect caused the Unit 1 'AB' EDG room exhaust fan to trip",
+   "reporter": "licensee",
+   "reporter_q": "On July 15, 2026, Cook Nuclear Plant completed a Part 21 evaluation concerning an issue with the thermal overload (TOL)",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "15 July is the day the evaluation was completed."
+  },
+  "58409": {
+   "form": "notification",
+   "form_q": "After a review of production records, ABB identified 60 relays potentially manufactured under this condition and supplied to 12 customers.",
+   "reporter": "supplier",
+   "reporter_q": "ABB identified 60 relays potentially manufactured under this condition and supplied to 12 customers.",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "2026-07-17",
+   "discovered_q": "On July 17, 2026, during calibration of a KF relay, ABB identified a deviation from the specified coil-assembly drying process.",
+   "note": "Filed under 21.21(d)(3)(i); the text states the deviation, not an open evaluation of it."
+  },
+  "58415": {
+   "form": "notification",
+   "form_q": "evaluation determined that the deviation could create a substantial safety hazard if an affected relay intended for use at the Vogtle Electric Generating Plant (Vogtle) were installed and left uncorrected.",
+   "reporter": "licensee",
+   "reporter_q": "Southern Nuclear Operating Company's (SNC) evaluation determined that the deviation could create a substantial safety hazard",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "The licensee reports a supplier's deviation (GE Vernova Hitachi)."
+  },
+  "58427": {
+   "form": "notification",
+   "form_q": "This notification is being made per 10 CFR 21 requirements",
+   "reporter": "supplier",
+   "reporter_q": "AAF sells filters containing acid-resistant media that is certified for compliance with a number of ASME AG1 sections.",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "The supplier reports while it says 'AAF does not recognize this as a defect'; its customers are not NRC licensees."
+  },
+  "58434": {
+   "form": "notification",
+   "form_q": "Westinghouse recommends replacement of any switch with a safety function at the earliest allowable opportunity.",
+   "reporter": "supplier",
+   "reporter_q": "manufactured by Homewood Products Corp. and supplied by Westinghouse as part number 3D51113G02Y",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": ""
+  },
+  "58447": {
+   "form": "notification",
+   "form_q": "ABB's engineering evaluation confirmed that the missing cotter pin could compromise the breaker's ability to perform its intended safety function.",
+   "reporter": "supplier",
+   "reporter_q": "this condition is isolated to nine breakers pertaining to a single order of 30 pieces supplied to Seabrook Station.",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "2026-07-09",
+   "discovered_q": "On July 9, 2026, ABB Florence was notified by NextEra Energy of a defect discovered during inspection prior to installation",
+   "note": ""
+  },
+  "58453": {
+   "form": "notification",
+   "form_q": "If this condition were present in multiple cells simultaneously, it could pose a substantial safety hazard",
+   "reporter": "licensee",
+   "reporter_q": "On September 10th, 2026, Cook Nuclear Plant (CNP) completed a Part 21 evaluation concerning a voltage issue",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "10 September is the day the evaluation was completed."
+  },
+  "58455": {
+   "form": "interim",
+   "form_q": "This evaluation is still ongoing, however Curtiss-Wright intends to have the final evaluation and report completed by November 17, 2026.",
+   "reporter": "supplier",
+   "reporter_q": "Since 2011 Curtiss Wright has supplied PN: E7012PB004 36 times to 6 different customers with no other reports of this defect.",
+   "rule": "21.21",
+   "completion": "yes",
+   "completion_date": "2026-11-17",
+   "completion_q": "Curtiss-Wright intends to have the final evaluation and report completed by November 17, 2026.",
+   "outcome_in_log": "yes",
+   "outcome_q": "TE Connectivity determined that this is not a systemic failure",
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "Filed under 21.21(d)(3)(i), not as interim (ruling 1); 'In early July 2026' (ruling 3); settled in an update of 23 November, six days after the named date."
+  },
+  "58458": {
+   "form": "notification",
+   "form_q": "Paragon Energy Solutions has determined a defect exists in Ingersoll Rand/Paragon compressors supplied to the DC Cook plant",
+   "reporter": "supplier",
+   "reporter_q": "Paragon Energy Solutions has determined a defect exists in Ingersoll Rand/Paragon compressors supplied to the DC Cook plant",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": "Root cause open when first posted; final evaluation in an update of 15 October (ruling 1)."
+  },
+  "58480": {
+   "form": "notification",
+   "form_q": "ABB Engineering evaluated the affected assemblies and determined that the supplied parts did not conform to applicable design drawing requirements.",
+   "reporter": "supplier",
+   "reporter_q": "On July 29, 2026, ABB was notified by Duke of a potential deviation associated with a trip latch assembly",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "2026-07-29",
+   "discovered_q": "On July 29, 2026, ABB was notified by Duke of a potential deviation associated with a trip latch assembly",
+   "note": ""
+  },
+  "58540": {
+   "form": "notification",
+   "form_q": "were discovered to have independent wiring defects.",
+   "reporter": "supplier",
+   "reporter_q": "Two Exlar SR31 actuators (S/Ns 17060333 and 17060335) sold to Wolf Creek Nuclear Generating Station",
+   "rule": "21.21",
+   "completion": null,
+   "completion_date": null,
+   "completion_q": null,
+   "outcome_in_log": null,
+   "outcome_q": null,
+   "discovered": "not said",
+   "discovered_q": null,
+   "note": ""
+  }
+ }
+}
