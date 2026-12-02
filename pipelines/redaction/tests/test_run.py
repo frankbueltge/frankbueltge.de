@@ -148,3 +148,22 @@ def test_confirmed_deletion_of_a_consent_banner_capture_is_still_gated():
     assert rec["changed_count"] == 0
     assert rec["unverifiable"]["reasons"] == {"boilerplate": 1}
     assert rec["unverifiable"]["items"][0]["side"] == "before"
+
+
+def test_a_committed_day_is_never_rewritten(tmp_path, monkeypatch):
+    # The morning clock starts the nightly at its due time and the cron stays the fallback, so the
+    # second run of a day must find the day written and leave it: no Wayback call, no new file.
+    import redaction.run as run_mod
+
+    out = tmp_path / "src" / "data" / "redaction"
+    out.mkdir(parents=True)
+    committed = '{"date": "2026-06-25", "written": "by the first run"}\n'
+    (out / "2026-06-25.json").write_text(committed, encoding="utf-8")
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("a written day was run again")
+
+    monkeypatch.setattr(run_mod, "run", refuse)
+    assert run_mod.main(["--repo-root", str(tmp_path), "--date", "2026-06-25"]) == 0
+    assert (out / "2026-06-25.json").read_text(encoding="utf-8") == committed
+    assert not (out / "latest.json").exists()

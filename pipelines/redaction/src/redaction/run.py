@@ -137,20 +137,26 @@ def run(
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--repo-root", default=".")
-    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: heute UTC)")
+    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today UTC)")
     args = p.parse_args(argv)
     today = (
         datetime.strptime(args.date, "%Y-%m-%d").date()
         if args.date
         else datetime.now(timezone.utc).date()
     )
+    out_dir = Path(args.repo_root) / "src" / "data" / "redaction"
+    day_path = out_dir / f"{today.isoformat()}.json"
+    # A committed day is never rewritten (the archive rule). The morning clock starts this run at its
+    # due time and the cron stays the fallback, so the second run of a day finds the day written.
+    if day_path.exists():
+        print(f"redaction: {day_path.name} already committed, untouched")
+        return 0
     with httpx.Client(headers={"User-Agent": USER_AGENT}) as client:
         rec = run(args.repo_root, client=client, today=today, pause=PAUSE)
 
-    out_dir = Path(args.repo_root) / "src" / "data" / "redaction"
     out_dir.mkdir(parents=True, exist_ok=True)
     payload = to_json(rec)
-    (out_dir / f"{today.isoformat()}.json").write_text(payload, encoding="utf-8")
+    day_path.write_text(payload, encoding="utf-8")
     (out_dir / "latest.json").write_text(payload, encoding="utf-8")
     print(
         f"redaction: {rec['changed_count']} change(s) of {rec['watched_count']} watched "
