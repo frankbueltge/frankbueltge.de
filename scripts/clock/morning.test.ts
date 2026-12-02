@@ -5,7 +5,18 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { ATTEMPTS_MAX, MORNING, WAIT_MAX_MIN, decide, dueAt, markerPath, minutesUntil, shouldWait, utcDate } from './morning.mjs'
+import {
+  ATTEMPTS_MAX,
+  MORNING,
+  WAIT_MAX_MIN,
+  decide,
+  dueAt,
+  markerPath,
+  minutesSinceStart,
+  minutesUntil,
+  shouldWait,
+  utcDate,
+} from './morning.mjs'
 
 const WORKFLOWS = fileURLToPath(new URL('../../.github/workflows', import.meta.url))
 const workflow = (file: string) => readFileSync(`${WORKFLOWS}/${file}`, 'utf8')
@@ -66,7 +77,35 @@ describe('the clock waits for a due time only when it is near', () => {
 
   it('names the day by UTC, as the pipeline does', () => {
     expect(utcDate(at('2026-11-03T23:30:00Z'))).toBe('2026-11-03')
-    expect(markerPath(MORNING[0], '2026-11-03')).toBe('src/data/trending/2026-11-03.json')
+    const trending = MORNING.find((run) => run.workflow === 'trending.yml')!
+    expect(markerPath(trending, '2026-11-03')).toBe('src/data/trending/2026-11-03.json')
+  })
+})
+
+describe('one tick, more than one morning run', () => {
+  it('lists the runs in the order they fall due, so a tick never waits for a later one first', () => {
+    const dues = MORNING.map((run) => run.due)
+    expect(dues).toEqual([...dues].sort())
+  })
+
+  it('counts every wait from the clock’s own start, so two due times stay inside the timeout', () => {
+    // a tick at 00:05 waits 325 min for the nightly at 05:30, and would have run 395 min by 06:40
+    const early = at('2026-12-03T00:05:00Z')
+    expect(shouldWait(minutesSinceStart(early, at('2026-12-03T00:05:00Z'), '05:30'), false)).toBe(true)
+    expect(shouldWait(minutesSinceStart(early, at('2026-12-03T05:31:00Z'), '06:40'), false)).toBe(false)
+    // a tick at 02:20 starts both: 190 min to 05:30, 260 min to 06:40
+    const night = at('2026-12-03T02:20:00Z')
+    expect(minutesSinceStart(night, at('2026-12-03T05:31:00Z'), '06:40')).toBe(260)
+    expect(shouldWait(minutesSinceStart(night, at('2026-12-03T05:31:00Z'), '06:40'), false)).toBe(true)
+    // a tick that began before midnight counts the next day's due time from where it began
+    expect(minutesSinceStart(at('2026-12-02T23:50:00Z'), at('2026-12-03T00:01:00Z'), '05:30')).toBe(340)
+  })
+
+  it('reads the redaction nightly as done once its world chamber has written the day', () => {
+    // the world chamber's day is the one the next night's recheck depends on
+    const redaction = MORNING.find((run) => run.workflow === 'redaction.yml')!
+    expect(redaction.due).toBe('05:30')
+    expect(markerPath(redaction, '2026-12-03')).toBe('src/data/redaction/world/2026-12-03.json')
   })
 })
 

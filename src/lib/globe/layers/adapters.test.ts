@@ -27,7 +27,7 @@ import { ghostFleetLayer } from './ghost-fleet'
 import { invokedLayer, maximumOf } from './invoked'
 import { protocolLayer } from './protocol'
 import { byInstitution, largestOf, redactionSeatsLayer } from './redaction-seats'
-import { germanVantageNote, receiptWords, receiptsByTld, redactionWorldLayer } from './redaction-world'
+import { germanVantageNote, newestVantage, receiptWords, receiptsByTld, redactionWorldLayer } from './redaction-world'
 import { skyLayer } from './sky'
 import { geoKindOf, groupByGeo, trendingLayer } from './trending'
 import type { GlobeLayer } from './types'
@@ -490,11 +490,11 @@ describe('editorial deadline, at the seats — a removal stands at the body that
 })
 
 describe('editorial deadline, the world chamber — hosts by registration, outcomes where committed', () => {
-  const day = redactionWorldLayer.days[redactionWorldLayer.days.length - 1]
-  const data = read<{
+  type WorldDay = {
     date: string
     deletion: {
       available: boolean
+      note?: string
       pool_day: string
       counts: Record<string, number>
       gone: number
@@ -502,11 +502,24 @@ describe('editorial deadline, the world chamber — hosts by registration, outco
       notes: string[]
       receipts: Array<{ domain: string; url: string; class: string; http_code: number | null }>
     }
-  }>(`src/data/redaction/world/${day}.json`)
+  }
+  const worldDay = (name: string) => read<WorldDay>(`src/data/redaction/world/${name}.json`)
+  const newestDay = redactionWorldLayer.days[redactionWorldLayer.days.length - 1]
+  // The assertions about a MEASURED night read the newest night that measured something. A night
+  // that measured nothing is a record too (no committed sample to recheck, or a recheck that
+  // failed), its frame is held to its own test below, and it stood newest on 2026-12-02, when
+  // GitHub started the run of 2026-12-01 after midnight and that night drew no sample.
+  const measured = [...redactionWorldLayer.days].reverse().find((name) => worldDay(name).deletion.available)
+  const day = measured ?? newestDay
+  const data = worldDay(day)
 
   it('reads its days from the archive’s filenames', () => {
     expect(redactionWorldLayer.days).toEqual(datedFiles('src/data/redaction/world'))
-    expect(redactionWorldLayer.asOf).toBe(data.date)
+    expect(redactionWorldLayer.asOf).toBe(worldDay(newestDay).date)
+  })
+
+  it('has a measured night to hold the assertions below to', () => {
+    expect(measured, 'no night in the whole archive measured deletion').toBeTruthy()
   })
 
   it('places the hosts of the sample the day actually checked, not the one it committed that night', () => {
@@ -595,6 +608,20 @@ describe('editorial deadline, the world chamber — hosts by registration, outco
     expect(data.deletion.notes).toContain(note)
     expect(redactionWorldLayer.source.name).toContain(note!)
     expect(redactionWorldLayer.source.name).toContain('registration and not a location')
+  })
+
+  it('keeps that caution in the source block when the newest night measured nothing', () => {
+    // the archive as it stands: the caution comes from the newest measured night, whatever came after
+    const fromArchive = newestVantage(redactionWorldLayer.days, (name) => worldDay(name) as never)
+    expect(fromArchive).toEqual({ day, note: germanVantageNote(data as never) })
+    // and the case itself, independent of what tonight's run writes: an unmeasured night on top
+    // neither empties the block nor lets it quote a caution no record carries
+    const cautioned = { deletion: { available: true, notes: ['other', 'a 451 read from a German vantage point'] } }
+    const silent = { deletion: { available: false, note: 'no committed sample' } }
+    const days = { a: cautioned, b: silent } as Record<string, unknown>
+    expect(newestVantage(['a', 'b'], (name) => days[name] as never)).toEqual({ day: 'a', note: 'a 451 read from a German vantage point' })
+    expect(newestVantage(['b'], (name) => days[name] as never)).toBeNull()
+    expect(newestVantage(['a', 'gap', 'b'], (name) => (days[name] ?? null) as never)?.day).toBe('a')
   })
 })
 

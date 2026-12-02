@@ -12,8 +12,8 @@
 // the moment they land, from about 00:20 UTC on through the morning, and on every day from
 // 2026-10-20 to 2026-11-02 one of those dispatches also arrived between 06:41 and 09:01 UTC. The end
 // of each integrate starts this clock. For each morning run below that has not happened today, it
-// waits until the run is due when that is at most WAIT_MAX_MIN minutes away, and then starts it; a
-// pulse after the due time starts it at once. The run's own cron stays as the fallback, and a run
+// waits until the run is due when that lies at most WAIT_MAX_MIN minutes after the clock's own
+// start, and then starts it; a pulse after the due time starts it at once. The run's own cron stays as the fallback, and a run
 // that finds its day already written writes nothing.
 //
 // WHAT IT NEVER DOES. It commits nothing and reads nothing an integrate wrote: an integrate's end
@@ -23,12 +23,20 @@
 // creates no workflow_run event for a run the built-in token started (see trending.yml).
 //
 // DRY_RUN=1 decides and says what it would start, waits for nothing and starts nothing.
+//
+// EDITORIAL DEADLINE JOINED IT (2026-12-02). The redaction nightly (cron 05:30 UTC) started between
+// 13:29 and 17:15 UTC from 2026-11-17 to 2026-11-30, and its run of 2026-12-01 began at 00:07 UTC
+// on 2026-12-02. Its world chamber commits a sample each night and rechecks the one committed the
+// night before, so the day that never ran left the next night nothing to recheck. The clock starts
+// it at 05:30, which also gives back the recheck its documented age of about 40 hours.
 
 import { execFileSync } from 'node:child_process'
 
-/** The morning runs: the workflow, the minute it is due (UTC, as its cron), and the file whose
- *  existence on main says the day is done ({date} is the UTC day, YYYY-MM-DD). */
+/** The morning runs, in the order they fall due: the workflow, the minute it is due (UTC, as its
+ *  cron), and the file whose existence on main says the day is done ({date} is the UTC day,
+ *  YYYY-MM-DD). */
 export const MORNING = [
+  { name: 'Editorial Deadline', workflow: 'redaction.yml', due: '05:30', marker: 'src/data/redaction/world/{date}.json' },
   { name: 'Common Ground', workflow: 'trending.yml', due: '06:40', marker: 'src/data/trending/{date}.json' },
 ]
 
@@ -49,6 +57,11 @@ export function dueAt(now, due) {
 
 /** Whole minutes from `now` until `due` on the same UTC day; zero or less once it is due. */
 export const minutesUntil = (now, due) => Math.ceil((dueAt(now, due) - now.getTime()) / 60_000)
+
+/** Whole minutes from the clock's own start until `due` on the UTC day of `now`: how long one tick
+ *  will have run when it starts that run. The wait is counted from here, not from the run before,
+ *  so a tick that waits for two due times still ends inside the job's timeout. */
+export const minutesSinceStart = (began, now, due) => Math.ceil((dueAt(now, due) - began.getTime()) / 60_000)
 
 export const markerPath = (run, date) => run.marker.replaceAll('{date}', date)
 
@@ -100,12 +113,14 @@ async function start(run, date) {
 }
 
 export async function main() {
+  const began = new Date()
   for (const run of MORNING) {
     let now = new Date()
     const ahead = minutesUntil(now, run.due)
     if (ahead > 0) {
-      if (!shouldWait(ahead, markerExists(markerPath(run, utcDate(now))))) {
-        console.log(`${run.name}: due ${run.due} UTC, ${ahead} min away; ${ahead > WAIT_MAX_MIN ? 'a later landing starts it' : 'already written'}`)
+      const spent = minutesSinceStart(began, now, run.due)
+      if (!shouldWait(spent, markerExists(markerPath(run, utcDate(now))))) {
+        console.log(`${run.name}: due ${run.due} UTC, ${ahead} min away; ${spent > WAIT_MAX_MIN ? 'a later landing starts it' : 'already written'}`)
         continue
       }
       console.log(`${run.name}: due ${run.due} UTC, waiting ${ahead} min`)

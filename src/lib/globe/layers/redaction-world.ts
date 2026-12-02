@@ -173,8 +173,27 @@ function frameOf(day: string): LayerFrame {
   return { day, records, note: notes.join(' ') }
 }
 
+/** The caution of the newest record that carries one, byte-exact, and the day it stands in. The
+ *  source block speaks for every day the layer can show, and a night that measured nothing (no
+ *  committed sample to recheck, or a recheck that failed) carries no deletion section and so no
+ *  caution of its own. Reading only the newest night would drop the caution from the block on
+ *  exactly such a night, while every 451 the layer can still show stands on a day that carries it
+ *  (2026-12-02: GitHub started the run of 2026-12-01 after midnight, that night drew no sample, and
+ *  the next had nothing to recheck). Null only when no record in the archive carries one. */
+export function newestVantage(
+  days: readonly string[],
+  read: (day: string) => WorldData | null,
+): { day: string; note: string } | null {
+  for (let i = days.length - 1; i >= 0; i--) {
+    const data = read(days[i])
+    const note = data ? germanVantageNote(data) : null
+    if (note) return { day: days[i], note }
+  }
+  return null
+}
+
 const newest = readJson<WorldData>(dayPath(DIR, NEWEST))
-const vantage = germanVantageNote(newest)
+const vantage = newestVantage(DAYS, (day) => readDay<WorldData>(DIR, day, DAYS))?.note ?? null
 
 export const redactionWorldLayer: GlobeLayer = {
   id: 'redaction-world',

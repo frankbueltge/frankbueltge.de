@@ -75,10 +75,19 @@ def run(
     if skip_recheck:
         deletion = {"available": False, "note": "skipped by flag"}
     elif not recheck_path.exists():
+        # Two different absences, said as what they are: before the first two runs there is no
+        # sample yet; after them, a missing one means the run of the night before committed none
+        # (2026-12-02: GitHub started the run of 2026-12-01 after midnight, so that night never ran).
+        started = any(p.stem < recheck_day for p in samples_dir.glob("*.json"))
         deletion = {
             "available": False,
-            "note": f"no committed sample for {recheck_day} — the rate begins "
-                    "after two nightly runs",
+            "note": (
+                f"no committed sample for {recheck_day} — the run of "
+                f"{(day - timedelta(days=1)).isoformat()} committed none, so this night had "
+                "nothing to recheck"
+                if started
+                else f"no committed sample for {recheck_day} — the rate begins after two nightly runs"
+            ),
         }
     else:
         try:
@@ -115,6 +124,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.date
         else datetime.now(timezone.utc)
     )
+    world_dir = Path(args.repo_root) / "src" / "data" / "redaction" / "world"
+    day_path = world_dir / f"{run_day.date().isoformat()}.json"
+    # A committed day is never rewritten (the archive rule). The morning clock starts this run at its
+    # due time and the cron stays the fallback, so the second run of a day finds the day written —
+    # and leaves it, its recheck and its BigQuery reading untouched.
+    if day_path.exists():
+        print(f"world: {day_path.name} already committed, untouched")
+        return 0
     rec = run(
         args.repo_root,
         run_day=run_day,
@@ -126,9 +143,8 @@ def main(argv: list[str] | None = None) -> int:
         skip_recheck=args.skip_recheck,
     )
 
-    world_dir = Path(args.repo_root) / "src" / "data" / "redaction" / "world"
     payload = to_json(rec)
-    (world_dir / f"{rec['date']}.json").write_text(payload, encoding="utf-8")
+    day_path.write_text(payload, encoding="utf-8")
     (world_dir / "latest.json").write_text(payload, encoding="utf-8")
 
     g, d = rec["gdg"], rec["deletion"]
