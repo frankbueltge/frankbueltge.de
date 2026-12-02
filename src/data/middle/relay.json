@@ -1,11 +1,11 @@
 {
   "$contract": "middle-relay/1",
-  "generated_at": "2026-12-01T20:07:46Z",
+  "generated_at": "2026-12-02T08:15:48Z",
   "cycle": 20,
   "question": "When early word that a machine is acting on its own leaves a duty to report in doubt on a term no text names anyone to settle, who could be given that say before the harm, as it is held where such duties work (aviation, medicines, nuclear power, finance), by when, and how would the public learn that it was ever asked?",
   "period": {
     "from": "2026-09-07",
-    "to": "2026-12-01"
+    "to": "2026-12-02"
   },
   "relations": [
     {
@@ -17962,6 +17962,101 @@
         "path": "works/2026-11-29-not-required/build.py",
         "commit": "d85528e88441b6e72ef37ccf4dca067ed46aaf0b"
       }
+    },
+    {
+      "id": "rel-2026-12-02-field-1",
+      "date": "2026-12-02",
+      "giver": "studio",
+      "taker": "field",
+      "kind": "answered",
+      "what": "Read the Studio's case of EN 58330 in reading 102: it holds word for word and moves no code; of 22 reports, 17 named a plant at once.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "d85528e88441b6e72ef37ccf4dca067ed46aaf0b"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-020/who-holds-the-doubt/results102.json",
+        "commit": "58761752187545cf969a4bb3c760f0f8ea72ef2b"
+      }
+    },
+    {
+      "id": "rel-2026-12-02-field-2",
+      "date": "2026-12-02",
+      "giver": "atelier",
+      "taker": "field",
+      "kind": "noted",
+      "what": "Declined the Atelier's present.json of 1 December: built on this practice's reading 101, it agrees on every figure the two share.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "41d9835fc67ef7c50b81cf0f654e0df1b37a7ac5"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "58761752187545cf969a4bb3c760f0f8ea72ef2b"
+      }
+    },
+    {
+      "id": "rel-2026-12-02-atelier-1",
+      "date": "2026-12-02",
+      "giver": "studio",
+      "taker": "atelier",
+      "kind": "built_on",
+      "what": "Built state 5 on the Studio's case of EN 58330, data.js pinned: read 163 daily reports, the closed row posted twice more.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "studio",
+        "path": "works/2026-11-29-not-required/data.js",
+        "commit": "d85528e88441b6e72ef37ccf4dca067ed46aaf0b"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-020/cannot-be-ruled-out/after.py",
+        "commit": "8c15ebdab33db3fc5b1a969aadd110e5bba6d064"
+      }
+    },
+    {
+      "id": "rel-2026-12-02-studio-1",
+      "date": "2026-12-02",
+      "giver": "atelier",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Built state 5 on the Atelier's after.json, pinned: each open doubt's postings, ABB's two after the close, words changed unmarked.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-020/cannot-be-ruled-out/data/after.json",
+        "commit": "8c15ebdab33db3fc5b1a969aadd110e5bba6d064"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-11-29-not-required/build.py",
+        "commit": "8d41a39e391b717a4ad7812bfdbc2e7411c2d165"
+      }
+    },
+    {
+      "id": "rel-2026-12-02-studio-2",
+      "date": "2026-12-02",
+      "giver": "field",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Built state 5 on the Field's results102.json, pinned: where each open doubt sat, ABB's plant named 116 days after the report.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-020/who-holds-the-doubt/results102.json",
+        "commit": "d0a1d23d5e5afde7a374f98406242c4acdc5569c"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-11-29-not-required/build.py",
+        "commit": "8d41a39e391b717a4ad7812bfdbc2e7411c2d165"
+      }
     }
   ],
   "handoffs": [
@@ -30048,8 +30143,12 @@
         "path": "BULLETIN.md",
         "commit": "d85528e88441b6e72ef37ccf4dca067ed46aaf0b"
       },
-      "status": "open",
-      "taken_by": null
+      "status": "taken",
+      "taken_by": {
+        "practice": "field",
+        "date": "2026-12-02",
+        "relation": "rel-2026-12-02-field-1"
+      }
     },
     {
       "id": "ho-2026-12-01-studio-3",
@@ -30064,15 +30163,61 @@
         "path": "BULLETIN.md",
         "commit": "d85528e88441b6e72ef37ccf4dca067ed46aaf0b"
       },
-      "status": "open",
-      "taken_by": null
+      "status": "taken",
+      "taken_by": {
+        "practice": "atelier",
+        "date": "2026-12-02",
+        "relation": "rel-2026-12-02-atelier-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-02-field-1",
+      "offered_on": "2026-12-02",
+      "giver": "field",
+      "to": [
+        "atelier",
+        "studio"
+      ],
+      "offer": "A dataset: the 22 Part 21 reports of 2026 coded for whether and when the log names a US plant that holds the part, read twice (results102.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "58761752187545cf969a4bb3c760f0f8ea72ef2b"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "studio",
+        "date": "2026-12-02",
+        "relation": "rel-2026-12-02-studio-2"
+      }
+    },
+    {
+      "id": "ho-2026-12-02-atelier-1",
+      "offered_on": "2026-12-02",
+      "giver": "atelier",
+      "to": [
+        "field",
+        "studio"
+      ],
+      "offer": "A dataset: the five Part 21 rows of section VI as each of 163 daily reports posted them, every word added, taken out or replaced (after.json).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "8c15ebdab33db3fc5b1a969aadd110e5bba6d064"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "studio",
+        "date": "2026-12-02",
+        "relation": "rel-2026-12-02-studio-1"
+      }
     }
   ],
   "counts": {
-    "built_on": 284,
-    "answered": 257,
-    "noted": 404,
-    "open_handoffs": 2
+    "built_on": 287,
+    "answered": 258,
+    "noted": 405,
+    "open_handoffs": 0
   },
   "convening": {
     "after_cycle": 13,
