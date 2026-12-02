@@ -1,107 +1,36 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "deletion": {
-    "available": true,
-    "checked_at": "2026-11-30T17:21:46Z",
-    "counts": {
-      "botwall": 11,
-      "gone_404": 2,
-      "gone_410": 0,
-      "legal_451": 0,
-      "ok": 286,
-      "other": 0,
-      "server_error": 0,
-      "unreachable": 1
-    },
-    "decided": 288,
-    "excluded_unverifiable": 12,
-    "gone": 2,
-    "gone_ci95": [
-      0.0019,
-      0.025
-    ],
-    "gone_rate": 0.0069,
-    "legal_451": 0,
-    "legal_451_ci95": [
-      0.0,
-      0.0132
-    ],
-    "legal_451_rate": 0.0,
-    "notes": [
-      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
-      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
-      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
-      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
-    ],
-    "pool_day": "2026-11-28",
-    "receipts": [
-      {
-        "class": "gone_404",
-        "domain": "kwin.com",
-        "first_seen": "20261128090000",
-        "http_code": 404,
-        "title": "Feid and Snoop Dogg Celebrate Gratitude With New Single \"Gracias x Todo\"",
-        "url": "https://www.kwin.com/2026/11/27/feid-and-snoop-dogg-celebrate-gratitude-with-new-single-gracias-x-todo/"
-      },
-      {
-        "class": "gone_404",
-        "domain": "wxlo.com",
-        "first_seen": "20261128110000",
-        "http_code": 404,
-        "title": "Olivia Rodrigo Releases Holiday Ballad \"Miss This Christmas\"",
-        "url": "https://www.wxlo.com/2026/11/28/olivia-rodrigo-releases-holiday-ballad-miss-this-christmas/"
-      }
-    ],
-    "sample_drawn_at": "2026-11-29T14:29:12Z",
-    "sample_size": 300
+    "available": false,
+    "note": "no committed sample for 2026-11-30 — the rate begins after two nightly runs"
   },
   "filter_version": "v1",
   "gdg": {
     "available": true,
     "classes": {
-      "reframing": 2638,
-      "replaced": 4445,
-      "trivial": 337,
-      "update": 265
+      "reframing": 5018,
+      "replaced": 4939,
+      "trivial": 654,
+      "update": 473
     },
-    "day": "2026-11-29",
+    "day": "2026-12-01",
     "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
     "register": [
       {
         "added": [
-          "U",
-          "S",
-          "U",
-          "S"
+          "Attorney",
+          "General",
+          "Tim"
         ],
-        "after": "Should you stock up to prepare for outages? U.S. intel chief cites COVID as proof U.S. is resilient",
-        "before": "Should you stock up to prepare for outages? US intel chief cites COVID as proof America is resilient",
-        "detected": "2026-11-29T19:02:15Z",
-        "domain": "fortune.com",
+        "after": "Attorney General Tim Griffin announces $500,000 for Arkansas State University study of White River Basin | The Arkansas Democrat-Gazette",
+        "before": "AG Griffin announces $500,000 for Arkansas State University study of White River Basin | The Arkansas Democrat-Gazette",
+        "detected": "2026-12-01T20:32:13Z",
+        "domain": "arkansasonline.com",
         "removed": [
-          "US",
-          "America"
+          "AG"
         ],
         "similarity": 0.8,
-        "url": "https://fortune.com/2026/11/22/should-you-stock-up-to-prepare-for-outages-director-national-intelligence-jay-clayton-covid-resilience/",
-        "weight": 8,
-        "window": "1w"
-      },
-      {
-        "added": [
-          "Andrea",
-          "Corr"
-        ],
-        "after": "Jools Holland, Andrea Corr, Peter Kay, Bob Geldof and more pay tribute to Gilbert O'Sullivan on his 80th birthday – The Irish Times",
-        "before": "Jools Holland, Gary Barlow, Peter Kay, Bob Geldof and more pay tribute to Gilbert O'Sullivan on his 80th birthday – The Irish Times",
-        "detected": "2026-11-29T09:02:04Z",
-        "domain": "irishtimes.com",
-        "removed": [
-          "Gary",
-          "Barlow"
-        ],
-        "similarity": 0.84,
-        "url": "https://www.irishtimes.com/culture/music/2026/11/28/jools-holland-gary-barlow-peter-kay-bob-geldof-and-more-pay-tribute-to-gilbert-osullivan-on-his-80th-birthday/",
+        "url": "https://www.arkansasonline.com/news/2026/nov/30/ag-griffin-announces-500000-for-arkansas-state-university-study-of-white-river-basin/",
         "weight": 8,
         "window": "24h"
       },
@@ -110,46 +39,65 @@
           "Cyber",
           "Monday"
         ],
-        "after": "You can still save $300 on a MacBook Air M5 this Cyber Monday and finally update your aging laptop",
-        "before": "You can still save $300 on a MacBook Air M5 this Black Friday and finally update your aging laptop",
-        "detected": "2026-11-29T19:49:05Z",
-        "domain": "techradar.com",
+        "after": "Best Black Friday & Cyber Monday MacBook, iMac & Mac mini deals",
+        "before": "Best Black Friday MacBook, iMac & Mac mini Black Friday deals",
+        "detected": "2026-12-01T13:20:27Z",
+        "domain": "macworld.com",
         "removed": [
           "Black",
           "Friday"
         ],
-        "similarity": 0.81,
-        "url": "https://www.techradar.com/computing/macbooks/you-can-still-save-usd300-on-a-macbook-air-m5-this-black-friday-and-finally-update-your-aging-laptop",
+        "similarity": 0.8,
+        "url": "https://www.macworld.com/article/1373543/best-macbook-mac-black-friday-week-deals-2026.html",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "price",
+          "BTC",
+          "USD"
+        ],
+        "after": "Bitcoin price BTC USD crash reason explained: Why did Bitcoin crash in November 2026? BTC USD lost $350 billion as $5.8 billion ETF outflows and Strategy's MSCI exit hit crypto market - here's what traders are watching next",
+        "before": "Bitcoin crash November 2026 reason explained: Why did Bitcoin crash in November 2026? BTC USD lost $350 billion as $5.8 billion ETF outflows and Strategy's MSCI exit hit crypto market - here's what traders are watching next",
+        "detected": "2026-12-01T20:04:07Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "November",
+          "2026"
+        ],
+        "similarity": 0.971,
+        "url": "https://economictimes.indiatimes.com/world/business/why-did-bitcoin-crash-in-november-2026-btc-usd-lost-350-billion-as-5-8-billion-etf-outflows-and-strategys-msci-exit-hit-crypto-market-heres-what-traders-are-watching-next/articleshow/136306720.cms",
         "weight": 8,
         "window": "24h"
       }
     ],
     "status_counts": {
-      "HTTP_REDIRECT": 9370,
-      "PAGE_TEXTCHANGE": 75567,
-      "PAGE_TITLECHANGE": 31254,
-      "UNCHANGED_CONTENT": 486471
+      "HTTP_REDIRECT": 14160,
+      "PAGE_TEXTCHANGE": 126706,
+      "PAGE_TITLECHANGE": 47050,
+      "UNCHANGED_CONTENT": 709388
     },
-    "title_changes_en": 7685,
+    "title_changes_en": 11084,
     "trace": [
       {
-        "bytes_billed": 16777216,
-        "created": "1796059044645",
-        "job_id": "world_gdg_counts_20261129",
+        "bytes_billed": 24117248,
+        "created": "1796170174728",
+        "job_id": "world_gdg_counts_20261201",
         "project": "gen-lang-client-0843427097"
       },
       {
-        "bytes_billed": 152043520,
-        "created": "1796059049944",
-        "job_id": "world_gdg_titles_20261129",
+        "bytes_billed": 226492416,
+        "created": "1796170180436",
+        "job_id": "world_gdg_titles_20261201",
         "project": "gen-lang-client-0843427097"
       }
     ]
   },
-  "generated_at": "2026-11-30T17:21:46Z",
+  "generated_at": "2026-12-02T00:09:54Z",
   "pipeline_version": "0.1.0",
   "register_bound": 3,
-  "sample_committed": "src/data/redaction/world/samples/2026-11-29.json",
+  "sample_committed": "src/data/redaction/world/samples/2026-12-01.json",
   "schema_version": "1",
   "selection_version": "v1"
 }
