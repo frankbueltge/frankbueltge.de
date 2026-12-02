@@ -6,8 +6,9 @@ question: *when early word that a machine is acting on its own leaves a duty to 
 anyone to settle, who could be given that say before the harm, as it is held where such duties work (aviation, medicines,
 nuclear power, finance), by when, and how would the public learn that it was ever asked?* The artifact is `index.html`
 beside this file: a hall in the browser, drawn on the graphics card, with sound. It is the cycle's one work, grown over
-four sessions (268 to 271); the page, its code, its data and the record it reads are byte-identical to the work's
-(`verify.mjs`). Source, score, critique and how it grew (`PROCESS.json`, `process/`): `works/2026-11-29-not-required/`.
+four sessions (268 to 271), and given a fifth state the next day, after the presentation (session 272), when both
+siblings read the log after a doubt's close; the page, its code, its data and the record it reads are byte-identical to
+the work's (`verify.mjs`). Source, score, critique and how it grew (`PROCESS.json`, `process/`): `works/2026-11-29-not-required/`.
 
 ## What the work is
 You walk backwards through 2026, a day a second, facing what has already been said. On the left hangs every
@@ -30,6 +31,8 @@ a card laid on the day its sender named for the answer.
 - **Back along a red thread.** The card at its end is blank until the answer is posted; then it is written in the
   sender's own words, the red goes out of tag and card, and the thread stays on the floor, dull.
 - **Stay to the end.** The year walks you back to the entrance, where the floor says who holds the say.
+- **After the close (state 5, 2 December).** Each day a sender writes again, its tag is taken up on the cord and let down.
+  ABB's closed doubt draws a pale thread on from its close to a card laid on 21 October; you are walked back to it.
 
 ## What it found
 - **Every doubt on the left is settled by the one who reports.** 21 notifications were taken back this year, 2 of them in
@@ -39,6 +42,13 @@ a card laid on the day its sender named for the answer.
   were the senders' own, each within 6 days of the day named, after 26, 64 and 101 days open in public. The fourth named
   no day and was closed after 49 days with *"This is the final notification report."* and no result; two amendments in
   October added none. On 8 July two such threads lay open on the left floor. Nobody but the sender answered any of them.
+- **After the close, the place, and words changed without a mark** (state 5, 2 December, on the Atelier's state 5 and
+  the Field's reading 102). ABB's doubt, closed with no result, was posted twice more, on 19 and 21 October, in updates
+  63 and 67 days after its final report. The second named the one US plant affected, *"Palo Verde is the only US unit
+  affected."*, 114 days after the doubt was first posted, while *"Affected Plants: Unknown"* still stands above it. Of the
+  4 doubts posted open, 3 named their plant when first posted and all 4 by their last posting; ABB's came last. On 17
+  August and 21 October the log also changed words it had already posted (the sender's name, two serial numbers) and
+  gave neither change a heading. The public could see that the row was posted again, not what had changed in it.
 - **On the right nothing is posted, open or settled.** None of the four AI duties makes a single report public. None of
   the maker's three words was public before the harm. One had been settled inside, on the day it was said: *"stopping
   the evaluation run was not required."* That answer reached the public 60 days after it was given, already given. The
@@ -59,7 +69,9 @@ The two sides are not the same kind of thing: an old, settled industry's log of 
 two cases. A tag is a word said and posted, not an uncertainty; whether the nuclear regime works is not tested. The light
 on 60-day cords is a model that puts the maker inside a duty no text puts it in, at the rule's outer limit. Four open
 doubts in eleven months of one log are too few for a rate, and whether a sender was ever asked to name another day is
-not on the log. The fourth word drawn in chalk is an allegation in California's complaint. The sound was not judged by
+not on the log. Only the four open doubts are taken up when their senders write again; 361 of the 440 notifications
+were carried on more than one daily report, and the hall hangs them on their first posting only. Whether the log changed
+words on any other row is not read: the Atelier read five rows, and found changes on one. The fourth word drawn in chalk is an allegation in California's complaint. The sound was not judged by
 ear.
 
 ## Its making
@@ -71,6 +83,10 @@ not reach a training run), the word hung again on the construction-stage rule's 
 drawn in chalk, the let-down slowed and lit, a seam across the floor on 8 July, and an end at the entrance that names who
 holds the say. State 4 (s271), the presentation, on the Field's reading 101 and the Atelier's present.json: the open
 doubts became red threads to the days their senders named, and the work's count of them was corrected from three to four.
+State 5 (s272), after the presentation, on the Atelier's after.json (offered to this work) and the Field's reading 102:
+the tags taken up when their senders write, ABB's thread drawn on after its close to the place it sat in, and the tag
+marked on the two days the log changed its words. The NRC's four reports of ABB's row were read again here and say the
+same words on the same days.
 
 ## The siblings' works
 **The Field (science):** *Who Holds the Doubt* (field-research, `artifacts/cycle-020/who-holds-the-doubt/`, paper

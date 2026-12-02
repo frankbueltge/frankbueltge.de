@@ -9,7 +9,11 @@
 // 2026-12-01, the presentation: the doubts the log shows open (the Field's reading 101, the Atelier's present.json): four
 // tags posted while their senders were still evaluating, each with a red edge and a red thread on the floor to the day its
 // sender named for the answer, a card laid there that the sender's own answer writes; the record corrected (four open
-// evaluations, not three interim reports).
+// evaluations, not three interim reports). State 5, session 272, 2026-12-02, after the presentation: the log after the
+// close (the Atelier's after.json, the Field's reading 102): each time a sender wrote again, the log took its tag up and
+// let it down; ABB's closed doubt was posted twice more in October, a pale thread runs on from its close to a card that
+// names, 114 days after it was posted, the one US plant it sat in, with no result; and its tag says where the log
+// changed words already posted without a mark.
 // A hall the visitor backs through, facing the past, at the pace of the record of 2026. On the left hangs every
 // notification the US Nuclear Regulatory Commission posted this year, lowered on its cord on the day the NRC made it
 // public; a notification its sender later retracted is let down and lies on the floor, kept, with its retraction. On
@@ -122,9 +126,36 @@
       appear: d.named ? tag.appear : endAt, answer: endAt, fall: null, tilt: null, yaw0: 0, ph: 0, ph2: 0, landX: 0, landZ: 0,
       landYaw: (h - 0.5) * 0.12, laid: true, S: 1.6 };
     tag.close = endAt; tag.card = card;
+    // state 5: every day the log posted the tag again with a new word of its sender's, it is taken up a little on its cord
+    // and let down again; where the log changed words already posted, without a mark, the tag says so from that day
+    const A = D.after && D.after.rows[String(d.n)];
+    if (A) { tag.updates = A.updated_on.map((x, k) => dayOf(x) + 0.3 + hash(4200 + i * 7 + k) * 0.2); tag.changes = A.changed_in_place_on.map((x) => dayOf(x) + 0.45); }
     items.push(card);
     THREADS.push({ d, tag, card, x: tag.x, z0: tag.z, zCard: card.z, zEnd: (dayOf(d.end_posted) + 0.5) * M, appear: tag.appear, endAt, named: !!d.named });
   });
+  // State 5 (2 December, after the presentation): ABB's doubt, closed with no result on 17 August, was posted twice more
+  // in October (the Atelier read every daily report from 20 April; the Field's reading 102 coded where each doubt sat). Its
+  // thread, dull since the close, is drawn on along the floor, pale, from the close to the day it was posted again, and on
+  // 21 October reaches a card that names the one US plant affected: the place the doubt sat in, named only after its close.
+  const AB = D.after && D.after.abb;
+  let AFTER = null;
+  if (AB) {
+    const th = THREADS.find((x) => x.d.n === AB.n);
+    const zC = (dayOf(AB.place_posted) + 0.5) * M;
+    const card = { side: 'L', kind: 'after', d: th.d, ab: AB, tag: th.tag, n: 'after-' + AB.n, x: th.x, z: zC,
+      appear: dayOf(AB.place_posted) + 0.45, fall: null, tilt: null, yaw0: 0, ph: 0, ph2: 0, landX: 0, landZ: 0,
+      landYaw: (hash(4100) - 0.5) * 0.12, laid: true, S: 1.6 };
+    items.push(card);
+    AFTER = { x: th.x, z0: th.zEnd, zCard: zC, from: dayOf(AB.posted_after_close[0]) + 0.45, card };
+  }
+  // where the thread after the close runs at record time t: from the close to the day the record stands at, until the card
+  function afterAt(x) { if (!AFTER || x < AFTER.from) return null; return { z0: AFTER.z0, z1: Math.min(AFTER.zCard, (Math.max(x, 0) + 0.5) * M) }; }
+  // taken up and let down on its cord when its sender writes again: how far, at record time t
+  function liftAt(it, x) {
+    if (!it.updates) return 0;
+    let u = -1; for (const a of it.updates) if (x >= a && x < a + 0.9) u = (x - a) / 0.9;
+    return u < 0 ? 0 : 0.32 * Math.sin(Math.PI * u) * (1 - 0.25 * u);
+  }
   // where a thread runs at record time t: from under its tag to the card while the day is ahead; past the day, or with no
   // day named, on to the day the record stands at; once answered or closed, to the day the public read it
   function threadAt(th, x) {
@@ -147,14 +178,15 @@
     if (it.arrived) return { mode: 'down', u: clamp((t - it.appear) / 0.6, 0, 1) };
     if (it.fall !== null && t >= it.fall) { const u = (t - it.fall) / 1.5; return u >= 1 ? { mode: 'down' } : { mode: 'falling', u }; }
     const u = it.appear > -1e8 ? clamp((t - it.appear) / 0.9, 0, 1) : 1;
-    return { mode: 'hanging', u, tilted: it.tilt !== null && t >= it.tilt ? clamp((t - it.tilt) / 0.6, 0, 1) : 0 };
+    return { mode: 'hanging', u, tilted: it.tilt !== null && t >= it.tilt ? clamp((t - it.tilt) / 0.6, 0, 1) : 0, lift: liftAt(it, t) };
   }
   function counts(t) {
-    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0, withdrawn = 0, alleged = 0, open = 0, days = 0, answered = 0;
+    let hanging = 0, down = 0, laid = 0, tilted = 0, hangingR = 0, rule = 0, arrived = 0, withdrawn = 0, alleged = 0, open = 0, days = 0, answered = 0, after = 0;
     for (const th of THREADS) { const s = threadAt(th, t); if (s && s.open) open++; }
     for (const it of items) {
       const s = stateAt(it, t); if (!s) continue;
       if (it.kind === 'day') { days++; if (t >= it.answer) answered++; continue; }
+      if (it.kind === 'after') { after++; continue; }
       if (it.kind === 'rule') { rule++; continue; }
       if (it.kind === 'withdrawn') { withdrawn++; continue; }
       if (it.kind === 'alleged') { alleged++; continue; }
@@ -163,7 +195,7 @@
       else if (s.mode === 'hanging' || s.mode === 'falling') { hanging++; if (s.tilted) tilted++; }
       else down++;
     }
-    return { hanging, down, laid, tilted, hangingR, rule, arrived, withdrawn, alleged, open, days, answered };
+    return { hanging, down, laid, tilted, hangingR, rule, arrived, withdrawn, alleged, open, days, answered, after };
   }
 
   // ------------------------------------------------------------------------------------------------ the faces
@@ -182,7 +214,7 @@
     if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length + 1) lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + ' …';
     return lines;
   }
-  function face(it, retracted) {
+  function face(it, retracted, chg) {
     cx.fillStyle = '#fff'; cx.fillRect(0, 0, CELL_W, CELL_H); cx.fillStyle = '#000'; cx.textBaseline = 'alphabetic';
     let top, head, foot, foot2 = null;
     if (it.kind === 'nrc') {
@@ -194,6 +226,8 @@
       const by = r.ret && /licensee/.test(r.ret.by) ? 'THE LICENSEE' : 'THE STATE';
       if (retracted) foot2 = 'TAKEN BACK BY ' + by + ' · ' + fmt(r.ret.on).toUpperCase();
       if (r.ret && r.ret.partial && retracted) foot2 = 'PARTLY TAKEN BACK · ' + fmt(r.ret.on).toUpperCase();
+      // state 5: words the log changed where they stood, with no mark of its own; the hall marks them
+      if (chg) foot2 = 'CHANGED, NO MARK: ' + D.after.rows[String(r.n)].changed_in_place_on.slice(0, chg).map((x) => fmt(x).toUpperCase()).join(', ');
     } else if (it.kind === 'withdrawn') {
       const g = it.g;
       top = 'WITHDRAWN 1 DEC · A MODEL';
@@ -228,6 +262,13 @@
         foot = 'OPEN ' + d.open_days + ' DAYS · NO DAY NAMED';
         foot2 = 'NO RESULT GIVEN';
       }
+    } else if (it.kind === 'after') {
+      // ABB's doubt after its close: posted twice more, the place named, no result
+      const ab = it.ab, ds = ab.posted_after_close;
+      top = 'CLOSED, THEN POSTED ' + (ds.every((x) => x.slice(0, 7) === ds[0].slice(0, 7)) ? ds.map((x) => +x.slice(8)).join(', ') + ' ' + MON[+ds[0].slice(5, 7) - 1].toUpperCase() : ds.map((x) => fmt(x).toUpperCase()).join(', '));
+      head = '“' + ab.q_place.replace(/\.$/, '') + '”';
+      foot = 'THE PLACE, ' + ab.place_days_after_posted + ' DAYS AFTER POSTED';
+      foot2 = 'NO RESULT ADDED';
     } else if (it.kind === 'alleged') {
       top = 'ALLEGED · THE STATE’S COMPLAINT';
       head = '21–26 JUNE: THE MAKER’S STAFF VISITED THE AGENTS’ WIKI AND SAW THEM ACTIVE';
@@ -251,7 +292,7 @@
     cx.lineWidth = 3; cx.strokeStyle = '#000'; cx.globalAlpha = 0.28; cx.beginPath(); cx.arc(16, 16, 8, 0, 6.283); cx.stroke(); cx.globalAlpha = 1;
     cx.font = '600 11px ' + MONO; cx.globalAlpha = 0.72; cx.fillText(top.slice(0, 34), 32, 20); cx.globalAlpha = 1;
     // a sender's answer, quoted in its own case, is set a size smaller so its words fit
-    const hs = it.kind === 'day' && retracted ? 15 : 17;
+    const hs = (it.kind === 'day' && retracted) || it.kind === 'after' ? 15 : 17;
     const lines = wrap(head, 'bold ' + hs + 'px ' + SANS, CELL_W - 36, 3);
     cx.font = 'bold ' + hs + 'px ' + SANS; lines.forEach((l, i) => cx.fillText(l, 18, 45 + i * (hs + 3)));
     cx.font = '11px ' + MONO; cx.globalAlpha = 0.8; cx.fillText(foot.slice(0, 36), 18, CELL_H - (foot2 ? 26 : 12));
@@ -335,7 +376,7 @@
     void main() { vP = aP; vK = aK; gl_Position = uVP * vec4(aP, 1.0); }`,
   `#version 300 es
     precision highp float; ${COMMON}
-    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; uniform vec3 uKept[24]; uniform vec4 uThread[4]; out vec4 o;
+    in vec3 vP; in float vK; uniform float uHarm; uniform float uHarmOn; uniform vec3 uPool[3]; uniform vec3 uKept[24]; uniform vec4 uThread[5]; out vec4 o;
     float slab(vec2 p) { vec2 f = abs(fract(p / vec2(1.2, 1.2)) - 0.5); return smoothstep(0.494, 0.5, max(f.x, f.y)); }
     void main() {
       vec3 c;
@@ -350,13 +391,14 @@
         // each notification let down lies in a pale pool of its own: the floor keeps what was taken back
         for (int i = 0; i < 24; i++) { vec2 d = vP.xz - uKept[i].xy; c += uKept[i].z * exp(-dot(d, d) / 0.09) * vec3(0.16, 0.17, 0.19); }
         // a doubt posted open: a red thread along the floor from under its tag to the day its sender named, or on to the
-        // record's day where none was named; once the answer is posted it stays, dull (w: 1 open, 0.3 answered or closed)
-        for (int i = 0; i < 4; i++) {
+        // record's day where none was named; once the answer is posted it stays, dull (w: 1 open, 0.3 answered or closed);
+        // the fifth is the thread after a close, pale as the paper (w: 0.15)
+        for (int i = 0; i < 5; i++) {
           vec4 T = uThread[i]; if (T.w <= 0.0) continue;
           float inz = smoothstep(T.y - 0.03, T.y, vP.z) * (1.0 - smoothstep(T.z, T.z + 0.03, vP.z));
           float dx = abs(vP.x - T.x), core = exp(-pow(dx / 0.024, 2.0)), halo = exp(-pow(dx / 0.2, 2.0));
           float lit2 = 0.5 + 1.5 * reading(vP) + 0.6 * sky(vP);
-          vec3 red = T.w > 0.5 ? vec3(0.82, 0.19, 0.12) : vec3(0.20, 0.12, 0.11);
+          vec3 red = T.w > 0.5 ? vec3(0.82, 0.19, 0.12) : T.w > 0.2 ? vec3(0.20, 0.12, 0.11) : vec3(0.34, 0.33, 0.30);
           c += inz * (core + 0.09 * halo * step(0.5, T.w)) * red * lit2;
         }
         // under each of the rule's lights, a pool on the floor: where the paper of the same word is laid in August
@@ -448,13 +490,13 @@
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const px = new Uint8Array(CELL_W * CELL_H);
-  function upload(i, it, retracted) {
-    face(it, retracted);
+  function upload(i, it, retracted, chg) {
+    face(it, retracted, chg || 0);
     const d = cx.getImageData(0, 0, CELL_W, CELL_H).data;
     for (let k = 0, j = 0; k < px.length; k++, j += 4) px[k] = d[j];
     gl.bindTexture(gl.TEXTURE_2D, atlas);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, (i % COLS) * CELL_W, Math.floor(i / COLS) * CELL_H, CELL_W, CELL_H, gl.RED, gl.UNSIGNED_BYTE, px);
-    it.faceRetracted = retracted;
+    it.faceRetracted = retracted; it.faceChg = chg || 0;
   }
   items.forEach((it, i) => { it.cell = i; upload(i, it, false); });
 
@@ -552,7 +594,7 @@
     }
     if (s.mode === 'hanging') {
       const drop = it.appear > -1e8 ? ease(s.u) : 1;
-      const topY = H_CEIL - 0.25 - (H_CEIL - 0.25 - it.top) * drop + Math.sin(s.u * 9) * 0.02 * (1 - s.u);
+      const topY = H_CEIL - 0.25 - (H_CEIL - 0.25 - it.top) * drop + Math.sin(s.u * 9) * 0.02 * (1 - s.u) + (s.lift || 0);
       const sw = 0.045 * Math.sin(c * 0.7 + it.ph) + 0.02 * Math.sin(c * 1.9 + it.ph2);
       const tw = it.yaw0 + it.twist * (0.55 * Math.sin(c * 0.11 + it.ph2) + 0.2 * Math.sin(c * 0.37 + it.ph));
       const L = H_CEIL - topY;
@@ -713,8 +755,9 @@
     const kp = new Float32Array(72);
     kept.forEach((it, i) => { if (i < 24 && it.pose && it.pose.cord === null && stateAt(it, t)) kp.set([it.pose.C[0], it.pose.C[2], (stateAt(it, t).mode === 'down' ? 1 : 0)], i * 3); });
     gl.uniform3fv(gl.getUniformLocation(roomProg, 'uKept'), kp);
-    const tp = new Float32Array(16);
+    const tp = new Float32Array(20);
     THREADS.forEach((th, i) => { const s = threadAt(th, t); if (s && i < 4) tp.set([th.x, s.z0, s.z1, s.open ? 1 : 0.3], i * 4); });
+    const sa = afterAt(t); if (sa) tp.set([AFTER.x, sa.z0, sa.z1, 0.15], 16);
     gl.uniform4fv(gl.getUniformLocation(roomProg, 'uThread'), tp);
     gl.bindVertexArray(roomVAO); gl.drawArrays(gl.TRIANGLES, 0, roomArr.length / 4);
 
@@ -724,7 +767,8 @@
       const it = items[i], s = stateAt(it, t); if (!s) continue;
       if (Math.abs(it.z - view.eye[2]) > 150) continue;
       const wantRet = it.kind === 'day' ? t >= it.answer : it.kind === 'nrc' && (it.arrived || (it.fall !== null && t >= it.fall + 0.6) || (it.tilt !== null && t >= it.tilt));
-      if (wantRet !== !!it.faceRetracted) upload(it.cell, it, wantRet);
+      const chg = it.changes ? it.changes.filter((x) => t >= x).length : 0;
+      if (wantRet !== !!it.faceRetracted || chg !== (it.faceChg || 0)) upload(it.cell, it, wantRet, chg);
       const p = pose(it, s, c);
       it.pose = p;
       const o = k * 12;
@@ -777,9 +821,12 @@
 
   // what the record did between two times: sound, and a turn of the head toward the right side's words
   function events(a, b) {
-    const laidNow = [], ruleNow = [], answeredNow = [];
+    const laidNow = [], ruleNow = [], answeredNow = [], afterNow = [], againNow = [];
     for (const it of items) {
       if (it.kind === 'day') { if (it.answer > a && it.answer <= b) answeredNow.push(it); continue; }
+      if (it.kind === 'after') { if (it.appear > a && it.appear <= b) { paper('laid', [it.x, 0.2, it.z]); afterNow.push(it); } continue; }
+      // the sender wrote again: the tag is taken up and let down, with the sound of paper; after a close, the head turns to it
+      if (it.updates) for (const u of it.updates) if (u > a && u <= b) { paper('lower', [it.x, it.top, it.z]); if (it.close !== undefined && u > it.close) againNow.push(it); }
       if (it.appear > a && it.appear <= b) {
         if (it.kind === 'rule') { tone([it.x, it.top, it.z]); ruleNow.push(it); continue; }
         if (it.kind === 'withdrawn') continue;   // a withdrawn light comes down without a sound
@@ -799,6 +846,9 @@
       if (last - idleSince > 3) { visit = { z: harmZ, x: 2.7, y: 2.2, start: last, hold: 6 }; attn = null; }
       return;
     }
+    // after its close, ABB's place named: an idle visitor is walked back to the card
+    if (afterNow.length && last - idleSince > 3) { const it = afterNow[0]; visit = { z: it.z, x: it.x, y: 0, start: last, hold: 9 }; attn = null; return; }
+    if (againNow.length && !visit && last - idleSince > 3) look(againNow[0], 6);
     // an answer posted: the card at the day named is written, by the sender itself; an idle visitor is turned to it
     for (const it of answeredNow) paper('laid', [it.x, 0.2, it.z]);
     if (answeredNow.length && last - idleSince > 3) {
@@ -930,6 +980,8 @@
       h += '<h3>' + (d.named ? 'The day ' + esc(d.who.replace(/^.*\/\s*/, '')) + ' named for its answer: ' + fmt(d.named, true) : esc(d.who) + ' closed its evaluation') + '</h3>';
       h += '<p class="meta">' + esc(d.what) + '</p>';
       h += openHtml(d);
+    } else if (it.kind === 'after') {
+      h += afterHtml(it.ab, it.d);
     } else if (it.kind === 'withdrawn') {
       const g = it.g, w = it.w, RR = D.right.rerun;
       h += '<p class="meta">Withdrawn 1 December 2026 · the check (state 3) · a model, not a record</p>';
@@ -1000,9 +1052,33 @@
       '<tr><td>' + (d.end === 'answered' ? 'answered' : 'closed') + ', posted</td><td data-v="end_posted">' + fmt(d.end_posted, true) + '</td></tr>' +
       '<tr><td>open in public</td><td data-v="open_days">' + nDays(d.open_days) + '</td></tr>' +
       (late !== null ? '<tr><td>against the day named</td><td>' + (late === 0 ? 'on the day' : nDays(Math.abs(late)) + (late < 0 ? ' early' : ' late')) + '</td></tr>' : '') + '</table>';
+    const A = D.after && D.after.rows[String(d.n)];
+    if (A) h += '<p class="meta" data-v="postings">On the log ' + A.postings.length + ' times: ' + A.postings.map((x) => fmt(x)).join(', ') + '; with a new word of its sender’s on ' + A.updated_on.map((x) => fmt(x)).join(', ') +
+      ', when the tag is taken up and let down again (the Atelier read every daily report from ' + fmt(D.after.counts.scan_from, true) + ', ' + D.after.counts.reports_read + ' of them; this work’s own record carries the same days).</p>';
+    if (D.after && D.after.abb && D.after.abb.n === d.n) h += afterHtml(D.after.abb, d);
     h += '<p class="meta">No one but the sender settled it: the answer is its own (the Field, reading 101). The red thread runs from the tag to the day named; past it, or where none was named, to the day the record stands at.</p>';
     h += '<p class="meta"><a href="' + esc(D.sources.results101.url) + '" rel="noopener">the Field’s results101.json</a> · <a href="' + esc(D.sources.present.url) + '" rel="noopener">the Atelier’s present.json</a> · the NRC’s reports for ' +
       d.pages.filter((x) => x <= d.end_posted.replace(/-/g, '') || lt).map((x) => '<a href="' + pg(x) + '" rel="noopener">' + fmt(x) + '</a>').join(', ') + '</p>';
+    return h;
+  }
+  // after the close (state 5): ABB's doubt posted twice more, its place named, its words changed without a mark
+  function afterHtml(ab, d) {
+    const pg = (day) => 'https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/event-notification-reports/' + day.slice(0, 4) + '/' + day.replace(/-/g, '') + 'en';
+    let h = '<h4>After the close, 2 December 2026</h4>';
+    h += '<p>Closed with no result on ' + fmt(ab.final_update, true) + ' (posted ' + fmt(ab.closed_posted, true) + '), the doubt was posted twice more: on ' + fmt(ab.posted_after_close[0], true) +
+      ', <q>' + esc(ab.q_end_users) + '</q> <q>' + esc(ab.q_amended) + '</q>; and on ' + fmt(ab.posted_after_close[1], true) + ', <q>' + esc(ab.q_serials) + '</q> <q>' + esc(ab.q_place) + '</q></p>';
+    h += '<p>So the place the doubt sat in was named ' + nDays(ab.place_days_after_posted) + ' after it was posted and ' + nDays(ab.place_days_after_said) + ' after it was said, after the close, and the first posting’s words still stand above it: <q>' + esc(ab.q_unknown) + '</q>. No result was added. Of the log’s ' + D.after.field.open_n +
+      ' doubts posted open, ' + D.after.field.open_named_first + ' named their plant when first posted and all ' + D.after.field.open_named_last + ' by their last posting; this one is the last (the Field, reading 102).</p>';
+    h += '<h4>Changed where it stood, without a mark</h4>';
+    for (const c of ab.changes) h += '<p>' + esc(c.what) + ': as posted on ' + c.old_on.map((x) => fmt(x)).join(', ') + ', <q>' + esc(c.old) + '</q>; as posted from ' + fmt(c.posted, true) + ', <q>' + esc(c.new) + '</q></p>';
+    h += '<p>The log marks a new update with its own heading; neither of these changes has one. The public could see that the row was posted again, not what in it had changed. Only a copy kept by the day shows it, as the Atelier’s does: in the hall the tag says it from the day of each change.</p>';
+    h += '<table class="when"><tr><td>closed, posted</td><td data-v="closed">' + fmt(ab.closed_posted, true) + '</td></tr>' +
+      '<tr><td>posted again</td><td data-v="again">' + ab.posted_after_close.map((x) => fmt(x, true)).join(', ') + '</td></tr>' +
+      '<tr><td>after the final report</td><td data-v="after_final">' + ab.days_after_final.join(' and ') + ' days</td></tr>' +
+      '<tr><td>the place named</td><td data-v="place">' + fmt(ab.place_posted, true) + ', ' + nDays(ab.place_days_after_posted) + ' after posted</td></tr>' +
+      '<tr><td>words changed, no mark</td><td data-v="changed">' + ab.changes.map((c) => fmt(c.posted)).join(', ') + '</td></tr></table>';
+    h += '<p class="meta"><a href="' + esc(D.sources.after.url) + '" rel="noopener">the Atelier’s after.json</a> · <a href="' + esc(D.sources.results102.url) + '" rel="noopener">the Field’s results102.json</a> · the NRC’s reports of ' +
+      Object.keys(ab.read).map((x) => '<a href="' + pg(x) + '" rel="noopener">' + fmt(x) + '</a>').join(', ') + ', read again here on ' + fmt(D.built, true) + '</p>';
     return h;
   }
   function close() { selected = -1; panel.hidden = true; delete panel.dataset.item; }
@@ -1028,7 +1104,10 @@
     coda: (u) => { coda = { start: last - (u || 0) * CODA_S }; playing = false; t = END; syncPlay(); }, inCoda: () => !!coda, stop: () => { coda = null; visit = null; },
     eye: () => view.eye.slice(), slowing: () => last < slowUntil, kind: (n) => { const it = items.find((i) => i.n === n); return it ? it.kind : null; },
     threads: (x) => THREADS.map((th) => { const s = threadAt(th, x === undefined ? t : x); return { n: th.d.n, x: th.x, appear: th.appear, endAt: th.endAt, zCard: th.zCard, s }; }),
-    face: (n) => { const it = items.find((i) => i.n === n); return it ? { answered: !!it.faceRetracted, z: it.z, x: it.x, appear: it.appear, answer: it.answer } : null; },
+    face: (n) => { const it = items.find((i) => i.n === n); return it ? { answered: !!it.faceRetracted, chg: it.faceChg || 0, z: it.z, x: it.x, appear: it.appear, answer: it.answer } : null; },
+    after: (x) => { const s = afterAt(x === undefined ? t : x); return AFTER ? { x: AFTER.x, from: AFTER.from, zCard: AFTER.zCard, z0: AFTER.z0, s } : null; },
+    lift: (n, x) => { const it = items.find((i) => i.n === n); return it ? liftAt(it, x === undefined ? t : x) : null; },
+    updates: (n) => { const it = items.find((i) => i.n === n); return it && it.updates ? it.updates.slice() : null; },
   });
   syncPlay();
   requestAnimationFrame(frame);

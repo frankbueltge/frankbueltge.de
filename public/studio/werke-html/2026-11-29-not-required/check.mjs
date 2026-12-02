@@ -9,7 +9,11 @@
 // check.json and the complaint itself); the harm's day, the let-down slowed, and the year's end. State 4 (session 271, the
 // presentation): the four open evaluations held against the Field's reading 101, the Atelier's present.json and this work's
 // own record; their figures read from the page; where each red thread runs on given days, which cards are blank and which
-// written, the turn to an answer, and the correction of this work's count (four open evaluations, not three).
+// written, the turn to an answer, and the correction of this work's count (four open evaluations, not three). State 5
+// (session 272, 2 December, after the presentation): every day the log carried the four doubts held against the Atelier's
+// after.json, the Field's reading 102 and this work's own record; ABB's two postings after its close, its place and the
+// words the log changed without a mark, read again in the NRC's own reports; the new figures read from the page; the
+// tags taken up when their senders write, the pale thread drawn on from the close, the card laid and the tag marked.
 // Run with a static server on this folder:  python3 -m http.server 8790 --bind 127.0.0.1   then   node check.mjs [url] [shot.png]
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -96,6 +100,7 @@ const codes = await pinned('codes98'), doubt = await pinned('doubt'), cases = aw
 const res = await pinned('results99'), sealed = await pinned('sealed');
 const res100 = await pinned('results100'), codes100 = await pinned('codes100'), chk = await pinned('check');
 const res101 = await pinned('results101'), pres = await pinned('present');
+const aft = await pinned('after'), res102 = await pinned('results102');
 const rows = codes.rows.filter((r) => r.kind === 'domain'), ai = codes.rows.filter((r) => r.kind !== 'domain');
 const cnt = (rs, k, v) => rs.filter((r) => r.codes[k].v === v).length;
 const F = C.field;
@@ -227,6 +232,36 @@ ok(closed.n === 58330 && closed.q_end.endsWith('This is the final notification r
     ok(i > 0 && (pg.day === '20261019' ? blk.includes('This is an amended final notification report.') : L.quotes.every((q) => blk.includes(q))), 'the NRC\'s report of ' + pg.day + ' read again: EN 58330 amended, no result');
   }
 }
+// ---------------------------------------------------------------- after the close (state 5)
+const AF = D.after, AB = AF.abb, AC = aft.counts;
+for (const d of O) {
+  const a = aft.rows[String(d.n)], m = aft.moved[String(d.n)], mine = AF.rows[String(d.n)];
+  ok(same(mine.postings, a.postings.map((x) => x.day)) && same(mine.postings.map((x) => x.replace(/-/g, '')), en(d.n).pages), d.n + ': on the log on the same days in the Atelier\'s reading and this work\'s record (' + mine.postings.length + ')');
+  ok(same(mine.updated_on, m.appended_on) && mine.updated_on.includes(d.end_posted) && same(mine.changed_in_place_on, m.changed_in_place_on), d.n + ': a new word of its sender\'s on ' + mine.updated_on.join(', '));
+}
+ok(AC.studio_days_agree === true && AC.reports_missing === 0 && AC.reports_read === 163 && AF.counts.reports_read === AC.reports_read, 'the Atelier read 163 daily reports, none missing, and found this work\'s days');
+ok(same(AB.posted_after_close, [AC.abb_amend1_posted, AC.abb_amend2_posted]) && same(AB.updates_after_close, [AC.abb_amend1, AC.abb_amend2]) && AC.abb_posted_after_close === 2, 'ABB: posted twice after its close, on 19 and 21 October');
+ok(same(AB.days_after_final, [AC.abb_days_after_final_1, AC.abb_days_after_final_2]) && same(AB.days_after_final, AB.updates_after_close.map((u) => days(AB.final_update, u))), 'ABB: 63 and 67 days after its final report');
+const nl = res102.named_later.find((x) => x.n === 58330);
+ok(nl.after_close === 'yes' && nl.plant_day === AB.place_update && nl.days === AB.place_days_after_said && nl.days === days(closed.said, nl.plant_day), 'ABB: its place named 116 days after it was said, after the close (the Field, reading 102)');
+ok(AB.place_days_after_posted === AC.abb_place_days_after_first_posted && AB.place_days_after_posted === days(closed.posted, AB.place_posted) && AB.place_days_after_posted === 114, 'ABB: its place named 114 days after it was first posted');
+ok(res102.open.n === 4 && AF.field.open_named_first === res102.open.named_first && AF.field.open_named_last === res102.open.named_last && res102.open.named_first === 3 && res102.open.named_last === 4, 'of the four doubts, 3 named their plant at first, 4 at last');
+ok(AC.abb_result_words_after_close === 0 && AC.answered_posted_after_answer === 0, 'no result added after the close; no answered doubt posted after its answer');
+ok(AB.q_place === aft.passages['a-palo'].text && AB.q_unknown === aft.passages['a-unknown'].text && AB.q_amended === aft.passages['a-amended'].text, 'ABB: the place and the words above it, as the Atelier read them');
+ok(same(AB.changes.map((c) => c.posted), AC.abb_changed_in_place_on) && AC.rows_changed_in_place === 1 && AF.counts.rows_changed_in_place === 1 && AF.counts.atelier_rows === AC.rows, 'two days the log changed words already posted, on one of five rows');
+ok(AF.counts.events_reposted === REC.filter((r) => r.pages.length > 1).length && AF.counts.events === REC.length, 'on more than one daily report: ' + AF.counts.events_reposted + ' of ' + REC.length);
+for (const [day, r] of Object.entries(AB.read)) {
+  const t = Buffer.from(await (await fetch(r.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; studio research check)' } })).arrayBuffer()).toString('utf8');
+  const i = t.indexOf('id="en58330"'), j = t.indexOf('<div class="grid border"', i + 10);
+  const blk = t.slice(i, j > i ? j : i + 60000).replace(/<br\s*\/?\s*\??>/g, '\n').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").split(/\s+/).join(' ');
+  const iso = day.slice(0, 4) + '-' + day.slice(4, 6) + '-' + day.slice(6);
+  for (const c of AB.changes) {
+    const o = blk.includes(c.old), nw = blk.includes(c.new);
+    ok(c.old_on.includes(iso) ? o && !nw : iso >= c.posted ? nw && !o : true, 'the NRC\'s report of ' + day + ' read again: ' + c.what + (c.old_on.includes(iso) ? ', the old words' : iso >= c.posted ? ', the new words, no mark' : ''));
+  }
+  ok((blk.match(/UPDATE ON 07\/31\/2026/g) || []).length === 1, 'the NRC\'s report of ' + day + ': the update of 31 July posted once, with no heading for the change');
+}
+
 // the correction of this work's count, on the work
 ok(Object.keys(O).length && C.interim_n === 4, 'the correction: four open evaluations, where state 3 said three');
 
@@ -252,7 +287,8 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(url); await p.waitForTimeout(900);
   ok(await p.evaluate(() => window.__nr && window.__nr.path === 'webgl2'), w + ': the hall draws on WebGL2');
-  ok(await p.locator('.wip').count() === 1 && /^Presented · state 4 of 4 · 1 December 2026/.test(await p.locator('.wip').textContent()), w + ': presented, state 4 of 4, at the top');
+  ok(await p.locator('.wip').count() === 1 && /^Presented 1 December 2026 · state 5, after the presentation, 2 December/.test(await p.locator('.wip').textContent()), w + ': presented, and state 5 after it, at the top');
+  ok(/Added 2 December 2026, after the presentation \(state 5\)/.test(await p.locator('#after').textContent()), w + ': what came after the close stands on the work, dated');
   ok(/The check, 1 December 2026/.test(await p.locator('main .check').textContent()), w + ': what the check found stands on the work, dated');
   const corrs = await p.locator('main .corr').allTextContents();
   ok(corrs.length === 2 && /Corrected 30 November 2026/.test(corrs[1]) && corrs[1].includes('the log holds ' + C.retractions), w + ': the correction of 30 November stands on the work, dated');
@@ -289,7 +325,15 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
       open_named: ['None', 'One', 'Two', 'Three', 'Four'][pres.counts.named_n], open_answered: pres.counts.answered_n, open_answered_within: pres.counts.late_max,
       open_days_answered: pres.counts.open_days.replace(/, (\d+)$/, ' and $1'),
       open_over_harm: ['no', 'one', 'two', 'three'][pres.log.filter((d) => d.posted < pres.harm && d.end_posted > pres.harm).length],
-      open_answered_by_other: pres.counts.answered_n - pres.counts.answered_by_reporter, abb_open_days: pres.log.find((d) => d.n === 58330).open_in_public }[k];
+      open_answered_by_other: pres.counts.answered_n - pres.counts.answered_by_reporter, abb_open_days: pres.log.find((d) => d.n === 58330).open_in_public,
+      // state 5: from the Atelier's after.json and the Field's reading 102, not from data.js
+      abb_again: '19 and 21 October 2026', abb_after_final: AC.abb_days_after_final_1 + ' and ' + AC.abb_days_after_final_2,
+      abb_place: '“' + aft.passages['a-palo'].text + '” ABB’s amended final notification, update of ' + fmtL(AC.abb_amend2) + ', on the NRC’s log of ' + fmtL(AC.abb_amend2_posted),
+      abb_place_days: AC.abb_place_days_after_first_posted, abb_unknown: '“' + aft.passages['a-unknown'].text + '”',
+      after_open_n: res102.open.n, after_named_first: res102.open.named_first, after_named_last: res102.open.named_last,
+      abb_chg1: fmtL(AC.abb_changed_in_place_on[0]).replace(/ \d{4}$/, ''), abb_chg2: fmtL(AC.abb_changed_in_place_on[1]).replace(/ \d{4}$/, ''),
+      after_scan_from: fmtL(AC.scan_from), after_reports: AC.reports_read, events_reposted: REC.filter((r) => r.pages.length > 1).length,
+      events_all: REC.length, atelier_rows: AC.rows, rows_changed: AC.rows_changed_in_place }[k];
     if (want !== undefined) ok(String(want) === v, w + ': the page prints ' + k + ' = ' + want + ' (got ' + v + ')');
     else ok(v.length > 20 && v.startsWith('“'), w + ': the page quotes ' + k);
   }
@@ -432,6 +476,54 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
     const v = await p.evaluate(() => window.__nr.visiting());
     await p.evaluate(() => window.__nr.play(false));
     ok(!!v && Math.abs(v.z - c0.z) < 1e-6 && Math.abs(v.x - c0.x) < 1e-6, w + ': when Fisher\'s answer is posted, the visitor is turned to its card');
+    await p.evaluate(() => window.__nr.stop());
+  }
+  // state 5: a tag is taken up and let down each day its sender writes again, on the days the Atelier read
+  for (const d of O) {
+    const ups = await p.evaluate((n) => window.__nr.updates(n), d.n), want = aft.moved[String(d.n)].appended_on;
+    ok(!!ups && ups.length === want.length && ups.every((u, k) => u >= dayOf(want[k]) + 0.3 - 1e-9 && u <= dayOf(want[k]) + 0.5 + 1e-9), w + ': ' + d.n + ' taken up on ' + want.join(', '));
+    for (const u of ups) {
+      const l0 = await p.evaluate(([n, x]) => window.__nr.lift(n, x), [d.n, u - 0.05]), l1 = await p.evaluate(([n, x]) => window.__nr.lift(n, x), [d.n, u + 0.45]), l2 = await p.evaluate(([n, x]) => window.__nr.lift(n, x), [d.n, u + 0.95]);
+      ok(l0 === 0 && l1 > 0.2 && l2 === 0, w + ': ' + d.n + ' up and down again around day ' + u.toFixed(2));
+    }
+  }
+  // ABB after its close: the pale thread from the close to the record's day from 19 October, to the card on 21 October
+  {
+    const zClose = (dayOf(AB.closed_posted) + 0.5) * 0.35, zCard = (dayOf(AB.place_posted) + 0.5) * 0.35;
+    const a0 = await p.evaluate((x) => window.__nr.after(x), dayOf(AC.abb_amend1_posted) + 0.3);
+    const a1 = await p.evaluate((x) => window.__nr.after(x), dayOf(AC.abb_amend1_posted) + 0.9);
+    const a2 = await p.evaluate((x) => window.__nr.after(x), 330);
+    ok(a0 && a0.s === null, w + ': no thread after the close before 19 October');
+    ok(a1 && a1.s && Math.abs(a1.s.z0 - zClose) < 1e-6 && Math.abs(a1.s.z1 - (dayOf(AC.abb_amend1_posted) + 1.4) * 0.35) < 1e-6, w + ': on 19 October the pale thread runs from the close to the day');
+    ok(a2 && a2.s && Math.abs(a2.s.z1 - zCard) < 1e-6 && Math.abs(a2.zCard - zCard) < 1e-6, w + ': by the end it reaches the card at 21 October');
+    ok(await p.evaluate(([n, x]) => window.__nr.stateAt(n, x), ['after-58330', dayOf(AB.place_posted) + 0.3]) === null && await p.evaluate(([n, x]) => window.__nr.stateAt(n, x), ['after-58330', dayOf(AB.place_posted) + 1.2]) === 'laid', w + ': the card laid on 21 October, not before');
+    const k1 = await p.evaluate((x) => window.__nr.counts(x), 330);
+    ok(k1.after === 1 && k1.days === 4, w + ': at the end one card after a close beside the four cards of the days');
+    // the tag says where the log changed its words, from the day of each change
+    for (const [x, want] of [[dayOf(AC.abb_changed_in_place_on[0]) - 0.5, 0], [dayOf(AC.abb_changed_in_place_on[0]) + 0.8, 1], [dayOf(AC.abb_changed_in_place_on[1]) + 0.8, 2]]) {
+      await p.evaluate((x) => { window.__nr.stop(); window.__nr.set(x); window.__nr.walk(-((x * 0.35) - 61)); }, x); await p.waitForTimeout(250);
+      const f = await p.evaluate(() => window.__nr.face(58330));
+      ok(f && f.chg === want, w + ': ABB\'s tag marks ' + want + ' change' + (want === 1 ? '' : 's') + ' at day ' + x.toFixed(1) + ' (got ' + (f && f.chg) + ')');
+    }
+    await p.evaluate(() => window.__nr.walk(0));
+    ok(await p.evaluate((n) => { window.__nr.set(330); return window.__nr.select(n); }, 'after-58330'), w + ': the card after the close can be opened');
+    await p.waitForTimeout(250);
+    const ah = await p.locator('#panel').innerText();
+    ok(ah.includes(aft.passages['a-palo'].text) && ah.includes(aft.passages['a-unknown'].text) && AB.changes.every((c) => ah.includes(c.old) && ah.includes(c.new)) && ah.includes('114 days after it was posted') && ah.includes('116 days after it was said'), w + ': its panel gives the place, the words above it and both changes, word for word');
+    await p.evaluate(() => window.__nr.close());
+    ok(await p.evaluate((n) => { window.__nr.set(330); return window.__nr.select(n); }, 58330), w + ': ABB\'s tag can be opened');
+    await p.waitForTimeout(250);
+    const th = await p.locator('#panel').innerText();
+    ok(th.includes('On the log 5 times') && /after the close/i.test(th), w + ': its panel gives the five days it was posted and what came after the close');
+    await p.evaluate(() => window.__nr.close());
+    // the card laid while the visitor has let go: the visitor is walked back to it
+    const ap = (await p.evaluate(() => window.__nr.items())).find((i) => i.n === 'after-58330');
+    await p.evaluate(() => window.__nr.stop()); await p.waitForTimeout(3300);
+    await p.evaluate((x) => { window.__nr.set(x); window.__nr.play(true); }, ap.appear - 0.2);
+    await p.waitForTimeout(1300);
+    const v = await p.evaluate(() => window.__nr.visiting());
+    await p.evaluate(() => window.__nr.play(false));
+    ok(!!v && Math.abs(v.z - ap.z) < 1e-6 && Math.abs(v.x - ap.x) < 1e-6, w + ': when ABB\'s place is posted, the visitor is walked back to its card');
     await p.evaluate(() => window.__nr.stop());
   }
   // a panel: the oldest notification taken back, with who took it back and why

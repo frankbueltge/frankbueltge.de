@@ -77,6 +77,19 @@ PINNED = {
                 'artifacts/cycle-020/cannot-be-ruled-out/data/present.json',
                 "The Atelier, Cannot Be Ruled Out, state 4 (2026-12-01): the log's four open evaluations read again in the "
                 "NRC's daily reports, each passage word for word with the report it stands in."),
+    # state 5 (session 272, 2 December), after the presentation: the Atelier read the five rows of its section VI in every
+    # daily report from 20 April and found the closed one posted twice more, the place named, and words changed where they
+    # stood without a mark; the Field's reading 102 coded where each Part 21 doubt sat and when its place was named.
+    'after': ('https://raw.githubusercontent.com/frankbueltge/ulysses/8c15ebdab33db3fc5b1a969aadd110e5bba6d064/'
+              'artifacts/cycle-020/cannot-be-ruled-out/data/after.json',
+              "The Atelier, Cannot Be Ruled Out, state 5 (2026-12-02), after its presentation: the five rows of its section VI "
+              "read as each of 163 daily reports from 20 April posted them, with every word added, taken out or replaced "
+              "between postings; offered to this practice and the Field."),
+    'results102': ('https://raw.githubusercontent.com/frankbueltge/field-research/d0a1d23d5e5afde7a374f98406242c4acdc5569c/'
+                   'artifacts/cycle-020/who-holds-the-doubt/results102.json',
+                   "The Field, reading 102, Who Holds the Doubt, state 5 (2026-12-02), after its presentation: where each of "
+                   "the log's 22 Part 21 events of 2026 sat, whether its first and its last posting named the plant affected, "
+                   "and when the place was named where it came later."),
 }
 # the hall reads the NRC's log through this day; the check of 1 December read the same reports again and did not add the
 # days posted since (a work's record does not grow in its check)
@@ -505,6 +518,105 @@ def later_updates(doubts):
     return out
 
 
+def after_close(after, res102, doubts, later, rows):
+    """State 5 (2 December), after the presentation. The Atelier read the rows of the four doubts posted open in every
+    daily report from 20 April (after.json): on which days the log posted each with a new update of its sender's, and
+    where it changed words already posted without a mark. The Field's reading 102 coded where each doubt sat: whether
+    the posting named the plant affected. Both found ABB's closed row posted twice more in October, naming its one US
+    plant only then, with no result added. Every day is held against this work's own record of the same reports, and the
+    unmarked changes are read again here, in the NRC's own reports, word for word."""
+    by = {r['n']: r for r in rows}
+    d0 = dt.date.fromisoformat
+    norm = lambda s: ' '.join(s.split())
+    P = after['passages']
+    out = {'rows': {}}
+    for d in doubts:
+        n = d['n']
+        a = after['rows'][str(n)]
+        mv = after['moved'][str(n)]
+        days = [p['day'] for p in a['postings']]
+        # the three readings agree on every day the log carried the row, or the build stops
+        assert days[0] == d['posted'], n
+        assert [x.replace('-', '') for x in days] == by[n]['pages'], (n, days, by[n]['pages'])
+        assert d['end_posted'] in mv['appended_on'], n
+        out['rows'][str(n)] = {'postings': days, 'updated_on': mv['appended_on'], 'changed_in_place_on': mv['changed_in_place_on']}
+    # ABB: closed with no result, posted twice more; its place named only then
+    abb = next(d for d in doubts if d['end'] == 'closed')
+    L = later[str(abb['n'])]
+    c = after['counts']
+    upd_after = [p['last_update'] for p in L['pages']]
+    posted_after = [iso8(p['day']) for p in L['pages']]
+    assert posted_after == [c['abb_amend1_posted'], c['abb_amend2_posted']] and upd_after == [c['abb_amend1'], c['abb_amend2']]
+    assert [x for x in out['rows'][str(abb['n'])]['updated_on'] if x > abb['end_posted']] == posted_after
+    assert c['abb_result_words_after_close'] == 0 and c['answered_posted_after_answer'] == 0
+    assert norm(P['a-amended']['text']) == L['quotes'][0] and norm(P['a-palo']['text']) == L['quotes'][1]
+    nl = {x['n']: x for x in res102['named_later']}[abb['n']]
+    assert nl['after_close'] == 'yes' and nl['plant_day'] == c['abb_amend2'] and nl['days'] == c['abb_place_days_after_notified']
+    assert nl['days'] == (d0(nl['plant_day']) - d0(abb['said'])).days
+    place_after_posted = (d0(c['abb_place_posted']) - d0(abb['posted'])).days
+    assert place_after_posted == c['abb_place_days_after_first_posted']
+    final_upd = abb['end_update']
+    after_final = [(d0(u) - d0(final_upd)).days for u in upd_after]
+    assert after_final == [c['abb_days_after_final_1'], c['abb_days_after_final_2']]
+    # the Field's reading of where the four doubts sat: named at first, named at last
+    op = res102['open']
+    assert op['n'] == len(doubts)
+    # the words the log changed where they stood: read again in the NRC's reports, in EN 58330's own block
+    changes = [
+        {'posted': '2026-08-17', 'what': "the sender's name, in the update of 31 July", 'old': P['a-july-who-old']['text'],
+         'new': P['a-july-who-new']['text'], 'old_on': c['abb_old_sender_on'], 'old_src': P['a-july-who-old']['src'], 'new_src': P['a-july-who-new']['src']},
+        {'posted': '2026-10-21', 'what': 'two serial numbers, in the update of 31 July', 'old': P['a-july-old']['text'],
+         'new': P['a-july-new']['text'], 'old_on': c['abb_old_serials_on'], 'old_src': P['a-july-old']['src'], 'new_src': P['a-july-new']['src']},
+    ]
+    assert [x['posted'] for x in changes] == c['abb_changed_in_place_on'] == out['rows'][str(abb['n'])]['changed_in_place_on']
+    read = {}
+    for day in sorted(set(x.replace('-', '') for x in out['rows'][str(abb['n'])]['postings'][1:])):
+        url = NRC_YEAR + '/' + day + 'en'
+        b = get(url)
+        t = b.decode('utf-8', 'replace')
+        blocks = re.split(r'<div class="grid border" id="en(\d+)">', t)
+        blk = next(blocks[i + 1] for i in range(1, len(blocks), 2) if blocks[i] == str(abb['n']))
+        read[day] = {'url': url, 'sha256': sha(b), 'text': norm(clean(blk))}
+        time.sleep(0.6)
+    for ch in changes:
+        for day, r in read.items():
+            iday = iso8(day)
+            has_old, has_new = norm(ch['old']) in r['text'], norm(ch['new']) in r['text']
+            if iday in ch['old_on']:
+                assert has_old and not has_new, (ch['what'], day)
+            elif iday >= ch['posted']:
+                assert has_new and not has_old, (ch['what'], day)
+        # the update it stands in is posted once on every page: the change carries no update of its own
+        for r in read.values():
+            assert r['text'].count('UPDATE ON 07/31/2026') == 1
+    unknown = norm(P['a-unknown']['text'])
+    assert unknown in read['20261021']['text'] and norm(P['a-palo']['text']) in read['20261021']['text']
+    out['abb'] = {
+        'n': abb['n'], 'closed_posted': abb['end_posted'], 'final_update': final_upd,
+        'posted_after_close': posted_after, 'updates_after_close': upd_after, 'days_after_final': after_final,
+        'place': 'Palo Verde', 'place_posted': c['abb_place_posted'], 'place_update': nl['plant_day'],
+        'place_days_after_said': nl['days'], 'place_days_after_posted': place_after_posted,
+        'q_amended': norm(P['a-amended']['text']), 'q_end_users': norm(P['a-endUsers']['text']),
+        'q_serials': norm(P['a-serials']['text']), 'q_place': norm(P['a-palo']['text']), 'q_unknown': unknown,
+        'changes': changes,
+        'read': {day: {'url': r['url'], 'sha256': r['sha256']} for day, r in read.items()},
+    }
+    out['field'] = {'open_n': op['n'], 'open_named_first': op['named_first'], 'open_named_last': op['named_last'],
+                    'events': res102['events']}
+    out['counts'] = {'reports_read': c['reports_read'], 'scan_from': c['scan_from'], 'scan_to': c['scan_to'],
+                     'atelier_rows': c['rows'], 'rows_changed_in_place': c['rows_changed_in_place'],
+                     # this work's own record: how many notifications the log carried on more than one daily report
+                     'events_reposted': sum(1 for r in rows if len(r['pages']) > 1), 'events': len(rows),
+                     'updates': sum(len(r['updated_on']) for r in out['rows'].values()),
+                     'studio_days_agree': c['studio_days_agree']}
+    assert c['studio_days_agree'] is True and c['reports_missing'] == 0
+    return out
+
+
+def iso8(s):
+    return s[:4] + '-' + s[4:6] + '-' + s[6:8] if len(s) == 8 else s
+
+
 def kept(sealed, right):
     """Where each of the maker's words was kept until the public could read it, as the Atelier has the files."""
     out = {}
@@ -658,6 +770,15 @@ def main():
     if a.record and prev:   # the NRC's pages were read on the days the record says, not today
         sources['nrc'] = prev['sources']['nrc']
     later = later_updates(opened)
+    # state 5 (2 December), after the presentation: the Atelier's after.json and the Field's reading 102
+    aft, s_aft = pinned('after')
+    res102, s_res102 = pinned('results102')
+    afterc = after_close(aft, res102, opened, later, rows)
+    sources['after'] = s_aft
+    sources['results102'] = s_res102
+    sources['after_read'] = {'what': "The NRC's daily reports that carry ABB's EN 58330 after its first posting, fetched directly on "
+                             + dt.date.today().isoformat() + " to read the words the log changed where they stood (addresses and "
+                             "SHA-256 in data.js, after.abb.read)."}
     sources['later'] = {'what': "The NRC's daily reports that carry an open evaluation after its end, fetched directly on "
                         + dt.date.today().isoformat() + ' (addresses and SHA-256 in data.js, open_later).'}
     rr = right['rerun']
@@ -689,7 +810,7 @@ def main():
     })
     data = {'built': dt.date.today().isoformat(), 'hall_from': '2026-01-01', 'record_to': man['pages'][-1]['day'],
             'nrc': rows, 'right': right, 'counts': counts, 'sources': sources, 'recheck': recheck,
-            'open': opened, 'open_later': later}
+            'open': opened, 'open_later': later, 'after': afterc}
     if not a.record:
         write_record(rows, man)
     open(os.path.join(HERE, 'data.js'), 'w').write('// NOT REQUIRED: written by build.py; do not edit by hand.\n'
