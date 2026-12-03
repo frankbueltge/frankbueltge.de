@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-03",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-03T05:30:33Z",
+    "counts": {
+      "botwall": 23,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 277,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 0
+    },
+    "decided": 277,
+    "excluded_unverifiable": 23,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0137
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0137
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-01",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-02T00:09:54Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 5747,
+      "replaced": 5491,
+      "trivial": 959,
+      "update": 442
+    },
+    "day": "2026-12-02",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Truman",
+          "Show"
+        ],
+        "after": "Real-life Truman Show: Google wants to make a TV channel where YOU are the main character in every programme",
+        "before": "Real-life Black Mirror: Google wants to make a TV channel where YOU are the main character in every programme",
+        "detected": "2026-12-02T14:46:46Z",
+        "domain": "dailymail.com",
+        "removed": [
+          "Black",
+          "Mirror"
+        ],
+        "similarity": 0.818,
+        "url": "https://www.dailymail.com/sciencetech/article-16320643/black-mirror-google-tv-main-character.html",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Cyber",
+          "Monday"
+        ],
+        "after": "Now Is the Best Time to Buy a New Ring Camera, With Prices at 60% Off for Cyber Monday",
+        "before": "Now Is the Best Time to Buy a New Ring Camera, With Prices at 60% Off for Black Friday",
+        "detected": "2026-12-02T17:48:20Z",
+        "domain": "lifehacker.com",
+        "removed": [
+          "Black",
+          "Friday"
+        ],
+        "similarity": 0.81,
+        "url": "https://lifehacker.com/tech/ring-camera-doorbell-black-friday-2026-sale",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Cyber",
+          "Monday"
+        ],
+        "after": "Best Black Friday & Cyber Monday MacBook, iMac & Mac mini deals",
+        "before": "Best Black Friday MacBook, iMac & Mac mini Black Friday deals",
+        "detected": "2026-12-02T12:20:21Z",
+        "domain": "macworld.com",
+        "removed": [
+          "Black",
+          "Friday"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.macworld.com/article/1373543/best-macbook-mac-black-friday-deals-2026-nov-25.html",
+        "weight": 8,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 15289,
+      "PAGE_TEXTCHANGE": 132127,
+      "PAGE_TITLECHANGE": 49777,
+      "UNCHANGED_CONTENT": 733155
+    },
+    "title_changes_en": 12639,
+    "trace": [
+      {
+        "bytes_billed": 25165824,
+        "created": "1796275588965",
+        "job_id": "world_gdg_counts_20261202",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 234881024,
+        "created": "1796275594197",
+        "job_id": "world_gdg_titles_20261202",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-03T05:30:33Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-02.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
