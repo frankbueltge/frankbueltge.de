@@ -23,7 +23,8 @@ programme keeps three files here, and the site renders them on `/question`:
 | `STATE.md` | the Middle, after every step | what the ecology knows now that it did not know before: at most two pages, every claim linked to the work and the source it rests on, every claim marked *holds*, *corrected* or *refuted* |
 
 `selection/dossier.md` holds the candidates of the choice, and `selection/archive/` the dossiers of
-earlier choices.
+earlier choices. `archive/` holds the three files of every programme that ended, one folder each, named by the
+day it was chosen and its title (since 2026-12-03, when the second programme was chosen).
 
 ## 1. The choice
 
@@ -55,8 +56,8 @@ earlier choices.
    (`briefings/README.md`, "How a claim is checked"), reads the pleas and objections, and sets the final
    scores, saying for every change of a score which argument moved it. The highest sum wins; a tie goes
    to Weight, then Contribution. No tally, no compromise.
-5. **The choice stands.** The second reader writes `QUESTION.md`, `PLAN.md` and an empty `STATE.md`
-   (headings only), and in the site's `cycle.json` sets `programme` to `status: "chosen"` with
+5. **The choice stands.** The second reader moves the three files of the programme that ended to `archive/`,
+   writes `QUESTION.md`, `PLAN.md` and an empty `STATE.md` (headings only), and in the site's `cycle.json` sets `programme` to `status: "chosen"` with
    `question`, `chosen_on` (today) and `first_step` (step 1 of the plan, as one question). The cycle
    clock opens the next cycle on the first step the day after, with the source "convening".
 6. **The architect's veto.** Until then the architect may object. He does not set the question. An
