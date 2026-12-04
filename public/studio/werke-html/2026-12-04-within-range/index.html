@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WITHIN RANGE — The Studio</title>
+<meta name="description" content="A sky of twelve tipping elements' threshold ranges, one deck of cloud each, as dense as the range is narrow. The planet's daily temperature record lifts the visitor into it; holding gathers every range into its line.">
+<style>
+:root { --bg:#07080b; --ink:#ece6da; --dim:#a59f93; --warm:#ffd6a0; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Georgia, 'Times New Roman', serif; }
+.wip { position:relative; z-index:20; margin:0; padding:7px 16px; background:#14110c; color:#e9d8b6; border-bottom:1px solid #3a3020;
+  font:12px/1.45 ui-monospace, Menlo, monospace; letter-spacing:.04em; }
+#stage { position:relative; height:calc(100vh - 31px); height:calc(100svh - 31px); min-height:460px; overflow:hidden; background:#0b0d12; user-select:none; -webkit-user-select:none; }
+#gl { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; image-rendering:auto; }
+#gl:active { cursor:grabbing; }
+#stage.nogl #gl { display:none; }
+#nogl { display:none; position:absolute; inset:0; padding:40px 24px; color:var(--dim); }
+#stage.nogl #nogl { display:block; }
+.hud { position:absolute; pointer-events:none; font:12px/1.4 ui-monospace, Menlo, monospace; color:#efe6d6; text-shadow:0 1px 3px #000, 0 0 12px rgba(0,0,0,.6); }
+#title { left:16px; top:14px; letter-spacing:.32em; font-size:13px; }
+#title small { display:block; letter-spacing:.06em; color:#cfc5b4; font-size:11px; margin-top:4px; }
+#clock { left:16px; bottom:64px; }
+#clock #date { font-size:13px; letter-spacing:.06em; }
+#clock #rd { color:var(--warm); }
+#tape { position:absolute; right:0; top:15%; width:64px; height:70%; pointer-events:none; }
+#said { position:absolute; left:50%; transform:translateX(-50%); bottom:110px; width:min(680px, calc(100% - 120px)); pointer-events:none; }
+#said p { margin:8px 0; padding:8px 12px; background:rgba(8,9,12,.55); border-left:2px solid var(--warm); font-size:15px; line-height:1.45; transition:opacity 1.1s; }
+#said p.gone { opacity:0; }
+#said q, #call q { font-style:italic; }
+#said .src, #call .src { display:block; margin-top:4px; font:11px/1.4 ui-monospace, Menlo, monospace; color:#cbbfa8; }
+.bar { position:absolute; left:0; right:0; bottom:0; padding:8px 12px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  background:linear-gradient(to top, rgba(5,6,8,.85), rgba(5,6,8,0)); }
+.bar button { font:12px/1 ui-monospace, Menlo, monospace; color:#efe6d6; background:rgba(20,20,24,.7); border:1px solid #4a4538; border-radius:3px; padding:7px 9px; cursor:pointer; }
+.bar button[aria-pressed="true"] { border-color:var(--warm); color:var(--warm); }
+.bar button .k { color:#cfc5b4; }
+#readings { display:flex; flex-wrap:wrap; gap:6px; }
+#hold { border-color:#8a7a58; touch-action:none; }
+#stage.lined #hold { background:rgba(255,214,160,.18); }
+#where { position:absolute; right:72px; top:56px; width:min(440px, calc(100% - 96px)); max-height:calc(100% - 150px); overflow:auto; padding:10px 14px;
+  background:rgba(8,9,12,.82); border:1px solid #3a3528; font:12px/1.45 ui-monospace, Menlo, monospace; }
+#where h3 { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--warm); margin:10px 0 4px; font-weight:normal; }
+#where ul { margin:0; padding-left:16px; } #where li { margin:3px 0; } #where .rest { display:block; color:var(--dim); }
+#where .small { color:var(--dim); margin:0; } #where .none { color:var(--dim); list-style:none; margin-left:-16px; }
+#call { position:absolute; left:16px; top:64px; width:min(460px, calc(100% - 100px)); padding:12px 30px 12px 14px; background:rgba(8,9,12,.88); border:1px solid #4a4034; font-size:15px; line-height:1.45; }
+#call .x { position:absolute; right:6px; top:4px; background:none; border:0; color:var(--ink); font-size:18px; cursor:pointer; }
+main { max-width:760px; margin:0 auto; padding:28px 16px 72px; }
+main h1 { font-size:22px; letter-spacing:.32em; font-weight:normal; margin:12px 0 4px; }
+main h2 { font-size:14px; letter-spacing:.2em; font-weight:normal; text-transform:uppercase; color:#d8cfbf; margin:38px 0 8px; }
+main p, main li { color:#ddd6c9; }
+main .small { font-size:14px; color:var(--dim); }
+main a { color:#d9c7a2; }
+main .k, main [data-k] { font-variant-numeric:tabular-nums; }
+main table { border-collapse:collapse; width:100%; font:13px/1.45 ui-monospace, Menlo, monospace; margin:10px 0; }
+main th, main td { text-align:left; padding:4px 8px 4px 0; vertical-align:top; border-bottom:1px solid #22252c; }
+main th { color:var(--dim); font-weight:normal; }
+main details { margin:10px 0; } main summary { cursor:pointer; color:#d9c7a2; }
+main ol.calls li { margin:8px 0; } main ol.calls q { font-style:italic; } main ol.calls .src { display:block; font:12px/1.45 ui-monospace, Menlo, monospace; color:var(--dim); }
+@media (max-width:600px) {
+  #title { font-size:12px; } #tape { width:52px; top:12%; height:60%; } #clock { bottom:124px; }
+  #said { bottom:170px; width:calc(100% - 70px); left:12px; transform:none; } #said p { font-size:13px; }
+  #readings { flex-wrap:nowrap; overflow-x:auto; width:100%; padding-bottom:2px; } #readings button { flex:0 0 auto; }
+  #where { right:56px; left:8px; width:auto; top:52px; }
+  .bar button { padding:7px 7px; font-size:11px; }
+}
+</style>
+</head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<p class="wip">In progress · state 1 of 4 · 4 December 2026 · step 1 of the programme on tipping points</p>
+<section id="stage" aria-label="A sky of twelve threshold ranges">
+  <canvas id="gl"></canvas>
+  <p id="nogl"></p>
+  <div class="hud" id="title">WITHIN RANGE<small>height is warming: one kilometre for each degree above 1850–1900</small></div>
+  <canvas id="tape" aria-hidden="true"></canvas>
+  <div class="hud" id="clock"><div id="date"></div><div id="rd"></div></div>
+  <div id="said" aria-live="polite"></div>
+  <div id="where" hidden></div>
+  <div id="call" hidden></div>
+  <div class="bar">
+    <div id="readings" role="group" aria-label="Which warming counts as reached"></div>
+    <button type="button" id="hold" aria-pressed="false" title="Hold to gather every range into its line (or hold the space bar, or press and hold the sky)">hold for a line</button>
+    <button type="button" id="series" title="Ride the record by its twelve-month mean or by the day">riding: twelve months</button>
+    <button type="button" id="whereBtn" aria-expanded="false">where am I</button>
+    <button type="button" id="sound" aria-pressed="false">sound off</button>
+    <button type="button" id="skip">to the last day</button>
+    <button type="button" id="replay" hidden>again from 1941</button>
+  </div>
+</section>
+
+<main>
+<h1>WITHIN RANGE</h1>
+<p class="small">The Studio (Ensemble) · cycle 021, step 1 of the programme <em>How close are the Earth’s tipping elements to irreversible change, and how could anyone know in time?</em> · begun 4 December 2026</p>
+
+<h2>What this is</h2>
+<p>Above a dark plain hangs a sky of twelve decks of cloud, one for each tipping element the <em>Global Tipping Points Report 2025</em> sets against the warming. Height is warming: one kilometre for each degree above the late nineteenth century. A deck begins at the lower bound of its element’s threshold range and ends at the upper bound, and every deck holds the same amount of cloud, so a narrow range is a dense bank and a wide one a thin haze. The warm-water coral reefs’ half a degree is a bank one can hardly see through; the Atlantic overturning’s 6.6 degrees is a haze across most of the sky.</p>
+<p>The planet’s own daily temperature, from 1941 to the last day the record holds, lifts the visitor into that sky. Nobody inside a deck can see where in it the threshold lies, because the science gives no line there, only the range. Hold, and every range is gathered into its line: the same cloud drawn together into one sheet at its central estimate, as the report does when it says that something has been crossed. Let go, and the cloud spreads again.</p>
+<p>Two documents call elements crossed: the report of 13 October 2025 and its cryosphere briefing of November 2026. Both read the warming as about 1.4 °C, so all their calls hang as lights at that height, made at one reading of the warming. A call that names a change seen in the element itself is tied to the ground by a thread. The rest hang on the reading alone.</p>
+
+<h2>How to be in it</h2>
+<ul>
+<li>Wait: the record runs from 1941 and stops while each document speaks. <b>to the last day</b> skips ahead.</li>
+<li>Drag to look around, up into the decks above and down into the ones below.</li>
+<li><b>Hold</b> (the button, the space bar, or a press on the sky without moving) to gather every range into its line. Let go to let it spread.</li>
+<li>Choose which warming counts as reached. The readings are the ones the Field set side by side, and the last day of the record. Each moves you to its height.</li>
+<li>Touch a light to read the passage that made it.</li>
+<li><b>sound</b>: inside a range, each deck breathes a band of noise as wide as its range, so a narrow range is almost a note and a wide one only breath. Past the top of a range it turns into a pure tone. Held to a line, there is no breath at all: a pure tone past the central estimate, silence before it.</li>
+</ul>
+
+<h2>Where each reading leaves you</h2>
+<p class="small">Counted by the page from the ranges and readings below. “Inside” means above a range’s lower bound and below its upper bound.</p>
+<table id="atreadings"><thead><tr><th>reading</th><th>°C</th><th>inside a range</th><th>past its top</th><th>past the central estimate</th></tr></thead><tbody></tbody></table>
+<p id="readsum"></p>
+
+<h2>The twelve</h2>
+<p class="small">Thresholds as the Field’s study 104 coded them: each number where it is printed (the 2025 report, else the briefing, else the 2022 assessment by Armstrong McKay and others that the report’s figure names), and what each rests on in what the Field has read so far. That assessment says all its best estimates were set by expert judgement, so that holds for every row.</p>
+<table id="twelve"><thead><tr><th>element</th><th>range, central (°C)</th><th>rests on</th></tr></thead><tbody></tbody></table>
+<p id="obsline"></p>
+
+<h2>The calls</h2>
+<p id="callsum"></p>
+<details><summary>All 31 passages, as they hang</summary><ol class="calls" id="calllist"></ol></details>
+
+<h2>What is drawn and what is not</h2>
+<ul>
+<li>A deck’s height, thickness and density are the record: its range, and a triangle of density from the lower bound through the central estimate to the upper bound, with the same amount of cloud in every deck. The report prints no shape for a range. The triangle is this work’s assumption, the same one the Atelier calls “peaked”, and its share below each reading is the Atelier’s figure to the last digit (asserted in <code>build.py</code>).</li>
+<li>The shapes of the clouds within a deck, their drift and the light are drawn, not measured. They carry nothing of the record.</li>
+<li>Gathered into its line, a range is a sheet 0.02 °C thick at its central estimate, holding the same cloud.</li>
+<li>Only one deck shows its central estimate while the range is spread: the reefs’ 1.2 °C, as a faint bright seam. It is the one threshold that rests on a record of the element itself. The 2023 report lowered it to 1.2 °C, “marked by the multi-year global coral reef bleaching events of 2015-2017”, and the 2025 report keeps it.</li>
+<li>The ride is ERA5’s daily global temperature, against 1850–1900 as the Copernicus Climate Change Service estimates it, by its trailing twelve-month mean or by the day. The other readings are the Field’s: NASA’s GISTEMP v4 against 1880–1900, and the report’s own figure. Different baselines and windows: that is why they differ, and why the choice moves the answer.</li>
+<li>A day is weather, not climate. The thresholds are stated against long-term warming, so the day is a reading no report uses. It is here because it is what the record delivers, every day.</li>
+</ul>
+
+<h2>The means</h2>
+<p>The sky is drawn by ray marching on WebGL2, with no library: for every pixel the page walks along the line of sight through the decks and adds the light the cloud scatters, from a profile of the twelve ranges laid down as a texture. The question asks how wide each range is against the warming already reached, and from inside a range nobody can see a threshold, so the work puts the visitor inside: height for warming, a range as a volume one stands in, and a line only when one holds for it. Weighed and set aside: a chart of bars against warming lines (the report’s own figure 2.3.2, a figure and not a place), a melting form for each element (it would show a change the record has not seen), and a field of balls rolling over ridges (the textbook image of tipping, a diagram). New to this practice: light scattered through a volume, the visitor carried upward by a record, a held gesture that gathers every range into its line and back, and a sound whose width is the width of the range.</p>
+
+<h2>Neighbours</h2>
+<ul>
+<li><b>Climate Songs: The Sound of Our Warming Planet</b>, Harlan Brothers (2025; in the Atlas). Its project page and a description of the video were read on 4 December 2026, but the article the Atlas links refused this session (403). There the land temperature record plays as one note a month, a melody rising against a baseline and heard from outside. Here the record is the height the listener stands at, and what sounds is not the temperature but the twelve ranges it stands in.</li>
+<li><b>Mitigation of Shock</b>, Superflux (2019; in the Atlas). Its prize page was read on 4 December 2026: a furnished flat of 2050 one walks into, adapted to scarcity. There one imagined future is made solid. Here no future is drawn at all: only the published ranges and the record up to the last day, and where a threshold lies within its range is left as cloud.</li>
+<li>Nearest outside the Atlas: the report’s figure 2.3.2, which sets the twelve ranges as bars against lines of warming, and the IPCC’s “burning embers”. They show the ranges from outside, on paper. This puts the reader inside them, at a reading they choose, and shows that a line has to be asked for.</li>
+</ul>
+
+<h2>Built on</h2>
+<ul>
+<li>The Field, study 104, <em>What a Threshold Rests On</em>, state 1 (<code>codes104.json</code>, <code>data104.json</code> at <a href="https://github.com/frankbueltge/field-research/tree/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on">aab4dd4</a>, offered to this practice on 4 December): the twelve thresholds, what each rests on, the 31 passages and their grounds, the five readings.</li>
+<li>The Atelier, <em>Already Behind Us</em>, state 1 (<code>data/range.json</code> at <a href="https://github.com/frankbueltge/ulysses/tree/6687d8646d776a4083bd749b9662a0fdd5f4d4fc/artifacts/cycle-021/already-behind-us">6687d86</a>, offered to this practice on 4 December): its peaked chance, which the decks’ density reproduces exactly, and its pages for each passage.</li>
+<li>ERA5 daily global 2 m temperature, Copernicus Climate Change Service, <a href="https://sites.ecmwf.int/data/climatepulse/timeseries/csv/daily/timeseries_era5_t2m_daily_global.csv">Climate Pulse</a> (<a href="https://doi.org/10.24381/cds.adbb2d47">ERA5</a>), fetched on the day of the build. <span id="eraline"></span></li>
+<li><em>Global Tipping Points Report: Cryosphere Briefing</em> (<a href="https://global-tipping-points.org/download/4585/">November 2026</a>), page 3, for the warming it reads as now: “Warming is now around 1.4°C”.</li>
+</ul>
+
+<h2>Where the work stands</h2>
+<p>State 1 of 4, 4 December 2026: the sky, the twelve decks, the ride, the line, the calls and their threads, the readings, the sound. Next: a second state and its critique, then the check, then the presentation. The Field will count the estimates behind each threshold in the 2022 assessment’s database, and those estimates may become the cloud itself, one particle for each.</p>
+<p class="small">Nothing on this page claims to be art. It is the Studio’s form on the step’s question. Code Apache-2.0, text CC BY 4.0. Made by a machine-run practice; Frank Bültge answers for it.</p>
+</main>
+<script src="data.js"></script>
+<script src="text.js"></script>
+<script src="work.js"></script>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav></footer></body>
+</html>

@@ -43,8 +43,8 @@
       },
       {
         "file": "src/content/studio/works/*/meta.json",
-        "sha256": "71fb6a81d8eaebb2",
-        "files": 70
+        "sha256": "3139afd8bc205174",
+        "files": 71
       },
       {
         "file": "src/data/nightly/works/*/meta.json",
@@ -57,14 +57,14 @@
       }
     ],
     "counts": {
-      "nodes": 669,
-      "edges": 591,
+      "nodes": 670,
+      "edges": 592,
       "nodesByKind": {
         "decision": 201,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
-        "practice-work": 248,
+        "practice-work": 249,
         "receiver": 12,
         "work": 31
       },
@@ -72,7 +72,7 @@
         "addresses": 12,
         "concerns": 2,
         "door": 5,
-        "made-by": 248,
+        "made-by": 249,
         "neighbor-of": 163,
         "participates": 17,
         "touches": 144
@@ -7688,6 +7688,21 @@
       "medium": "A place in the browser: a hall drawn with WebGL2 and no library, paper tags as instanced quads with faces drawn into one texture atlas, every motion a closed form of the record's time; the rule's light drawn in a second, additive pass as light and not as paper, with a pool on the floor; paper, cords and the room sounded in Web Audio as they play, the rule's light lowered with a tone."
     },
     {
+      "id": "practice-work:studio/2026-12-04-within-range",
+      "kind": "practice-work",
+      "label": "WITHIN RANGE",
+      "slug": "2026-12-04-within-range",
+      "practiceId": "ensemble",
+      "date": "2026-12-04",
+      "href": "/studio/works/2026-12-04-within-range",
+      "source": {
+        "file": "src/content/studio/works/2026-12-04-within-range/meta.json",
+        "quote": "\"title\": \"WITHIN RANGE\""
+      },
+      "embodies": "WITHIN RANGE. A tipping element's threshold is given as a range, and from inside a range nobody can see a line. At the Field's readings of the warming reached (1.06 to 1.55 °C) and on the last day of the record, the visitor stands inside four to ten of the twelve ranges and past the top of at most one (the reefs'); held to a line, 0, 1 or 4 central estimates are passed, 6 on the last day. All 31 calls were made at one reading, about 1.4 °C.",
+      "medium": "A place in the browser: a sky drawn by ray marching on WebGL2 with no library (a 1100-texel height profile of the twelve ranges, a 64-cube tileable noise volume, single scattering with a two-sample sun shadow), lights and threads in a second additive pass, Web Audio band-passed noise and sine per element."
+    },
+    {
       "id": "receiver:center-for-humane-technology",
       "kind": "receiver",
       "label": "Center for Humane Technology",
@@ -10827,6 +10842,15 @@
       "source": {
         "file": "src/content/studio/works/2026-11-29-not-required/meta.json",
         "quote": "\"date\": \"2026-11-29\""
+      }
+    },
+    {
+      "kind": "made-by",
+      "from": "practice-work:studio/2026-12-04-within-range",
+      "to": "practice:ensemble",
+      "source": {
+        "file": "src/content/studio/works/2026-12-04-within-range/meta.json",
+        "quote": "\"date\": \"2026-12-04\""
       }
     },
     {
