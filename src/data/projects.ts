@@ -144,6 +144,11 @@ export const projects: Project[] = [
   // Added 2026-11-29 on Frank's ask, the night its landing page went up. Everything said here is
   // what painpointgame.com says about itself; the game is not out yet, so it stands as in
   // development and the card page declares a video game, not a business application.
+  // Brought up to date 2026-12-04: the text follows painpointgame.com as it reads since
+  // 2026-11-30 and the trailer it shows. It names no game rule (what a yes pays, what mercy
+  // costs): the game's own surfaces carry none while its design is still open (Frank's decision
+  // of 2026-11-29, wording private). The game is built in plain JavaScript for the browser; the
+  // Svelte and TypeScript build was the September prototype.
   {
     slug: 'pain-point',
     name: 'Pain Point',
@@ -156,14 +161,14 @@ export const projects: Project[] = [
       en: 'An interactive drama for the browser, about the people who review what an AI decides.',
     },
     description: {
-      de: 'Loop ist die KI, die fast alles betreibt. Aber sie übersieht noch Dinge, also bezahlt sie Menschen fürs Hinsehen. Du bist Prüfer 2342, sitzt zu Hause und prüfst, was Loop über andere Menschen entscheidet. Sagst du ja, wirst du bezahlt. Zeigst du Gnade, zahlst du. Um sechs ist die Miete fällig. Season 1 heißt Human Review. Das Spiel ist noch nicht erschienen; auf painpointgame.com laufen der Trailer und eine Erinnerung für den Start. KI-generierte Fiktion: Bilder, Clips und Stimmen sind mit KI-Systemen erzeugt, die Menschen darin sind erfunden.',
-      en: 'Loop is the AI that runs almost everything now. But it still misses things, so it pays people to watch. You are Reviewer 2342, at home, reviewing what Loop decides about other people. Say yes, and you get paid. Show mercy, and you pay. Rent is due at six. Season 1 is called Human Review. The game is not out yet; painpointgame.com shows the trailer and takes a reminder for launch. AI-generated fiction: the pictures, clips and voices are made with AI systems, and the people in them are invented.',
+      de: 'Loop ist die KI, die fast alles betreibt, für die wenigen, denen sie gehört. Sie hat fast alle Arbeit übernommen. Aber sie übersieht noch Dinge, also hält sie Menschen im Loop. Du bist Prüfer 2342, sitzt zu Hause und prüfst, was Loop über andere Menschen entscheidet. Loop prüft auch dich. Um sechs ist die Miete fällig. Season 1 heißt Human Review. Das Spiel ist noch nicht erschienen; auf painpointgame.com laufen der Trailer und eine Erinnerung für den Start. KI-generierte Fiktion: Bilder, Clips und Stimmen sind mit KI-Systemen erzeugt, die Menschen darin sind erfunden.',
+      en: 'Loop is the AI that runs almost everything now, for the few who own it. It has taken over almost all the work. But it still misses things, so it keeps humans in the Loop. You are Reviewer 2342, at home, reviewing what Loop decides about other people. Loop reviews you too. Rent is due at six. Season 1 is called Human Review. The game is not out yet; painpointgame.com shows the trailer and takes a reminder for launch. AI-generated fiction: the pictures, clips and voices are made with AI systems, and the people in them are invented.',
     },
     highlights: {
-      de: ['Du prüfst, was eine KI über andere Menschen entscheidet', 'Ja bringt Geld, Gnade kostet', 'Spielt im Browser, auf Englisch', 'Trailer online, das Spiel kommt bald'],
-      en: ['You review what an AI decides about other people', 'Yes pays, mercy costs', 'Plays in the browser, in English', 'Trailer out, the game is coming soon'],
+      de: ['Du prüfst, was eine KI über andere Menschen entscheidet', 'Die KI prüft auch dich', 'Spielt im Browser, auf Englisch', 'Trailer online, das Spiel kommt bald'],
+      en: ['You review what an AI decides about other people', 'The AI reviews you too', 'Plays in the browser, in English', 'Trailer out, the game is coming soon'],
     },
-    tech: ['Svelte', 'TypeScript', 'Browser', 'AI-generated video'],
+    tech: ['JavaScript', 'Browser', 'AI-generated video', 'AI-generated voices'],
     badge: 'dev',
     order: 0,
     schema: 'VideoGame',
