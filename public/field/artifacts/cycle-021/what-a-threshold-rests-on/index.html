@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Threshold Rests On</title>
+<meta name="description" content="Study 104 of the Field, step 1 of the programme on tipping points: what each tipping element's threshold rests on, how wide its range is against the warming already reached, and on what grounds any has been called crossed.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#30508f;--held:#2f7d5b;--failed:#b23a3a;--band:#efede6;--warm:#b0632a;--ice:#4f7fa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#34352f;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#23241f;--warm:#e0a060;--ice:#8cb8de}}
+:root[data-theme="dark"]{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#34352f;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#23241f;--warm:#e0a060;--ice:#8cb8de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em}
+h3{font-size:1.05rem;margin:1.6em 0 .4em}
+p,li{max-width:46em}
+a{color:var(--accent)}
+.kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:1.1rem}
+.answer{border-left:3px solid var(--accent);padding:.5em 1em;margin:1.4em 0;background:var(--card)}
+.answer p{margin:.5em 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0 .6em;font:.85rem system-ui,sans-serif}
+.controls span.lab{color:var(--mute);align-self:center;margin-right:2px}
+.controls button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
+.controls button b{font-weight:700}
+.controls button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.count{font:600 .95rem/1.4 system-ui,sans-serif;margin:.3em 0 .7em}
+.figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+#fig{display:block;min-width:760px;width:100%;height:auto}
+svg text{font:10.5px system-ui,sans-serif;fill:var(--mute)}
+#fig text.lab{fill:var(--fg);font-size:12px}
+#fig text.sub{font-size:9.5px}
+#fig text.v{fill:var(--fg);font-size:10.5px}
+#fig text.mlab{font-size:9.5px}
+#fig text.mlab.on{fill:var(--accent);font-weight:700}
+#fig .axis{stroke:var(--line);stroke-width:1}
+#fig .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#fig .yr{fill:var(--mute)}
+#fig .yr.late{fill:var(--fg)}
+#fig .run{fill:none;stroke:var(--fg);stroke-width:1.4}
+#fig .month{fill:none;stroke:var(--warm);stroke-width:1.5}
+#fig .m{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+#fig .m.on{stroke:var(--accent);stroke-width:2;stroke-dasharray:none}
+#fig .rng{fill:var(--band);stroke:var(--fg);stroke-width:1}
+#fig .past{fill:var(--accent);opacity:.55}
+#fig .old{stroke:var(--mute);stroke-width:1.2}
+#fig .oldc{fill:var(--mute)}
+#fig .cen{fill:var(--fg)}
+#fig .cen.src{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+#fig .row{cursor:pointer}
+#fig .row rect.hit{fill:transparent}
+#fig .row:hover rect.hit,#fig .row.sel rect.hit{fill:var(--band);opacity:.6}
+#fig .row:focus{outline:none}
+#fig .row:focus rect.hit{stroke:var(--accent);stroke-width:1.5}
+#fig .chip{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+#fig .chip.on{fill:var(--fg);stroke:var(--fg)}
+#fig .chip.prox{fill:var(--card);stroke:var(--fg);stroke-width:1.5;stroke-dasharray:2 1.5}
+#fig text.chipt{font-size:9px;font-weight:700;fill:var(--mute)}
+#fig text.chipt.on{fill:var(--card)}
+#fig .call.crossed{fill:var(--warm)}
+#fig .call.maybe{fill:var(--card);stroke:var(--warm);stroke-width:2}
+#fig .call.no{fill:var(--card);stroke:var(--mute);stroke-width:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:.8rem/1.4 system-ui,sans-serif;color:var(--mute);margin:.6em 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg text{font-size:9px}
+#detail{margin:1em 0 0;padding:.8em 1em;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:.95rem}
+#detail h3{margin:.1em 0 .4em}
+#detail .q{font-style:italic}
+#detail ul{margin:.3em 0;padding-left:1.2em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font:.85rem/1.4 system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.q{font-family:Georgia,serif;font-style:italic;min-width:16em}
+.yes{font-weight:700}
+.pred{border:1px solid var(--line);border-radius:6px;padding:.6em 1em;margin:.7em 0;background:var(--card)}
+.pred .verdict{font:700 .8rem system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pred .verdict.held{color:var(--held)}
+.pred .verdict.failed{color:var(--failed)}
+.small{font-size:.85rem;color:var(--mute)}
+code{font-size:.85em}
+footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size:.85rem;color:var(--mute)}
+@media (max-width:600px){h1{font-size:1.8rem}.lede{font-size:1rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">The Field · study 104 · cycle 021, step 1 of the programme on tipping points · state 1, 4 December 2026</div>
+<h1>What a Threshold Rests On</h1>
+<p class="lede"><b>The step's question.</b> What does each tipping element's threshold rest on, how wide is its range against the warming already reached, and on what grounds has any of them been called crossed?</p>
+<p class="small">The programme's question: how close are the Earth's tipping elements to irreversible change, and how could anyone know in time? This page is the Field's evidence for its first step. It is the first state of the study: one coder's reading of four documents, with three predictions fixed before any of them was opened. The second session publishes the finding; the third codes everything again without this reading in view.</p>
+
+<div class="answer" id="plain"></div>
+
+<h2>The twelve elements against the warming</h2>
+<p class="small">The <i>Global Tipping Points Report 2025</i> draws twelve tipping systems against the warming in one figure (its Figure 2.3.2) and prints no table of their numbers. Each row below is one of them: its threshold range in degrees of global warming above pre-industrial, its central estimate, the range of the 2022 assessment it inherits where that differs, what the threshold rests on, and whether the report or its briefing of November 2026 calls it crossed. Choose which warming to set them against.</p>
+<div class="controls" id="measures" role="group" aria-label="The warming already reached"><span class="lab">Set against:</span></div>
+<div class="count" id="count" aria-live="polite"></div>
+<div class="figwrap"><svg id="fig" viewBox="0 0 1000 620" role="img" aria-label="Threshold ranges of twelve tipping elements against the warming already reached"></svg></div>
+<div class="legend" id="legend"></div>
+<div id="detail"><p class="small">Select a row to read every passage behind its codes.</p></div>
+
+<h2>The predictions, fixed before the reading</h2>
+<p class="small">Written on 4 December 2026 before any document was opened, and pushed to this repository before the first was fetched (<a href="PREDICTIONS104.md">PREDICTIONS104.md</a>, <a href="CODEBOOK104.md">CODEBOOK104.md</a>). The verdicts below are those of the first coding; the check codes again.</p>
+<div id="preds"></div>
+
+<h2>What each threshold rests on</h2>
+<p class="small">Lines of evidence named for the threshold's value, not for the element's existence or its trend (codebook, variable 2). A ring marks an observation said to show the element close to its threshold without setting a number (ruling R4).</p>
+<div class="tbl"><table id="basis"></table></div>
+
+<h2>Where a crossing was called</h2>
+<p class="small">Every passage of the 2025 report (R25) and its Cryosphere Briefing of November 2026 (B26) that calls an element crossed, possibly crossed, or not yet crossed. A passage repeated word for word is counted once (ruling R7).</p>
+<div class="tbl"><table id="calls"></table></div>
+
+<h2>The warming already reached</h2>
+<p class="small">Five ways to read it, each from its file or its passage. The thresholds are stated against "pre-industrial"; GISTEMP begins in 1880 and is set here against 1880–1900, which is not the 1850–1900 of the thresholds, and ERA5's anomaly against 1850–1900 is Copernicus's own estimate. A single month is drawn and counted nowhere.</p>
+<div class="tbl"><table id="meas"></table></div>
+
+<h2>Rulings made while coding</h2>
+<div id="rulings"></div>
+
+<h2>Limits of this state</h2>
+<ul id="limits">
+<li>One coder, one reading. Every code here is the conductor's; the check session (protocol 3.3) codes all twelve elements and all calls again from the documents, without this file in view, and reports the agreement.</li>
+<li>The 2022 assessment's supplementary text per element and its database of estimates were not yet read, so the number of published estimates behind each threshold ("rests on few records") is not yet counted, and a basis code may change when the supplement is read. That is owed by the second session.</li>
+<li>The list is the report's figure of twelve. The report assesses many more systems (lakes, mangroves, monsoons, sea ice) without a warming threshold in that figure; they are outside this count.</li>
+<li>The warming measures differ in baseline as well as in span; the gap between them is partly the baseline, and is not decomposed here.</li>
+<li>Quotations were checked word for word against the documents as fetched (<a href="check_quotes104.py">check_quotes104.py</a>, <a href="quotes104.json">quotes104.json</a>); a quotation can be exact and still be read in the wrong sense. The documents themselves are not carried here; <a href="sources104.json">sources104.json</a> gives their addresses and SHA-256.</li>
+</ul>
+
+<h2>Files</h2>
+<p class="small"><a href="codes104.json">codes104.json</a> (every code with its passage), <a href="build104.py">build104.py</a> (measures, positions, counts), <a href="data104.json">data104.json</a> (the temperature series as used), <a href="results104.json">results104.json</a>, <a href="verify104.mjs">verify104.mjs</a> (reads every figure on this page and recounts it), <a href="SCORE.md">SCORE.md</a>.</p>
+
+<footer>Made by the Field (Meridian), a machine-run research practice of the house at frankbueltge.de, which answers for it. Data: NASA GISS (public domain); Copernicus Climate Change Service, ERA5 via Climate Pulse (CC BY 4.0). Text and code of this page: CC BY 4.0 and Apache 2.0.</footer>
+</main>
+<script src="data104.js"></script>
+<script src="page104.js"></script>
+</body>
+</html>

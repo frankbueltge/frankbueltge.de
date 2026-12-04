@@ -1,0 +1,1104 @@
+{
+ "study": 104,
+ "session": 303,
+ "coded_on": "2026-12-04",
+ "coder": "the conductor (Meridian), first coding; the check session codes again without this file in view",
+ "codebook": "CODEBOOK104.md",
+ "documents": {
+  "R25": "Global Tipping Points Report 2025 (University of Exeter), full report, https://global-tipping-points.org/download/1418/",
+  "B26": "Global Tipping Points Report: Cryosphere Briefing, November 2026, https://global-tipping-points.org/download/4585/",
+  "R23": "Global Tipping Points Report 2023 (Lenton et al., eds.), https://report-2023.global-tipping-points.org/download/4608/",
+  "AM22": "Armstrong McKay et al. (2022), Exceeding 1.5°C global warming could trigger multiple climate tipping points, Science 377, eabn7950, https://doi.org/10.1126/science.abn7950 (read in the publisher's version deposited at Utrecht University)",
+  "AM22-SM": "Supplementary Materials of AM22 (see sources104.json for the copy read)"
+ },
+ "rulings": [
+  {
+   "id": "R1",
+   "on": "the list",
+   "ruling": "The report prints no table of thresholds. Its one place that sets all elements against the warming is Figure 2.3.2, which draws twelve systems and names its source: best estimates 'based on data from Lenton et al., 2023, and in case of no updates, from Armstrong McKay et al., 2022'. The twelve systems of that figure are the list. Antarctic sea ice, which the report calls possibly underway, has no threshold and is coded for its call only.",
+   "quote": "best-estimate tipping points based on data from Lenton et al., 2023, and in case of no updates, from Armstrong McKay et al., 2022",
+   "doc": "R25"
+  },
+  {
+   "id": "R2",
+   "on": "boreal forest",
+   "ruling": "The figure draws one boreal forest. The report gives two thresholds, southern dieback ~4°C (1.4–5) and northern expansion ~4°C (1.5–7.2). The figure's bar ends below the Amazon's (6°C), which fits dieback's 5°C and not expansion's 7.2°C, and the report's own table rates dieback higher (medium confidence, regional). Dieback is coded; expansion is named on the page.",
+   "doc": "R25"
+  },
+  {
+   "id": "R3",
+   "on": "numbers",
+   "ruling": "Each number carries where it is printed: 'R25' when the 2025 report prints it, else the 2026 briefing, else the source the figure names. A central estimate the 2025 report never prints is taken from AM22's Table 1 and marked from_source."
+  },
+  {
+   "id": "R4",
+   "on": "basis, obs",
+   "ruling": "obs is coded yes only where a passage uses a record of the element's own state to set a number of the threshold (a central estimate or a bound). A passage that says an observed element is close to or approaching its threshold, without setting a number, is recorded as obs_proximity and does not code obs. Both readings are counted on the page."
+  },
+  {
+   "id": "R5",
+   "on": "basis, expert",
+   "ruling": "AM22 states that all its best estimates were set by 'subjective expert judgment' from the literature it mined, and R23 changes values by the assessors' own suggestion. expert is therefore yes for every element; the variable is shown but distinguishes nothing.",
+   "quote": "which we then use subjective expert judgment to determine our best estimates",
+   "doc": "AM22-SM"
+  },
+  {
+   "id": "R6",
+   "on": "basis, what was read in state 1",
+   "ruling": "State 1 codes basis from the 2025 report's passage on each element, the 2023 passage where the value was changed there, and AM22's main-text paragraph on the element. AM22's supplementary text per element (S2) and its database (Data S1) are not yet read; estimates is therefore 'not yet read' for all twelve. Both are owed by the second session, which may change a code; any change is marked there."
+  },
+  {
+   "id": "R7",
+   "on": "calls",
+   "ruling": "A passage repeated word for word in another place of the same document counts once, with every page. A passage that names no element ('some tipping points') is coded and kept out of the per-element counts. The variable what records what the passage says was crossed: the tipping point, its central estimate, a bound, or a threshold without a value."
+  },
+  {
+   "id": "R8",
+   "on": "grounds, range",
+   "ruling": "range is yes where the passage or its paragraph states that the warming reached is past the element's threshold value or a bound of it, with or without a figure for the warming. A passage that says only that critical thresholds were crossed, with no value, does not code range."
+  },
+  {
+   "id": "R9",
+   "on": "grounds, state",
+   "ruling": "state is yes where the passage or its paragraph names an observed change in the element alongside the call, as its evidence or as its present sign (bleaching, mortality, mass loss, retreat, thaw)."
+  }
+ ],
+ "elements": [
+  {
+   "id": "REEF",
+   "name": "Warm-water coral reefs",
+   "am22": "REEF, regional impact",
+   "threshold": {
+    "central": 1.2,
+    "min": 1.0,
+    "max": 1.5,
+    "printed": {
+     "central": "R25",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "maintain the warming threshold estimate of ~1.2oC (1-1.5oC)",
+    "doc": "R25",
+    "changed": "R23 lowered AM22's 1.5°C (1–2) to 1.2°C (1–1.5)",
+    "changed_quote": "should be adjusted, narrowing and lowering the range to 1-1.5°C, with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017",
+    "changed_doc": "R23"
+   },
+   "basis": {
+    "obs": "yes",
+    "paleo": "no",
+    "model": "no",
+    "expert": "yes",
+    "obs_proximity": "yes",
+    "passages": [
+     {
+      "line": "obs",
+      "doc": "R23",
+      "quote": "with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017"
+     }
+    ],
+    "note": "AM22's earlier 1.5°C rested on the IPCC's projected reef loss (a model line); the value now in force was set by the 2015–2017 bleaching."
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 1.5,
+    "min": 1,
+    "max": 2,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "PFAT",
+   "name": "Land permafrost (abrupt thaw)",
+   "am22": "PFAT, regional impact",
+   "threshold": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.3,
+    "printed": {
+     "central": "from_source",
+     "min": "from_source",
+     "max": "from_source"
+    },
+    "quote": "Our best estimates for PFAT include a tipping threshold of 1.5°C (1 to 2.3°C)",
+    "doc": "AM22",
+    "changed": "none; R25 and the briefing give no number and call permafrost a mosaic with no single global threshold",
+    "changed_quote": "No single global threshold",
+    "changed_doc": "B26"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "no",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [],
+    "note": "AM22's paragraph on abrupt thaw names no line of evidence for the number; its supplementary text is owed (R6). R25 cites CMIP6 abrupt shifts between 1.0 and 3.8°C (Terpstra et al., 2025) as evidence of local tipping, not as a threshold."
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 1.5,
+    "min": 1,
+    "max": 2.3,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "GrIS",
+   "name": "Greenland Ice Sheet",
+   "am22": "GrIS, global core",
+   "threshold": {
+    "central": 1.5,
+    "min": 0.8,
+    "max": 3.4,
+    "printed": {
+     "central": "from_source (B26 restates it)",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "an updated threshold range of 0.8-3.4°C",
+    "doc": "R25",
+    "changed": "R25 raised the upper bound from 3.0 to 3.4°C",
+    "changed_quote": "threshold range of 0.8-3°C of global warming",
+    "changed_doc": "R25"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "yes",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "yes",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "Different models give a critical threshold of ~1.6°C (0.8 to 3.2°C) (39), ~1.5°C (40), or 2.7±0.2°C (41)"
+     },
+     {
+      "line": "paleo",
+      "doc": "AM22",
+      "quote": "likely collapsed during the long MIS-11 interglacial which was considerably warmer (>1.5°C)"
+     },
+     {
+      "line": "model",
+      "doc": "R25",
+      "quote": "suggests that a global mean warming of 3.2-3.4°C above pre-industrial levels could result in a near full melt of the GrIS"
+     },
+     {
+      "line": "obs_proximity",
+      "doc": "AM22",
+      "quote": "shows early warning signals consistent with approaching a tipping point in west Greenland"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 1.5,
+    "min": 0.8,
+    "max": 3.0,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "WAIS",
+   "name": "West Antarctic Ice Sheet",
+   "am22": "WAIS, global core",
+   "threshold": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 3.0,
+    "printed": {
+     "central": "from_source",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "temperature threshold of 1-3°C",
+    "doc": "R25",
+    "changed": "range kept; R25 adds a precautionary limit of 0.5°C below the lower bound",
+    "changed_quote": "a precautionary limit of 0.5oC would be appropriate",
+    "changed_doc": "R25"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "yes",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "yes",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "Models support irreversible retreat being underway for present levels of ocean warming"
+     },
+     {
+      "line": "paleo",
+      "doc": "R25",
+      "quote": "the Pliocene when temperatures were ~2-3°C warmer than pre-industrial"
+     },
+     {
+      "line": "obs_proximity",
+      "doc": "AM22",
+      "quote": "Some glaciers in the Amundsen Sea Embayment are already close to this threshold and experiencing substantial grounding line retreat"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 1.5,
+    "min": 1,
+    "max": 3,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "SPG",
+   "name": "Subpolar Gyre (Labrador–Irminger convection)",
+   "am22": "LABC, global core",
+   "threshold": {
+    "central": 1.8,
+    "min": 1.1,
+    "max": 3.8,
+    "printed": {
+     "central": "from_source (B26 restates it, citing AM22)",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "likely warming threshold range of 1.1 to 3.8oC",
+    "doc": "R25",
+    "changed": "none"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "Abrupt future SPG collapse occurs in nine runs across five CMIP5 models at 1.1 to 2.0°C, in one additional model run at 3.8°C"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 1.8,
+    "min": 1.1,
+    "max": 3.8,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "GLCR",
+   "name": "Mountain glaciers",
+   "am22": "GLCR, regional impact",
+   "threshold": {
+    "central": 2.0,
+    "min": 1.5,
+    "max": 3.0,
+    "printed": {
+     "central": "from_source",
+     "min": "from_source",
+     "max": "from_source"
+    },
+    "quote": "Our best estimate includes a threshold of ~2°C (1.5 to 3°C)",
+    "doc": "AM22",
+    "changed": "none; R23 gives 'Regionally variable', R25 no number"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "Long model integrations show that global warming of 1.5 to 2°C is sufficient to lead to the eventual loss of most extra-polar glaciers"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 2,
+    "min": 1.5,
+    "max": 3,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "WAM",
+   "name": "West African monsoon (Sahel greening)",
+   "am22": "SAHL, regional impact",
+   "threshold": {
+    "central": 2.8,
+    "min": 2.0,
+    "max": 3.5,
+    "printed": {
+     "central": "from_source",
+     "min": "from_source",
+     "max": "from_source"
+    },
+    "quote": "with a threshold of ~2.8°C (2 to 3.5°C)",
+    "doc": "AM22",
+    "changed": "none; R23 states its threshold as insolation change, not warming; R25 no number"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "Abrupt increases in vegetation in the Eastern Sahel occur in three ESM runs at 2.1 to 3.5°C"
+     }
+    ],
+    "note": "AM22 adds that the existence of a future threshold 'remains uncertain as does its sign'."
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 2.8,
+    "min": 2,
+    "max": 3.5,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "EASB",
+   "name": "Marine basins of East Antarctica",
+   "am22": "EASB, global core",
+   "threshold": {
+    "central": 3.0,
+    "min": 2.0,
+    "max": 6.0,
+    "printed": {
+     "central": "from_source (B26 restates it)",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "threshold of 2-6°C",
+    "doc": "R25",
+    "changed": "none"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "yes",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "One model indicates that Wilkes collapse may be committed by 3 to 4°C"
+     },
+     {
+      "line": "paleo",
+      "doc": "AM22",
+      "quote": "were likely absent when the world was ~2.5 to 4°C warmer"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 3,
+    "min": 2,
+    "max": 6,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "AMAZ",
+   "name": "Amazon rainforest",
+   "am22": "AMAZ, global core",
+   "threshold": {
+    "central": 3.5,
+    "min": 1.5,
+    "max": 6.0,
+    "printed": {
+     "central": "R25",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "~3.5°C (2-6°C) of global warming",
+    "doc": "R25",
+    "changed": "R25 lowered the lower bound from 2 to 1.5°C for warming together with deforestation",
+    "changed_quote": "we lower the minimum warming threshold from 2 to 1.5°C based on recent assessments of warming/deforestation synergies",
+    "changed_doc": "R25"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "two CMIP5 models exhibit dieback at 2.5 and 6.2°C"
+     },
+     {
+      "line": "model",
+      "doc": "R25",
+      "quote": "deforestation reaching 22-28 per cent of current forest extent would reduce the warming threshold to 1.5–1.9°C of global warming"
+     }
+    ],
+    "note": "AM22's paragraph reports an observed loss of resilience over ~76% of the forest, as the forest's state, not as a placement of the threshold."
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 3.5,
+    "min": 2,
+    "max": 6,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "BORF",
+   "name": "Boreal forest (southern dieback)",
+   "am22": "BORF, regional impact",
+   "threshold": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 5.0,
+    "printed": {
+     "central": "R25",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "a threshold of ~4°C (range 1.4-5°C)",
+    "doc": "R25",
+    "changed": "none"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "Models project that regime shifts may start in this area at ~1.5°C and become widespread by >3.5°C"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 4,
+    "min": 1.4,
+    "max": 5,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "AMOC",
+   "name": "Atlantic Meridional Overturning Circulation",
+   "am22": "AMOC, global core",
+   "threshold": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 8.0,
+    "printed": {
+     "central": "from_source",
+     "min": "from_source",
+     "max": "from_source"
+    },
+    "quote": "with a best estimate threshold of ~4°C [1.4 to 8°C versus 3.5 to 5.5°C in (1)]",
+    "doc": "AM22",
+    "changed": "none; R25 (after R23) calls the threshold uncertain and path-dependent and prints no number",
+    "changed_quote": "an uncertain path-dependent threshold",
+    "changed_doc": "R25"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "no",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "AMOC collapse is triggered in three runs of one CMIP5 model at 1.4 to 1.9°C and in two runs of an additional model at 2.2 to 2.5°C"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 4,
+    "min": 1.4,
+    "max": 8,
+    "from": "AM22, Table 1"
+   }
+  },
+  {
+   "id": "EAIS",
+   "name": "Non-marine East Antarctica",
+   "am22": "EAIS, global core",
+   "threshold": {
+    "central": 7.5,
+    "min": 6.0,
+    "max": 10.0,
+    "printed": {
+     "central": "from_source",
+     "min": "R25",
+     "max": "R25"
+    },
+    "quote": "threshold of 6-10°C",
+    "doc": "R25",
+    "changed": "AM22 gave 5–10°C; R23 and R25 give 6–10°C; no central is printed after 2022",
+    "changed_quote": "Our best estimates for the EAIS are a tipping threshold of ~7.5°C (5 to 10°C)",
+    "changed_doc": "AM22"
+   },
+   "basis": {
+    "obs": "no",
+    "paleo": "yes",
+    "model": "yes",
+    "expert": "yes",
+    "obs_proximity": "no",
+    "passages": [
+     {
+      "line": "paleo",
+      "doc": "AM22",
+      "quote": "helping it to survive through the warm mid-Miocene Climatic Optimum ~16 Mya (~2 to 4°C)"
+     },
+     {
+      "line": "model",
+      "doc": "AM22",
+      "quote": "long-term stabilization at >1000 ppm CO2 and ~8 to 10°C warming could cause total disintegration"
+     }
+    ]
+   },
+   "estimates": "not yet read",
+   "am22_threshold": {
+    "central": 7.5,
+    "min": 5,
+    "max": 10,
+    "from": "AM22, Table 1"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "id": "C01",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "tipping point",
+   "quote": "Already at 1.4°C of global warming, warm water coral reefs are crossing their thermal tipping point and experiencing unprecedented dieback",
+   "grounds": {
+    "range": "yes",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   },
+   "also": "a near-identical sentence without the warming figure stands in the foreword: 'Already warm-water coral reefs are crossing their thermal tipping point'"
+  },
+  {
+   "id": "C02",
+   "doc": "R25",
+   "elements": [
+    "GrIS",
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "Parts of the polar ice sheets may also have crossed tipping points",
+   "grounds": {
+    "range": "no",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C03",
+   "doc": "R25",
+   "elements": [
+    "GrIS",
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "Cryosphere tipping points may already have been crossed",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "ground_quote": "have been at risk since at least 1°C of global warming"
+  },
+  {
+   "id": "C04",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "central estimate",
+   "quote": "the central estimate of their thermal tipping point of 1.2°C global warming has been crossed",
+   "grounds": {
+    "range": "yes",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   },
+   "ground_quote": "Warm-water coral reefs have experienced the worst bleaching event on record over 2023-2025"
+  },
+  {
+   "id": "C05",
+   "doc": "R25",
+   "elements": [
+    "Antarctic sea ice (no threshold)"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "Antarctic sea ice may have a tipping point that could already be underway, although highly uncertain",
+   "grounds": {
+    "range": "no",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C06",
+   "doc": "R25",
+   "elements": [
+    "AMOC"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "we cannot exclude that an AMOC tipping point may already have been passed",
+   "grounds": {
+    "range": "no",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "The same bullet names why the conditions remain uncertain ('a limited observational record and biases in climate models'), not a ground for the call."
+  },
+  {
+   "id": "C07",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "central estimate",
+   "quote": "The central estimate of the thermal tipping point for warm-water coral reefs of 1.2°C global warming above pre-industrial is already exceeded",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C08",
+   "doc": "R25",
+   "elements": [],
+   "call": "crossed",
+   "what": "tipping point",
+   "quote": "Already some damaging tipping points are being crossed",
+   "grounds": {
+    "range": "no",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C09",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "tipping point",
+   "quote": "Already some vital parts of the Earth system are passing their thermal tipping points below 1.5°C",
+   "grounds": {
+    "range": "yes",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "The element is named by the sentence that follows, on reefs hit by the worst bleaching on record; the paragraph states the warming at 'around 1.4°C'."
+  },
+  {
+   "id": "C10",
+   "doc": "R25",
+   "elements": [
+    "GrIS",
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "The Greenland and West Antarctic ice sheets are shrinking at an accelerating rate and may also have passed tipping points",
+   "grounds": {
+    "range": "no",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C11",
+   "doc": "R25",
+   "elements": [
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point (a sector)",
+   "quote": "from having potentially passed a tipping point in the Amundsen Sea sector of West Antarctica",
+   "grounds": {
+    "range": "no",
+    "state": "no",
+    "ews": "no",
+    "model": "yes"
+   },
+   "note": "The same sentence adds that another modelling study found the point not yet crossed."
+  },
+  {
+   "id": "C12",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "threshold value",
+   "quote": "noting these thresholds have already been passed",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "Reported as the conclusion of Pearce-Kelly et al. (2025) on 1.2°C and 350 ppm."
+  },
+  {
+   "id": "C13",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "central estimate",
+   "quote": "Current global warming of 1.35-1.4°C exceeds the central estimate of the thermal tipping point for warm water coral reefs of 1.2°C, therefore tipping is likely underway",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "The central estimate is said exceeded without hedge; the tipping itself is 'likely underway'."
+  },
+  {
+   "id": "C14",
+   "doc": "R25",
+   "elements": [],
+   "call": "maybe",
+   "what": "lower bound",
+   "quote": "the lower uncertainty ranges of some Earth system tipping points could have already been exceeded",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C15",
+   "doc": "R25",
+   "elements": [],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "In addition to already having potentially exceeded some tipping points",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C16",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "maybe",
+   "what": "central estimate",
+   "quote": "is likely already transgressed by current global warming levels",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C17",
+   "doc": "R25",
+   "elements": [
+    "REEF",
+    "GrIS",
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "some tipping points such as those for warm-water coral reefs and the ice sheets may have already been crossed",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C18",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "threshold, no value",
+   "quote": "demonstrating that reefs have crossed critical thresholds",
+   "grounds": {
+    "range": "no",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   },
+   "ground_quote": "The ongoing Fourth Global Coral Bleaching Event has affected 83.8 per cent of the world’s coral reef area"
+  },
+  {
+   "id": "C19",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "tipping point",
+   "quote": "This demonstrates that coral reefs have crossed the estimated 1.2°C tipping point threshold",
+   "grounds": {
+    "range": "yes",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C20",
+   "doc": "R25",
+   "elements": [],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "vital parts of the Earth system may already have reached tipping points",
+   "grounds": {
+    "range": "no",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C21",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "central estimate",
+   "quote": "as the first Earth System to cross its central estimated thermal tipping point of 1.2 °C",
+   "grounds": {
+    "range": "yes",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   },
+   "ground_quote": "This is triggering widespread reef degradation"
+  },
+  {
+   "id": "C22",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "central estimate",
+   "quote": "this central thermal tipping point has already been passed",
+   "grounds": {
+    "range": "yes",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   },
+   "ground_quote": "With 2025 reaching global mean surface temperatures ~1.3-1.4°C above the pre-industrial level"
+  },
+  {
+   "id": "C23",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "tipping point",
+   "quote": "Reefs have crossed a dangerous tipping point",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "A section heading; the paragraph under it states the central estimate 'already exceeded'."
+  },
+  {
+   "id": "C24",
+   "doc": "R25",
+   "elements": [
+    "REEF"
+   ],
+   "call": "crossed",
+   "what": "central estimate",
+   "quote": "the central thermal tipping point for warm-water coral reefs has already been exceeded",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C25",
+   "doc": "B26",
+   "elements": [
+    "WAIS",
+    "GrIS",
+    "PFAT",
+    "SPG",
+    "REEF"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "up to five tipping points could be crossed at today's level of warming",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "ground_quote": "The threshold ranges for these systems all begin at or near 1°C of warming"
+  },
+  {
+   "id": "C26",
+   "doc": "B26",
+   "elements": [
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "In other words, its tipping point could already be crossed",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "The briefing's table gives WAIS 'May already be crossed'."
+  },
+  {
+   "id": "C27",
+   "doc": "B26",
+   "elements": [
+    "WAIS"
+   ],
+   "call": "maybe",
+   "what": "threshold (two basins)",
+   "quote": "have the lowest thresholds and may already be past them at about 1.3°C global warming",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "yes"
+   },
+   "note": "Reported from a 2026 study of 18 Antarctic basins."
+  },
+  {
+   "id": "C28",
+   "doc": "B26",
+   "elements": [
+    "GrIS"
+   ],
+   "call": "maybe",
+   "what": "tipping point",
+   "quote": "0.8 to 3.4°C, central estimate 1.5°C",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "The briefing's table row, whose last column reads 'May already be crossed'."
+  },
+  {
+   "id": "C29",
+   "doc": "B26",
+   "elements": [
+    "SPG"
+   ],
+   "call": "maybe",
+   "what": "lower bound",
+   "quote": "the lower bound is already behind us",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   },
+   "note": "The briefing's table gives the SPG 'May already be crossed'; its central estimate, 1.8°C, lies above every measure of the warming read here."
+  },
+  {
+   "id": "C30",
+   "doc": "B26",
+   "elements": [
+    "PFAT"
+   ],
+   "call": "crossed",
+   "what": "local tipping",
+   "quote": "Localised abrupt permafrost thaw is already underway",
+   "grounds": {
+    "range": "no",
+    "state": "yes",
+    "ews": "no",
+    "model": "no"
+   }
+  },
+  {
+   "id": "C31",
+   "doc": "B26",
+   "elements": [
+    "EASB"
+   ],
+   "call": "no",
+   "what": "threshold",
+   "quote": "Although these thresholds have not yet been crossed",
+   "grounds": {
+    "range": "yes",
+    "state": "no",
+    "ews": "no",
+    "model": "no"
+   }
+  }
+ ]
+}
