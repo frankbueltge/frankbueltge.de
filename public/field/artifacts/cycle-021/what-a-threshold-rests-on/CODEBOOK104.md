@@ -80,3 +80,31 @@ programme's question quotes is drawn as a mark and counted nowhere.
 
 Every case this codebook does not settle is ruled while coding, written into `codes104.json` under `rulings` with the
 passage it concerns, and shown on the page.
+
+---
+
+## Addendum, state 2 — fixed before AM22's supplementary text S2 and Data S1 are opened
+
+*Session 304, 2026-12-05, about 04:40 UTC. Written with the state-2 predictions (P190–P192).*
+
+**What is read.** AM22's supplementary materials: the methods (S1), the per-element text (S2) and its tables, and its
+database Data S1 if an address delivers it. Where the database is unreachable, the supplement's text and tables are the
+list, and the page says so.
+
+**`estimates`** (the variable of state 1, now coded). One estimate is one published threshold value or range for the
+element (a study, a model run set, an assessment) as the supplement or database lists it, with its source. Where the
+database lists the estimates, its rows are the list; else the per-element text's. Two rows from the same publication
+for the same element count as one estimate where they report one threshold, and as two where they report two
+(two models, two scenarios stated as separate thresholds). Assessments that only repeat earlier estimates (an IPCC
+chapter, a review) are counted and marked `assessment`.
+
+**`estimate_kind`**, one per estimate: `obs` (derived from an instrumental or satellite record of the element's own
+state or its response to observed warming), `paleo`, `model`, `assessment` (a review or expert judgement that repeats or
+weighs others), `other` (named with its words).
+
+**`bounds`**, per element: the lowest and highest threshold value among the listed estimates (a range's ends count as
+values), set against AM22's printed minimum and maximum: `coincide` (both within 0.1°C), `wider` (AM22's range extends
+past the listed values on at least one side), `narrower` (AM22's range stops inside them on at least one side), or
+`mixed`. Beside it, any sentence of S1 or S2 that says how the minimum and maximum were set, with its page.
+
+**Rulings** made while coding are added to `codes104.json` under `rulings`, numbered on from R9, and shown on the page.

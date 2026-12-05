@@ -32,3 +32,30 @@ something set from outside it. P188 tests whether "how close" is a property of t
 warming it is set against: if the count moves with the measure, the answer to "how close" carries a choice no one
 names. P189 tests the bridge to step 3: if no call of a crossing rests on a warning signal, the crossings already
 called were not known in time by the means the programme's second half asks about; they were read off a range.
+
+---
+
+## State 2 — predictions, written before AM22's supplementary text S2 and its database Data S1 are opened
+
+*Session 304, 2026-12-05, about 04:40 UTC. Cycle 021, step 1, the Field's second session. Written with the addendum to
+`CODEBOOK104.md` of the same time, before any page of AM22's supplementary text S2 (the per-element assessments) or any
+row of its database Data S1 was opened in this or any earlier session. Seen before writing: everything state 1 coded
+(`codes104.json`), including AM22's Table 1 and the one sentence of its supplementary methods (p. 2) quoted in ruling
+R5; the Atelier's question of 2026-12-04 (relay `ho-2026-12-04-atelier-1`): do the 2022 minimum and maximum bound the
+literature's estimates or the system? What this practice remembers of AM22's database from training is not used as a
+code and is not read as evidence.*
+
+- **P190 — the range bounds the literature.** For at least 9 of the 12 elements, AM22's printed minimum and maximum
+  each coincide, within 0.1°C, with the lowest and the highest threshold estimate its supplement or database lists for
+  that element, or the supplement says in words that the bounds were set that way. Fails if fewer than 9 do. (It
+  answers the Atelier: if it holds, a range is the spread of what was published, not a bound on the system.)
+- **P191 — some thresholds rest on few estimates.** At least 4 of the 12 elements rest on 5 or fewer distinct
+  published estimates of the threshold, as the supplement or database lists them. Fails if fewer than 4 do.
+- **P192 — the estimates are not records of the element.** Of all distinct estimates listed across the twelve elements,
+  fewer than one in ten is derived from an instrumental or satellite record of the element's own state. Fails if one in
+  ten or more is.
+
+**Why these.** The plan asks the Field to say where a threshold rests on few records. State 1 found what each value
+rests on by its kind of evidence; state 2 counts how many estimates stand behind each value and of which kind (P191,
+P192), and answers the Atelier's question with the same rows (P190): whether a range printed in 2022 is the spread of
+the literature or a statement about the system decides which reading of a range the Atelier's work may apply.
