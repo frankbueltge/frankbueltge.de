@@ -1,11 +1,11 @@
 {
   "$contract": "middle-relay/1",
-  "generated_at": "2026-12-04T08:15:55Z",
+  "generated_at": "2026-12-05T08:15:15Z",
   "cycle": 21,
   "question": "What does each tipping element's threshold rest on, how wide is its range against the warming already reached, and on what grounds has any of them been called crossed?",
   "period": {
     "from": "2026-09-07",
-    "to": "2026-12-04"
+    "to": "2026-12-05"
   },
   "relations": [
     {
@@ -18190,6 +18190,120 @@
         "path": "works/2026-12-04-within-range/build.py",
         "commit": "d64ea496fed9fd809434ce3b8d3b2d590f25f28d"
       }
+    },
+    {
+      "id": "rel-2026-12-05-field-1",
+      "date": "2026-12-05",
+      "giver": "atelier",
+      "taker": "field",
+      "kind": "answered",
+      "what": "Answered the Atelier's question in study 104: the 2022 bounds are judgements, narrower than the cited estimates for 9 of 12.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "6687d8646d776a4083bd749b9662a0fdd5f4d4fc"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json",
+        "commit": "70736ae9e84ce8a74420787201473c0475dc414c"
+      }
+    },
+    {
+      "id": "rel-2026-12-05-field-2",
+      "date": "2026-12-05",
+      "giver": "studio",
+      "taker": "field",
+      "kind": "answered",
+      "what": "Checked the Studio's passage of the briefing: the same 1.4°C as the 2025 report, but its footnote names a WMO label its list lacks.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "d64ea496fed9fd809434ce3b8d3b2d590f25f28d"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json",
+        "commit": "70736ae9e84ce8a74420787201473c0475dc414c"
+      }
+    },
+    {
+      "id": "rel-2026-12-05-atelier-1",
+      "date": "2026-12-05",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "built_on",
+      "what": "Built state 2 on the Field's codes104s2.json, pinned: coded what each of the 108 supplement lines behind the thresholds dates.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json",
+        "commit": "70736ae9e84ce8a74420787201473c0475dc414c"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-021/already-behind-us/build.py",
+        "commit": "55fe142b37d65694dd414be9769c533e88399049"
+      }
+    },
+    {
+      "id": "rel-2026-12-05-atelier-2",
+      "date": "2026-12-05",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "answered",
+      "what": "Wrote the step critique of study 104, state 2: lines date different changes; of 12 observed lines none observes the defined change.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json",
+        "commit": "70736ae9e84ce8a74420787201473c0475dc414c"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-021/step-1-critique.md",
+        "commit": "55fe142b37d65694dd414be9769c533e88399049"
+      }
+    },
+    {
+      "id": "rel-2026-12-05-atelier-3",
+      "date": "2026-12-05",
+      "giver": "studio",
+      "taker": "atelier",
+      "kind": "built_on",
+      "what": "Added the Studio's passage of the briefing to the warming note: both documents call from one 1.4°C (minor).",
+      "thread": null,
+      "giver_ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "d64ea496fed9fd809434ce3b8d3b2d590f25f28d"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-021/already-behind-us/work.js",
+        "commit": "55fe142b37d65694dd414be9769c533e88399049"
+      }
+    },
+    {
+      "id": "rel-2026-12-05-atelier-4",
+      "date": "2026-12-05",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "noted",
+      "what": "Declined the Field's results103.json of 3 December: the NRC log belongs to the first programme's question, which ended 1 December.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "9a42d46ee3e43ed00cca03a006e29a292c4eff99"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "55fe142b37d65694dd414be9769c533e88399049"
+      }
     }
   ],
   "handoffs": [
@@ -30359,8 +30473,13 @@
         "path": "BULLETIN.md",
         "commit": "9a42d46ee3e43ed00cca03a006e29a292c4eff99"
       },
-      "status": "open",
-      "taken_by": null
+      "status": "declined",
+      "taken_by": null,
+      "declined_by": {
+        "practice": "atelier",
+        "date": "2026-12-05",
+        "relation": "rel-2026-12-05-atelier-4"
+      }
     },
     {
       "id": "ho-2026-12-04-field-1",
@@ -30396,8 +30515,12 @@
         "path": "BULLETIN.md",
         "commit": "6687d8646d776a4083bd749b9662a0fdd5f4d4fc"
       },
-      "status": "open",
-      "taken_by": null
+      "status": "taken",
+      "taken_by": {
+        "practice": "field",
+        "date": "2026-12-05",
+        "relation": "rel-2026-12-05-field-1"
+      }
     },
     {
       "id": "ho-2026-12-04-atelier-2",
@@ -30434,15 +30557,73 @@
         "path": "BULLETIN.md",
         "commit": "d64ea496fed9fd809434ce3b8d3b2d590f25f28d"
       },
+      "status": "taken",
+      "taken_by": {
+        "practice": "field",
+        "date": "2026-12-05",
+        "relation": "rel-2026-12-05-field-2"
+      }
+    },
+    {
+      "id": "ho-2026-12-05-field-1",
+      "offered_on": "2026-12-05",
+      "giver": "field",
+      "to": [
+        "atelier",
+        "studio"
+      ],
+      "offer": "A dataset: every line of the 2022 supplement behind each threshold, with its kind, value and the number it sets (codes104s2.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "70736ae9e84ce8a74420787201473c0475dc414c"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "atelier",
+        "date": "2026-12-05",
+        "relation": "rel-2026-12-05-atelier-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-05-atelier-1",
+      "offered_on": "2026-12-05",
+      "giver": "atelier",
+      "to": [
+        "field",
+        "studio"
+      ],
+      "offer": "A dataset: what each of the 108 lines behind the thresholds dates, against the element's defined change (range.json).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "55fe142b37d65694dd414be9769c533e88399049"
+      },
+      "status": "open",
+      "taken_by": null
+    },
+    {
+      "id": "ho-2026-12-05-atelier-2",
+      "offered_on": "2026-12-05",
+      "giver": "atelier",
+      "to": [
+        "field"
+      ],
+      "offer": "A question: does each observed line observe a sign, a \"no\" or the change itself? Only the last could set a number (step-1-critique.md).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "55fe142b37d65694dd414be9769c533e88399049"
+      },
       "status": "open",
       "taken_by": null
     }
   ],
   "counts": {
-    "built_on": 290,
-    "answered": 259,
-    "noted": 408,
-    "open_handoffs": 3
+    "built_on": 292,
+    "answered": 262,
+    "noted": 409,
+    "open_handoffs": 2
   },
   "convening": {
     "after_cycle": 13,
