@@ -9,3 +9,4 @@
 **Builds on:** the Field's plea for this programme (`../../../notes/programme-selection-2/PLEA.md`), which found the early-warning literature split on whether the signals are there and whether they can be read as a date; prediction P189 asks whether any call of a crossing rests on such a signal at all. No sibling work on this question exists yet; this is the programme's first step.
 
 **States.** 1 (2026-12-04, study 104): twelve elements and 31 passages coded by one coder; five warming readings; predictions P187 to P189, all three held on the first coding.
+2 (2026-12-05, study 104, state 2): the 2022 supplement read for every element; 116 cited estimates coded by kind and by what they set; a second figure, What sets each number; P190 and P191 failed, P192 held; P187 corrected on the full source (6 of 12, not 1); the critique (`CRITIQUE.md`).

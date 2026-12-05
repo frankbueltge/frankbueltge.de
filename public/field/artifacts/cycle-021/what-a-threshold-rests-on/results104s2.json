@@ -1,0 +1,1140 @@
+{
+ "study": 104,
+ "state": 2,
+ "elements": 12,
+ "kinds_total": {
+  "model": 69,
+  "paleo+model": 15,
+  "obs": 5,
+  "paleo": 9,
+  "assessment": 9,
+  "unstated": 5,
+  "assessment+model": 4
+ },
+ "estimates_total": 116,
+ "clauses_with_value_total": 90,
+ "lines_total": 103,
+ "bounds_classes": {
+  "narrower": 9,
+  "coincide": 2,
+  "wider": 1
+ },
+ "predictions": {
+  "P190": {
+   "claim": "AM22's minimum and maximum coincide (within 0.1°C) with the lowest and highest listed value for at least 9 of 12 elements",
+   "count": 2,
+   "elements": [
+    "SPG",
+    "AMOC"
+   ],
+   "count_with_s2_printing": 2,
+   "held": false
+  },
+  "P191": {
+   "claim": "at least 4 of 12 elements rest on 5 or fewer distinct published estimates",
+   "count": 2,
+   "elements": [
+    "SPG",
+    "REEF"
+   ],
+   "count_by_clauses": 4,
+   "elements_by_clauses": [
+    "SPG",
+    "WAM",
+    "BORF",
+    "REEF"
+   ],
+   "held": false
+  },
+  "P192": {
+   "claim": "fewer than one in ten listed estimates derive from an observed record of the element",
+   "obs_by_clause_words": 5,
+   "obs_by_title": 6,
+   "obs_by_either": 6,
+   "total": 116,
+   "share_by_clause_words": 0.043,
+   "share_by_either": 0.052,
+   "held": true
+  },
+  "P187_recoded": {
+   "claim": "fewer than a third of the elements have an observed record among the lines that place the threshold in force (P187 of state 1, re-coded on the supplement, R16)",
+   "state1_count": 1,
+   "count": 6,
+   "elements": [
+    "GrIS",
+    "WAIS",
+    "EASB",
+    "AMOC",
+    "BORF",
+    "REEF"
+   ],
+   "held_state1": true,
+   "held": false
+  }
+ },
+ "obs": {
+  "in_force": [
+   "GrIS",
+   "WAIS",
+   "EASB",
+   "AMOC",
+   "BORF",
+   "REEF"
+  ],
+  "central": [
+   "REEF"
+  ],
+  "floor_only": [
+   "GrIS",
+   "WAIS",
+   "EASB",
+   "AMOC",
+   "BORF"
+  ],
+  "inside_range_at_report": [
+   "AMOC",
+   "BORF",
+   "GrIS",
+   "PFAT",
+   "REEF",
+   "SPG",
+   "WAIS"
+  ],
+  "floor_by_obs_inside_at_report": [
+   "AMOC",
+   "BORF",
+   "GrIS",
+   "REEF",
+   "WAIS"
+  ],
+  "w_report": 1.4,
+  "ews": {
+   "GrIS": [
+    "G3"
+   ],
+   "AMOC": [
+    "M8"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "GrIS",
+   "name": "Greenland Ice Sheet",
+   "in_force": {
+    "central": 1.5,
+    "min": 0.8,
+    "max": 3.4
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 0.8,
+    "max": 3.0
+   },
+   "s2_printed": null,
+   "estimates": 11,
+   "clauses_with_value": 7,
+   "lines": 7,
+   "lines_without_value": 0,
+   "estimate_kinds": {
+    "model": 2,
+    "paleo+model": 5,
+    "obs": 2,
+    "paleo": 1,
+    "assessment": 1
+   },
+   "listed_low": 0.5,
+   "listed_high": 4.5,
+   "bounds": {
+    "min_side": "narrower",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "paleo"
+     ],
+     "lines": [
+      "G1",
+      "G2"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "obs"
+     ],
+     "lines": [
+      "G1",
+      "G3"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "R25",
+     "kinds": [
+      "model"
+     ],
+     "lines": [],
+     "replaced": true
+    }
+   },
+   "obs_places": [
+    "min"
+   ],
+   "ews_lines": [
+    "G3"
+   ],
+   "estimate_refs": [
+    "11",
+    "21",
+    "37",
+    "39",
+    "40",
+    "42",
+    "43",
+    "44",
+    "64",
+    "111",
+    "112"
+   ]
+  },
+  {
+   "id": "WAIS",
+   "name": "West Antarctic Ice Sheet",
+   "in_force": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 3.0
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 3.0
+   },
+   "s2_printed": null,
+   "estimates": 14,
+   "clauses_with_value": 9,
+   "lines": 15,
+   "lines_without_value": 6,
+   "estimate_kinds": {
+    "paleo": 4,
+    "model": 8,
+    "paleo+model": 2
+   },
+   "listed_low": 0.5,
+   "listed_high": 3.0,
+   "bounds": {
+    "min_side": "narrower",
+    "max_side": "coincide",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "paleo"
+     ],
+     "lines": [
+      "W2"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "paleo",
+      "obs",
+      "model"
+     ],
+     "lines": [
+      "W2",
+      "W10",
+      "W11",
+      "W12",
+      "W13",
+      "W14",
+      "W15"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "paleo"
+     ],
+     "lines": [
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8",
+      "W9"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [
+    "min"
+   ],
+   "ews_lines": [],
+   "estimate_refs": [
+    "40",
+    "42",
+    "46",
+    "50",
+    "51",
+    "64",
+    "120",
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128"
+   ]
+  },
+  {
+   "id": "EASB",
+   "name": "Marine basins of East Antarctica",
+   "in_force": {
+    "central": 3.0,
+    "min": 2.0,
+    "max": 6.0
+   },
+   "am22": {
+    "central": 3.0,
+    "min": 2.0,
+    "max": 6.0
+   },
+   "s2_printed": null,
+   "estimates": 18,
+   "clauses_with_value": 14,
+   "lines": 15,
+   "lines_without_value": 1,
+   "estimate_kinds": {
+    "model": 11,
+    "paleo": 1,
+    "paleo+model": 5,
+    "assessment": 1
+   },
+   "listed_low": 0.5,
+   "listed_high": 8.0,
+   "bounds": {
+    "min_side": "narrower",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "paleo",
+      "model"
+     ],
+     "lines": [
+      "E12"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "paleo",
+      "model",
+      "obs"
+     ],
+     "lines": [
+      "E11",
+      "E13",
+      "E14"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [],
+     "lines": [],
+     "replaced": false
+    }
+   },
+   "obs_places": [
+    "min"
+   ],
+   "ews_lines": [],
+   "estimate_refs": [
+    "21",
+    "25 (Aurora)",
+    "25 (Wilkes)",
+    "40 (Aurora)",
+    "40 (Wilkes)",
+    "42",
+    "50",
+    "51",
+    "64",
+    "121",
+    "122 (Aurora)",
+    "122 (Wilkes)",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "144"
+   ]
+  },
+  {
+   "id": "EAIS",
+   "name": "Non-marine East Antarctica",
+   "in_force": {
+    "central": 7.5,
+    "min": 6.0,
+    "max": 10.0
+   },
+   "am22": {
+    "central": 7.5,
+    "min": 5.0,
+    "max": 10.0
+   },
+   "s2_printed": null,
+   "estimates": 7,
+   "clauses_with_value": 6,
+   "lines": 7,
+   "lines_without_value": 1,
+   "estimate_kinds": {
+    "model": 3,
+    "paleo": 1,
+    "paleo+model": 2,
+    "assessment": 1
+   },
+   "listed_low": 5.0,
+   "listed_high": 13.0,
+   "bounds": {
+    "min_side": "coincide",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "paleo"
+     ],
+     "lines": [
+      "A1",
+      "A2",
+      "A3"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "R25",
+     "kinds": [
+      "model"
+     ],
+     "lines": [],
+     "replaced": true
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "paleo"
+     ],
+     "lines": [
+      "A1",
+      "A2"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [],
+   "ews_lines": [],
+   "estimate_refs": [
+    "21",
+    "25",
+    "40",
+    "42",
+    "53",
+    "64",
+    "146"
+   ]
+  },
+  {
+   "id": "GLCR",
+   "name": "Mountain glaciers",
+   "in_force": {
+    "central": 2.0,
+    "min": 1.5,
+    "max": 3.0
+   },
+   "am22": {
+    "central": 2.0,
+    "min": 1.5,
+    "max": 3.0
+   },
+   "s2_printed": null,
+   "estimates": 7,
+   "clauses_with_value": 7,
+   "lines": 7,
+   "lines_without_value": 0,
+   "estimate_kinds": {
+    "model": 5,
+    "unstated": 1,
+    "assessment": 1
+   },
+   "listed_low": 1.0,
+   "listed_high": 5.0,
+   "bounds": {
+    "min_side": "narrower",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "unstated"
+     ],
+     "lines": [
+      "C1",
+      "C2"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "C6"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "C4",
+      "C5"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [],
+   "ews_lines": [],
+   "estimate_refs": [
+    "20",
+    "21",
+    "40",
+    "62",
+    "64",
+    "149",
+    "150"
+   ]
+  },
+  {
+   "id": "PFAT",
+   "name": "Land permafrost (abrupt thaw)",
+   "in_force": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.3
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.3
+   },
+   "s2_printed": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.4,
+    "quote": "Our threshold range of 1.5°C (1-2.4°C)",
+    "also": "Table S3 prints 1.5, 1.0, 2.4; AM22's main text and Table 1 print 1 to 2.3°C"
+   },
+   "estimates": 12,
+   "clauses_with_value": 8,
+   "lines": 8,
+   "lines_without_value": 0,
+   "estimate_kinds": {
+    "paleo": 2,
+    "model": 5,
+    "assessment": 1,
+    "paleo+model": 1,
+    "unstated": 1,
+    "obs": 2
+   },
+   "listed_low": 1.0,
+   "listed_high": 3.3,
+   "bounds": {
+    "min_side": "coincide",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": {
+    "min_side": "coincide",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "paleo"
+     ],
+     "lines": [
+      "P1"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "paleo"
+     ],
+     "lines": [
+      "P1"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "P3"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [],
+   "ews_lines": [],
+   "estimate_refs": [
+    "55",
+    "84",
+    "151",
+    "163",
+    "164",
+    "165",
+    "166",
+    "167",
+    "168",
+    "169",
+    "170",
+    "171"
+   ]
+  },
+  {
+   "id": "SPG",
+   "name": "Subpolar Gyre (Labrador–Irminger convection)",
+   "in_force": {
+    "central": 1.8,
+    "min": 1.1,
+    "max": 3.8
+   },
+   "am22": {
+    "central": 1.8,
+    "min": 1.1,
+    "max": 3.8
+   },
+   "s2_printed": null,
+   "estimates": 3,
+   "clauses_with_value": 3,
+   "lines": 3,
+   "lines_without_value": 0,
+   "estimate_kinds": {
+    "model": 3
+   },
+   "listed_low": 1.1,
+   "listed_high": 3.8,
+   "bounds": {
+    "min_side": "coincide",
+    "max_side": "coincide",
+    "whole": "coincide"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "S1",
+      "S2"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "S1"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "S1"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [],
+   "ews_lines": [],
+   "estimate_refs": [
+    "19",
+    "65",
+    "66"
+   ]
+  },
+  {
+   "id": "WAM",
+   "name": "West African monsoon (Sahel greening)",
+   "in_force": {
+    "central": 2.8,
+    "min": 2.0,
+    "max": 3.5
+   },
+   "am22": {
+    "central": 2.8,
+    "min": 2.0,
+    "max": 3.5
+   },
+   "s2_printed": null,
+   "estimates": 6,
+   "clauses_with_value": 3,
+   "lines": 4,
+   "lines_without_value": 1,
+   "estimate_kinds": {
+    "model": 5,
+    "assessment": 1
+   },
+   "listed_low": 2.1,
+   "listed_high": 4.3,
+   "bounds": {
+    "min_side": "coincide",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "H1"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "paleo"
+     ],
+     "lines": [
+      "H1",
+      "H2"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "assessment"
+     ],
+     "lines": [
+      "H1",
+      "H3",
+      "H4"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [],
+   "ews_lines": [],
+   "estimate_refs": [
+    "19",
+    "23",
+    "91",
+    "189",
+    "192",
+    "193"
+   ]
+  },
+  {
+   "id": "AMOC",
+   "name": "Atlantic Meridional Overturning Circulation",
+   "in_force": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 8.0
+   },
+   "am22": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 8.0
+   },
+   "s2_printed": null,
+   "estimates": 7,
+   "clauses_with_value": 6,
+   "lines": 8,
+   "lines_without_value": 2,
+   "estimate_kinds": {
+    "model": 7
+   },
+   "listed_low": 1.4,
+   "listed_high": 8.0,
+   "bounds": {
+    "min_side": "coincide",
+    "max_side": "coincide",
+    "whole": "coincide"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "M1",
+      "M2"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "obs"
+     ],
+     "lines": [
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "M3"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [
+    "min"
+   ],
+   "ews_lines": [
+    "M8"
+   ],
+   "estimate_refs": [
+    "14",
+    "19",
+    "22",
+    "40",
+    "65",
+    "178",
+    "179"
+   ]
+  },
+  {
+   "id": "AMAZ",
+   "name": "Amazon rainforest",
+   "in_force": {
+    "central": 3.5,
+    "min": 1.5,
+    "max": 6.0
+   },
+   "am22": {
+    "central": 3.5,
+    "min": 2.0,
+    "max": 6.0
+   },
+   "s2_printed": null,
+   "estimates": 19,
+   "clauses_with_value": 19,
+   "lines": 20,
+   "lines_without_value": 0,
+   "estimate_kinds": {
+    "model": 16,
+    "assessment": 2,
+    "unstated": 1
+   },
+   "listed_low": 1.3,
+   "listed_high": 6.2,
+   "bounds": {
+    "min_side": "narrower",
+    "max_side": "narrower",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "assessment"
+     ],
+     "lines": [
+      "Z1",
+      "Z2",
+      "Z3",
+      "Z4",
+      "Z5",
+      "Z6",
+      "Z7",
+      "Z8",
+      "Z9",
+      "Z10",
+      "Z11",
+      "Z12"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "R25",
+     "kinds": [
+      "assessment"
+     ],
+     "lines": [],
+     "replaced": true
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "Z2",
+      "Z7",
+      "Z13",
+      "Z15"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [],
+   "ews_lines": [],
+   "estimate_refs": [
+    "1",
+    "18",
+    "19 (model 1)",
+    "19 (model 2)",
+    "77",
+    "78",
+    "84",
+    "216",
+    "217",
+    "218",
+    "220",
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226",
+    "227",
+    "228"
+   ]
+  },
+  {
+   "id": "BORF",
+   "name": "Boreal forest (southern dieback)",
+   "in_force": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 5.0
+   },
+   "am22": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 5.0
+   },
+   "s2_printed": {
+    "central": 4.0,
+    "min": 1.5,
+    "max": 5.0,
+    "quote": "We estimate a threshold range for BORF of 4°C (1.5-5°C)",
+    "also": "AM22's main text, Table 1 and Tables S3 and S4 print 1.4"
+   },
+   "estimates": 8,
+   "clauses_with_value": 5,
+   "lines": 5,
+   "lines_without_value": 0,
+   "estimate_kinds": {
+    "model": 2,
+    "assessment": 1,
+    "assessment+model": 4,
+    "obs": 1
+   },
+   "listed_low": 1.0,
+   "listed_high": 5.0,
+   "bounds": {
+    "min_side": "narrower",
+    "max_side": "coincide",
+    "whole": "narrower"
+   },
+   "bounds_s2_printed": {
+    "min_side": "narrower",
+    "max_side": "coincide",
+    "whole": "narrower"
+   },
+   "places": {
+    "central": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "B1"
+     ],
+     "replaced": false
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model",
+      "obs"
+     ],
+     "lines": [
+      "B4",
+      "B5"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "AM22-SM",
+     "kinds": [
+      "model"
+     ],
+     "lines": [
+      "B1"
+     ],
+     "replaced": false
+    }
+   },
+   "obs_places": [
+    "min"
+   ],
+   "ews_lines": [],
+   "estimate_refs": [
+    "1",
+    "4",
+    "17",
+    "85",
+    "90",
+    "198",
+    "199",
+    "200"
+   ]
+  },
+  {
+   "id": "REEF",
+   "name": "Warm-water coral reefs",
+   "in_force": {
+    "central": 1.2,
+    "min": 1.0,
+    "max": 1.5
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.0
+   },
+   "s2_printed": null,
+   "estimates": 4,
+   "clauses_with_value": 3,
+   "lines": 4,
+   "lines_without_value": 1,
+   "estimate_kinds": {
+    "model": 2,
+    "unstated": 2
+   },
+   "listed_low": 1.5,
+   "listed_high": 2.0,
+   "bounds": {
+    "min_side": "wider",
+    "max_side": "coincide",
+    "whole": "wider"
+   },
+   "bounds_s2_printed": null,
+   "places": {
+    "central": {
+     "from": "R23",
+     "kinds": [
+      "obs"
+     ],
+     "lines": [],
+     "replaced": true
+    },
+    "min": {
+     "from": "AM22-SM",
+     "kinds": [
+      "obs"
+     ],
+     "lines": [
+      "R4"
+     ],
+     "replaced": false
+    },
+    "max": {
+     "from": "R23",
+     "kinds": [
+      "expert"
+     ],
+     "lines": [],
+     "replaced": true
+    }
+   },
+   "obs_places": [
+    "central",
+    "min"
+   ],
+   "ews_lines": [],
+   "estimate_refs": [
+    "93",
+    "185",
+    "186",
+    "187"
+   ]
+  }
+ ]
+}
