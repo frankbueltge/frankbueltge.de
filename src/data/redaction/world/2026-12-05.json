@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-05",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-05T05:36:20Z",
+    "counts": {
+      "botwall": 14,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 283,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 3
+    },
+    "decided": 283,
+    "excluded_unverifiable": 17,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0134
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0134
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-03",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-04T05:34:34Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4448,
+      "replaced": 5127,
+      "trivial": 710,
+      "update": 567
+    },
+    "day": "2026-12-04",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Judson",
+          "Althoff"
+        ],
+        "after": "Judson Althoff : Microsoft's commercial business CEO Judson Althoff on Outlook outage: We let the world down, it was not a fine moment for … |",
+        "before": "Microsoft: Microsoft's commercial business CEO Judson Althoff on Outlook outage: We let the world down, it was not a fine moment for …",
+        "detected": "2026-12-04T07:18:38Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Microsoft"
+        ],
+        "similarity": 1.0,
+        "url": "https://timesofindia.indiatimes.com/technology/tech-news/microsofts-commercial-business-ceo-judson-althoff-on-outlook-outage-we-let-the-world-down-it-was-not-a-fine-moment-for-/articleshow/136405188.cms",
+        "weight": 6,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Cyber",
+          "Monday",
+          "Xbox"
+        ],
+        "after": "Cyber Monday 2026 Xbox Series X deals — big Xbox price cuts on controllers, headsets, and games, even in the face of console shortages",
+        "before": "Black Friday 2026 Xbox Series X deals — big price cuts on controllers, headsets, and games, even in the face of console shortages",
+        "detected": "2026-12-04T16:34:38Z",
+        "domain": "techradar.com",
+        "removed": [
+          "Black",
+          "Friday"
+        ],
+        "similarity": 0.833,
+        "url": "https://www.techradar.com/gaming/black-friday-2026-xbox-series-x-deals-big-price-cuts-on-controllers-headsets-and-games-even-in-the-face-of-console-shortages",
+        "weight": 10,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Cyber",
+          "Monday"
+        ],
+        "after": "Wayfair's Fairytale \"Corner Cabin\" Is an Instant Backyard Charm—and It's $1,000 Off During Cyber Monday",
+        "before": "Wayfair's Fairytale \"Corner Cabin\" Is an Instant Backyard Charm—and It's $1,000 Off During Black Friday",
+        "detected": "2026-12-04T18:48:48Z",
+        "domain": "housebeautiful.com",
+        "removed": [
+          "Black",
+          "Friday"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.housebeautiful.com/shopping/best-stores/a74549615/wayfair-corner-cabin-black-friday-sale-2026/",
+        "weight": 8,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 14909,
+      "PAGE_TEXTCHANGE": 127018,
+      "PAGE_TITLECHANGE": 47386,
+      "UNCHANGED_CONTENT": 705677
+    },
+    "title_changes_en": 10852,
+    "trace": [
+      {
+        "bytes_billed": 24117248,
+        "created": "1796448712536",
+        "job_id": "world_gdg_counts_20261204",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 226492416,
+        "created": "1796448716670",
+        "job_id": "world_gdg_titles_20261204",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-05T05:36:20Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-04.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
