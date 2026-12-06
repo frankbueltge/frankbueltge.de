@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-06",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-06T05:36:05Z",
+    "counts": {
+      "botwall": 16,
+      "gone_404": 2,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 278,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 4
+    },
+    "decided": 280,
+    "excluded_unverifiable": 20,
+    "gone": 2,
+    "gone_ci95": [
+      0.002,
+      0.0257
+    ],
+    "gone_rate": 0.0071,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0135
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-04",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "1053hotfm.com",
+        "first_seen": "20261204080000",
+        "http_code": 404,
+        "title": "Ella Langley Announces 34 New Arena Dates for 2027 Dandelion Tour",
+        "url": "https://www.1053hotfm.com/2026/12/04/ella-langley-announces-34-new-arena-dates-for-2027-dandelion-tour/"
+      },
+      {
+        "class": "gone_404",
+        "domain": "92profm.com",
+        "first_seen": "20261204120000",
+        "http_code": 404,
+        "title": "Ella Langley Announces 34 New Arena Dates for 2027 Dandelion Tour",
+        "url": "https://www.92profm.com/2026/12/04/ella-langley-announces-34-new-arena-dates-for-2027-dandelion-tour/"
+      }
+    ],
+    "sample_drawn_at": "2026-12-05T05:32:14Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3536,
+      "replaced": 4748,
+      "trivial": 456,
+      "update": 340
+    },
+    "day": "2026-12-05",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Cyber",
+          "Monday"
+        ],
+        "after": "Component crisis? What component crisis? I found a laptop for just $379 this Cyber Monday — and it's not even e-waste, it has a Snapdragon X inside!",
+        "before": "Component crisis? What component crisis? I found a laptop for just $379 this Black Friday weekend — and it's not even e-waste, it has a Snapdragon X inside!",
+        "detected": "2026-12-05T16:01:36Z",
+        "domain": "windowscentral.com",
+        "removed": [
+          "Black",
+          "Friday",
+          "weekend"
+        ],
+        "similarity": 0.815,
+        "url": "https://www.windowscentral.com/hardware/hp/component-crisis-what-component-crisis-i-found-a-laptop-for-just-usd379-this-black-friday-weekend-and-its-not-just-e-waste-it-has-a-snapdragon-x-inside",
+        "weight": 9,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Cyber",
+          "Monday"
+        ],
+        "after": "We Found 10 Games on Sale for $30 or Less in Cyber Monday Sales You Don't Want To Miss",
+        "before": "We Found 10 Games on Sale for $30 or Less in Black Friday Sales You Don't Want To Miss",
+        "detected": "2026-12-05T11:33:53Z",
+        "domain": "ign.com",
+        "removed": [
+          "Black",
+          "Friday"
+        ],
+        "similarity": 0.818,
+        "url": "https://www.ign.com/articles/black-friday-sales-are-stacked-with-game-deals-here-are-our-10-favorites-for-30-or-less",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Andrea",
+          "Corr"
+        ],
+        "after": "Jools Holland, Andrea Corr, Peter Kay, Bob Geldof and more pay tribute to Gilbert O'Sullivan on his 80th birthday – The Irish Times",
+        "before": "Jools Holland, Gary Barlow, Peter Kay, Bob Geldof and more pay tribute to Gilbert O'Sullivan on his 80th birthday – The Irish Times",
+        "detected": "2026-12-05T06:31:34Z",
+        "domain": "irishtimes.com",
+        "removed": [
+          "Gary",
+          "Barlow"
+        ],
+        "similarity": 0.84,
+        "url": "https://www.irishtimes.com/culture/music/2026/11/28/jools-holland-gary-barlow-peter-kay-bob-geldof-and-more-pay-tribute-to-gilbert-osullivan-on-his-80th-birthday/",
+        "weight": 8,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 11711,
+      "PAGE_TEXTCHANGE": 103568,
+      "PAGE_TITLECHANGE": 38914,
+      "UNCHANGED_CONTENT": 605072
+    },
+    "title_changes_en": 9080,
+    "trace": [
+      {
+        "bytes_billed": 20971520,
+        "created": "1796535129266",
+        "job_id": "world_gdg_counts_20261205",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 190840832,
+        "created": "1796535134662",
+        "job_id": "world_gdg_titles_20261205",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-06T05:36:05Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-05.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
