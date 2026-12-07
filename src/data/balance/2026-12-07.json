@@ -1,0 +1,3489 @@
+{
+ "generated_at": "2026-12-07T18:36:07+00:00",
+ "date": "2026-12-07",
+ "method": {
+  "version": "v1",
+  "since": "2026-08-14",
+  "min_pool": 25,
+  "min_words": 100,
+  "bootstrap": {
+   "resamples": 800,
+   "subsample_cap": 2000
+  },
+  "dimensions": {
+   "tone": {
+    "label": "Tone",
+    "source": "V1.5TONE",
+    "unit": "tone -100..+100"
+   },
+   "valence": {
+    "code": "v19.1",
+    "label": "Valence (ANEW)",
+    "unit": "dictionary score"
+   },
+   "happiness": {
+    "code": "v21.1",
+    "label": "Happiness (labMT)",
+    "unit": "dictionary score"
+   },
+   "anxiety": {
+    "code": "c5.33",
+    "label": "Anxiety (LIWC)",
+    "unit": "matches per 1,000 words"
+   },
+   "anger": {
+    "code": "c5.32",
+    "label": "Anger (LIWC)",
+    "unit": "matches per 1,000 words"
+   },
+   "sadness": {
+    "code": "c5.31",
+    "label": "Sadness (LIWC)",
+    "unit": "matches per 1,000 words"
+   }
+  },
+  "stream": "GDELT English-monitored GKG 2.1 (translation stream not yet fetched — disclosed on the page)"
+ },
+ "headline": {
+  "fips": "MU",
+  "name": "Oman",
+  "n_self": 27,
+  "n_foreign": 339,
+  "tone_self": 3.566,
+  "tone_foreign": -2.241,
+  "gap": 5.807,
+  "gap_ci95": [
+   4.705,
+   6.877
+  ],
+  "direction": "self_brighter"
+ },
+ "countries": [
+  {
+   "fips": "MU",
+   "name": "Oman",
+   "n_self": 27,
+   "n_foreign": 339,
+   "dims": {
+    "tone": {
+     "self": 3.566,
+     "foreign": -2.241,
+     "gap_ci95": [
+      4.705,
+      6.877
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 6.177,
+     "foreign": 5.634,
+     "gap_ci95": [
+      0.304,
+      0.79
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.5,
+     "foreign": 5.262,
+     "gap_ci95": [
+      0.196,
+      0.275
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 0.723,
+     "foreign": 2.281,
+     "gap_ci95": [
+      -2.234,
+      -0.785
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 0.0,
+     "foreign": 15.457,
+     "gap_ci95": [
+      -16.442,
+      -14.418
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 3.278,
+     "foreign": 7.398,
+     "gap_ci95": [
+      -6.488,
+      -0.685
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "TD",
+   "name": "Trinidad and Tobago",
+   "n_self": 38,
+   "n_foreign": 165,
+   "dims": {
+    "tone": {
+     "self": -1.849,
+     "foreign": -7.003,
+     "gap_ci95": [
+      4.013,
+      6.271
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.474,
+     "foreign": 5.814,
+     "gap_ci95": [
+      -0.507,
+      -0.168
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.304,
+     "foreign": 5.153,
+     "gap_ci95": [
+      0.097,
+      0.21
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.949,
+     "foreign": 0.388,
+     "gap_ci95": [
+      1.537,
+      3.691
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 6.038,
+     "foreign": 27.394,
+     "gap_ci95": [
+      -24.124,
+      -17.956
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.918,
+     "foreign": 3.789,
+     "gap_ci95": [
+      0.786,
+      3.455
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "AE",
+   "name": "United Arab Emirates",
+   "n_self": 54,
+   "n_foreign": 729,
+   "dims": {
+    "tone": {
+     "self": 3.341,
+     "foreign": -0.832,
+     "gap_ci95": [
+      3.547,
+      4.782
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 6.069,
+     "foreign": 5.747,
+     "gap_ci95": [
+      0.178,
+      0.469
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.584,
+     "foreign": 5.411,
+     "gap_ci95": [
+      0.143,
+      0.203
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 0.712,
+     "foreign": 2.463,
+     "gap_ci95": [
+      -2.201,
+      -1.306
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 1.003,
+     "foreign": 7.946,
+     "gap_ci95": [
+      -7.729,
+      -6.016
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 3.359,
+     "foreign": 5.723,
+     "gap_ci95": [
+      -3.568,
+      -0.923
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "QA",
+   "name": "Qatar",
+   "n_self": 58,
+   "n_foreign": 634,
+   "dims": {
+    "tone": {
+     "self": 2.324,
+     "foreign": -1.844,
+     "gap_ci95": [
+      3.307,
+      4.957
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 6.162,
+     "foreign": 5.614,
+     "gap_ci95": [
+      0.44,
+      0.662
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.52,
+     "foreign": 5.35,
+     "gap_ci95": [
+      0.129,
+      0.217
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.202,
+     "foreign": 3.029,
+     "gap_ci95": [
+      -0.823,
+      1.309
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.939,
+     "foreign": 15.452,
+     "gap_ci95": [
+      -13.195,
+      -9.485
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 2.838,
+     "foreign": 5.606,
+     "gap_ci95": [
+      -3.627,
+      -1.701
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "VM",
+   "name": "Vietnam",
+   "n_self": 76,
+   "n_foreign": 360,
+   "dims": {
+    "tone": {
+     "self": 3.547,
+     "foreign": -0.601,
+     "gap_ci95": [
+      3.282,
+      4.959
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 6.117,
+     "foreign": 5.82,
+     "gap_ci95": [
+      0.2,
+      0.41
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.565,
+     "foreign": 5.431,
+     "gap_ci95": [
+      0.1,
+      0.164
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.538,
+     "foreign": 1.755,
+     "gap_ci95": [
+      -0.72,
+      0.3
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 2.134,
+     "foreign": 8.462,
+     "gap_ci95": [
+      -8.01,
+      -3.969
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.312,
+     "foreign": 5.077,
+     "gap_ci95": [
+      -0.99,
+      1.649
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "SA",
+   "name": "Saudi Arabia",
+   "n_self": 27,
+   "n_foreign": 747,
+   "dims": {
+    "tone": {
+     "self": 1.475,
+     "foreign": -2.4,
+     "gap_ci95": [
+      2.35,
+      5.17
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.855,
+     "foreign": 5.506,
+     "gap_ci95": [
+      0.161,
+      0.52
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.472,
+     "foreign": 5.306,
+     "gap_ci95": [
+      0.095,
+      0.23
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.347,
+     "foreign": 2.744,
+     "gap_ci95": [
+      -2.333,
+      -0.248
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 5.476,
+     "foreign": 17.348,
+     "gap_ci95": [
+      -15.761,
+      -7.291
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 3.6,
+     "foreign": 6.784,
+     "gap_ci95": [
+      -4.261,
+      -2.071
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "SY",
+   "name": "Syria",
+   "n_self": 41,
+   "n_foreign": 369,
+   "dims": {
+    "tone": {
+     "self": 1.497,
+     "foreign": -1.567,
+     "gap_ci95": [
+      1.649,
+      4.387
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.942,
+     "foreign": 5.778,
+     "gap_ci95": [
+      0.022,
+      0.308
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.506,
+     "foreign": 5.388,
+     "gap_ci95": [
+      0.054,
+      0.183
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.452,
+     "foreign": 3.749,
+     "gap_ci95": [
+      -2.273,
+      -0.28
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 5.166,
+     "foreign": 9.509,
+     "gap_ci95": [
+      -6.697,
+      -1.882
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.832,
+     "foreign": 6.388,
+     "gap_ci95": [
+      -2.177,
+      1.229
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "BO",
+   "name": "Belarus",
+   "n_self": 25,
+   "n_foreign": 48,
+   "dims": {
+    "tone": {
+     "self": 1.694,
+     "foreign": -1.341,
+     "gap_ci95": [
+      1.604,
+      4.562
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.868,
+     "foreign": 5.653,
+     "gap_ci95": [
+      -0.059,
+      0.501
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.429,
+     "foreign": 5.384,
+     "gap_ci95": [
+      -0.015,
+      0.114
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 1.59,
+     "foreign": 3.161,
+     "gap_ci95": [
+      -3.007,
+      -0.16
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 1.322,
+     "foreign": 10.241,
+     "gap_ci95": [
+      -11.616,
+      -6.192
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 1.939,
+     "foreign": 9.356,
+     "gap_ci95": [
+      -9.9,
+      -4.916
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "AJ",
+   "name": "Azerbaijan",
+   "n_self": 178,
+   "n_foreign": 79,
+   "dims": {
+    "tone": {
+     "self": 2.002,
+     "foreign": -0.383,
+     "gap_ci95": [
+      1.617,
+      3.202
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.891,
+     "foreign": 5.795,
+     "gap_ci95": [
+      -0.022,
+      0.216
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.476,
+     "foreign": 5.415,
+     "gap_ci95": [
+      0.023,
+      0.101
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.401,
+     "foreign": 3.09,
+     "gap_ci95": [
+      -2.755,
+      -0.718
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 1.862,
+     "foreign": 8.299,
+     "gap_ci95": [
+      -8.454,
+      -4.551
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 3.577,
+     "foreign": 6.283,
+     "gap_ci95": [
+      -3.897,
+      -1.436
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "NZ",
+   "name": "New Zealand",
+   "n_self": 242,
+   "n_foreign": 600,
+   "dims": {
+    "tone": {
+     "self": -0.307,
+     "foreign": 1.812,
+     "gap_ci95": [
+      -2.576,
+      -1.626
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.813,
+     "foreign": 6.14,
+     "gap_ci95": [
+      -0.391,
+      -0.258
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.458,
+     "foreign": 5.535,
+     "gap_ci95": [
+      -0.097,
+      -0.057
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.111,
+     "foreign": 1.983,
+     "gap_ci95": [
+      0.574,
+      1.735
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 3.165,
+     "foreign": 3.205,
+     "gap_ci95": [
+      -0.691,
+      0.676
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 7.915,
+     "foreign": 5.923,
+     "gap_ci95": [
+      1.173,
+      2.785
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "CH",
+   "name": "China",
+   "n_self": 218,
+   "n_foreign": 4370,
+   "dims": {
+    "tone": {
+     "self": 0.783,
+     "foreign": -1.243,
+     "gap_ci95": [
+      1.587,
+      2.489
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.853,
+     "foreign": 5.775,
+     "gap_ci95": [
+      0.016,
+      0.142
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.475,
+     "foreign": 5.386,
+     "gap_ci95": [
+      0.071,
+      0.108
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.14,
+     "foreign": 2.898,
+     "gap_ci95": [
+      -1.221,
+      -0.105
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 3.599,
+     "foreign": 9.652,
+     "gap_ci95": [
+      -6.739,
+      -4.929
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.986,
+     "foreign": 6.502,
+     "gap_ci95": [
+      -1.254,
+      0.32
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "AM",
+   "name": "Armenia",
+   "n_self": 41,
+   "n_foreign": 63,
+   "dims": {
+    "tone": {
+     "self": -2.063,
+     "foreign": -0.102,
+     "gap_ci95": [
+      -3.239,
+      -0.602
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.556,
+     "foreign": 5.839,
+     "gap_ci95": [
+      -0.5,
+      -0.056
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.282,
+     "foreign": 5.434,
+     "gap_ci95": [
+      -0.216,
+      -0.089
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.092,
+     "foreign": 1.831,
+     "gap_ci95": [
+      -0.941,
+      1.524
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 8.281,
+     "foreign": 7.109,
+     "gap_ci95": [
+      -2.414,
+      5.466
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.359,
+     "foreign": 5.598,
+     "gap_ci95": [
+      -2.489,
+      2.29
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "CU",
+   "name": "Cuba",
+   "n_self": 44,
+   "n_foreign": 232,
+   "dims": {
+    "tone": {
+     "self": -2.659,
+     "foreign": -0.779,
+     "gap_ci95": [
+      -2.949,
+      -0.884
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.73,
+     "foreign": 5.905,
+     "gap_ci95": [
+      -0.346,
+      -0.008
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.335,
+     "foreign": 5.41,
+     "gap_ci95": [
+      -0.112,
+      -0.033
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.457,
+     "foreign": 2.768,
+     "gap_ci95": [
+      -1.068,
+      0.49
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 6.436,
+     "foreign": 7.184,
+     "gap_ci95": [
+      -2.612,
+      1.371
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.634,
+     "foreign": 5.84,
+     "gap_ci95": [
+      -1.413,
+      1.204
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "LI",
+   "name": "Liberia",
+   "n_self": 48,
+   "n_foreign": 48,
+   "dims": {
+    "tone": {
+     "self": 0.995,
+     "foreign": -0.761,
+     "gap_ci95": [
+      0.527,
+      3.096
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.768,
+     "foreign": 5.887,
+     "gap_ci95": [
+      -0.302,
+      0.089
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.441,
+     "foreign": 5.423,
+     "gap_ci95": [
+      -0.035,
+      0.073
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 3.267,
+     "foreign": 2.957,
+     "gap_ci95": [
+      -0.994,
+      1.747
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.88,
+     "foreign": 3.831,
+     "gap_ci95": [
+      -0.18,
+      4.185
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 4.444,
+     "foreign": 6.394,
+     "gap_ci95": [
+      -3.695,
+      0.005
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "NL",
+   "name": "Netherlands",
+   "n_self": 35,
+   "n_foreign": 570,
+   "dims": {
+    "tone": {
+     "self": -2.014,
+     "foreign": -0.272,
+     "gap_ci95": [
+      -2.51,
+      -0.939
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.615,
+     "foreign": 5.855,
+     "gap_ci95": [
+      -0.456,
+      -0.046
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.366,
+     "foreign": 5.447,
+     "gap_ci95": [
+      -0.129,
+      -0.034
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.402,
+     "foreign": 2.494,
+     "gap_ci95": [
+      -1.059,
+      1.025
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.204,
+     "foreign": 4.665,
+     "gap_ci95": [
+      -2.775,
+      0.014
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.662,
+     "foreign": 7.02,
+     "gap_ci95": [
+      -1.871,
+      1.203
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "NI",
+   "name": "Nigeria",
+   "n_self": 843,
+   "n_foreign": 307,
+   "dims": {
+    "tone": {
+     "self": -0.298,
+     "foreign": -1.947,
+     "gap_ci95": [
+      1.057,
+      2.23
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.804,
+     "foreign": 5.786,
+     "gap_ci95": [
+      -0.04,
+      0.077
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.379,
+     "foreign": 5.361,
+     "gap_ci95": [
+      -0.004,
+      0.041
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 3.447,
+     "foreign": 2.994,
+     "gap_ci95": [
+      0.017,
+      0.887
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 7.412,
+     "foreign": 11.878,
+     "gap_ci95": [
+      -6.158,
+      -2.559
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.698,
+     "foreign": 5.007,
+     "gap_ci95": [
+      0.05,
+      1.322
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "PK",
+   "name": "Pakistan",
+   "n_self": 261,
+   "n_foreign": 709,
+   "dims": {
+    "tone": {
+     "self": -1.746,
+     "foreign": -3.347,
+     "gap_ci95": [
+      1.075,
+      2.191
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.555,
+     "foreign": 5.454,
+     "gap_ci95": [
+      0.024,
+      0.182
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.323,
+     "foreign": 5.289,
+     "gap_ci95": [
+      0.011,
+      0.056
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 5.13,
+     "foreign": 4.143,
+     "gap_ci95": [
+      0.147,
+      1.93
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 8.515,
+     "foreign": 16.367,
+     "gap_ci95": [
+      -9.608,
+      -5.9
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 6.375,
+     "foreign": 7.067,
+     "gap_ci95": [
+      -1.443,
+      0.136
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "FJ",
+   "name": "Fiji",
+   "n_self": 66,
+   "n_foreign": 33,
+   "dims": {
+    "tone": {
+     "self": 1.801,
+     "foreign": 0.251,
+     "gap_ci95": [
+      -0.125,
+      2.993
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.995,
+     "foreign": 6.08,
+     "gap_ci95": [
+      -0.315,
+      0.144
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.528,
+     "foreign": 5.503,
+     "gap_ci95": [
+      -0.053,
+      0.095
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 3.362,
+     "foreign": 3.202,
+     "gap_ci95": [
+      -1.952,
+      2.136
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.017,
+     "foreign": 3.887,
+     "gap_ci95": [
+      -2.585,
+      1.064
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.1,
+     "foreign": 5.981,
+     "gap_ci95": [
+      -2.969,
+      1.045
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "CE",
+   "name": "Sri Lanka",
+   "n_self": 178,
+   "n_foreign": 114,
+   "dims": {
+    "tone": {
+     "self": -0.803,
+     "foreign": 0.732,
+     "gap_ci95": [
+      -2.356,
+      -0.601
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.585,
+     "foreign": 5.955,
+     "gap_ci95": [
+      -0.496,
+      -0.243
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.372,
+     "foreign": 5.485,
+     "gap_ci95": [
+      -0.148,
+      -0.077
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.83,
+     "foreign": 2.943,
+     "gap_ci95": [
+      -1.275,
+      1.096
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.281,
+     "foreign": 3.962,
+     "gap_ci95": [
+      -2.499,
+      1.082
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.238,
+     "foreign": 6.098,
+     "gap_ci95": [
+      -2.174,
+      0.525
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "CS",
+   "name": "Costa Rica",
+   "n_self": 44,
+   "n_foreign": 48,
+   "dims": {
+    "tone": {
+     "self": -0.168,
+     "foreign": 1.324,
+     "gap_ci95": [
+      -2.631,
+      -0.31
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.882,
+     "foreign": 6.026,
+     "gap_ci95": [
+      -0.297,
+      0.032
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.399,
+     "foreign": 5.535,
+     "gap_ci95": [
+      -0.187,
+      -0.082
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.64,
+     "foreign": 2.572,
+     "gap_ci95": [
+      -2.118,
+      0.298
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 1.799,
+     "foreign": 3.227,
+     "gap_ci95": [
+      -3.39,
+      0.436
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 9.224,
+     "foreign": 5.037,
+     "gap_ci95": [
+      2.296,
+      6.168
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "MT",
+   "name": "Malta",
+   "n_self": 46,
+   "n_foreign": 70,
+   "dims": {
+    "tone": {
+     "self": -0.481,
+     "foreign": 0.997,
+     "gap_ci95": [
+      -2.884,
+      0.007
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.767,
+     "foreign": 6.084,
+     "gap_ci95": [
+      -0.519,
+      -0.128
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.417,
+     "foreign": 5.515,
+     "gap_ci95": [
+      -0.164,
+      -0.031
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.011,
+     "foreign": 1.815,
+     "gap_ci95": [
+      -0.002,
+      2.462
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 6.722,
+     "foreign": 3.029,
+     "gap_ci95": [
+      1.468,
+      5.925
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 6.838,
+     "foreign": 5.214,
+     "gap_ci95": [
+      -0.561,
+      3.906
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "JM",
+   "name": "Jamaica",
+   "n_self": 50,
+   "n_foreign": 107,
+   "dims": {
+    "tone": {
+     "self": 0.344,
+     "foreign": 1.766,
+     "gap_ci95": [
+      -3.145,
+      0.256
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.922,
+     "foreign": 6.116,
+     "gap_ci95": [
+      -0.398,
+      -0.005
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.452,
+     "foreign": 5.53,
+     "gap_ci95": [
+      -0.142,
+      -0.009
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.75,
+     "foreign": 3.457,
+     "gap_ci95": [
+      -1.941,
+      0.383
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.352,
+     "foreign": 5.23,
+     "gap_ci95": [
+      -2.161,
+      2.35
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.576,
+     "foreign": 4.931,
+     "gap_ci95": [
+      -0.548,
+      2.07
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "IN",
+   "name": "India",
+   "n_self": 4900,
+   "n_foreign": 1457,
+   "dims": {
+    "tone": {
+     "self": -0.26,
+     "foreign": -1.575,
+     "gap_ci95": [
+      0.982,
+      1.556
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.758,
+     "foreign": 5.699,
+     "gap_ci95": [
+      0.041,
+      0.114
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.42,
+     "foreign": 5.387,
+     "gap_ci95": [
+      0.024,
+      0.05
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.94,
+     "foreign": 2.922,
+     "gap_ci95": [
+      -1.334,
+      -0.852
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 4.569,
+     "foreign": 10.882,
+     "gap_ci95": [
+      -7.037,
+      -5.519
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.203,
+     "foreign": 5.411,
+     "gap_ci95": [
+      -0.486,
+      0.165
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "CA",
+   "name": "Canada",
+   "n_self": 1145,
+   "n_foreign": 1957,
+   "dims": {
+    "tone": {
+     "self": 0.039,
+     "foreign": -1.27,
+     "gap_ci95": [
+      1.035,
+      1.572
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.834,
+     "foreign": 5.841,
+     "gap_ci95": [
+      -0.04,
+      0.029
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.453,
+     "foreign": 5.442,
+     "gap_ci95": [
+      0.0,
+      0.023
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.26,
+     "foreign": 3.434,
+     "gap_ci95": [
+      -1.414,
+      -0.925
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 4.131,
+     "foreign": 6.493,
+     "gap_ci95": [
+      -2.914,
+      -1.804
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 6.255,
+     "foreign": 6.367,
+     "gap_ci95": [
+      -0.506,
+      0.278
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "RO",
+   "name": "Romania",
+   "n_self": 70,
+   "n_foreign": 121,
+   "dims": {
+    "tone": {
+     "self": 1.627,
+     "foreign": 0.344,
+     "gap_ci95": [
+      0.558,
+      2.047
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 6.14,
+     "foreign": 5.867,
+     "gap_ci95": [
+      0.142,
+      0.409
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.562,
+     "foreign": 5.486,
+     "gap_ci95": [
+      0.035,
+      0.121
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.193,
+     "foreign": 2.449,
+     "gap_ci95": [
+      -2.008,
+      -0.583
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 0.902,
+     "foreign": 4.57,
+     "gap_ci95": [
+      -4.8,
+      -2.496
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 3.522,
+     "foreign": 9.229,
+     "gap_ci95": [
+      -7.702,
+      -3.891
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "BR",
+   "name": "Brazil",
+   "n_self": 64,
+   "n_foreign": 588,
+   "dims": {
+    "tone": {
+     "self": -0.86,
+     "foreign": 0.378,
+     "gap_ci95": [
+      -1.687,
+      -0.783
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.72,
+     "foreign": 5.907,
+     "gap_ci95": [
+      -0.27,
+      -0.096
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.398,
+     "foreign": 5.469,
+     "gap_ci95": [
+      -0.097,
+      -0.048
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.136,
+     "foreign": 2.746,
+     "gap_ci95": [
+      -1.153,
+      0.015
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.351,
+     "foreign": 5.184,
+     "gap_ci95": [
+      -2.99,
+      -0.698
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 3.899,
+     "foreign": 5.83,
+     "gap_ci95": [
+      -2.699,
+      -1.22
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "CY",
+   "name": "Cyprus",
+   "n_self": 43,
+   "n_foreign": 63,
+   "dims": {
+    "tone": {
+     "self": 0.442,
+     "foreign": 1.667,
+     "gap_ci95": [
+      -2.552,
+      0.094
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.876,
+     "foreign": 6.063,
+     "gap_ci95": [
+      -0.358,
+      -0.015
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.442,
+     "foreign": 5.503,
+     "gap_ci95": [
+      -0.122,
+      -0.004
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.801,
+     "foreign": 1.67,
+     "gap_ci95": [
+      -0.859,
+      1.141
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 2.768,
+     "foreign": 3.471,
+     "gap_ci95": [
+      -2.527,
+      1.083
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.069,
+     "foreign": 5.598,
+     "gap_ci95": [
+      -1.891,
+      3.134
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "SZ",
+   "name": "Switzerland",
+   "n_self": 30,
+   "n_foreign": 742,
+   "dims": {
+    "tone": {
+     "self": -0.275,
+     "foreign": 0.921,
+     "gap_ci95": [
+      -2.385,
+      0.114
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 6.007,
+     "foreign": 5.961,
+     "gap_ci95": [
+      -0.154,
+      0.253
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.408,
+     "foreign": 5.479,
+     "gap_ci95": [
+      -0.123,
+      -0.019
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 1.313,
+     "foreign": 2.308,
+     "gap_ci95": [
+      -1.741,
+      0.023
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.909,
+     "foreign": 5.138,
+     "gap_ci95": [
+      -3.275,
+      1.149
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.362,
+     "foreign": 6.136,
+     "gap_ci95": [
+      -1.855,
+      2.563
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "AS",
+   "name": "Australia",
+   "n_self": 3293,
+   "n_foreign": 1737,
+   "dims": {
+    "tone": {
+     "self": -1.76,
+     "foreign": -0.62,
+     "gap_ci95": [
+      -1.338,
+      -0.882
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.737,
+     "foreign": 5.854,
+     "gap_ci95": [
+      -0.155,
+      -0.092
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.392,
+     "foreign": 5.45,
+     "gap_ci95": [
+      -0.064,
+      -0.043
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.698,
+     "foreign": 3.099,
+     "gap_ci95": [
+      -0.619,
+      -0.126
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 6.812,
+     "foreign": 7.184,
+     "gap_ci95": [
+      -0.904,
+      0.412
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 10.231,
+     "foreign": 6.042,
+     "gap_ci95": [
+      3.689,
+      4.359
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "BF",
+   "name": "Bahamas",
+   "n_self": 42,
+   "n_foreign": 73,
+   "dims": {
+    "tone": {
+     "self": 1.294,
+     "foreign": 0.257,
+     "gap_ci95": [
+      -0.449,
+      2.534
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.953,
+     "foreign": 5.979,
+     "gap_ci95": [
+      -0.205,
+      0.161
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.45,
+     "foreign": 5.447,
+     "gap_ci95": [
+      -0.063,
+      0.063
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 1.607,
+     "foreign": 2.958,
+     "gap_ci95": [
+      -2.257,
+      -0.397
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 3.359,
+     "foreign": 3.896,
+     "gap_ci95": [
+      -2.904,
+      1.597
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.514,
+     "foreign": 7.611,
+     "gap_ci95": [
+      -3.865,
+      -0.385
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "EI",
+   "name": "Ireland",
+   "n_self": 439,
+   "n_foreign": 730,
+   "dims": {
+    "tone": {
+     "self": 0.885,
+     "foreign": -0.152,
+     "gap_ci95": [
+      0.599,
+      1.467
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.95,
+     "foreign": 5.9,
+     "gap_ci95": [
+      -0.018,
+      0.118
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.466,
+     "foreign": 5.476,
+     "gap_ci95": [
+      -0.03,
+      0.008
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.129,
+     "foreign": 4.473,
+     "gap_ci95": [
+      -2.825,
+      -1.859
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 4.433,
+     "foreign": 3.731,
+     "gap_ci95": [
+      -0.085,
+      1.635
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.169,
+     "foreign": 4.89,
+     "gap_ci95": [
+      -0.301,
+      0.849
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "UG",
+   "name": "Uganda",
+   "n_self": 57,
+   "n_foreign": 171,
+   "dims": {
+    "tone": {
+     "self": 0.61,
+     "foreign": -0.396,
+     "gap_ci95": [
+      -0.185,
+      2.239
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 6.01,
+     "foreign": 5.773,
+     "gap_ci95": [
+      0.088,
+      0.385
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.455,
+     "foreign": 5.392,
+     "gap_ci95": [
+      0.013,
+      0.107
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.168,
+     "foreign": 3.362,
+     "gap_ci95": [
+      -1.274,
+      0.977
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 4.922,
+     "foreign": 5.812,
+     "gap_ci95": [
+      -2.727,
+      1.252
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 7.363,
+     "foreign": 5.133,
+     "gap_ci95": [
+      0.691,
+      4.046
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "PP",
+   "name": "Papua New Guinea",
+   "n_self": 28,
+   "n_foreign": 30,
+   "dims": {
+    "tone": {
+     "self": 0.842,
+     "foreign": -0.132,
+     "gap_ci95": [
+      -1.143,
+      3.227
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.841,
+     "foreign": 5.972,
+     "gap_ci95": [
+      -0.378,
+      0.104
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.464,
+     "foreign": 5.493,
+     "gap_ci95": [
+      -0.102,
+      0.045
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 3.5,
+     "foreign": 1.827,
+     "gap_ci95": [
+      -0.341,
+      3.689
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.952,
+     "foreign": 6.079,
+     "gap_ci95": [
+      -6.845,
+      2.855
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.097,
+     "foreign": 4.539,
+     "gap_ci95": [
+      -1.673,
+      2.899
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "WA",
+   "name": "Namibia",
+   "n_self": 29,
+   "n_foreign": 40,
+   "dims": {
+    "tone": {
+     "self": 0.247,
+     "foreign": 1.152,
+     "gap_ci95": [
+      -2.057,
+      0.214
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.902,
+     "foreign": 5.976,
+     "gap_ci95": [
+      -0.244,
+      0.094
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.432,
+     "foreign": 5.494,
+     "gap_ci95": [
+      -0.12,
+      -0.003
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.144,
+     "foreign": 2.954,
+     "gap_ci95": [
+      -1.698,
+      1.912
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.059,
+     "foreign": 2.489,
+     "gap_ci95": [
+      -0.537,
+      1.692
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 7.059,
+     "foreign": 5.618,
+     "gap_ci95": [
+      -1.044,
+      4.032
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "SF",
+   "name": "South Africa",
+   "n_self": 370,
+   "n_foreign": 748,
+   "dims": {
+    "tone": {
+     "self": -1.025,
+     "foreign": -1.875,
+     "gap_ci95": [
+      0.311,
+      1.361
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.755,
+     "foreign": 5.647,
+     "gap_ci95": [
+      0.039,
+      0.178
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.397,
+     "foreign": 5.374,
+     "gap_ci95": [
+      0.002,
+      0.045
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.726,
+     "foreign": 3.416,
+     "gap_ci95": [
+      -1.188,
+      -0.107
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 5.558,
+     "foreign": 13.075,
+     "gap_ci95": [
+      -8.79,
+      -6.181
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 6.971,
+     "foreign": 6.851,
+     "gap_ci95": [
+      -0.543,
+      0.86
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "BG",
+   "name": "Bangladesh",
+   "n_self": 89,
+   "n_foreign": 181,
+   "dims": {
+    "tone": {
+     "self": -2.13,
+     "foreign": -1.358,
+     "gap_ci95": [
+      -1.676,
+      0.174
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.602,
+     "foreign": 5.694,
+     "gap_ci95": [
+      -0.209,
+      0.04
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.331,
+     "foreign": 5.4,
+     "gap_ci95": [
+      -0.113,
+      -0.027
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.128,
+     "foreign": 3.001,
+     "gap_ci95": [
+      -0.903,
+      1.174
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.767,
+     "foreign": 6.647,
+     "gap_ci95": [
+      -2.845,
+      1.139
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 4.936,
+     "foreign": 5.677,
+     "gap_ci95": [
+      -1.994,
+      0.489
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "TU",
+   "name": "Turkey",
+   "n_self": 76,
+   "n_foreign": 641,
+   "dims": {
+    "tone": {
+     "self": -0.353,
+     "foreign": -0.978,
+     "gap_ci95": [
+      -0.146,
+      1.449
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.871,
+     "foreign": 5.704,
+     "gap_ci95": [
+      0.043,
+      0.281
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.414,
+     "foreign": 5.398,
+     "gap_ci95": [
+      -0.018,
+      0.05
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.903,
+     "foreign": 3.075,
+     "gap_ci95": [
+      -1.353,
+      1.544
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.603,
+     "foreign": 7.427,
+     "gap_ci95": [
+      -4.036,
+      0.873
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 4.63,
+     "foreign": 6.109,
+     "gap_ci95": [
+      -2.853,
+      0.228
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "TW",
+   "name": "Taiwan",
+   "n_self": 88,
+   "n_foreign": 407,
+   "dims": {
+    "tone": {
+     "self": -1.01,
+     "foreign": -0.385,
+     "gap_ci95": [
+      -1.197,
+      0.011
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.707,
+     "foreign": 5.813,
+     "gap_ci95": [
+      -0.191,
+      -0.027
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.376,
+     "foreign": 5.446,
+     "gap_ci95": [
+      -0.096,
+      -0.043
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.27,
+     "foreign": 2.886,
+     "gap_ci95": [
+      -1.372,
+      0.091
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 4.018,
+     "foreign": 3.863,
+     "gap_ci95": [
+      -1.104,
+      1.517
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.731,
+     "foreign": 4.994,
+     "gap_ci95": [
+      -0.277,
+      1.889
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "UP",
+   "name": "Ukraine",
+   "n_self": 68,
+   "n_foreign": 1512,
+   "dims": {
+    "tone": {
+     "self": -1.549,
+     "foreign": -0.96,
+     "gap_ci95": [
+      -1.313,
+      0.153
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.514,
+     "foreign": 5.742,
+     "gap_ci95": [
+      -0.349,
+      -0.089
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.326,
+     "foreign": 5.402,
+     "gap_ci95": [
+      -0.106,
+      -0.043
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.237,
+     "foreign": 2.145,
+     "gap_ci95": [
+      -0.619,
+      0.865
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 14.505,
+     "foreign": 11.05,
+     "gap_ci95": [
+      0.489,
+      6.701
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.718,
+     "foreign": 6.215,
+     "gap_ci95": [
+      -1.817,
+      0.94
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "SN",
+   "name": "Singapore",
+   "n_self": 151,
+   "n_foreign": 686,
+   "dims": {
+    "tone": {
+     "self": -0.482,
+     "foreign": 0.01,
+     "gap_ci95": [
+      -0.965,
+      0.02
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.797,
+     "foreign": 5.827,
+     "gap_ci95": [
+      -0.105,
+      0.042
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.423,
+     "foreign": 5.456,
+     "gap_ci95": [
+      -0.058,
+      -0.01
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.744,
+     "foreign": 2.407,
+     "gap_ci95": [
+      -0.389,
+      1.05
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.187,
+     "foreign": 4.119,
+     "gap_ci95": [
+      -1.931,
+      0.054
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.084,
+     "foreign": 5.393,
+     "gap_ci95": [
+      -0.295,
+      1.66
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "AL",
+   "name": "Albania",
+   "n_self": 26,
+   "n_foreign": 50,
+   "dims": {
+    "tone": {
+     "self": -1.876,
+     "foreign": -1.406,
+     "gap_ci95": [
+      -2.37,
+      1.366
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.452,
+     "foreign": 5.836,
+     "gap_ci95": [
+      -0.666,
+      -0.075
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.263,
+     "foreign": 5.411,
+     "gap_ci95": [
+      -0.218,
+      -0.08
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.011,
+     "foreign": 3.554,
+     "gap_ci95": [
+      -2.276,
+      1.128
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 6.684,
+     "foreign": 10.188,
+     "gap_ci95": [
+      -7.518,
+      0.496
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.482,
+     "foreign": 6.057,
+     "gap_ci95": [
+      -3.328,
+      2.713
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "IS",
+   "name": "Israel",
+   "n_self": 335,
+   "n_foreign": 2492,
+   "dims": {
+    "tone": {
+     "self": -1.439,
+     "foreign": -1.887,
+     "gap_ci95": [
+      0.024,
+      0.774
+     ],
+     "significant": true
+    },
+    "valence": {
+     "self": 5.617,
+     "foreign": 5.627,
+     "gap_ci95": [
+      -0.054,
+      0.045
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.335,
+     "foreign": 5.332,
+     "gap_ci95": [
+      -0.014,
+      0.018
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 4.042,
+     "foreign": 2.832,
+     "gap_ci95": [
+      0.713,
+      1.8
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 9.025,
+     "foreign": 11.696,
+     "gap_ci95": [
+      -3.745,
+      -1.707
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.862,
+     "foreign": 6.068,
+     "gap_ci95": [
+      -0.761,
+      0.486
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "KS",
+   "name": "South Korea",
+   "n_self": 117,
+   "n_foreign": 948,
+   "dims": {
+    "tone": {
+     "self": -0.194,
+     "foreign": -0.623,
+     "gap_ci95": [
+      -0.188,
+      1.029
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.774,
+     "foreign": 5.788,
+     "gap_ci95": [
+      -0.112,
+      0.088
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.442,
+     "foreign": 5.422,
+     "gap_ci95": [
+      -0.006,
+      0.048
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.334,
+     "foreign": 2.233,
+     "gap_ci95": [
+      -0.527,
+      0.739
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.935,
+     "foreign": 4.286,
+     "gap_ci95": [
+      -1.363,
+      0.655
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.825,
+     "foreign": 5.761,
+     "gap_ci95": [
+      -0.0,
+      2.148
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "ID",
+   "name": "Indonesia",
+   "n_self": 89,
+   "n_foreign": 401,
+   "dims": {
+    "tone": {
+     "self": 0.118,
+     "foreign": -0.294,
+     "gap_ci95": [
+      -0.343,
+      1.17
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.735,
+     "foreign": 5.825,
+     "gap_ci95": [
+      -0.209,
+      0.024
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.456,
+     "foreign": 5.435,
+     "gap_ci95": [
+      -0.013,
+      0.055
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.872,
+     "foreign": 2.246,
+     "gap_ci95": [
+      -0.21,
+      1.5
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 3.242,
+     "foreign": 6.073,
+     "gap_ci95": [
+      -4.032,
+      -1.504
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.831,
+     "foreign": 6.523,
+     "gap_ci95": [
+      -1.902,
+      0.564
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "RP",
+   "name": "Philippines",
+   "n_self": 336,
+   "n_foreign": 319,
+   "dims": {
+    "tone": {
+     "self": -0.226,
+     "foreign": -0.615,
+     "gap_ci95": [
+      -0.214,
+      1.019
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.743,
+     "foreign": 5.922,
+     "gap_ci95": [
+      -0.259,
+      -0.101
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.405,
+     "foreign": 5.441,
+     "gap_ci95": [
+      -0.061,
+      -0.008
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.479,
+     "foreign": 1.956,
+     "gap_ci95": [
+      -0.037,
+      1.077
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.37,
+     "foreign": 8.197,
+     "gap_ci95": [
+      -4.097,
+      -1.435
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 6.096,
+     "foreign": 6.188,
+     "gap_ci95": [
+      -0.881,
+      0.748
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "MY",
+   "name": "Malaysia",
+   "n_self": 175,
+   "n_foreign": 687,
+   "dims": {
+    "tone": {
+     "self": -1.342,
+     "foreign": -1.692,
+     "gap_ci95": [
+      -0.268,
+      0.96
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.621,
+     "foreign": 5.79,
+     "gap_ci95": [
+      -0.259,
+      -0.079
+     ],
+     "significant": true
+    },
+    "happiness": {
+     "self": 5.36,
+     "foreign": 5.393,
+     "gap_ci95": [
+      -0.057,
+      -0.007
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 2.5,
+     "foreign": 1.4,
+     "gap_ci95": [
+      0.607,
+      1.601
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 3.821,
+     "foreign": 4.746,
+     "gap_ci95": [
+      -1.953,
+      0.2
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.347,
+     "foreign": 7.848,
+     "gap_ci95": [
+      -2.431,
+      -0.488
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "MI",
+   "name": "Malawi",
+   "n_self": 67,
+   "n_foreign": 39,
+   "dims": {
+    "tone": {
+     "self": -0.856,
+     "foreign": -0.596,
+     "gap_ci95": [
+      -1.722,
+      1.1
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.61,
+     "foreign": 5.79,
+     "gap_ci95": [
+      -0.379,
+      0.025
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.371,
+     "foreign": 5.436,
+     "gap_ci95": [
+      -0.129,
+      0.002
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.503,
+     "foreign": 2.195,
+     "gap_ci95": [
+      -0.926,
+      1.657
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.189,
+     "foreign": 3.476,
+     "gap_ci95": [
+      -0.347,
+      3.975
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.536,
+     "foreign": 7.664,
+     "gap_ci95": [
+      -3.792,
+      1.535
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "GM",
+   "name": "Germany",
+   "n_self": 45,
+   "n_foreign": 1475,
+   "dims": {
+    "tone": {
+     "self": -0.542,
+     "foreign": -0.29,
+     "gap_ci95": [
+      -1.068,
+      0.53
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.751,
+     "foreign": 5.843,
+     "gap_ci95": [
+      -0.229,
+      0.052
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.441,
+     "foreign": 5.448,
+     "gap_ci95": [
+      -0.046,
+      0.034
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.575,
+     "foreign": 2.7,
+     "gap_ci95": [
+      -1.014,
+      0.943
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.839,
+     "foreign": 6.558,
+     "gap_ci95": [
+      -2.317,
+      0.952
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.724,
+     "foreign": 6.568,
+     "gap_ci95": [
+      -2.299,
+      0.762
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "GH",
+   "name": "Ghana",
+   "n_self": 456,
+   "n_foreign": 255,
+   "dims": {
+    "tone": {
+     "self": 0.562,
+     "foreign": 0.45,
+     "gap_ci95": [
+      -0.346,
+      0.565
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.84,
+     "foreign": 5.777,
+     "gap_ci95": [
+      -0.016,
+      0.148
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.429,
+     "foreign": 5.426,
+     "gap_ci95": [
+      -0.022,
+      0.025
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.575,
+     "foreign": 1.896,
+     "gap_ci95": [
+      0.236,
+      1.122
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 4.453,
+     "foreign": 3.755,
+     "gap_ci95": [
+      -0.298,
+      1.601
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.855,
+     "foreign": 8.546,
+     "gap_ci95": [
+      -3.616,
+      -1.616
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "UK",
+   "name": "United Kingdom",
+   "n_self": 6436,
+   "n_foreign": 3151,
+   "dims": {
+    "tone": {
+     "self": 0.037,
+     "foreign": -0.07,
+     "gap_ci95": [
+      -0.133,
+      0.326
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.86,
+     "foreign": 5.871,
+     "gap_ci95": [
+      -0.049,
+      0.014
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.492,
+     "foreign": 5.464,
+     "gap_ci95": [
+      0.015,
+      0.035
+     ],
+     "significant": true
+    },
+    "anxiety": {
+     "self": 3.503,
+     "foreign": 2.632,
+     "gap_ci95": [
+      0.785,
+      1.293
+     ],
+     "significant": true
+    },
+    "anger": {
+     "self": 4.241,
+     "foreign": 6.095,
+     "gap_ci95": [
+      -2.075,
+      -1.107
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 6.673,
+     "foreign": 6.129,
+     "gap_ci95": [
+      0.186,
+      0.892
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "KE",
+   "name": "Kenya",
+   "n_self": 155,
+   "n_foreign": 283,
+   "dims": {
+    "tone": {
+     "self": -0.121,
+     "foreign": -0.014,
+     "gap_ci95": [
+      -0.903,
+      0.613
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.843,
+     "foreign": 5.857,
+     "gap_ci95": [
+      -0.106,
+      0.082
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.428,
+     "foreign": 5.427,
+     "gap_ci95": [
+      -0.03,
+      0.032
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.894,
+     "foreign": 2.636,
+     "gap_ci95": [
+      -0.586,
+      1.171
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 4.733,
+     "foreign": 5.581,
+     "gap_ci95": [
+      -2.289,
+      0.606
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 5.903,
+     "foreign": 5.239,
+     "gap_ci95": [
+      -0.377,
+      1.677
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "SP",
+   "name": "Spain",
+   "n_self": 59,
+   "n_foreign": 1088,
+   "dims": {
+    "tone": {
+     "self": 0.049,
+     "foreign": 0.119,
+     "gap_ci95": [
+      -0.959,
+      0.848
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.872,
+     "foreign": 5.959,
+     "gap_ci95": [
+      -0.232,
+      0.049
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.434,
+     "foreign": 5.469,
+     "gap_ci95": [
+      -0.074,
+      0.004
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.478,
+     "foreign": 2.692,
+     "gap_ci95": [
+      -0.988,
+      0.781
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 5.043,
+     "foreign": 4.755,
+     "gap_ci95": [
+      -1.174,
+      1.772
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 4.859,
+     "foreign": 6.107,
+     "gap_ci95": [
+      -2.354,
+      -0.131
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "JA",
+   "name": "Japan",
+   "n_self": 49,
+   "n_foreign": 2288,
+   "dims": {
+    "tone": {
+     "self": -0.64,
+     "foreign": -0.583,
+     "gap_ci95": [
+      -1.303,
+      1.267
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.845,
+     "foreign": 5.706,
+     "gap_ci95": [
+      -0.001,
+      0.269
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.447,
+     "foreign": 5.443,
+     "gap_ci95": [
+      -0.054,
+      0.066
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.18,
+     "foreign": 2.353,
+     "gap_ci95": [
+      -1.298,
+      1.327
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 6.198,
+     "foreign": 13.646,
+     "gap_ci95": [
+      -9.923,
+      -5.125
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 5.725,
+     "foreign": 6.853,
+     "gap_ci95": [
+      -2.757,
+      0.758
+     ],
+     "significant": false
+    }
+   }
+  },
+  {
+   "fips": "US",
+   "name": "United States",
+   "n_self": 17359,
+   "n_foreign": 5180,
+   "dims": {
+    "tone": {
+     "self": -0.668,
+     "foreign": -0.661,
+     "gap_ci95": [
+      -0.37,
+      0.098
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.837,
+     "foreign": 5.797,
+     "gap_ci95": [
+      -0.001,
+      0.062
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.434,
+     "foreign": 5.432,
+     "gap_ci95": [
+      -0.012,
+      0.01
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.453,
+     "foreign": 2.662,
+     "gap_ci95": [
+      -0.446,
+      0.01
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 6.93,
+     "foreign": 7.688,
+     "gap_ci95": [
+      -1.655,
+      -0.545
+     ],
+     "significant": true
+    },
+    "sadness": {
+     "self": 7.269,
+     "foreign": 6.584,
+     "gap_ci95": [
+      0.271,
+      0.982
+     ],
+     "significant": true
+    }
+   }
+  },
+  {
+   "fips": "FR",
+   "name": "France",
+   "n_self": 36,
+   "n_foreign": 2741,
+   "dims": {
+    "tone": {
+     "self": -0.033,
+     "foreign": -0.029,
+     "gap_ci95": [
+      -0.807,
+      0.753
+     ],
+     "significant": false
+    },
+    "valence": {
+     "self": 5.938,
+     "foreign": 5.941,
+     "gap_ci95": [
+      -0.145,
+      0.133
+     ],
+     "significant": false
+    },
+    "happiness": {
+     "self": 5.464,
+     "foreign": 5.476,
+     "gap_ci95": [
+      -0.058,
+      0.039
+     ],
+     "significant": false
+    },
+    "anxiety": {
+     "self": 2.445,
+     "foreign": 2.3,
+     "gap_ci95": [
+      -0.926,
+      1.561
+     ],
+     "significant": false
+    },
+    "anger": {
+     "self": 4.136,
+     "foreign": 6.092,
+     "gap_ci95": [
+      -3.479,
+      0.175
+     ],
+     "significant": false
+    },
+    "sadness": {
+     "self": 6.91,
+     "foreign": 5.692,
+     "gap_ci95": [
+      -0.591,
+      3.303
+     ],
+     "significant": false
+    }
+   }
+  }
+ ],
+ "stats": {
+  "articles_scanned": 76753,
+  "articles_mapped": 50609,
+  "mapping_rate": 0.757,
+  "domains_seen": 5612,
+  "slots_expected": 96,
+  "slots_fetched": 96,
+  "slots_missing": [],
+  "window": "20261206183000 .. 20261207181500 UTC"
+ },
+ "source": {
+  "name": "GDELT Project — GKG 2.1 raw files + sourcesbycountry lookup",
+  "url": "https://www.gdeltproject.org/",
+  "license": "Open with attribution (citation + link)",
+  "retrieved_utc": "2026-12-07T18:36:07+00:00"
+ }
+}
