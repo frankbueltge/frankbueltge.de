@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-08",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-08T05:38:10Z",
+    "counts": {
+      "botwall": 12,
+      "gone_404": 1,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 285,
+      "other": 0,
+      "server_error": 1,
+      "unreachable": 1
+    },
+    "decided": 286,
+    "excluded_unverifiable": 14,
+    "gone": 1,
+    "gone_ci95": [
+      0.0006,
+      0.0195
+    ],
+    "gone_rate": 0.0035,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0133
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-06",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "breakingnews.ie",
+        "first_seen": "20261206090000",
+        "http_code": 404,
+        "title": "'It was like a wake when my business burned down': Resilient restaurateur reopens after two floods and a fire",
+        "url": "https://www.breakingnews.ie/ireland/it-was-like-a-wake-when-my-business-burned-down-resilient-restaurateur-reopens-after-two-floods-and-a-fire-1961547.html"
+      }
+    ],
+    "sample_drawn_at": "2026-12-07T05:33:09Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3978,
+      "replaced": 3916,
+      "trivial": 663,
+      "update": 423
+    },
+    "day": "2026-12-07",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Kirti",
+          "Azad"
+        ],
+        "after": "Kirti Azad: TMC moves to bar Kirti Azad; MP sues Mohua Moitra | India News",
+        "before": "Tmc Disqualification: TMC moves to bar Kirti Azad, MP sues Mohua Moitra | India News",
+        "detected": "2026-12-07T23:46:57Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Disqualification",
+          "TMC"
+        ],
+        "similarity": 0.923,
+        "url": "https://timesofindia.indiatimes.com/india/tmc-moves-to-bar-kirti-azad-mp-sues-mohua-moitra/articleshow/136511194.cms",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Craft",
+          "Fair"
+        ],
+        "after": "Queer Craft Fair After-Dance-Party at our new Barre Location, 12/12, 3-5pm — Central Vermont Community Radio",
+        "before": "Queer Arts Festival After-Dance-Party at our new Barre Location, 12/12, 3-5pm — Central Vermont Community Radio",
+        "detected": "2026-12-07T02:47:04Z",
+        "domain": "wgdr.org",
+        "removed": [
+          "Arts",
+          "Festival"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.wgdr.org/blog/queer-arts-festival-after-dance-party-at-our-new-barre-location-1212-3-5pm",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Unofficial",
+          "Not",
+          "affiliated",
+          "with",
+          "FUJIFILM"
+        ],
+        "after": "GitHub - maam00/fujikit: Unofficial, open-source Swift SDK, macOS CLI, and wire protocol spec for Fujifilm X-series cameras (USB C1-C7 slots, BLE backup, Wi-Fi import, in-camera RAW conversion). Not affiliated with FUJIFILM.",
+        "before": "GitHub - maam00/fujikit: Safe, open-source Swift SDK, macOS CLI, and wire protocol spec for Fujifilm X-series cameras (USB C1-C7 slots, BLE backup, Wi-Fi import, in-camera RAW conversion)",
+        "detected": "2026-12-07T21:03:44Z",
+        "domain": "github.com",
+        "removed": [
+          "Safe"
+        ],
+        "similarity": 0.861,
+        "url": "https://github.com/maam00/fujikit",
+        "weight": 7,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 11956,
+      "PAGE_TEXTCHANGE": 102723,
+      "PAGE_TITLECHANGE": 39143,
+      "UNCHANGED_CONTENT": 575061
+    },
+    "title_changes_en": 8980,
+    "trace": [
+      {
+        "bytes_billed": 19922944,
+        "created": "1796708052634",
+        "job_id": "world_gdg_counts_20261207",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 183500800,
+        "created": "1796708058028",
+        "job_id": "world_gdg_titles_20261207",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-08T05:38:10Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-07.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
