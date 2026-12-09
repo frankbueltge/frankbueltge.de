@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-09",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-09T05:39:08Z",
+    "counts": {
+      "botwall": 6,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 294,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 0
+    },
+    "decided": 294,
+    "excluded_unverifiable": 6,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0129
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0129
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-07",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-08T05:34:29Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4894,
+      "replaced": 4809,
+      "trivial": 1138,
+      "update": 362
+    },
+    "day": "2026-12-08",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Mumbai",
+          "News"
+        ],
+        "after": "Mumbai aspiring actress held with 4 foreign-made pistols worth Rs 25-30 lakh; crime branch probes overseas arms links after finding Pakistani contact and fake Aadhaar on her phone | Mumbai News",
+        "before": "Mumbai aspiring actress held with 4 foreign-made pistols worth Rs 25-30 lakh; crime branch probes overseas arms links after finding Pakistani contact saved as 'Bheram Khan Arms Company' and fake Aadhaar on her phone",
+        "detected": "2026-12-08T03:32:34Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "saved",
+          "as",
+          "Bheram",
+          "Khan",
+          "Arms",
+          "Company"
+        ],
+        "similarity": 0.833,
+        "url": "https://timesofindia.indiatimes.com/city/mumbai/mumbai-aspiring-actress-held-with-4-foreign-made-pistols-worth-an-estimated-rs-25-30-lakh-crime-branch-probes-links-to-overseas-arms-suppliers-after-finding-pakistani-contact-saved-as-bheram-khan-arms-company-and-fake-aadhaar-card-on-her-phone/articleshow/136512482.cms",
+        "weight": 13,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Seeks",
+          "Santa",
+          "Barbara",
+          "Independent"
+        ],
+        "after": "Family of Deceased Santa Barbara Man Found in West Beach Apartment Seeks 'Justice for Matt' — Santa Barbara Independent",
+        "before": "Family of Deceased Santa Barbara Man Found in West Beach Apartment Seek 'Justice for Matt'",
+        "detected": "2026-12-08T05:33:48Z",
+        "domain": "independent.com",
+        "removed": [
+          "Seek"
+        ],
+        "similarity": 0.824,
+        "url": "https://www.independent.com/2026/11/30/family-of-deceased-santa-barbara-man-found-in-west-beach-apartment-seek-justice-for-matt/",
+        "weight": 10,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Canadaâ",
+          "Investment",
+          "Watch",
+          "Blog"
+        ],
+        "after": "Canadaâ€™s economy stalls again. September GDP drops 0.3%. Mark Carney says Canada's Economy is BOOMING RIGHT NOW. – Investment Watch Blog",
+        "before": "Canada's economy stalls again. September GDP drops 0.3%. Mark Carney says Canada's Economy is BOOMING RIGHT NOW.",
+        "detected": "2026-12-08T06:47:21Z",
+        "domain": "investmentwatchblog.com",
+        "removed": [
+          "Canada"
+        ],
+        "similarity": 0.81,
+        "url": "https://www.investmentwatchblog.com/canadas-economy-stalls-again-september-gdp-drops-0-3-mark-carney-says-canadas-economy-is-booming-right-now/",
+        "weight": 10,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 14958,
+      "PAGE_TEXTCHANGE": 125162,
+      "PAGE_TITLECHANGE": 47293,
+      "UNCHANGED_CONTENT": 701186
+    },
+    "title_changes_en": 11203,
+    "trace": [
+      {
+        "bytes_billed": 24117248,
+        "created": "1796794510061",
+        "job_id": "world_gdg_counts_20261208",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 223346688,
+        "created": "1796794518928",
+        "job_id": "world_gdg_titles_20261208",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-09T05:39:08Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-08.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
