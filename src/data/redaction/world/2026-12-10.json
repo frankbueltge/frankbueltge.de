@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-10",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-10T05:47:27Z",
+    "counts": {
+      "botwall": 17,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 281,
+      "other": 1,
+      "server_error": 0,
+      "unreachable": 1
+    },
+    "decided": 282,
+    "excluded_unverifiable": 18,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0134
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0134
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-08",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-09T05:35:34Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 5139,
+      "replaced": 4138,
+      "trivial": 1192,
+      "update": 342
+    },
+    "day": "2026-12-09",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Sanayii",
+          "Ticaret"
+        ],
+        "after": "Karsan Otomotiv Sanayii ve Ticaret A.S.: Karsan Accelerates Its Growth in Italy with New Tender Wins Across Four Different Categories",
+        "before": "KARSAN OTOMOTIV SAN.VE TIC.A.S.: Karsan Accelerates Its Growth in Italy with New Tender Wins Across Four Different Categories",
+        "detected": "2026-12-09T11:33:55Z",
+        "domain": "finanznachrichten.de",
+        "removed": [
+          "SAN",
+          "TIC"
+        ],
+        "similarity": 0.818,
+        "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70283963-karsan-otomotiv-san-ve-tic-a-s-karsan-accelerates-its-growth-in-italy-with-new-tender-wins-across-four-different-categories-008.htm",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "MyCityCare"
+        ],
+        "after": "MyCityCare Swift Current Brings Christmas Joy to Families - SwiftCurrentOnline.com - Local news, Weather, Sports, Free Classifieds and Job Listings",
+        "before": "My City Care Swift Current Brings Christmas Joy to Families - SwiftCurrentOnline.com - Local news, Weather, Sports, Free Classifieds and Job Listings",
+        "detected": "2026-12-09T13:03:09Z",
+        "domain": "swiftcurrentonline.com",
+        "removed": [
+          "My",
+          "City",
+          "Care"
+        ],
+        "similarity": 0.818,
+        "url": "https://www.swiftcurrentonline.com/articles/my-city-care-swift-current--brings-christmas-joy-to-families",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Hundreds"
+        ],
+        "after": "Hundreds protest Bill C-39 as Assembly of First Nations chiefs gather in Ottawa",
+        "before": "First Nations youth to protest Bill C-39 as Assembly of First Nations chiefs gather in Ottawa",
+        "detected": "2026-12-09T15:34:12Z",
+        "domain": "cbc.ca",
+        "removed": [
+          "youth",
+          "to",
+          "First",
+          "Nations"
+        ],
+        "similarity": 0.812,
+        "url": "https://www.cbc.ca/news/indigenous/bill-c39-first-nations-youth-9.7451287",
+        "weight": 7,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 14980,
+      "PAGE_TEXTCHANGE": 132789,
+      "PAGE_TITLECHANGE": 48760,
+      "UNCHANGED_CONTENT": 717969
+    },
+    "title_changes_en": 10811,
+    "trace": [
+      {
+        "bytes_billed": 25165824,
+        "created": "1796881440859",
+        "job_id": "world_gdg_counts_20261209",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 230686720,
+        "created": "1796881448683",
+        "job_id": "world_gdg_titles_20261209",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-10T05:47:27Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-09.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
