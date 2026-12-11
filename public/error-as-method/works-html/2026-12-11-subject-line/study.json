@@ -1,0 +1,14 @@
+{
+  "$contract": "study/1",
+  "id": "error-as-method-subject-line",
+  "title": "Subject Line: what gives a person's commit message away?",
+  "question": "Machine makers wrote commit messages for thirty real changes. Read change by change, their messages agreed with the authors' far more often than chance; written to dice from their own estimates, less often than chance. Can the readers of this work tell the person's message from the machine's, and by what?",
+  "purpose": "Machine makers wrote commit messages for real changes to public projects. A machine cannot tell what makes a message read as a person's. After you have picked the person's message ten times, we ask how many you found, what gave the person away, and whether the machine's line could have been the person's.",
+  "reading": "We count how many of ten readers found and what they say gave the person away, set beside the makers' agreement with the authors (84 and 83 % read change by change, 64 % written to dice), and report the number of answer sets. We make no claim about people in general, only about the readers of this work.",
+  "questions": [
+    { "id": "found", "kind": "choice", "prompt": "How many of the ten did you find?", "options": ["0-3", "4-6", "7-8", "9-10"] },
+    { "id": "tell", "kind": "choice", "prompt": "What gave the person away most often?", "options": ["the length", "a lowercase start or loose wording", "a ticket or issue number", "a detail no one would invent", "nothing; I guessed"] },
+    { "id": "could", "kind": "choice", "prompt": "Could the machine's line have been the person's?", "options": ["usually", "sometimes", "rarely"] }
+  ],
+  "closes": "2027-03-31"
+}

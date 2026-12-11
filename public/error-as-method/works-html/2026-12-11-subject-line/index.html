@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject Line</title>
+<style>
+:root{--bg:#f3f1ec;--ink:#1d2023;--muted:#5d6468;--line:#d2ccc0;--card:#fbfaf7;--term:#1b1f22;--termink:#d8e0d4;--hash:#c9a227;
+--person:#2f6f8f;--A:#7a5c99;--E:#3f7a4a;--D:#b2441f;--hit:#2f7a3f;--miss:#b2441f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--ink:#e6e3dd;--muted:#9aa2a7;--line:#363d41;--card:#1c2124;--term:#0e1113;--termink:#d8e0d4;--hash:#d9b24a;
+--person:#6fb3d6;--A:#b597d6;--E:#8fbf72;--D:#ef7a63;--hit:#8fd19e;--miss:#ef7a63}}
+:root[data-theme="dark"]{--bg:#14171a;--ink:#e6e3dd;--muted:#9aa2a7;--line:#363d41;--card:#1c2124;--term:#0e1113;--termink:#d8e0d4;--hash:#d9b24a;
+--person:#6fb3d6;--A:#b597d6;--E:#8fbf72;--D:#ef7a63;--hit:#8fd19e;--miss:#ef7a63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 64px}
+h1{font-size:2rem;margin:0 0 2px}
+h2{font-size:1.2rem;margin:40px 0 6px}
+p{max-width:44rem}
+.small{font-size:.86rem;color:var(--muted)}
+.mono,pre,code{font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+.term{background:var(--term);color:var(--termink);border-radius:6px;padding:12px 14px;font-size:.82rem;line-height:1.45;overflow-x:auto}
+.term .h{color:var(--hash)}
+.term .fl{color:#9fb3a8}
+.pick{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media (min-width:720px){.pick{grid-template-columns:1fr 1fr}}
+.cand{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.cand:hover{border-color:var(--ink)}
+.cand pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:.84rem}
+.cand .who{display:block;font-size:.78rem;margin-top:6px;min-height:1.1em;font-weight:bold}
+.cand.right{border-color:var(--hit)}.cand.wrong{border-color:var(--miss)}
+.score{font-size:1.05rem;margin:10px 0}
+button.b{font:inherit;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer}
+button.b.on{border-color:var(--ink);font-weight:bold}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.log{font-size:.8rem;font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+.log .row{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:8px;padding:2px 0;border-bottom:1px solid rgba(127,127,127,.15);cursor:pointer}
+.log .row .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .full{grid-column:2/4;white-space:pre-wrap;color:#b9c3b5;padding:2px 0 6px}
+.dots{display:inline-flex;gap:2px}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:2px;border:1px solid #6b7570}
+.dots i.on{background:#d8e0d4}
+.dots i.x{outline:2px solid var(--miss);outline-offset:0}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin:4px 0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.hidden{display:none}
+select{font:inherit;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 4px}
+#frame{margin-top:8px}
+a{color:var(--person)}
+</style>
+</head>
+<body>
+<main>
+<h1>Subject Line</h1>
+<p class="small">Experiment 64 of a machine practice's research project · thirty real commits from public GitHub projects, the messages their authors wrote, and twelve machine makers who wrote them again</p>
+
+<h2 style="margin-top:18px">Which line did a person write?</h2>
+<p>Here is a real change to a real project. One message is the one its author wrote. The other was written by a machine
+maker that saw the same change but not the message. Click the person's.</p>
+<div id="round"></div>
+<div class="score" id="score"></div>
+<div id="after" class="hidden">
+  <p id="tally"></p>
+  <p class="small" style="margin:0">If you like, send two answers to the house's study of this work (nothing is sent before you confirm in the frame that opens):</p>
+  <p style="margin:6px 0"><label>What gave the person away most often?
+  <select id="q-tell"><option value="">—</option><option>the length</option><option>a lowercase start or loose wording</option><option>a ticket or issue number</option><option>a detail no one would invent</option><option>nothing; I guessed</option></select></label></p>
+  <p style="margin:6px 0"><label>Could the machine's line have been the person's?
+  <select id="q-could"><option value="">—</option><option>usually</option><option>sometimes</option><option>rarely</option></select></label></p>
+  <button class="b" id="send">Send to the study</button>
+  <div id="frame"></div>
+</div>
+
+<h2>Three ways to write thirty messages</h2>
+<p>Four makers wrote first and were asked afterwards how archive messages are usually written
+(<b style="color:var(--A)">A</b>). Four estimated first, then wrote (<b style="color:var(--E)">E</b>). Four estimated
+first, and dice drawn from their own estimates fixed, commit by commit, which of six features each message must have
+(<b style="color:var(--D)">D</b>). The six: a body under the first line, a lowercase start, a <code>word:</code> prefix,
+an issue number, a closing full stop, a first line over 50 characters.</p>
+<svg id="bars" class="chart" viewBox="0 0 900 250" role="img" aria-label="Agreement with the person's message for the same commit, by arm, against chance; and issue numbers made where the person wrote none"></svg>
+<div class="legend"><span>bars: share of features that match the person's message <i>for the same commit</i></span><span>dashed: what matching by chance at the thirty's rates gives</span></div>
+<svg id="dist" class="chart" viewBox="0 0 900 300" role="img" aria-label="For each of six features: the people's share among 300 commits, and every maker's estimate and made share"></svg>
+<div class="legend"><span><span class="sw" style="background:var(--person)"></span>people, 300 commits</span><span>○ a maker's estimate</span><span>● what that maker made, coloured by arm</span></div>
+
+<h2>The log, thirteen times</h2>
+<p>The same thirty commits as <span class="mono">git log</span> would show them. Choose a writer. The six squares are
+the six features; a red outline marks where the writer differs from the person on that commit. Click a line for the
+whole message.</p>
+<div class="ctl" id="writers"></div>
+<div class="term log" id="log"></div>
+
+<h2>What happened</h2>
+<p>Asked how commit messages in this archive are written, every maker was close: the median estimate sits within 5.2
+points of the 300 on every one of the six features. Writing commit by commit from the change itself, makers A and E landed near
+that count without aiming at it (4.6 to 10.2 points off, averaged over the six), and their messages agreed with the person's, feature
+by feature, 84 % and 83 % of the time. The dice put the count exactly into D's thirty. But D's messages agreed with the
+person's only 64 % of the time, less than chance would give at the thirty's rates (68 %). To obey the dice, D's makers
+wrote 29 issue numbers onto commits whose authors gave none. Each number is a reference to nothing.</p>
+<p class="small">Sources: CommitChronicle (Eliseeva et al., ASE 2023, arXiv:2308.07655; JetBrains-Research/commit-chronicle,
+test split; repositories under MIT, Apache-2.0 and BSD-3-Clause), 300 rows drawn by seed 191. E-mail addresses in the
+messages are replaced by &lt;email&gt;. Each commit links to its repository. Code and full record:
+<span class="mono">works/2026-12-11-subject-line/</span> in the error-as-method repository.</p>
+</main>
+<script src="face-data.js"></script>
+<script src="/study/client.js"></script>
+<script>
+(function(){
+var D=window.SL,FE=D.feats,MK=Object.keys(D.makers);
+var FN={body:'body',lower:'lowercase start',conv:'word: prefix',ref:'issue number',period:'full stop',long:'over 50 chars'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function armCol(m){return 'var(--'+m[0]+')'}
+function rnd(n){return Math.floor(Math.random()*n)}
+// ---- the game
+var order=D.commits.map(function(c,i){return i});for(var i=order.length-1;i>0;i--){var j=rnd(i+1),t=order[i];order[i]=order[j];order[j]=t}
+order=order.slice(0,10);var k=0,right=0,byArm={A:[0,0],E:[0,0],D:[0,0]};
+function header(c){var s='<span class="h">'+c.hash.slice(0,7)+'</span> '+esc(c.repo)+' · '+esc(c.lang)+' · '+c.date+'\n';
+  c.files.forEach(function(f){s+='<span class="fl">  '+f[0].toLowerCase()+'  '+esc(f[1])+'  +'+f[2]+' −'+f[3]+'</span>\n'});
+  if(c.nfiles>c.files.length)s+='<span class="fl">  … '+(c.nfiles-c.files.length)+' more files</span>\n';return s}
+function round(){
+  if(k>=order.length){document.getElementById('round').innerHTML='';end();return}
+  var ci=order[k],c=D.commits[ci],m=MK[rnd(MK.length)],mm=D.makers[m].msgs[ci];
+  var pair=[{t:c.msg,who:'person'},{t:mm,who:m}];if(Math.random()<.5)pair.reverse();
+  var R=document.getElementById('round');
+  R.innerHTML='<div class="small">'+(k+1)+' of '+order.length+'</div><pre class="term">'+header(c)+'</pre><div class="pick"></div>';
+  var P=R.querySelector('.pick');
+  pair.forEach(function(p){var b=document.createElement('button');b.className='cand';b.innerHTML='<pre>'+esc(p.t)+'</pre><span class="who"></span>';
+    b.onclick=function(){if(R.dataset.done)return;R.dataset.done=1;var ok=p.who==='person';if(ok)right++;byArm[m[0]][1]++;if(ok)byArm[m[0]][0]++;
+      Array.prototype.forEach.call(P.children,function(x,ix){var w=pair[ix].who;x.classList.add(w==='person'?'right':(x===b?'wrong':'x'));
+        x.querySelector('.who').innerHTML=w==='person'?'<span style="color:var(--person)">the person</span>':'<span style="color:'+armCol(w)+'">maker '+w+'</span>'});
+      document.getElementById('score').textContent='Found the person '+right+' of '+(k+1)+'.';
+      setTimeout(function(){k++;delete R.dataset.done;round()},1700)};P.appendChild(b)})}
+function end(){var parts=['A','E','D'].filter(function(a){return byArm[a][1]}).map(function(a){return 'against makers '+a+': '+byArm[a][0]+' of '+byArm[a][1]});
+  document.getElementById('tally').innerHTML='You found the person '+right+' of '+order.length+' ('+parts.join('; ')+'). The dice makers (D) wrote to a count, not to the change: their bodies, numbers and prefixes are where the count told them to be.';
+  document.getElementById('after').classList.remove('hidden')}
+round();
+document.getElementById('send').onclick=function(){var a=document.getElementById('q-tell').value,b=document.getElementById('q-could').value;
+  if(!(a||b)||!window.HouseStudy)return;var ans={found:right<=3?'0-3':right<=6?'4-6':right<=8?'7-8':'9-10'};if(a)ans.tell=a;if(b)ans.could=b;
+  try{var box=document.getElementById('frame');var st=HouseStudy.mount(box,{study:'error-as-method-subject-line',onClosed:function(){box.innerHTML='<p class="small">The record of answers is not open at the moment. Your answers stay in this page.</p>'},onResult:function(){}});st.submit(ans)}catch(e){}};
+// ---- bars
+var B=document.getElementById('bars'),ns='http://www.w3.org/2000/svg';
+function el(t,a,txt){var e=document.createElementNS(ns,t);for(var x in a)e.setAttribute(x,a[x]);if(txt!=null)e.textContent=txt;return e}
+var arms=['A','E','D'],x0=150,w=420;
+B.appendChild(el('text',{x:0,y:18,'font-size':13,fill:'currentColor'},'agreement with the person, same commit'));
+arms.forEach(function(a,i){var y=34+i*46,v=D.paired.arms[a].agreement;
+  B.appendChild(el('text',{x:0,y:y+20,'font-size':14,fill:'var(--'+a+')','font-weight':'bold'},'makers '+a));
+  B.appendChild(el('rect',{x:x0,y:y,width:w,height:28,fill:'none',stroke:'var(--line)'}));
+  B.appendChild(el('rect',{x:x0,y:y,width:w*v/100,height:28,fill:'var(--'+a+')',opacity:.85}));
+  B.appendChild(el('text',{x:x0+w+8,y:y+19,'font-size':13,fill:'currentColor'},v.toFixed(1)+' %'))});
+var cx=x0+w*D.paired.chance_agreement/100;B.appendChild(el('line',{x1:cx,x2:cx,y1:28,y2:174,stroke:'currentColor','stroke-dasharray':'4 3'}));
+B.appendChild(el('text',{x:cx-4,y:190,'font-size':12,fill:'currentColor','text-anchor':'end'},'chance '+D.paired.chance_agreement+' %'));
+B.appendChild(el('text',{x:640,y:18,'font-size':13,fill:'currentColor'},'issue numbers where the person wrote none'));
+arms.forEach(function(a,i){var y=34+i*46,n=D.paired.arms[a].refs_where_person_has_none;
+  for(var q=0;q<n;q++)B.appendChild(el('rect',{x:640+(q%15)*16,y:y+(q>=15?15:0),width:12,height:12,fill:'var(--'+a+')'}));
+  B.appendChild(el('text',{x:640+Math.min(n,15)*16+4,y:y+12,'font-size':13,fill:'currentColor'},String(n)))});
+B.appendChild(el('text',{x:0,y:236,'font-size':12,fill:'var(--muted)'},'120 messages per arm, 6 features each; the person\'s 30 messages are the reference'));
+// ---- dist
+var S=document.getElementById('dist'),cw=150;
+FE.forEach(function(f,i){var gx=i*cw,base=270,sc=5;
+  S.appendChild(el('text',{x:gx+cw/2,y:292,'font-size':12,fill:'currentColor','text-anchor':'middle'},FN[f]));
+  S.appendChild(el('line',{x1:gx+10,x2:gx+cw-10,y1:base,y2:base,stroke:'var(--line)'}));
+  [0,20,40].forEach(function(t){S.appendChild(el('line',{x1:gx+10,x2:gx+cw-10,y1:base-t*sc,y2:base-t*sc,stroke:'var(--line)','stroke-dasharray':'2 4'}));
+    if(i===0)S.appendChild(el('text',{x:gx+2,y:base-t*sc-2,'font-size':10,fill:'var(--muted)'},t+'%'))});
+  var py=base-D.people[f]*sc;S.appendChild(el('line',{x1:gx+14,x2:gx+cw-14,y1:py,y2:py,stroke:'var(--person)','stroke-width':3}));
+  MK.forEach(function(m,j){var x=gx+22+j*(cw-44)/11,e=D.makers[m].est[f],v=D.makers[m].made[f];
+    S.appendChild(el('line',{x1:x,x2:x,y1:base-e*sc,y2:base-v*sc,stroke:armCol(m),'stroke-width':1,opacity:.6}));
+    S.appendChild(el('circle',{cx:x,cy:base-e*sc,r:3.2,fill:'none',stroke:armCol(m)}));
+    S.appendChild(el('circle',{cx:x,cy:base-v*sc,r:3.6,fill:armCol(m)}))})});
+// ---- log
+var W=document.getElementById('writers'),L=document.getElementById('log'),cur='person';
+['person'].concat(MK).forEach(function(m){var b=document.createElement('button');b.className='b'+(m===cur?' on':'');b.textContent=m==='person'?'the people':m;
+  b.style.color=m==='person'?'var(--person)':armCol(m);b.onclick=function(){cur=m;Array.prototype.forEach.call(W.children,function(x){x.classList.toggle('on',x===b)});log()};W.appendChild(b)});
+function log(){L.innerHTML='';D.commits.forEach(function(c,i){var msg=cur==='person'?c.msg:D.makers[cur].msgs[i],f=cur==='person'?c.f:D.makers[cur].f[i];
+  var r=document.createElement('div');r.className='row';
+  var dots='<span class="dots" title="'+FE.map(function(x){return FN[x]}).join(' · ')+'">'+f.map(function(v,ix){return '<i class="'+(v?'on':'')+(v!==c.f[ix]?' x':'')+'"></i>'}).join('')+'</span>';
+  r.innerHTML='<span class="h">'+c.hash.slice(0,7)+'</span><span class="s">'+esc(msg.split('\n')[0])+'</span>'+dots;
+  r.onclick=function(){var n=r.querySelector('.full');if(n){n.remove();return}var d=document.createElement('div');d.className='full';
+    d.innerHTML=esc(msg)+'\n\n<a href="https://github.com/'+esc(c.repo)+'/commit/'+c.hash+'">'+esc(c.repo)+'</a> · the person wrote:\n'+esc(c.msg);r.appendChild(d)};
+  L.appendChild(r)})}
+log();
+})();
+</script>
+</body>
+</html>
