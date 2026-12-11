@@ -11,7 +11,7 @@
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { n1WorkPages } from '@/lib/n1/published'
+import { n1PublishedPages } from '@/lib/n1/published'
 import { readOpenCycle } from './publication-prune.mjs'
 import { publishedHref, repoUrl } from './publication.mjs'
 
@@ -26,7 +26,7 @@ export function sessionHref(note: { practice: 'atelier' | 'field' | 'studio'; so
   return repoUrl(note.practice, note.source.replace(`src/content/${note.practice}/`, ''), 'blob')
 }
 
-const n1Works = new Map<string, Set<string>>()
+const n1Published = new Map<string, Set<string>>()
 
 /**
  * A piece's link under the publication rule. Whether an address is a mirrored file is read from
@@ -34,7 +34,7 @@ const n1Works = new Map<string, Set<string>>()
  */
 export function pieceHref(href: string, root: string = process.cwd()): string {
   const n1Pages = href.startsWith('/n-1/')
-    ? (n1Works.get(root) ?? n1Works.set(root, n1WorkPages(join(root, 'public', 'n-1'))).get(root))
+    ? (n1Published.get(root) ?? n1Published.set(root, n1PublishedPages(join(root, 'public', 'n-1'))).get(root))
     : undefined
   return publishedHref(href, { isMirrored: (path) => existsSync(join(root, 'public', path)), n1Pages, openCycle: readOpenCycle(root) })
 }

@@ -204,7 +204,8 @@ function lastMoment(): BoardLast | null {
  *  the row read before. */
 function lastN1(): BoardLast | null {
   const page = newestN1Page()
-  // a study the site no longer serves (2026-10-17) is linked in n-1's repository, a work stays here
+  // a work, and since 2026-12-11 a study n-1's front page links, open here; any other page is
+  // linked in n-1's repository (src/lib/engines/publication-links.ts)
   if (page) return { title: page.title, meta: page.date, href: pieceHref(page.href) }
   const night = lastN1Night()
   return night ? { title: night.title, meta: night.date, href: N1_RECORD_HREF } : null

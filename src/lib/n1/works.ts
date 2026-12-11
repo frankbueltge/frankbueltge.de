@@ -75,8 +75,9 @@ export interface N1Night {
   date: string
   /** the H1's own words after the date, which is how the practice titles a night */
   title: string
-  /** the address of the page this night's record says it built ("Built: …"), when that page
-   *  stands in the mirror — absent or null where the night built none, or names none */
+  /** the address of the page this night's record says it built ("Built: …", or the page its
+   *  lead names), when that page stands in the mirror — absent or null where the night built
+   *  none, or names none */
   built?: string | null
 }
 
@@ -103,7 +104,9 @@ export function lastN1Night(root: string = N1_NIGHTS_DIR): N1Night | null {
  *
  * Since 2026-10-10 each night also carries the page it built: the first path on its record's
  * "Built:" line that is a page standing in the mirror. A path the record names but the mirror
- * does not hold is not followed — a row must never lead to a 404.
+ * does not hold is not followed — a row must never lead to a 404. The records stopped carrying a
+ * "Built:" line after night 95; since 2026-12-11 a record without one is read by the page its lead
+ * names (shelf.ts, leadNames), so a newer night leads to its page again instead of the record.
  */
 export function readN1Nights(root: string = N1_NIGHTS_DIR): N1Night[] {
   const mirror = dirname(root)

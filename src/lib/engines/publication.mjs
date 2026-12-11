@@ -115,8 +115,9 @@ export const MIRRORS = {
     repo: 'error-as-method',
     keep: ['error-as-method/works-html/**', 'error-as-method/*/**'],
   },
-  // n-1 (Remainder): its own front page and record, what they load, its filed works, and every
-  // project page the practice declared a work (handed in as ctx.n1Pages, with what those load).
+  // n-1 (Remainder): its own front page and record, what they load, its filed works, every project
+  // page the practice declared a work and, since 2026-12-11, every study its front page links
+  // (handed in as ctx.n1Pages, with what those load; n1MarginStudies says why).
   'n-1': {
     repo: 'n-1',
     keep: ['n-1/index.html', 'n-1/record.html', 'n-1/surface/**', 'n-1/atlas/layers/**', 'n-1/works/**'],
@@ -350,7 +351,8 @@ export function isReferrer(path) {
  * @typedef {object} PublicationContext
  * @property {(path: string) => boolean} [isMirrored] whether the file was copied from public/ (a
  *   page the site renders itself is not decided here and stays published); default: every file
- * @property {ReadonlySet<string>} [n1Pages] n-1 pages the practice declared works, and the files
+ * @property {ReadonlySet<string>} [n1Pages] n-1 pages published beyond the globs (the pages the
+ *   practice declared works and, since 2026-12-11, the studies its front page links), and the files
  *   those pages and the front page load
  * @property {ReadonlySet<string>} [inProgress] work folders whose meta.json says the work is in
  *   progress: they stay exactly as mirrored (the Studio's long work grows in public)
@@ -364,7 +366,7 @@ export function isReferrer(path) {
  * @typedef {object} Decision
  * @property {string | null} practice
  * @property {boolean} published
- * @property {'house' | 'page' | 'kept' | 'n-1 work' | 'in progress' | 'referenced' | 'not a work' | 'working material'} reason
+ * @property {'house' | 'page' | 'kept' | 'n-1 page' | 'in progress' | 'referenced' | 'not a work' | 'working material'} reason
  */
 
 /**
@@ -377,7 +379,7 @@ export function classify(path, ctx = {}) {
   const practice = practiceOf(path)
   if (!practice) return { practice, published: true, reason: 'house' }
   if (ctx.isMirrored && !ctx.isMirrored(path)) return { practice, published: true, reason: 'page' }
-  if (practice === 'n-1' && ctx.n1Pages?.has(path)) return { practice, published: true, reason: 'n-1 work' }
+  if (practice === 'n-1' && ctx.n1Pages?.has(path)) return { practice, published: true, reason: 'n-1 page' }
   if (ctx.openCycle && openCycleFolders(ctx.openCycle).some((folder) => path.startsWith(`${folder}/`))) {
     return { practice, published: true, reason: 'in progress' }
   }
@@ -529,6 +531,37 @@ export function n1MarginWorks(margin) {
     if (typeof href !== 'string') continue
     const resolved = resolveRef(href, 'n-1')
     if (resolved && resolved.startsWith('n-1/')) out.push(resolved)
+  }
+  return out
+}
+
+/**
+ * The pages n-1's own front page links under its projects (surface/margin.json, `projects[].pages`,
+ * each a `[label, href]` pair), as dist-relative paths: each project's study, and the work it became
+ * where it became one.
+ *
+ * Published since 2026-12-11. The rule of 2026-10-17 left a study in the practice's repository, but
+ * the front page the site serves at /n-1/ links every study at its address here, so from that day
+ * each of those links met a 404, or a 301 to the page's source text; on 2026-12-11 that included
+ * the one page the night had just built. A link on the practice's own front door must open where it
+ * points. A study is still not a work: no share page, no sitemap entry and no rating band (those
+ * read the works alone, src/lib/n1/published.ts).
+ * @param {unknown} margin the parsed margin.json
+ */
+export function n1MarginStudies(margin) {
+  const projects = margin && typeof margin === 'object' ? /** @type {{ projects?: unknown }} */ (margin).projects : undefined
+  if (!Array.isArray(projects)) return []
+  /** @type {string[]} */
+  const out = []
+  for (const project of projects) {
+    const pages = project && typeof project === 'object' ? /** @type {{ pages?: unknown }} */ (project).pages : undefined
+    if (!Array.isArray(pages)) continue
+    for (const page of pages) {
+      const href = Array.isArray(page) ? page[1] : page && typeof page === 'object' ? /** @type {{ href?: unknown }} */ (page).href : undefined
+      if (typeof href !== 'string') continue
+      const resolved = resolveRef(href, 'n-1')
+      if (resolved && resolved.startsWith('n-1/') && resolved.endsWith('.html') && !out.includes(resolved)) out.push(resolved)
+    }
   }
   return out
 }

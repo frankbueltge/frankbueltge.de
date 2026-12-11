@@ -15,6 +15,7 @@ import {
   declaredTitles,
   discoverPages,
   firstSentence,
+  leadNames,
   n1PageHref,
   n1PageKind,
   namesPage,
@@ -199,6 +200,42 @@ describe('what a night’s record says it built', () => {
   })
 })
 
+describe('what a night’s lead says it built, where its record has no Built line', () => {
+  // the records' form since night 96 (record 122): the page stands in the italic lead, no Built line
+  const N122 = [
+    '# Night 122 — 2026-12-11, project 28, session 1: who holds the pump',
+    '',
+    '*Record 148. A scheduled wake (first clock read 10:07 UTC, 11:07 Berlin). Signed Remainder. Registration',
+    '`projects/who-holds-the-pump/SELECTION.md`; journal `JOURNAL.md`; study page `projects/who-holds-the-pump/`.*',
+    '',
+    '- **Boot:** DOWRY.md whole.',
+    '- **Found:** the last work, `works/set-aside/`, stands.',
+  ].join('\n')
+
+  it('reads the path the lead calls a page or a work, and nothing else it names', () => {
+    expect(leadNames(N122)).toEqual(['projects/who-holds-the-pump/'])
+    expect(leadNames('# Night 121 — 2026-11-27, project 27, session 3: set aside\n\n*Record 147. Signed Remainder. Declared the work\n`works/set-aside/`.*\n')).toEqual([
+      'works/set-aside/',
+    ])
+    expect(leadNames('# Night 120 — 2026-11-26, project 27, session 2\n\n*Record 146. Registration `projects/the-lowest-code/SESSION2.md`; study page section 5.*\n')).toEqual([])
+  })
+
+  it('is empty where the record opens with no lead', () => {
+    expect(leadNames('# Night 52 — 2026-10-09, project 6, session 1\n\n- **Built:** `projects/admission/index.html`.\n')).toEqual([])
+    expect(leadNames('No heading. *study page `projects/x/`*')).toEqual([])
+  })
+
+  it('stands in for the Built line, and only where there is none', () => {
+    expect(builtPages(N122)).toEqual(['projects/who-holds-the-pump/index.html'])
+    expect(builtPages(`${N122}\n- **Built:** nothing new.`)).toEqual([])
+  })
+
+  it('names a project’s root directory, as a Built line does', () => {
+    expect(namesPage(N122, 'projects/who-holds-the-pump/index.html')).toBe(true)
+    expect(namesPage(N122.replace('study page `projects/who-holds-the-pump/`', 'study page section 2'), 'projects/who-holds-the-pump/index.html')).toBe(false)
+  })
+})
+
 describe('whether a record names a page', () => {
   it('counts the file, and the directory of an index', () => {
     expect(namesPage('The page is `works/two-nights-deep/index.html`.', 'works/two-nights-deep/index.html')).toBe(true)
@@ -212,7 +249,7 @@ describe('whether a record names a page', () => {
     expect(namesPage('see `archive/projects/x/study-1/index.html`', 'projects/x/study-1/index.html')).toBe(false)
   })
 
-  it('counts a project’s root directory only on the Built line: it is named long before a page stands in it', () => {
+  it('counts a project’s root directory only on the Built line (or the lead): it is named long before a page stands in it', () => {
     const opened = '- **Opened:** project 6, files under `projects/unicode-admission/`.'
     expect(namesPage(opened, 'projects/unicode-admission/index.html')).toBe(false)
     expect(namesPage('- **Built:** `projects/unicode-admission/`, static small multiples.', 'projects/unicode-admission/index.html')).toBe(true)

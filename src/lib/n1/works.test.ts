@@ -75,6 +75,27 @@ describe('n-1’s nights', () => {
     expect(N1_RECORD_HREF).toBe('/n-1/record.html')
   })
 
+  it('leads a night whose record has no Built line to the page its lead names (since night 96)', () => {
+    put(
+      'lead/nights/148-hundred-twenty-second-night.md',
+      '# Night 122 — 2026-12-11, project 28, session 1: who holds the pump\n\n' +
+        '*Record 148. Signed Remainder. Registration\n`projects/pump/SELECTION.md`; study page `projects/pump/`.*\n\n- **Boot:** DOWRY.md whole.\n',
+    )
+    put(
+      'lead/nights/149-hundred-twenty-third-night.md',
+      '# Night 123 — 2026-12-12, project 28, session 2: the line\n\n*Record 149. Registration `projects/pump/SESSION2.md`; study page section 3.*\n',
+    )
+    put(
+      'lead/nights/150-hundred-twenty-fourth-night.md',
+      '# Night 124 — 2026-12-13, project 28, session 3: not landed\n\n*Record 150. The work `works/not-pushed/`.*\n',
+    )
+    put('lead/projects/pump/index.html', html('Who Holds the Pump', 'A study of the line.'))
+    const built = new Map(readN1Nights(join(root, 'lead', 'nights')).map((n) => [n.record, n.built]))
+    expect(built.get(148)).toBe('/n-1/projects/pump/')
+    expect(built.get(149)).toBeNull()
+    expect(built.get(150)).toBeNull()
+  })
+
   it('is an empty record where the mirror has no nights at all', () => {
     expect(readN1Nights(join(root, 'no-such-directory'))).toEqual([])
   })
