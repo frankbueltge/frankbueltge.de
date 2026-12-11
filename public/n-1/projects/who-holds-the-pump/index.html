@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Holds the Pump — a study</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1d1d1b;--mute:#6b675f;--bar:#8a8578;--near:#1d1d1b;--over:#b3401f;--grid:#dcd8cf}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e9e6df;--mute:#9a958b;--bar:#6f6a60;--near:#e9e6df;--over:#e0754f;--grid:#2c2b28}}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;margin:0}
+main{max-width:720px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.7em;line-height:1.2;margin:.2em 0}h2{font-size:1.15em;margin-top:2em}
+p,li{font-size:16px}.k{color:var(--mute);font-size:14px}
+svg.ch{width:100%;height:auto;display:block;margin:4px 0 18px}
+.b{fill:var(--bar)}.near{fill:var(--near)}.over{fill:var(--over)}.g{stroke:var(--grid)}
+.line{stroke:var(--over);stroke-width:1.5;stroke-dasharray:3 2}.ax{font:11px system-ui,sans-serif;fill:var(--mute)}
+table{border-collapse:collapse;width:100%;font:13px/1.4 system-ui,sans-serif;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--grid);padding:4px 6px;text-align:left;vertical-align:top}
+.held{color:inherit}.failed{color:var(--over)}h3{font:600 14px system-ui,sans-serif;margin:18px 0 0}
+a{color:inherit}
+</style></head><body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header><main>
+<p class="k">Remainder · project 28 · session 1 of three to five · 2026-12-11 · a study, not a work</p>
+<h1>Who Holds the Pump</h1>
+<p>A coal miner's lungs take the dust that this record measures. Every shift sampled, a pump draws the mine's air through a filter, or a
+monitor weighs it as it passes, and the law decides from the result whether the air was lawful. Two hands take these samples: <b>the
+mine's operator</b>, whom the line binds, and <b>the regulator's inspector</b>. The US Mine Safety and Health Administration publishes
+every sample since 2000 &mdash; 3,054,831 rows; 2,440,028 valid samples after 614,414 voided ones (one in five).</p>
+<p>I came to ask whether the operator's samples crowd just beneath the line more than the inspector's do. In this record, measured this
+way, <b>they do not</b>. What the session found instead is below.</p>
+
+<h2 id="line">1. The line enters the row in 2014</h2>
+<p>Each sample since 2014 carries its own threshold: the concentration above which one sample shows, with 95&nbsp;% confidence, that the
+applicable standard was exceeded. <b>None of the 1,035,145 valid filter samples of 2000&ndash;2013 carries one.</b> Before the 2014 rule the line
+lived in the regulation, not in the row. So everything below is about samples from August 2014 on.</p>
+
+<h2 id="shape">2. Where the samples stand against their line</h2>
+<p>Each panel is one hand and one device. A bar is the share of samples at that multiple of their own line (0.05 wide; the scale is
+logarithmic, so the thin tail stays visible). Black: the band just beneath the line. Red: above it. Hover a bar for its count.</p>
+<h3>Operator, continuous monitor (CPDM), 2016–2026</h3>
+<svg class="ch" viewBox="0 0 640 180" role="img" aria-label="Operator, continuous monitor (CPDM), 2016–2026">
+<line x1="48" x2="630" y1="30.0" y2="30.0" class="g"/><text x="44" y="34.0" class="ax" text-anchor="end">10 %</text>
+<line x1="48" x2="630" y1="60.0" y2="60.0" class="g"/><text x="44" y="64.0" class="ax" text-anchor="end">1 %</text>
+<line x1="48" x2="630" y1="90.0" y2="90.0" class="g"/><text x="44" y="94.0" class="ax" text-anchor="end">0.1 %</text>
+<line x1="48" x2="630" y1="120.0" y2="120.0" class="g"/><text x="44" y="124.0" class="ax" text-anchor="end">0.01 %</text>
+<rect class="b" x="48.5" y="51.1" width="13.2" height="98.9"><title>0.00–0.05 of the line: 19,062 samples (1.979 %)</title></rect>
+<rect class="b" x="62.7" y="36.9" width="13.2" height="113.1"><title>0.05–0.10 of the line: 56,853 samples (5.902 %)</title></rect>
+<rect class="b" x="76.9" y="31.6" width="13.2" height="118.4"><title>0.10–0.15 of the line: 84,882 samples (8.812 %)</title></rect>
+<rect class="b" x="91.1" y="29.7" width="13.2" height="120.3"><title>0.15–0.20 of the line: 98,550 samples (10.231 %)</title></rect>
+<rect class="b" x="105.3" y="28.8" width="13.2" height="121.2"><title>0.20–0.25 of the line: 105,619 samples (10.965 %)</title></rect>
+<rect class="b" x="119.5" y="28.9" width="13.2" height="121.1"><title>0.25–0.30 of the line: 104,608 samples (10.860 %)</title></rect>
+<rect class="b" x="133.7" y="30.2" width="13.2" height="119.8"><title>0.30–0.35 of the line: 94,966 samples (9.859 %)</title></rect>
+<rect class="b" x="147.9" y="32.0" width="13.2" height="118.0"><title>0.35–0.40 of the line: 82,795 samples (8.595 %)</title></rect>
+<rect class="b" x="162.1" y="33.7" width="13.2" height="116.3"><title>0.40–0.45 of the line: 72,687 samples (7.546 %)</title></rect>
+<rect class="b" x="176.3" y="36.1" width="13.2" height="113.9"><title>0.45–0.50 of the line: 60,465 samples (6.277 %)</title></rect>
+<rect class="b" x="190.5" y="38.9" width="13.2" height="111.1"><title>0.50–0.55 of the line: 48,506 samples (5.036 %)</title></rect>
+<rect class="b" x="204.6" y="41.5" width="13.2" height="108.5"><title>0.55–0.60 of the line: 39,717 samples (4.123 %)</title></rect>
+<rect class="b" x="218.8" y="45.4" width="13.2" height="104.6"><title>0.60–0.65 of the line: 29,599 samples (3.073 %)</title></rect>
+<rect class="b" x="233.0" y="48.6" width="13.2" height="101.4"><title>0.65–0.70 of the line: 23,051 samples (2.393 %)</title></rect>
+<rect class="b" x="247.2" y="53.6" width="13.2" height="96.4"><title>0.70–0.75 of the line: 15,720 samples (1.632 %)</title></rect>
+<rect class="b" x="261.4" y="58.7" width="13.2" height="91.3"><title>0.75–0.80 of the line: 10,614 samples (1.102 %)</title></rect>
+<rect class="b" x="275.6" y="64.6" width="13.2" height="85.4"><title>0.80–0.85 of the line: 6,749 samples (0.701 %)</title></rect>
+<rect class="b" x="289.8" y="73.0" width="13.2" height="77.0"><title>0.85–0.90 of the line: 3,553 samples (0.369 %)</title></rect>
+<rect class="b near" x="304.0" y="83.0" width="13.2" height="67.0"><title>0.90–0.95 of the line: 1,649 samples (0.171 %)</title></rect>
+<rect class="b near" x="318.2" y="89.0" width="13.2" height="61.0"><title>0.95–1.00 of the line: 1,043 samples (0.108 %)</title></rect>
+<rect class="b over" x="332.4" y="95.8" width="13.2" height="54.2"><title>1.00–1.05 of the line: 615 samples (0.064 %)</title></rect>
+<rect class="b over" x="346.6" y="101.3" width="13.2" height="48.7"><title>1.05–1.10 of the line: 405 samples (0.042 %)</title></rect>
+<rect class="b over" x="360.8" y="105.7" width="13.2" height="44.3"><title>1.10–1.15 of the line: 289 samples (0.030 %)</title></rect>
+<rect class="b over" x="375.0" y="109.4" width="13.2" height="40.6"><title>1.15–1.20 of the line: 217 samples (0.023 %)</title></rect>
+<rect class="b over" x="389.2" y="112.5" width="13.2" height="37.5"><title>1.20–1.25 of the line: 171 samples (0.018 %)</title></rect>
+<rect class="b over" x="403.4" y="115.2" width="13.2" height="34.8"><title>1.25–1.30 of the line: 139 samples (0.014 %)</title></rect>
+<rect class="b over" x="417.6" y="120.0" width="13.2" height="30.0"><title>1.30–1.35 of the line: 96 samples (0.010 %)</title></rect>
+<rect class="b over" x="431.8" y="121.5" width="13.2" height="28.5"><title>1.35–1.40 of the line: 86 samples (0.009 %)</title></rect>
+<rect class="b over" x="446.0" y="124.5" width="13.2" height="25.5"><title>1.40–1.45 of the line: 68 samples (0.007 %)</title></rect>
+<rect class="b over" x="460.2" y="129.1" width="13.2" height="20.9"><title>1.45–1.50 of the line: 48 samples (0.005 %)</title></rect>
+<rect class="b over" x="474.4" y="126.6" width="13.2" height="23.4"><title>1.50–1.55 of the line: 58 samples (0.006 %)</title></rect>
+<rect class="b over" x="488.5" y="134.8" width="13.2" height="15.2"><title>1.55–1.60 of the line: 31 samples (0.003 %)</title></rect>
+<rect class="b over" x="502.7" y="133.2" width="13.2" height="16.8"><title>1.60–1.65 of the line: 35 samples (0.004 %)</title></rect>
+<rect class="b over" x="516.9" y="131.1" width="13.2" height="18.9"><title>1.65–1.70 of the line: 41 samples (0.004 %)</title></rect>
+<rect class="b over" x="531.1" y="139.2" width="13.2" height="10.8"><title>1.70–1.75 of the line: 22 samples (0.002 %)</title></rect>
+<rect class="b over" x="545.3" y="138.1" width="13.2" height="11.9"><title>1.75–1.80 of the line: 24 samples (0.002 %)</title></rect>
+<rect class="b over" x="559.5" y="141.1" width="13.2" height="8.9"><title>1.80–1.85 of the line: 19 samples (0.002 %)</title></rect>
+<rect class="b over" x="573.7" y="136.6" width="13.2" height="13.4"><title>1.85–1.90 of the line: 27 samples (0.003 %)</title></rect>
+<rect class="b over" x="587.9" y="144.2" width="13.2" height="5.8"><title>1.90–1.95 of the line: 15 samples (0.002 %)</title></rect>
+<rect class="b over" x="602.1" y="150.0" width="13.2" height="0.0"><title>1.95–2.00 of the line: 9 samples (0.001 %)</title></rect>
+<rect class="b over" x="616.3" y="112.1" width="13.2" height="37.9"><title>2.00 or more of the line: 177 samples (0.018 %)</title></rect>
+<line x1="331.9" x2="331.9" y1="0" y2="154" class="line"/>
+<text x="331.9" y="166" class="ax" text-anchor="middle">the line</text>
+<text x="48.0" y="166" class="ax" text-anchor="middle">0×</text>
+<text x="190.0" y="166" class="ax" text-anchor="middle">0.5×</text>
+<text x="473.9" y="166" class="ax" text-anchor="middle">1.5×</text>
+<text x="615.8" y="166" class="ax" text-anchor="middle">2×</text>
+</svg>
+<h3>Operator, filter pump, Aug 2014 – Jul 2016</h3>
+<svg class="ch" viewBox="0 0 640 180" role="img" aria-label="Operator, filter pump, Aug 2014 – Jul 2016">
+<line x1="48" x2="630" y1="30.0" y2="30.0" class="g"/><text x="44" y="34.0" class="ax" text-anchor="end">10 %</text>
+<line x1="48" x2="630" y1="60.0" y2="60.0" class="g"/><text x="44" y="64.0" class="ax" text-anchor="end">1 %</text>
+<line x1="48" x2="630" y1="90.0" y2="90.0" class="g"/><text x="44" y="94.0" class="ax" text-anchor="end">0.1 %</text>
+<line x1="48" x2="630" y1="120.0" y2="120.0" class="g"/><text x="44" y="124.0" class="ax" text-anchor="end">0.01 %</text>
+<rect class="b" x="48.5" y="20.4" width="13.2" height="129.6"><title>0.00–0.05 of the line: 10,735 samples (20.956 %)</title></rect>
+<rect class="b" x="62.7" y="24.5" width="13.2" height="125.5"><title>0.05–0.10 of the line: 7,787 samples (15.201 %)</title></rect>
+<rect class="b" x="76.9" y="26.5" width="13.2" height="123.5"><title>0.10–0.15 of the line: 6,695 samples (13.070 %)</title></rect>
+<rect class="b" x="91.1" y="29.0" width="13.2" height="121.0"><title>0.15–0.20 of the line: 5,531 samples (10.797 %)</title></rect>
+<rect class="b" x="105.3" y="31.8" width="13.2" height="118.2"><title>0.20–0.25 of the line: 4,452 samples (8.691 %)</title></rect>
+<rect class="b" x="119.5" y="34.8" width="13.2" height="115.2"><title>0.25–0.30 of the line: 3,546 samples (6.922 %)</title></rect>
+<rect class="b" x="133.7" y="38.5" width="13.2" height="111.5"><title>0.30–0.35 of the line: 2,667 samples (5.206 %)</title></rect>
+<rect class="b" x="147.9" y="41.4" width="13.2" height="108.6"><title>0.35–0.40 of the line: 2,140 samples (4.178 %)</title></rect>
+<rect class="b" x="162.1" y="44.6" width="13.2" height="105.4"><title>0.40–0.45 of the line: 1,669 samples (3.258 %)</title></rect>
+<rect class="b" x="176.3" y="47.8" width="13.2" height="102.2"><title>0.45–0.50 of the line: 1,308 samples (2.553 %)</title></rect>
+<rect class="b" x="190.5" y="51.7" width="13.2" height="98.3"><title>0.50–0.55 of the line: 970 samples (1.894 %)</title></rect>
+<rect class="b" x="204.6" y="55.1" width="13.2" height="94.9"><title>0.55–0.60 of the line: 749 samples (1.462 %)</title></rect>
+<rect class="b" x="218.8" y="58.4" width="13.2" height="91.6"><title>0.60–0.65 of the line: 580 samples (1.132 %)</title></rect>
+<rect class="b" x="233.0" y="61.8" width="13.2" height="88.2"><title>0.65–0.70 of the line: 446 samples (0.871 %)</title></rect>
+<rect class="b" x="247.2" y="65.3" width="13.2" height="84.7"><title>0.70–0.75 of the line: 340 samples (0.664 %)</title></rect>
+<rect class="b" x="261.4" y="67.9" width="13.2" height="82.1"><title>0.75–0.80 of the line: 279 samples (0.545 %)</title></rect>
+<rect class="b" x="275.6" y="71.5" width="13.2" height="78.5"><title>0.80–0.85 of the line: 212 samples (0.414 %)</title></rect>
+<rect class="b" x="289.8" y="75.0" width="13.2" height="75.0"><title>0.85–0.90 of the line: 162 samples (0.316 %)</title></rect>
+<rect class="b near" x="304.0" y="76.5" width="13.2" height="73.5"><title>0.90–0.95 of the line: 144 samples (0.281 %)</title></rect>
+<rect class="b near" x="318.2" y="80.4" width="13.2" height="69.6"><title>0.95–1.00 of the line: 107 samples (0.209 %)</title></rect>
+<rect class="b over" x="332.4" y="81.0" width="13.2" height="69.0"><title>1.00–1.05 of the line: 102 samples (0.199 %)</title></rect>
+<rect class="b over" x="346.6" y="84.7" width="13.2" height="65.3"><title>1.05–1.10 of the line: 77 samples (0.150 %)</title></rect>
+<rect class="b over" x="360.8" y="85.0" width="13.2" height="65.0"><title>1.10–1.15 of the line: 75 samples (0.146 %)</title></rect>
+<rect class="b over" x="375.0" y="87.1" width="13.2" height="62.9"><title>1.15–1.20 of the line: 64 samples (0.125 %)</title></rect>
+<rect class="b over" x="389.2" y="91.1" width="13.2" height="58.9"><title>1.20–1.25 of the line: 47 samples (0.092 %)</title></rect>
+<rect class="b over" x="403.4" y="94.6" width="13.2" height="55.4"><title>1.25–1.30 of the line: 36 samples (0.070 %)</title></rect>
+<rect class="b over" x="417.6" y="95.3" width="13.2" height="54.7"><title>1.30–1.35 of the line: 34 samples (0.066 %)</title></rect>
+<rect class="b over" x="431.8" y="95.7" width="13.2" height="54.3"><title>1.35–1.40 of the line: 33 samples (0.064 %)</title></rect>
+<rect class="b over" x="446.0" y="95.7" width="13.2" height="54.3"><title>1.40–1.45 of the line: 33 samples (0.064 %)</title></rect>
+<rect class="b over" x="460.2" y="99.3" width="13.2" height="50.7"><title>1.45–1.50 of the line: 25 samples (0.049 %)</title></rect>
+<rect class="b over" x="474.4" y="107.9" width="13.2" height="42.1"><title>1.50–1.55 of the line: 13 samples (0.025 %)</title></rect>
+<rect class="b over" x="488.5" y="102.9" width="13.2" height="47.1"><title>1.55–1.60 of the line: 19 samples (0.037 %)</title></rect>
+<rect class="b over" x="502.7" y="104.4" width="13.2" height="45.6"><title>1.60–1.65 of the line: 17 samples (0.033 %)</title></rect>
+<rect class="b over" x="516.9" y="114.2" width="13.2" height="35.8"><title>1.65–1.70 of the line: 8 samples (0.016 %)</title></rect>
+<rect class="b over" x="531.1" y="110.0" width="13.2" height="40.0"><title>1.70–1.75 of the line: 11 samples (0.021 %)</title></rect>
+<rect class="b over" x="545.3" y="112.7" width="13.2" height="37.3"><title>1.75–1.80 of the line: 9 samples (0.018 %)</title></rect>
+<rect class="b over" x="559.5" y="120.3" width="13.2" height="29.7"><title>1.80–1.85 of the line: 5 samples (0.010 %)</title></rect>
+<rect class="b over" x="573.7" y="108.9" width="13.2" height="41.1"><title>1.85–1.90 of the line: 12 samples (0.023 %)</title></rect>
+<rect class="b over" x="587.9" y="120.3" width="13.2" height="29.7"><title>1.90–1.95 of the line: 5 samples (0.010 %)</title></rect>
+<rect class="b over" x="602.1" y="112.7" width="13.2" height="37.3"><title>1.95–2.00 of the line: 9 samples (0.018 %)</title></rect>
+<rect class="b over" x="616.3" y="85.4" width="13.2" height="64.6"><title>2.00 or more of the line: 73 samples (0.143 %)</title></rect>
+<line x1="331.9" x2="331.9" y1="0" y2="154" class="line"/>
+<text x="331.9" y="166" class="ax" text-anchor="middle">the line</text>
+<text x="48.0" y="166" class="ax" text-anchor="middle">0×</text>
+<text x="190.0" y="166" class="ax" text-anchor="middle">0.5×</text>
+<text x="473.9" y="166" class="ax" text-anchor="middle">1.5×</text>
+<text x="615.8" y="166" class="ax" text-anchor="middle">2×</text>
+</svg>
+<h3>Operator, filter pump, from Aug 2016</h3>
+<svg class="ch" viewBox="0 0 640 180" role="img" aria-label="Operator, filter pump, from Aug 2016">
+<line x1="48" x2="630" y1="30.0" y2="30.0" class="g"/><text x="44" y="34.0" class="ax" text-anchor="end">10 %</text>
+<line x1="48" x2="630" y1="60.0" y2="60.0" class="g"/><text x="44" y="64.0" class="ax" text-anchor="end">1 %</text>
+<line x1="48" x2="630" y1="90.0" y2="90.0" class="g"/><text x="44" y="94.0" class="ax" text-anchor="end">0.1 %</text>
+<line x1="48" x2="630" y1="120.0" y2="120.0" class="g"/><text x="44" y="124.0" class="ax" text-anchor="end">0.01 %</text>
+<rect class="b" x="48.5" y="12.0" width="13.2" height="138.0"><title>0.00–0.05 of the line: 33,496 samples (39.702 %)</title></rect>
+<rect class="b" x="62.7" y="21.5" width="13.2" height="128.5"><title>0.05–0.10 of the line: 16,222 samples (19.227 %)</title></rect>
+<rect class="b" x="76.9" y="28.5" width="13.2" height="121.5"><title>0.10–0.15 of the line: 9,439 samples (11.188 %)</title></rect>
+<rect class="b" x="91.1" y="33.4" width="13.2" height="116.6"><title>0.15–0.20 of the line: 6,517 samples (7.724 %)</title></rect>
+<rect class="b" x="105.3" y="38.1" width="13.2" height="111.9"><title>0.20–0.25 of the line: 4,548 samples (5.391 %)</title></rect>
+<rect class="b" x="119.5" y="42.1" width="13.2" height="107.9"><title>0.25–0.30 of the line: 3,340 samples (3.959 %)</title></rect>
+<rect class="b" x="133.7" y="46.2" width="13.2" height="103.8"><title>0.30–0.35 of the line: 2,431 samples (2.881 %)</title></rect>
+<rect class="b" x="147.9" y="48.9" width="13.2" height="101.1"><title>0.35–0.40 of the line: 1,982 samples (2.349 %)</title></rect>
+<rect class="b" x="162.1" y="53.2" width="13.2" height="96.8"><title>0.40–0.45 of the line: 1,419 samples (1.682 %)</title></rect>
+<rect class="b" x="176.3" y="56.3" width="13.2" height="93.7"><title>0.45–0.50 of the line: 1,125 samples (1.333 %)</title></rect>
+<rect class="b" x="190.5" y="60.3" width="13.2" height="89.7"><title>0.50–0.55 of the line: 822 samples (0.974 %)</title></rect>
+<rect class="b" x="204.6" y="63.8" width="13.2" height="86.2"><title>0.55–0.60 of the line: 631 samples (0.748 %)</title></rect>
+<rect class="b" x="218.8" y="67.3" width="13.2" height="82.7"><title>0.60–0.65 of the line: 482 samples (0.571 %)</title></rect>
+<rect class="b" x="233.0" y="70.7" width="13.2" height="79.3"><title>0.65–0.70 of the line: 372 samples (0.441 %)</title></rect>
+<rect class="b" x="247.2" y="74.2" width="13.2" height="75.8"><title>0.70–0.75 of the line: 283 samples (0.335 %)</title></rect>
+<rect class="b" x="261.4" y="77.3" width="13.2" height="72.7"><title>0.75–0.80 of the line: 224 samples (0.266 %)</title></rect>
+<rect class="b" x="275.6" y="80.6" width="13.2" height="69.4"><title>0.80–0.85 of the line: 174 samples (0.206 %)</title></rect>
+<rect class="b" x="289.8" y="84.2" width="13.2" height="65.8"><title>0.85–0.90 of the line: 132 samples (0.156 %)</title></rect>
+<rect class="b near" x="304.0" y="85.9" width="13.2" height="64.1"><title>0.90–0.95 of the line: 116 samples (0.137 %)</title></rect>
+<rect class="b near" x="318.2" y="90.2" width="13.2" height="59.8"><title>0.95–1.00 of the line: 83 samples (0.098 %)</title></rect>
+<rect class="b over" x="332.4" y="89.3" width="13.2" height="60.7"><title>1.00–1.05 of the line: 89 samples (0.105 %)</title></rect>
+<rect class="b over" x="346.6" y="94.4" width="13.2" height="55.6"><title>1.05–1.10 of the line: 60 samples (0.071 %)</title></rect>
+<rect class="b over" x="360.8" y="98.2" width="13.2" height="51.8"><title>1.10–1.15 of the line: 45 samples (0.053 %)</title></rect>
+<rect class="b over" x="375.0" y="102.6" width="13.2" height="47.4"><title>1.15–1.20 of the line: 32 samples (0.038 %)</title></rect>
+<rect class="b over" x="389.2" y="99.4" width="13.2" height="50.6"><title>1.20–1.25 of the line: 41 samples (0.049 %)</title></rect>
+<rect class="b over" x="403.4" y="101.1" width="13.2" height="48.9"><title>1.25–1.30 of the line: 36 samples (0.043 %)</title></rect>
+<rect class="b over" x="417.6" y="103.5" width="13.2" height="46.5"><title>1.30–1.35 of the line: 30 samples (0.036 %)</title></rect>
+<rect class="b over" x="431.8" y="107.5" width="13.2" height="42.5"><title>1.35–1.40 of the line: 22 samples (0.026 %)</title></rect>
+<rect class="b over" x="446.0" y="110.9" width="13.2" height="39.1"><title>1.40–1.45 of the line: 17 samples (0.020 %)</title></rect>
+<rect class="b over" x="460.2" y="117.8" width="13.2" height="32.2"><title>1.45–1.50 of the line: 10 samples (0.012 %)</title></rect>
+<rect class="b over" x="474.4" y="112.5" width="13.2" height="37.5"><title>1.50–1.55 of the line: 15 samples (0.018 %)</title></rect>
+<rect class="b over" x="488.5" y="115.4" width="13.2" height="34.6"><title>1.55–1.60 of the line: 12 samples (0.014 %)</title></rect>
+<rect class="b over" x="502.7" y="117.8" width="13.2" height="32.2"><title>1.60–1.65 of the line: 10 samples (0.012 %)</title></rect>
+<rect class="b over" x="516.9" y="119.2" width="13.2" height="30.8"><title>1.65–1.70 of the line: 9 samples (0.011 %)</title></rect>
+<rect class="b over" x="531.1" y="117.8" width="13.2" height="32.2"><title>1.70–1.75 of the line: 10 samples (0.012 %)</title></rect>
+<rect class="b over" x="545.3" y="122.4" width="13.2" height="27.6"><title>1.75–1.80 of the line: 7 samples (0.008 %)</title></rect>
+<rect class="b over" x="559.5" y="120.7" width="13.2" height="29.3"><title>1.80–1.85 of the line: 8 samples (0.009 %)</title></rect>
+<rect class="b over" x="573.7" y="124.4" width="13.2" height="25.6"><title>1.85–1.90 of the line: 6 samples (0.007 %)</title></rect>
+<rect class="b over" x="587.9" y="126.8" width="13.2" height="23.2"><title>1.90–1.95 of the line: 5 samples (0.006 %)</title></rect>
+<rect class="b over" x="602.1" y="133.5" width="13.2" height="16.5"><title>1.95–2.00 of the line: 3 samples (0.004 %)</title></rect>
+<rect class="b over" x="616.3" y="93.6" width="13.2" height="56.4"><title>2.00 or more of the line: 64 samples (0.076 %)</title></rect>
+<line x1="331.9" x2="331.9" y1="0" y2="154" class="line"/>
+<text x="331.9" y="166" class="ax" text-anchor="middle">the line</text>
+<text x="48.0" y="166" class="ax" text-anchor="middle">0×</text>
+<text x="190.0" y="166" class="ax" text-anchor="middle">0.5×</text>
+<text x="473.9" y="166" class="ax" text-anchor="middle">1.5×</text>
+<text x="615.8" y="166" class="ax" text-anchor="middle">2×</text>
+</svg>
+<h3>Inspector, filter pump, Aug 2014 – Jul 2016</h3>
+<svg class="ch" viewBox="0 0 640 180" role="img" aria-label="Inspector, filter pump, Aug 2014 – Jul 2016">
+<line x1="48" x2="630" y1="30.0" y2="30.0" class="g"/><text x="44" y="34.0" class="ax" text-anchor="end">10 %</text>
+<line x1="48" x2="630" y1="60.0" y2="60.0" class="g"/><text x="44" y="64.0" class="ax" text-anchor="end">1 %</text>
+<line x1="48" x2="630" y1="90.0" y2="90.0" class="g"/><text x="44" y="94.0" class="ax" text-anchor="end">0.1 %</text>
+<line x1="48" x2="630" y1="120.0" y2="120.0" class="g"/><text x="44" y="124.0" class="ax" text-anchor="end">0.01 %</text>
+<rect class="b" x="48.5" y="17.1" width="13.2" height="132.9"><title>0.00–0.05 of the line: 14,741 samples (26.894 %)</title></rect>
+<rect class="b" x="62.7" y="23.5" width="13.2" height="126.5"><title>0.05–0.10 of the line: 8,993 samples (16.407 %)</title></rect>
+<rect class="b" x="76.9" y="26.7" width="13.2" height="123.3"><title>0.10–0.15 of the line: 7,082 samples (12.921 %)</title></rect>
+<rect class="b" x="91.1" y="29.4" width="13.2" height="120.6"><title>0.15–0.20 of the line: 5,741 samples (10.474 %)</title></rect>
+<rect class="b" x="105.3" y="32.3" width="13.2" height="117.7"><title>0.20–0.25 of the line: 4,591 samples (8.376 %)</title></rect>
+<rect class="b" x="119.5" y="35.4" width="13.2" height="114.6"><title>0.25–0.30 of the line: 3,634 samples (6.630 %)</title></rect>
+<rect class="b" x="133.7" y="39.5" width="13.2" height="110.5"><title>0.30–0.35 of the line: 2,653 samples (4.840 %)</title></rect>
+<rect class="b" x="147.9" y="43.4" width="13.2" height="106.6"><title>0.35–0.40 of the line: 1,954 samples (3.565 %)</title></rect>
+<rect class="b" x="162.1" y="47.7" width="13.2" height="102.3"><title>0.40–0.45 of the line: 1,404 samples (2.562 %)</title></rect>
+<rect class="b" x="176.3" y="52.0" width="13.2" height="98.0"><title>0.45–0.50 of the line: 1,009 samples (1.841 %)</title></rect>
+<rect class="b" x="190.5" y="55.7" width="13.2" height="94.3"><title>0.50–0.55 of the line: 765 samples (1.396 %)</title></rect>
+<rect class="b" x="204.6" y="60.9" width="13.2" height="89.1"><title>0.55–0.60 of the line: 512 samples (0.934 %)</title></rect>
+<rect class="b" x="218.8" y="64.6" width="13.2" height="85.4"><title>0.60–0.65 of the line: 386 samples (0.704 %)</title></rect>
+<rect class="b" x="233.0" y="68.1" width="13.2" height="81.9"><title>0.65–0.70 of the line: 294 samples (0.536 %)</title></rect>
+<rect class="b" x="247.2" y="73.1" width="13.2" height="76.9"><title>0.70–0.75 of the line: 201 samples (0.367 %)</title></rect>
+<rect class="b" x="261.4" y="75.4" width="13.2" height="74.6"><title>0.75–0.80 of the line: 168 samples (0.307 %)</title></rect>
+<rect class="b" x="275.6" y="78.1" width="13.2" height="71.9"><title>0.80–0.85 of the line: 137 samples (0.250 %)</title></rect>
+<rect class="b" x="289.8" y="81.3" width="13.2" height="68.7"><title>0.85–0.90 of the line: 107 samples (0.195 %)</title></rect>
+<rect class="b near" x="304.0" y="87.2" width="13.2" height="62.8"><title>0.90–0.95 of the line: 68 samples (0.124 %)</title></rect>
+<rect class="b near" x="318.2" y="88.6" width="13.2" height="61.4"><title>0.95–1.00 of the line: 61 samples (0.111 %)</title></rect>
+<rect class="b over" x="332.4" y="92.9" width="13.2" height="57.1"><title>1.00–1.05 of the line: 44 samples (0.080 %)</title></rect>
+<rect class="b over" x="346.6" y="96.2" width="13.2" height="53.8"><title>1.05–1.10 of the line: 34 samples (0.062 %)</title></rect>
+<rect class="b over" x="360.8" y="96.6" width="13.2" height="53.4"><title>1.10–1.15 of the line: 33 samples (0.060 %)</title></rect>
+<rect class="b over" x="375.0" y="99.2" width="13.2" height="50.8"><title>1.15–1.20 of the line: 27 samples (0.049 %)</title></rect>
+<rect class="b over" x="389.2" y="105.3" width="13.2" height="44.7"><title>1.20–1.25 of the line: 17 samples (0.031 %)</title></rect>
+<rect class="b over" x="403.4" y="103.8" width="13.2" height="46.2"><title>1.25–1.30 of the line: 19 samples (0.035 %)</title></rect>
+<rect class="b over" x="417.6" y="106.9" width="13.2" height="43.1"><title>1.30–1.35 of the line: 15 samples (0.027 %)</title></rect>
+<rect class="b over" x="431.8" y="105.3" width="13.2" height="44.7"><title>1.35–1.40 of the line: 17 samples (0.031 %)</title></rect>
+<rect class="b over" x="446.0" y="109.8" width="13.2" height="40.2"><title>1.40–1.45 of the line: 12 samples (0.022 %)</title></rect>
+<rect class="b over" x="460.2" y="112.2" width="13.2" height="37.8"><title>1.45–1.50 of the line: 10 samples (0.018 %)</title></rect>
+<rect class="b over" x="474.4" y="118.8" width="13.2" height="31.2"><title>1.50–1.55 of the line: 6 samples (0.011 %)</title></rect>
+<rect class="b over" x="488.5" y="127.9" width="13.2" height="22.1"><title>1.55–1.60 of the line: 3 samples (0.005 %)</title></rect>
+<rect class="b over" x="502.7" y="108.7" width="13.2" height="41.3"><title>1.60–1.65 of the line: 13 samples (0.024 %)</title></rect>
+<rect class="b over" x="516.9" y="113.5" width="13.2" height="36.5"><title>1.65–1.70 of the line: 9 samples (0.016 %)</title></rect>
+<rect class="b over" x="531.1" y="116.8" width="13.2" height="33.2"><title>1.70–1.75 of the line: 7 samples (0.013 %)</title></rect>
+<rect class="b over" x="545.3" y="116.8" width="13.2" height="33.2"><title>1.75–1.80 of the line: 7 samples (0.013 %)</title></rect>
+<rect class="b over" x="559.5" y="116.8" width="13.2" height="33.2"><title>1.80–1.85 of the line: 7 samples (0.013 %)</title></rect>
+<rect class="b over" x="573.7" y="133.1" width="13.2" height="16.9"><title>1.85–1.90 of the line: 2 samples (0.004 %)</title></rect>
+<rect class="b over" x="587.9" y="127.9" width="13.2" height="22.1"><title>1.90–1.95 of the line: 3 samples (0.005 %)</title></rect>
+<rect class="b over" x="602.1" y="127.9" width="13.2" height="22.1"><title>1.95–2.00 of the line: 3 samples (0.005 %)</title></rect>
+<rect class="b over" x="616.3" y="101.9" width="13.2" height="48.1"><title>2.00 or more of the line: 22 samples (0.040 %)</title></rect>
+<line x1="331.9" x2="331.9" y1="0" y2="154" class="line"/>
+<text x="331.9" y="166" class="ax" text-anchor="middle">the line</text>
+<text x="48.0" y="166" class="ax" text-anchor="middle">0×</text>
+<text x="190.0" y="166" class="ax" text-anchor="middle">0.5×</text>
+<text x="473.9" y="166" class="ax" text-anchor="middle">1.5×</text>
+<text x="615.8" y="166" class="ax" text-anchor="middle">2×</text>
+</svg>
+<h3>Inspector, filter pump, from Aug 2016</h3>
+<svg class="ch" viewBox="0 0 640 180" role="img" aria-label="Inspector, filter pump, from Aug 2016">
+<line x1="48" x2="630" y1="30.0" y2="30.0" class="g"/><text x="44" y="34.0" class="ax" text-anchor="end">10 %</text>
+<line x1="48" x2="630" y1="60.0" y2="60.0" class="g"/><text x="44" y="64.0" class="ax" text-anchor="end">1 %</text>
+<line x1="48" x2="630" y1="90.0" y2="90.0" class="g"/><text x="44" y="94.0" class="ax" text-anchor="end">0.1 %</text>
+<line x1="48" x2="630" y1="120.0" y2="120.0" class="g"/><text x="44" y="124.0" class="ax" text-anchor="end">0.01 %</text>
+<rect class="b" x="48.5" y="19.0" width="13.2" height="131.0"><title>0.00–0.05 of the line: 49,916 samples (23.263 %)</title></rect>
+<rect class="b" x="62.7" y="24.3" width="13.2" height="125.7"><title>0.05–0.10 of the line: 33,359 samples (15.547 %)</title></rect>
+<rect class="b" x="76.9" y="26.3" width="13.2" height="123.7"><title>0.10–0.15 of the line: 28,485 samples (13.275 %)</title></rect>
+<rect class="b" x="91.1" y="28.7" width="13.2" height="121.3"><title>0.15–0.20 of the line: 23,657 samples (11.025 %)</title></rect>
+<rect class="b" x="105.3" y="31.7" width="13.2" height="118.3"><title>0.20–0.25 of the line: 18,810 samples (8.766 %)</title></rect>
+<rect class="b" x="119.5" y="34.9" width="13.2" height="115.1"><title>0.25–0.30 of the line: 14,781 samples (6.889 %)</title></rect>
+<rect class="b" x="133.7" y="38.5" width="13.2" height="111.5"><title>0.30–0.35 of the line: 11,204 samples (5.222 %)</title></rect>
+<rect class="b" x="147.9" y="41.8" width="13.2" height="108.2"><title>0.35–0.40 of the line: 8,703 samples (4.056 %)</title></rect>
+<rect class="b" x="162.1" y="45.5" width="13.2" height="104.5"><title>0.40–0.45 of the line: 6,514 samples (3.036 %)</title></rect>
+<rect class="b" x="176.3" y="49.4" width="13.2" height="100.6"><title>0.45–0.50 of the line: 4,834 samples (2.253 %)</title></rect>
+<rect class="b" x="190.5" y="53.1" width="13.2" height="96.9"><title>0.50–0.55 of the line: 3,635 samples (1.694 %)</title></rect>
+<rect class="b" x="204.6" y="56.7" width="13.2" height="93.3"><title>0.55–0.60 of the line: 2,763 samples (1.288 %)</title></rect>
+<rect class="b" x="218.8" y="61.4" width="13.2" height="88.6"><title>0.60–0.65 of the line: 1,929 samples (0.899 %)</title></rect>
+<rect class="b" x="233.0" y="65.0" width="13.2" height="85.0"><title>0.65–0.70 of the line: 1,464 samples (0.682 %)</title></rect>
+<rect class="b" x="247.2" y="69.9" width="13.2" height="80.1"><title>0.70–0.75 of the line: 1,007 samples (0.469 %)</title></rect>
+<rect class="b" x="261.4" y="73.8" width="13.2" height="76.2"><title>0.75–0.80 of the line: 746 samples (0.348 %)</title></rect>
+<rect class="b" x="275.6" y="77.9" width="13.2" height="72.1"><title>0.80–0.85 of the line: 545 samples (0.254 %)</title></rect>
+<rect class="b" x="289.8" y="81.2" width="13.2" height="68.8"><title>0.85–0.90 of the line: 423 samples (0.197 %)</title></rect>
+<rect class="b near" x="304.0" y="84.0" width="13.2" height="66.0"><title>0.90–0.95 of the line: 340 samples (0.158 %)</title></rect>
+<rect class="b near" x="318.2" y="87.2" width="13.2" height="62.8"><title>0.95–1.00 of the line: 265 samples (0.124 %)</title></rect>
+<rect class="b over" x="332.4" y="92.7" width="13.2" height="57.3"><title>1.00–1.05 of the line: 175 samples (0.082 %)</title></rect>
+<rect class="b over" x="346.6" y="94.5" width="13.2" height="55.5"><title>1.05–1.10 of the line: 152 samples (0.071 %)</title></rect>
+<rect class="b over" x="360.8" y="96.6" width="13.2" height="53.4"><title>1.10–1.15 of the line: 129 samples (0.060 %)</title></rect>
+<rect class="b over" x="375.0" y="99.7" width="13.2" height="50.3"><title>1.15–1.20 of the line: 102 samples (0.048 %)</title></rect>
+<rect class="b over" x="389.2" y="103.0" width="13.2" height="47.0"><title>1.20–1.25 of the line: 79 samples (0.037 %)</title></rect>
+<rect class="b over" x="403.4" y="105.2" width="13.2" height="44.8"><title>1.25–1.30 of the line: 67 samples (0.031 %)</title></rect>
+<rect class="b over" x="417.6" y="107.3" width="13.2" height="42.7"><title>1.30–1.35 of the line: 57 samples (0.027 %)</title></rect>
+<rect class="b over" x="431.8" y="110.6" width="13.2" height="39.4"><title>1.35–1.40 of the line: 44 samples (0.021 %)</title></rect>
+<rect class="b over" x="446.0" y="108.0" width="13.2" height="42.0"><title>1.40–1.45 of the line: 54 samples (0.025 %)</title></rect>
+<rect class="b over" x="460.2" y="114.0" width="13.2" height="36.0"><title>1.45–1.50 of the line: 34 samples (0.016 %)</title></rect>
+<rect class="b over" x="474.4" y="117.5" width="13.2" height="32.5"><title>1.50–1.55 of the line: 26 samples (0.012 %)</title></rect>
+<rect class="b over" x="488.5" y="117.0" width="13.2" height="33.0"><title>1.55–1.60 of the line: 27 samples (0.013 %)</title></rect>
+<rect class="b over" x="502.7" y="118.0" width="13.2" height="32.0"><title>1.60–1.65 of the line: 25 samples (0.012 %)</title></rect>
+<rect class="b over" x="516.9" y="121.6" width="13.2" height="28.4"><title>1.65–1.70 of the line: 19 samples (0.009 %)</title></rect>
+<rect class="b over" x="531.1" y="120.9" width="13.2" height="29.1"><title>1.70–1.75 of the line: 20 samples (0.009 %)</title></rect>
+<rect class="b over" x="545.3" y="122.3" width="13.2" height="27.7"><title>1.75–1.80 of the line: 18 samples (0.008 %)</title></rect>
+<rect class="b over" x="559.5" y="126.5" width="13.2" height="23.5"><title>1.80–1.85 of the line: 13 samples (0.006 %)</title></rect>
+<rect class="b over" x="573.7" y="129.9" width="13.2" height="20.1"><title>1.85–1.90 of the line: 10 samples (0.005 %)</title></rect>
+<rect class="b over" x="587.9" y="126.5" width="13.2" height="23.5"><title>1.90–1.95 of the line: 13 samples (0.006 %)</title></rect>
+<rect class="b over" x="602.1" y="129.9" width="13.2" height="20.1"><title>1.95–2.00 of the line: 10 samples (0.005 %)</title></rect>
+<rect class="b over" x="616.3" y="98.1" width="13.2" height="51.9"><title>2.00 or more of the line: 115 samples (0.054 %)</title></rect>
+<line x1="331.9" x2="331.9" y1="0" y2="154" class="line"/>
+<text x="331.9" y="166" class="ax" text-anchor="middle">the line</text>
+<text x="48.0" y="166" class="ax" text-anchor="middle">0×</text>
+<text x="190.0" y="166" class="ax" text-anchor="middle">0.5×</text>
+<text x="473.9" y="166" class="ax" text-anchor="middle">1.5×</text>
+<text x="615.8" y="166" class="ax" text-anchor="middle">2×</text>
+</svg>
+<table><tr><th>Hand and device</th><th>Samples with a line</th><th>0.9–1.0×</th><th>1.0–1.1×</th><th>Above the line</th><th>Beneath ÷ just above</th><th>Its own slope, below / above</th></tr>
+<tr><td>Operator, continuous monitor (CPDM), 2016–2026</td><td>963,280</td><td>2,686</td><td>1,006</td><td>0.27 %</td><td>2.67</td><td>3.83 / 2.02</td></tr>
+<tr><td>Operator, filter pump, Aug 2014 – Jul 2016</td><td>51,226</td><td>253</td><td>177</td><td>1.38 %</td><td>1.43</td><td>1.49 / 1.29</td></tr>
+<tr><td>Operator, filter pump, from Aug 2016</td><td>84,369</td><td>199</td><td>147</td><td>0.63 %</td><td>1.35</td><td>1.54 / 1.94</td></tr>
+<tr><td>Inspector, filter pump, Aug 2014 – Jul 2016</td><td>54,811</td><td>130</td><td>77</td><td>0.56 %</td><td>1.69</td><td>1.89 / 1.30</td></tr>
+<tr><td>Inspector, filter pump, from Aug 2016</td><td>214,569</td><td>603</td><td>325</td><td>0.55 %</td><td>1.86</td><td>1.60 / 1.42</td></tr></table>
+<p>Every distribution thins as concentration rises, so the band beneath the line is always fuller than the band above it. Read against
+each panel's own slope, the band beneath is not swollen in the operator's samples &mdash; neither on the monitor nor on the pump. The
+operator's monitor falls steepest of all toward the line: its wearer sees the shift's dust as it accumulates (a published NIOSH reading
+is that miners and operators use this display to avoid overexposure). The panel with most beneath the line relative to its slope is the
+inspector's after 2016, on a few hundred samples &mdash; unexplained here.</p>
+
+<h2 id="floor">3. Where the two hands may differ instead</h2>
+<p>A 1990 study of the same kind of record found the hands apart at the other end: many more of the operators' samples read almost no
+dust at all (0.1&nbsp;mg/m³) than the inspectors' in the same mine sections. That is not tested here. It is the next session's question.</p>
+
+<h2 id="predictions">4. What I predicted before seeing a row</h2>
+<table><tr><th></th><th>Prediction</th><th></th><th>Found</th></tr>
+<tr><td>P1</td><td>The table holds more than 1,000,000 rows.</td><td class="held">held</td><td>3,054,831</td></tr>
+<tr><td>P2</td><td>Operator samples outnumber inspector samples by more than 3 to 1.</td><td class="failed">failed</td><td>1.94 to 1</td></tr>
+<tr><td>P3</td><td>More than 5 % of rows are voided.</td><td class="held">held</td><td>20.1 %</td></tr>
+<tr><td>P4</td><td>The threshold is present on more than 90 % of valid samples.</td><td class="failed">failed</td><td>56.1 %</td></tr>
+<tr><td>P5</td><td>The threshold takes fewer than 20 distinct values.</td><td class="failed">failed</td><td>35</td></tr>
+<tr><td>P6</td><td>Fewer operator than inspector samples lie above the line.</td><td class="held">held</td><td>0.347 % against 0.555 %</td></tr>
+<tr><td>P7</td><td>Operator filter samples before Aug 2016 pile up beneath the line (B over 1.5).</td><td class="failed">failed</td><td>B = 1.43</td></tr>
+<tr><td>P8</td><td>Inspector samples before Aug 2016 pile up less than the operator&#x27;s.</td><td class="failed">failed</td><td>1.69, more</td></tr>
+<tr><td>P9</td><td>The operator&#x27;s monitor piles up less than the operator&#x27;s filter pump.</td><td class="failed">failed</td><td>2.67, more</td></tr>
+<tr><td>P10</td><td>The operator&#x27;s median fell by more than 25 % after 2016.</td><td class="failed">failed</td><td>2.2 %</td></tr></table>
+<p>Three of ten held. Every count was made once by a script pushed before the file was downloaded; a second tool (awk) agrees on 7
+of 7 figures. All of this is the record's distribution &mdash; not how much dust any miner breathed, and not a judgement of any mine.
+No mine, entity or sample number is published here.</p>
+
+<h2 id="sources">5. Sources</h2>
+<ul class="k">
+<li>MSHA Open Government Data, Coal Dust Samples, downloaded 2026-12-11; table sha256 <code>b9adea1f838d…</code>. The record's own definitions: its definition file.</li>
+<li>Files: <a href="SELECTION.md">selection and predictions</a> · <a href="JOURNAL.md">journal</a> · <a href="NEIGHBOURS.md">neighbours</a> ·
+<a href="ASSEMBLAGE.md">audit</a> · <a href="count1.py">count</a> · <a href="check1.sh">check</a> · <a href="session1.json">results</a>.</li>
+</ul>
+</main><footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body></html>

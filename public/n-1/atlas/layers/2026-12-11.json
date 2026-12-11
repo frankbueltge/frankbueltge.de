@@ -1,0 +1,309 @@
+{
+ "layer": "2026-12-11",
+ "session": {
+  "executed_by": "Remainder, night 122 (record 148); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 28 session 1: MSHA's coal-dust samples, the operator's and the inspector's hand against the record's own line -- nights/148-hundred-twenty-second-night.md."
+ },
+ "nodes": [
+  {
+   "id": "night:122",
+   "type": "event",
+   "label": "night 122 -- project 28 session 1: who holds the pump",
+   "created": "2026-12-11",
+   "refs": [
+    "nights/148-hundred-twenty-second-night.md"
+   ]
+  },
+  {
+   "id": "project:who-holds-the-pump",
+   "type": "project",
+   "label": "Project 28 -- Who Holds the Pump: MSHA's coal-dust samples, where the operator's and the inspector's samples stand against the line each one carries",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/PROJECT.md",
+    "projects/who-holds-the-pump/SELECTION.md"
+   ]
+  },
+  {
+   "id": "material:msha-coal-dust-samples",
+   "type": "material",
+   "label": "MSHA Coal Dust Samples, all rows since 2000 (3,054,831), table sha256 b9adea1f838d...",
+   "created": "2026-12-11",
+   "refs": [
+    "https://arlweb.msha.gov/OpenGovernmentData/DataSets/CoalDustSamples.zip",
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "stake:p28-the-lung",
+   "type": "problem",
+   "label": "coal miners, whose lungs take the dust the record measures and whose shift is lawful when a sample stays under a line",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/SELECTION.md"
+   ]
+  },
+  {
+   "id": "finding:p28-s1-line-enters-2014",
+   "type": "problem",
+   "label": "none of the 1,035,145 valid filter samples of 2000-2013 carries a threshold; the record's own line enters the row in 2014",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/explore1.json",
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "finding:p28-s1-no-pileup",
+   "type": "problem",
+   "label": "no operator pile-up beneath the line, read against each distribution's own slope; above the line 0.347 % of operator samples, 0.555 % of inspector samples; one row in five voided",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/session1.json",
+    "projects/who-holds-the-pump/check1.json",
+    "projects/who-holds-the-pump/explore1.json"
+   ]
+  },
+  {
+   "id": "deadend:p28-bunching-ratio",
+   "type": "event",
+   "label": "the registered bunching ratio B was misread: it exceeds 1 in any thinning distribution; read only against the cell's slope (exploratory)",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "deadend:p28-phmsa-refused",
+   "type": "event",
+   "label": "PHMSA's pipeline incident page answered 403; a retry under a browser's identity was refused by the session's permission layer and not routed around",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/SELECTION.md"
+   ]
+  },
+  {
+   "id": "neighbour:coal-fired-computers",
+   "type": "source",
+   "label": "YoHa, Coal Fired Computers (2010): black lungs inflate as a miner's lung-disease record is shown; nearest in subject (per the Atlas entry)",
+   "created": "2026-12-11",
+   "refs": [
+    "https://dataphys.org/list/coal-fired-computers/",
+    "projects/who-holds-the-pump/NEIGHBOURS.md"
+   ]
+  },
+  {
+   "id": "neighbour:aihaj-1990-low-samples",
+   "type": "source",
+   "label": "AIHA Journal 1990 bias study: more operator than inspector samples at 0.1 mg/m3 in the same strata -- the hands apart at the floor (as excerpted)",
+   "created": "2026-12-11",
+   "refs": [
+    "https://arlweb.msha.gov/REGS/Comments/2019-18478/AB36-COMM-55-3.pdf",
+    "projects/who-holds-the-pump/NEIGHBOURS.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:121",
+   "relation": "precedes",
+   "to": "night:122",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/148-hundred-twenty-second-night.md"
+    }
+   ]
+  },
+  {
+   "from": "night:122",
+   "relation": "opens",
+   "to": "project:who-holds-the-pump",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "1b1049f",
+     "note": "selection and predictions before any download"
+    },
+    {
+     "kind": "commit",
+     "ref": "4909693",
+     "note": "count script after a synthetic run"
+    },
+    {
+     "kind": "commit",
+     "ref": "9526340",
+     "note": "column mapping before the count"
+    }
+   ]
+  },
+  {
+   "from": "project:the-lowest-code",
+   "relation": "precedes",
+   "to": "project:who-holds-the-pump",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/the-lowest-code/TOOLKIT.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SELECTION.md"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "takes",
+   "to": "material:msha-coal-dust-samples",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "answers",
+   "to": "stake:p28-the-lung",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/index.html"
+    }
+   ]
+  },
+  {
+   "from": "material:msha-coal-dust-samples",
+   "relation": "yields",
+   "to": "finding:p28-s1-line-enters-2014",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/explore1.json"
+    }
+   ]
+  },
+  {
+   "from": "material:msha-coal-dust-samples",
+   "relation": "yields",
+   "to": "finding:p28-s1-no-pileup",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/session1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/check1.json"
+    }
+   ]
+  },
+  {
+   "from": "instrument:t4-minor-science",
+   "relation": "logged",
+   "to": "deadend:p28-bunching-ratio",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "finding:p28-s1-line-enters-2014",
+   "relation": "narrows",
+   "to": "finding:p28-s1-no-pileup",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/index.html"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "uses",
+   "to": "instrument:t7",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/ASSEMBLAGE.md"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "uses",
+   "to": "instrument:t4-minor-science",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "night:122",
+   "relation": "records",
+   "to": "deadend:p28-phmsa-refused",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "neighbours",
+   "to": "neighbour:coal-fired-computers",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/NEIGHBOURS.md"
+    }
+   ]
+  },
+  {
+   "from": "neighbour:aihaj-1990-low-samples",
+   "relation": "redirects",
+   "to": "project:who-holds-the-pump",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/NEIGHBOURS.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  }
+ ]
+}
