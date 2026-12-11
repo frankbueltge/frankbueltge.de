@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-11",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-11T05:37:00Z",
+    "counts": {
+      "botwall": 13,
+      "gone_404": 2,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 282,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 3
+    },
+    "decided": 284,
+    "excluded_unverifiable": 16,
+    "gone": 2,
+    "gone_ci95": [
+      0.0019,
+      0.0253
+    ],
+    "gone_rate": 0.007,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0133
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-09",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "klif.com",
+        "first_seen": "20261209010000",
+        "http_code": 404,
+        "title": "Fort Worth Woman Sentenced For Selling Meth As Adderall On Dark Web",
+        "url": "https://www.klif.com/2026/12/08/fort-worth-woman-sentenced-for-selling-meth-as-adderall-on-dark-web/"
+      },
+      {
+        "class": "gone_404",
+        "domain": "wtvr.com",
+        "first_seen": "20261209170000",
+        "http_code": 404,
+        "title": "Increasing clouds and cool in Virginia Wednesday",
+        "url": "https://www.wtvr.com/weather/todays-forecast/increasing-clouds-and-cool-in-virginia-wednesday"
+      }
+    ],
+    "sample_drawn_at": "2026-12-10T05:44:21Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 5044,
+      "replaced": 4148,
+      "trivial": 863,
+      "update": 553
+    },
+    "day": "2026-12-10",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Judson",
+          "Althoff"
+        ],
+        "after": "Judson Althoff : Microsoft's commercial business CEO Judson Althoff on Outlook outage: We let the world down, it was not a fine moment for … |",
+        "before": "Microsoft: Microsoft's commercial business CEO Judson Althoff on Outlook outage: We let the world down, it was not a fine moment for …",
+        "detected": "2026-12-10T07:18:45Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Microsoft"
+        ],
+        "similarity": 1.0,
+        "url": "https://timesofindia.indiatimes.com/technology/tech-news/microsofts-commercial-business-ceo-judson-althoff-on-outlook-outage-we-let-the-world-down-it-was-not-a-fine-moment-for-/articleshow/136405188.cms",
+        "weight": 6,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "OPINION",
+          "SPORTSMAN",
+          "Arkansas"
+        ],
+        "after": "OPINION | ARKANSAS SPORTSMAN: Accidental phone call covers hunting, football | The Arkansas Democrat-Gazette",
+        "before": "HUNTING: Accidental phone call covers hunting, football | The Arkansas Democrat-Gazette",
+        "detected": "2026-12-10T08:47:00Z",
+        "domain": "arkansasonline.com",
+        "removed": [
+          "hunting"
+        ],
+        "similarity": 0.833,
+        "url": "https://www.arkansasonline.com/news/2026/dec/03/hunting-accidental-phone-call-covers-hunting/",
+        "weight": 7,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "UPDATE"
+        ],
+        "after": "UPDATE: Spider-Man: Brand New Day New Hulk Battle Footage & English Version Of Doomsday PCS Leak Online",
+        "before": "Spider-Man: (Brand New) Brand New Day New Hulk Battle Footage & English Version Of Doomsday PCS Leak Online",
+        "detected": "2026-12-10T00:02:23Z",
+        "domain": "comicbookmovie.com",
+        "removed": [
+          "Brand",
+          "New"
+        ],
+        "similarity": 0.938,
+        "url": "https://comicbookmovie.com/spider_man/spider_man-brand-new-day/spider-man-brand-new-brand-new-day-new-hulk-battle-footage-english-version-of-doomsday-pcs-leak-online-a231299",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 15282,
+      "PAGE_TEXTCHANGE": 134160,
+      "PAGE_TITLECHANGE": 49384,
+      "UNCHANGED_CONTENT": 735769
+    },
+    "title_changes_en": 10608,
+    "trace": [
+      {
+        "bytes_billed": 25165824,
+        "created": "1796967164618",
+        "job_id": "world_gdg_counts_20261210",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 235929600,
+        "created": "1796967169245",
+        "job_id": "world_gdg_titles_20261210",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-11T05:37:00Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-10.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}

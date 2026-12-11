@@ -1,7 +1,7 @@
 {
   "changed_count": 0,
-  "date": "2026-12-10",
-  "generated_at": "2026-12-10T05:43:40Z",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T05:32:28Z",
   "pick": null,
   "pipeline_version": "0.2.0",
   "redactions": [],
@@ -14,8 +14,26 @@
     "url": "https://web.archive.org/"
   },
   "unverifiable": {
-    "count": 2,
+    "count": 4,
     "items": [
+      {
+        "detail": "live page answers 200",
+        "institution": "NOAA",
+        "label": "Atmosphärisches CO₂ (Erklärstück)",
+        "reason": "archive_error",
+        "side": "live",
+        "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide",
+        "wayback_ts": "20261209124136"
+      },
+      {
+        "detail": "captcha",
+        "institution": "IEA",
+        "label": "Net Zero by 2050",
+        "reason": "challenge",
+        "side": "before",
+        "url": "https://www.iea.org/reports/net-zero-by-2050",
+        "wayback_ts": "20261208153925"
+      },
       {
         "detail": "botwall",
         "institution": "IPCC",
@@ -23,21 +41,22 @@
         "reason": "botwall",
         "side": "live",
         "url": "https://www.ipcc.ch/report/ar6/wg1/",
-        "wayback_ts": "20261207230208"
+        "wayback_ts": "20261209125754"
       },
       {
-        "detail": "no prose sentence",
-        "institution": "White House",
-        "label": "Prioritäten",
-        "reason": "boilerplate",
-        "side": "before",
-        "url": "https://www.whitehouse.gov/priorities/",
-        "wayback_ts": "20261201194102"
+        "detail": "botwall",
+        "institution": "UNHCR",
+        "label": "Flüchtlingsstatistik",
+        "reason": "botwall",
+        "side": "live",
+        "url": "https://www.unhcr.org/refugee-statistics/",
+        "wayback_ts": "20261210042855"
       }
     ],
     "reasons": {
-      "boilerplate": 1,
-      "botwall": 1
+      "archive_error": 1,
+      "botwall": 2,
+      "challenge": 1
     }
   },
   "validity_version": "1",
