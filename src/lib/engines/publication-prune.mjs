@@ -3,7 +3,7 @@
 //
 // The rule itself, and why it exists, is in ./publication.mjs (2026-10-17). This file is the part
 // that touches the file system: it walks the practices' mirrored files in dist/, reads what the
-// rule needs to know about them (which n-1 pages are works, which works are still in progress,
+// rule needs to know about them (which n-1 pages it publishes, which works are still in progress,
 // which working files a work still names), deletes every file the rule does not publish, removes
 // the directories that leaves empty, and prints one summary line.
 //
@@ -20,7 +20,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { n1WorkPages } from '../n1/published.ts'
+import { n1PublishedPages } from '../n1/published.ts'
 import {
   MIRRORS,
   PUBLICATION_RULE_SINCE,
@@ -120,8 +120,9 @@ function removeEmptyDirs(abs) {
 const isFile = (abs) => existsSync(abs) && statSync(abs).isFile()
 
 /**
- * The n-1 files published beyond the rule's globs: every page the practice has declared a work
- * (src/lib/n1/published.ts), and every file those pages, the front page and the record load.
+ * The n-1 files published beyond the rule's globs: every page the practice has declared a work and,
+ * since 2026-12-11, every study its front page links (src/lib/n1/published.ts), and every file
+ * those pages, the front page and the record load.
  * @param {string} dist
  * @param {(root: string) => ReadonlySet<string>} readWorks
  * @param {string[]} warnings
@@ -136,7 +137,7 @@ function n1Published(dist, readWorks, warnings) {
   try {
     works = readWorks(n1)
   } catch (error) {
-    warnings.push(`publication: n-1's works could not be read (${error instanceof Error ? error.message : String(error)}) — only its filed works stay`)
+    warnings.push(`publication: n-1's works and studies could not be read (${error instanceof Error ? error.message : String(error)}) — only its filed works stay`)
   }
   for (const page of works) if (isFile(join(dist, page))) out.add(page)
 
@@ -185,7 +186,7 @@ function n1Published(dist, readWorks, warnings) {
  * @param {{ dist: string, publicDir: string, root: string, readWorks?: (root: string) => ReadonlySet<string>, dryRun?: boolean, only?: readonly string[], keep?: (path: string) => boolean, redirects?: boolean }} options
  * @returns {PruneResult}
  */
-export function prunePublication({ dist, publicDir, root, readWorks = n1WorkPages, dryRun = false, only, keep, redirects: checkRedirects = true }) {
+export function prunePublication({ dist, publicDir, root, readWorks = n1PublishedPages, dryRun = false, only, keep, redirects: checkRedirects = true }) {
   /** @type {string[]} */
   const warnings = []
   /** @type {string[]} */

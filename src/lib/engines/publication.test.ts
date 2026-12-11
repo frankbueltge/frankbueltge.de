@@ -27,6 +27,7 @@ import {
   isWorkingMaterial,
   loadedAssets,
   matchRedirect,
+  n1MarginStudies,
   n1MarginWorks,
   openCycleOf,
   parseRedirects,
@@ -80,7 +81,8 @@ describe('the rule, file by file', () => {
     expect(isPublished('field/artifacts/cycle-001/2026-08-31-links-in-the-abstract/data.json')).toBe(false)
   })
 
-  it('publishes n-1’s surface, record, works and declared works — not its studies, nights or material', () => {
+  it('publishes n-1’s surface, record, works and the pages handed in — not a page left out, its nights or material', () => {
+    // n1Pages: the declared works, the studies its front page links (2026-12-11) and what those load
     const n1Pages = new Set(['n-1/projects/usgs-fixed-depth/index.html', 'n-1/material/ct-logs/x/loaded.json'])
     const n1 = (path: string) => isPublished(path, { n1Pages })
     for (const kept of ['n-1/index.html', 'n-1/record.html', 'n-1/surface/surface.js', 'n-1/atlas/layers/index.json', 'n-1/works/two-nights-deep/index.html', 'n-1/projects/usgs-fixed-depth/index.html', 'n-1/material/ct-logs/x/loaded.json']) {
@@ -192,6 +194,26 @@ describe('what a page loads', () => {
     expect(n1MarginWorks(margin)).toEqual(['n-1/works/below-the-threshold/index.html', 'n-1/projects/unicode-admission/before-anyone-asked/index.html'])
     expect(n1MarginWorks(null)).toEqual([])
   })
+
+  it('reads every page n-1’s own front page links under its projects, study or work (2026-12-11)', () => {
+    const margin = {
+      projects: [
+        { pages: [['The study: who holds the pump', 'projects/who-holds-the-pump/'], ['The work: Set Aside', 'works/set-aside/']] },
+        { pages: [['A second page', 'projects/unicode-admission/languages.html'], { href: 'projects/standing/' }, ['the study again', 'projects/who-holds-the-pump/']] },
+        { pages: [['notes, not a page', 'projects/x/NOTES.md'], ['elsewhere', 'https://example.org/'], ['out of the mirror', '../outside/'], ['no address'], 42] },
+        { pages: 'not a list' },
+        null,
+      ],
+    }
+    expect(n1MarginStudies(margin)).toEqual([
+      'n-1/projects/who-holds-the-pump/index.html',
+      'n-1/works/set-aside/index.html',
+      'n-1/projects/unicode-admission/languages.html',
+      'n-1/projects/standing/index.html',
+    ])
+    expect(n1MarginStudies(null)).toEqual([])
+    expect(n1MarginStudies({ projects: {} })).toEqual([])
+  })
 })
 
 // ── the prune, on a fixture ───────────────────────────────────────────────────────────────────
@@ -233,6 +255,7 @@ describe('the prune, on a built site in miniature', () => {
     'n-1/index.html': '<script src="surface/surface.js"></script>',
     'n-1/surface/surface.js': "fetch('atlas/layers/index.json')",
     'n-1/atlas/layers/index.json': '[]',
+    'n-1/surface/margin.json': JSON.stringify({ projects: [{ pages: [['The study', 'projects/p1/']] }] }),
     'n-1/atlas/consult.py': 'print()',
     'n-1/nights/01-first-night.md': '# Night 1',
     'n-1/projects/p1/index.html': "<script>fetch('data.json'); fetch('../../material/m/x.json')</script>",
@@ -317,6 +340,13 @@ describe('the prune, on a built site in miniature', () => {
     const dry = prunePublication({ dist: pub, publicDir: pub, root: base, readWorks: () => new Set(['n-1/projects/p1/index.html']), dryRun: true })
     expect(dry.removed.length).toBe(15)
     for (const path of Object.keys(MIRRORED)) expect(existsSync(join(pub, path)), path).toBe(true)
+  })
+
+  it('keeps, by default, the studies n-1’s front page links and what they load — not a study it does not list', () => {
+    const dry = prunePublication({ dist: pub, publicDir: pub, root: base, dryRun: true })
+    const removed = new Set(dry.removed)
+    for (const path of ['n-1/projects/p1/index.html', 'n-1/projects/p1/data.json', 'n-1/material/m/x.json']) expect(removed.has(path), path).toBe(false)
+    for (const path of ['n-1/projects/p2/index.html', 'n-1/projects/p1/notes.md']) expect(removed.has(path), path).toBe(true)
   })
 
   it('never fails for a missing directory', () => {
@@ -453,9 +483,9 @@ describe('the files the build stopped copying lead to their repositories', () =>
     ['/field/artifacts', `${GH}/field-research/tree/main/artifacts`],
     ['/field/artifacts/cycle-003/2026-09-08-complete-and-empty/', `${GH}/field-research/tree/main/artifacts/cycle-003/2026-09-08-complete-and-empty/`],
     ['/n-1/nights/39-fourteenth-night.md', `${GH}/n-1/blob/main/nights/39-fourteenth-night.md`],
-    ['/n-1/projects/will-write/', `${GH}/n-1/blob/main/projects/will-write/`],
-    ['/n-1/projects/unicode-admission/', `${GH}/n-1/tree/main/projects/unicode-admission`],
-    ['/n-1/projects/unicode-admission/languages', `${GH}/n-1/blob/main/projects/unicode-admission/languages.html`],
+    ['/n-1/projects/will-write/JOURNAL.md', `${GH}/n-1/blob/main/projects/will-write/JOURNAL.md`],
+    ['/n-1/projects/exoplanet-discord/session1.py', `${GH}/n-1/blob/main/projects/exoplanet-discord/session1.py`],
+    ['/n-1/projects/earth-rotation/study-1/template', `${GH}/n-1/blob/main/projects/earth-rotation/study-1/template.html`],
     ['/n-1/README.md', `${GH}/n-1/blob/main/README.md`],
     ['/arch/record/2026-08-22-decision-operative-model.md', `${GH}/arch/blob/main/record/2026-08-22-decision-operative-model.md`],
     ['/arch/BALANCE.md', `${GH}/arch/blob/main/BALANCE.md`],
@@ -503,6 +533,16 @@ const KEPT = [
   'n-1/projects/transcribers-notes/silently/index.html',
   'n-1/projects/minor-planet-names/named-into-the-sky/index.html',
   'n-1/projects/light-characters/within-sight-of-itself/index.html',
+  // n-1's studies, published again since 2026-12-11, and what they load
+  'n-1/projects/who-holds-the-pump/index.html',
+  'n-1/projects/unicode-admission/index.html',
+  'n-1/projects/unicode-admission/languages.html',
+  'n-1/projects/earth-rotation/study-1/index.html',
+  'n-1/projects/light-characters/index.html',
+  'n-1/projects/light-characters/session3.json',
+  'n-1/projects/exoplanet-discord/index.html',
+  'n-1/projects/will-write/index.html',
+  'n-1/projects/will-write/probe_denominators.json',
   'n-1/material/ct-logs/2026-09-24-closing-asking/crt-sh.frankbueltge.de.full.json',
   'attention/index.html',
   'attention/ledger.html',
@@ -542,7 +582,7 @@ describe('a link to a piece points where the piece is read', () => {
     expect(publishedHref('https://example.org/', mirrored())).toBe('https://example.org/')
   })
 
-  it('links an n-1 study in n-1’s repository and keeps a declared work here', () => {
+  it('links an n-1 page the site does not publish in n-1’s repository and keeps a published one here', () => {
     const ctx = { ...mirrored('n-1/projects/light-characters/index.html', 'n-1/projects/usgs-fixed-depth/index.html'), n1Pages: new Set(['n-1/projects/usgs-fixed-depth/index.html']) }
     expect(publishedHref('/n-1/projects/light-characters/', ctx)).toBe(`${GH}/n-1/tree/main/projects/light-characters`)
     expect(publishedHref('/n-1/projects/usgs-fixed-depth/', ctx)).toBe('/n-1/projects/usgs-fixed-depth/')

@@ -22,6 +22,10 @@
 //      of its directory when the page is that directory's index. A project's ROOT directory is
 //      the exception: `projects/<name>/` is named from the project's first session on, whether
 //      or not a page stands in it yet, so there only a "Built:" line counts, or the file itself.
+//      The records stopped carrying a "Built:" line after night 95 (record 121); since night 93
+//      their lead names the night's page instead ("study page `projects/<name>/`", "the work
+//      `works/<name>/`"), and where a record has no "Built:" line that lead counts in its place
+//      (leadNames, 2026-12-11).
 //   2. form  — the page's own form or work document beside it ("Laid down 2026-08-16", "Declared
 //      2026-09-27"), which is how works.ts dated the works before this module existed.
 //   3. atlas — the first atlas layer with a node that refers to the page.
@@ -224,31 +228,59 @@ export function builtLine(text: string): string | null {
   return out.join(' ')
 }
 
+/**
+ * The pages a night's lead names as the night's own, each as written: the lead is the italic
+ * paragraph under the record's heading, where the practice has named the page of the night since
+ * night 93 ("study page `projects/who-holds-the-pump/`", "the work `works/set-aside/`"). Only a
+ * path called a page or a work counts; the registration and the journal the lead also names do not.
+ * Empty where the record opens otherwise.
+ */
+export function leadNames(text: string): string[] {
+  const lines = text.split('\n')
+  const heading = lines.findIndex((l) => /^#\s/.test(l))
+  if (heading < 0) return []
+  let at = heading + 1
+  while (at < lines.length && !lines[at]!.trim()) at++
+  if (!/^\*[^*\s]/.test(lines[at] ?? '')) return []
+  const lead: string[] = []
+  for (const line of lines.slice(at)) {
+    if (!line.trim() || /^\s*[-*]\s|^#/.test(line)) break
+    lead.push(line)
+  }
+  return [...lead.join(' ').matchAll(/\b(?:page|work)\s+`((?:works|projects)\/[^`\s]+)`/g)].map((m) => m[1]!)
+}
+
 /** Whether a night's record names a page — see the header for the project-root exception. */
 export function namesPage(text: string, path: string): boolean {
   if (namesFile(text, path)) return true
   const dir = indexDir(path)
   if (!dir) return false
   const projectRoot = /^projects\/[^/]+\/$/.test(dir)
-  return namesDir(projectRoot ? (builtLine(text) ?? '') : text, dir)
+  return namesDir(projectRoot ? (builtLine(text) ?? leadNames(text).join(' ')) : text, dir)
+}
+
+/** Named paths as the pages they are, in order and each once: a directory is read as its index,
+ *  and what is not a page of the shelf is left out. */
+function pagesNamed(named: Iterable<string>): string[] {
+  const out: string[] = []
+  for (const name of named) {
+    const path = name.endsWith('/') ? `${name}index.html` : /\.[a-z0-9]+$/i.test(name) ? name : `${name}/index.html`
+    if (n1PageKind(path) && !out.includes(path)) out.push(path)
+  }
+  return out
 }
 
 /**
  * The pages a night's record says it built, in the order the "Built:" line names them — the
  * paths as they stand in the mirror, whether or not such a file exists (the caller holds the
  * mirror). A directory is read as its index; anything that is not a page of the shelf is not
- * a page a row could lead to, and is left out.
+ * a page a row could lead to, and is left out. A record without a "Built:" line (every one after
+ * night 95) is read by the page its lead names (leadNames); one whose line names no page built none.
  */
 export function builtPages(text: string): string[] {
   const line = builtLine(text)
-  if (!line) return []
-  const out: string[] = []
-  for (const m of line.matchAll(/(?<![A-Za-z0-9_.\/-])(?:works|projects)\/[A-Za-z0-9_.\/-]*[A-Za-z0-9_\/-]/g)) {
-    const named = m[0]
-    const path = named.endsWith('/') ? `${named}index.html` : /\.[a-z0-9]+$/i.test(named) ? named : `${named}/index.html`
-    if (n1PageKind(path) && !out.includes(path)) out.push(path)
-  }
-  return out
+  if (!line) return pagesNamed(leadNames(text))
+  return pagesNamed([...line.matchAll(/(?<![A-Za-z0-9_.\/-])(?:works|projects)\/[A-Za-z0-9_.\/-]*[A-Za-z0-9_\/-]/g)].map((m) => m[0]))
 }
 
 // ── what the practice has declared a work ──────────────────────────────────────────────────
