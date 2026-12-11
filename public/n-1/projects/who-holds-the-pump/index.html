@@ -13,6 +13,8 @@ svg.ch{width:100%;height:auto;display:block;margin:4px 0 18px}
 .line{stroke:var(--over);stroke-width:1.5;stroke-dasharray:3 2}.ax{font:11px system-ui,sans-serif;fill:var(--mute)}
 table{border-collapse:collapse;width:100%;font:13px/1.4 system-ui,sans-serif;display:block;overflow-x:auto}
 td,th{border-bottom:1px solid var(--grid);padding:4px 6px;text-align:left;vertical-align:top}
+.op{fill:none;stroke:var(--over);stroke-width:2}.in{fill:none;stroke:var(--fg);stroke-width:2}.dot.op{fill:var(--over)}.dot.in{fill:var(--fg)}
+.lab{font:12px system-ui,sans-serif}.op-t{fill:var(--over)}.in-t{fill:var(--fg)}
 .held{color:inherit}.failed{color:var(--over)}h3{font:600 14px system-ui,sans-serif;margin:18px 0 0}
 a{color:inherit}
 </style></head><body><style>
@@ -31,7 +33,7 @@ a{color:inherit}
  color:#6b6b64;}
 @media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
 </style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header><main>
-<p class="k">Remainder · project 28 · session 1 of three to five · 2026-12-11 · a study, not a work</p>
+<p class="k">Remainder · project 28 · sessions 1 and 2 of three to five · 2026-12-11 · a study, not a work</p>
 <h1>Who Holds the Pump</h1>
 <p>A coal miner's lungs take the dust that this record measures. Every shift sampled, a pump draws the mine's air through a filter, or a
 monitor weighs it as it passes, and the law decides from the result whether the air was lawful. Two hands take these samples: <b>the
@@ -330,11 +332,179 @@ operator's monitor falls steepest of all toward the line: its wearer sees the sh
 is that miners and operators use this display to avoid overexposure). The panel with most beneath the line relative to its slope is the
 inspector's after 2016, on a few hundred samples &mdash; unexplained here.</p>
 
-<h2 id="floor">3. Where the two hands may differ instead</h2>
-<p>A 1990 study of the same kind of record found the hands apart at the other end: many more of the operators' samples read almost no
-dust at all (0.1&nbsp;mg/m³) than the inspectors' in the same mine sections. That is not tested here. It is the next session's question.</p>
+<h2 id="floor">3. The empty filter</h2>
+<p class="k">Session 2. A 1990 study of the same kind of record (as quoted in a 2019 rulemaking comment) found the hands apart at the floor: many more of the operators' samples
+read almost no dust (0.1&nbsp;mg/m³) than the inspectors' in the same mine sections. Here the floor is a valid sample at or under
+0.10&nbsp;mg/m³, counted on this record's 3,057,055 rows (a newer edition than section 2's: MSHA rewrites the file).</p>
+<p><b>Counted whole, the inspector's filter is the emptier one.</b> Among filter samples taken before August 2014, 17.3 % of the
+inspector's are at the floor and 8.3 % of the operator's. Mine by mine and year by year, the inspector's share is the higher in
+6,065 mine-years and the operator's in 3,375.</p>
+<p><b>But the two hands sample different air.</b> Inspectors take many samples of intake air and of positions away from the face, which
+come back near-empty by nature (47 % of intake-air samples and 45 % of non-designated work positions at the floor); operators' samples are mostly of the <i>designated occupation</i>, the
+job on a mining section expected to breathe the most dust. Compare like with like &mdash; the same mine, the same year, the same kind of
+sample &mdash; and the hands turn round: the operator's floor share is the higher in 4,818 mine-years, the inspector's in 1,571.
+For the designated occupation alone: <b>2,671 against 259</b>.</p>
+<h3>Designated-occupation samples at or under 0.10&nbsp;mg/m³, by year</h3>
+<svg class="ch" id="floorchart" viewBox="0 0 640 264" role="img" aria-label="Share of designated-occupation samples at the floor, by year and hand">
+<line x1="44" x2="630" y1="230.0" y2="230.0" class="g"/><text x="40" y="234.0" class="ax" text-anchor="end">0 %</text>
+<line x1="44" x2="630" y1="186.0" y2="186.0" class="g"/><text x="40" y="190.0" class="ax" text-anchor="end">2 %</text>
+<line x1="44" x2="630" y1="142.0" y2="142.0" class="g"/><text x="40" y="146.0" class="ax" text-anchor="end">4 %</text>
+<line x1="44" x2="630" y1="98.0" y2="98.0" class="g"/><text x="40" y="102.0" class="ax" text-anchor="end">6 %</text>
+<line x1="44" x2="630" y1="54.0" y2="54.0" class="g"/><text x="40" y="58.0" class="ax" text-anchor="end">8 %</text>
+<line x1="44" x2="630" y1="10.0" y2="10.0" class="g"/><text x="40" y="14.0" class="ax" text-anchor="end">10 %</text>
+<text x="44.0" y="246" class="ax" text-anchor="middle">2000</text>
+<text x="155.9" y="246" class="ax" text-anchor="middle">2005</text>
+<text x="267.8" y="246" class="ax" text-anchor="middle">2010</text>
+<text x="357.4" y="246" class="ax" text-anchor="middle">2014</text>
+<text x="402.2" y="246" class="ax" text-anchor="middle">2016</text>
+<text x="491.7" y="246" class="ax" text-anchor="middle">2020</text>
+<text x="626.0" y="246" class="ax" text-anchor="middle">2026*</text>
+<line x1="391.0" x2="391.0" y1="10" y2="230" class="line"/><text x="395.0" y="22" class="ax">the operator's monitor &#8594;</text>
+<path d="M44.0,126.7 L66.4,23.4 L88.8,26.5 L111.2,25.7 L133.5,48.8 L155.9,40.9 L178.3,66.8 L200.7,80.3 L223.1,35.4 L245.5,84.3 L267.8,121.2 L290.2,169.5 L312.6,175.5 L335.0,148.1 L357.4,121.5 L379.8,150.3" class="op"/>
+<circle cx="44.0" cy="126.7" r="3.2" class="op dot"><title>Operator, filter pump, 2000: 1,171 of 24,930 designated-occupation samples at or under 0.10 mg/m³ (4.7 %)</title></circle>
+<circle cx="66.4" cy="23.4" r="3.2" class="op dot"><title>Operator, filter pump, 2001: 2,470 of 26,301 designated-occupation samples at or under 0.10 mg/m³ (9.4 %)</title></circle>
+<circle cx="88.8" cy="26.5" r="3.2" class="op dot"><title>Operator, filter pump, 2002: 2,277 of 24,614 designated-occupation samples at or under 0.10 mg/m³ (9.3 %)</title></circle>
+<circle cx="111.2" cy="25.7" r="3.2" class="op dot"><title>Operator, filter pump, 2003: 2,136 of 23,000 designated-occupation samples at or under 0.10 mg/m³ (9.3 %)</title></circle>
+<circle cx="133.5" cy="48.8" r="3.2" class="op dot"><title>Operator, filter pump, 2004: 2,007 of 24,369 designated-occupation samples at or under 0.10 mg/m³ (8.2 %)</title></circle>
+<circle cx="155.9" cy="40.9" r="3.2" class="op dot"><title>Operator, filter pump, 2005: 2,143 of 24,926 designated-occupation samples at or under 0.10 mg/m³ (8.6 %)</title></circle>
+<circle cx="178.3" cy="66.8" r="3.2" class="op dot"><title>Operator, filter pump, 2006: 1,918 of 25,857 designated-occupation samples at or under 0.10 mg/m³ (7.4 %)</title></circle>
+<circle cx="200.7" cy="80.3" r="3.2" class="op dot"><title>Operator, filter pump, 2007: 1,735 of 25,492 designated-occupation samples at or under 0.10 mg/m³ (6.8 %)</title></circle>
+<circle cx="223.1" cy="35.4" r="3.2" class="op dot"><title>Operator, filter pump, 2008: 2,328 of 26,317 designated-occupation samples at or under 0.10 mg/m³ (8.8 %)</title></circle>
+<circle cx="245.5" cy="84.3" r="3.2" class="op dot"><title>Operator, filter pump, 2009: 1,703 of 25,710 designated-occupation samples at or under 0.10 mg/m³ (6.6 %)</title></circle>
+<circle cx="267.8" cy="121.2" r="3.2" class="op dot"><title>Operator, filter pump, 2010: 1,327 of 26,821 designated-occupation samples at or under 0.10 mg/m³ (4.9 %)</title></circle>
+<circle cx="290.2" cy="169.5" r="3.2" class="op dot"><title>Operator, filter pump, 2011: 788 of 28,642 designated-occupation samples at or under 0.10 mg/m³ (2.8 %)</title></circle>
+<circle cx="312.6" cy="175.5" r="3.2" class="op dot"><title>Operator, filter pump, 2012: 659 of 26,616 designated-occupation samples at or under 0.10 mg/m³ (2.5 %)</title></circle>
+<circle cx="335.0" cy="148.1" r="3.2" class="op dot"><title>Operator, filter pump, 2013: 927 of 24,899 designated-occupation samples at or under 0.10 mg/m³ (3.7 %)</title></circle>
+<circle cx="357.4" cy="121.5" r="3.2" class="op dot"><title>Operator, filter pump, 2014: 962 of 19,502 designated-occupation samples at or under 0.10 mg/m³ (4.9 %)</title></circle>
+<circle cx="379.8" cy="150.3" r="3.2" class="op dot"><title>Operator, filter pump, 2015: 722 of 19,936 designated-occupation samples at or under 0.10 mg/m³ (3.6 %)</title></circle>
+<path d="M402.2,209.7 L424.5,201.0 L446.9,196.5 L469.3,189.6 L491.7,188.7 L514.1,180.0 L536.5,181.7 L558.8,189.2 L581.2,173.6 L603.6,171.3 L626.0,183.2" class="op"/>
+<circle cx="402.2" cy="209.7" r="3.2" class="op dot"><title>Operator, continuous monitor, 2016: 208 of 22,563 designated-occupation samples at or under 0.10 mg/m³ (0.9 %)</title></circle>
+<circle cx="424.5" cy="201.0" r="3.2" class="op dot"><title>Operator, continuous monitor, 2017: 437 of 33,125 designated-occupation samples at or under 0.10 mg/m³ (1.3 %)</title></circle>
+<circle cx="446.9" cy="196.5" r="3.2" class="op dot"><title>Operator, continuous monitor, 2018: 513 of 33,670 designated-occupation samples at or under 0.10 mg/m³ (1.5 %)</title></circle>
+<circle cx="469.3" cy="189.6" r="3.2" class="op dot"><title>Operator, continuous monitor, 2019: 623 of 33,942 designated-occupation samples at or under 0.10 mg/m³ (1.8 %)</title></circle>
+<circle cx="491.7" cy="188.7" r="3.2" class="op dot"><title>Operator, continuous monitor, 2020: 479 of 25,534 designated-occupation samples at or under 0.10 mg/m³ (1.9 %)</title></circle>
+<circle cx="514.1" cy="180.0" r="3.2" class="op dot"><title>Operator, continuous monitor, 2021: 579 of 25,478 designated-occupation samples at or under 0.10 mg/m³ (2.3 %)</title></circle>
+<circle cx="536.5" cy="181.7" r="3.2" class="op dot"><title>Operator, continuous monitor, 2022: 608 of 27,719 designated-occupation samples at or under 0.10 mg/m³ (2.2 %)</title></circle>
+<circle cx="558.8" cy="189.2" r="3.2" class="op dot"><title>Operator, continuous monitor, 2023: 533 of 28,765 designated-occupation samples at or under 0.10 mg/m³ (1.9 %)</title></circle>
+<circle cx="581.2" cy="173.6" r="3.2" class="op dot"><title>Operator, continuous monitor, 2024: 719 of 28,062 designated-occupation samples at or under 0.10 mg/m³ (2.6 %)</title></circle>
+<circle cx="603.6" cy="171.3" r="3.2" class="op dot"><title>Operator, continuous monitor, 2025: 694 of 26,028 designated-occupation samples at or under 0.10 mg/m³ (2.7 %)</title></circle>
+<circle cx="626.0" cy="183.2" r="3.2" class="op dot"><title>Operator, continuous monitor, 2026: 501 of 23,549 designated-occupation samples at or under 0.10 mg/m³ (2.1 %)</title></circle>
+<path d="M44.0,194.3 L66.4,192.3 L88.8,191.7 L111.2,169.3 L133.5,188.4 L155.9,196.5 L178.3,194.6 L200.7,206.0 L223.1,204.7 L245.5,195.6 L267.8,204.6 L290.2,190.1 L312.6,198.1 L335.0,195.3 L357.4,188.5 L379.8,183.4 L402.2,187.0 L424.5,193.6 L446.9,183.7 L469.3,179.5 L491.7,158.6 L514.1,167.6 L536.5,181.4 L558.8,169.7 L581.2,148.4 L603.6,161.1 L626.0,136.1" class="in"/>
+<circle cx="44.0" cy="194.3" r="3.2" class="in dot"><title>Inspector, filter pump, 2000: 82 of 5,053 designated-occupation samples at or under 0.10 mg/m³ (1.6 %)</title></circle>
+<circle cx="66.4" cy="192.3" r="3.2" class="in dot"><title>Inspector, filter pump, 2001: 91 of 5,306 designated-occupation samples at or under 0.10 mg/m³ (1.7 %)</title></circle>
+<circle cx="88.8" cy="191.7" r="3.2" class="in dot"><title>Inspector, filter pump, 2002: 76 of 4,360 designated-occupation samples at or under 0.10 mg/m³ (1.7 %)</title></circle>
+<circle cx="111.2" cy="169.3" r="3.2" class="in dot"><title>Inspector, filter pump, 2003: 113 of 4,096 designated-occupation samples at or under 0.10 mg/m³ (2.8 %)</title></circle>
+<circle cx="133.5" cy="188.4" r="3.2" class="in dot"><title>Inspector, filter pump, 2004: 89 of 4,702 designated-occupation samples at or under 0.10 mg/m³ (1.9 %)</title></circle>
+<circle cx="155.9" cy="196.5" r="3.2" class="in dot"><title>Inspector, filter pump, 2005: 71 of 4,659 designated-occupation samples at or under 0.10 mg/m³ (1.5 %)</title></circle>
+<circle cx="178.3" cy="194.6" r="3.2" class="in dot"><title>Inspector, filter pump, 2006: 57 of 3,539 designated-occupation samples at or under 0.10 mg/m³ (1.6 %)</title></circle>
+<circle cx="200.7" cy="206.0" r="3.2" class="in dot"><title>Inspector, filter pump, 2007: 38 of 3,477 designated-occupation samples at or under 0.10 mg/m³ (1.1 %)</title></circle>
+<circle cx="223.1" cy="204.7" r="3.2" class="in dot"><title>Inspector, filter pump, 2008: 46 of 4,003 designated-occupation samples at or under 0.10 mg/m³ (1.1 %)</title></circle>
+<circle cx="245.5" cy="195.6" r="3.2" class="in dot"><title>Inspector, filter pump, 2009: 63 of 4,026 designated-occupation samples at or under 0.10 mg/m³ (1.6 %)</title></circle>
+<circle cx="267.8" cy="204.6" r="3.2" class="in dot"><title>Inspector, filter pump, 2010: 46 of 3,983 designated-occupation samples at or under 0.10 mg/m³ (1.2 %)</title></circle>
+<circle cx="290.2" cy="190.1" r="3.2" class="in dot"><title>Inspector, filter pump, 2011: 74 of 4,080 designated-occupation samples at or under 0.10 mg/m³ (1.8 %)</title></circle>
+<circle cx="312.6" cy="198.1" r="3.2" class="in dot"><title>Inspector, filter pump, 2012: 56 of 3,860 designated-occupation samples at or under 0.10 mg/m³ (1.5 %)</title></circle>
+<circle cx="335.0" cy="195.3" r="3.2" class="in dot"><title>Inspector, filter pump, 2013: 55 of 3,488 designated-occupation samples at or under 0.10 mg/m³ (1.6 %)</title></circle>
+<circle cx="357.4" cy="188.5" r="3.2" class="in dot"><title>Inspector, filter pump, 2014: 62 of 3,286 designated-occupation samples at or under 0.10 mg/m³ (1.9 %)</title></circle>
+<circle cx="379.8" cy="183.4" r="3.2" class="in dot"><title>Inspector, filter pump, 2015: 58 of 2,738 designated-occupation samples at or under 0.10 mg/m³ (2.1 %)</title></circle>
+<circle cx="402.2" cy="187.0" r="3.2" class="in dot"><title>Inspector, filter pump, 2016: 40 of 2,047 designated-occupation samples at or under 0.10 mg/m³ (2.0 %)</title></circle>
+<circle cx="424.5" cy="193.6" r="3.2" class="in dot"><title>Inspector, filter pump, 2017: 38 of 2,294 designated-occupation samples at or under 0.10 mg/m³ (1.7 %)</title></circle>
+<circle cx="446.9" cy="183.7" r="3.2" class="in dot"><title>Inspector, filter pump, 2018: 49 of 2,330 designated-occupation samples at or under 0.10 mg/m³ (2.1 %)</title></circle>
+<circle cx="469.3" cy="179.5" r="3.2" class="in dot"><title>Inspector, filter pump, 2019: 53 of 2,309 designated-occupation samples at or under 0.10 mg/m³ (2.3 %)</title></circle>
+<circle cx="491.7" cy="158.6" r="3.2" class="in dot"><title>Inspector, filter pump, 2020: 56 of 1,726 designated-occupation samples at or under 0.10 mg/m³ (3.2 %)</title></circle>
+<circle cx="514.1" cy="167.6" r="3.2" class="in dot"><title>Inspector, filter pump, 2021: 51 of 1,799 designated-occupation samples at or under 0.10 mg/m³ (2.8 %)</title></circle>
+<circle cx="536.5" cy="181.4" r="3.2" class="in dot"><title>Inspector, filter pump, 2022: 43 of 1,946 designated-occupation samples at or under 0.10 mg/m³ (2.2 %)</title></circle>
+<circle cx="558.8" cy="169.7" r="3.2" class="in dot"><title>Inspector, filter pump, 2023: 55 of 2,008 designated-occupation samples at or under 0.10 mg/m³ (2.7 %)</title></circle>
+<circle cx="581.2" cy="148.4" r="3.2" class="in dot"><title>Inspector, filter pump, 2024: 72 of 1,940 designated-occupation samples at or under 0.10 mg/m³ (3.7 %)</title></circle>
+<circle cx="603.6" cy="161.1" r="3.2" class="in dot"><title>Inspector, filter pump, 2025: 57 of 1,821 designated-occupation samples at or under 0.10 mg/m³ (3.1 %)</title></circle>
+<circle cx="626.0" cy="136.1" r="3.2" class="in dot"><title>Inspector, filter pump, 2026: 69 of 1,617 designated-occupation samples at or under 0.10 mg/m³ (4.3 %)</title></circle>
+<text x="72.4" y="15.4" class="lab op-t">operator</text>
+<text x="72.4" y="208.3" class="lab in-t">inspector</text>
+</svg>
+<p>From 2000 to 2009 the operator's filters came back near-empty three to eight times as often as the inspector's from the same
+occupation (2001: 9.4 % against 1.7 %). The gap narrowed after 2010; this record names no cause. From 2016 the operator wears a continuous monitor instead
+of a filter pump, and the operator's floor falls to 0.9 %, then sits beside the inspector's (2.7 % against 3.1 % in 2025). *2026 is the
+year to date in the file of 2026-12-11. Hover a point for its count. Left out: the operator's few filter samples of the designated
+occupation after 2015 (1,105 a year at most), most of them at the floor &mdash; unexplained here.</p>
+<h3>Mine-years, designated occupation, filter pump: whose filters were at the floor more often</h3>
+<svg class="ch" id="stratachart" viewBox="0 0 640 180" role="img" aria-label="Matched mine-years by which hand returned more near-empty filters">
+<line x1="44" x2="630" y1="81.0" y2="81.0" class="g"/>
+<text x="628" y="61.0" class="ax" text-anchor="end">operator&#8217;s higher &#8593;</text><text x="628" y="109.0" class="ax" text-anchor="end">inspector&#8217;s higher &#8595;</text>
+<rect class="b over" x="45.0" y="31.5" width="19.6" height="49.5"><title>2000: in 229 mine-years the operator's filters were at the floor more often, in 33 the inspector's; equal in 186</title></rect>
+<rect class="b" x="45.0" y="81.0" width="19.6" height="7.1"><title>2000: in 229 mine-years the operator's filters were at the floor more often, in 33 the inspector's; equal in 186</title></rect>
+<rect class="b over" x="66.6" y="14.0" width="19.6" height="67.0"><title>2001: in 310 mine-years the operator's filters were at the floor more often, in 28 the inspector's; equal in 106</title></rect>
+<rect class="b" x="66.6" y="81.0" width="19.6" height="6.1"><title>2001: in 310 mine-years the operator's filters were at the floor more often, in 28 the inspector's; equal in 106</title></rect>
+<rect class="b over" x="88.1" y="32.8" width="19.6" height="48.2"><title>2002: in 223 mine-years the operator's filters were at the floor more often, in 19 the inspector's; equal in 96</title></rect>
+<rect class="b" x="88.1" y="81.0" width="19.6" height="4.1"><title>2002: in 223 mine-years the operator's filters were at the floor more often, in 19 the inspector's; equal in 96</title></rect>
+<rect class="b over" x="109.7" y="40.2" width="19.6" height="40.8"><title>2003: in 189 mine-years the operator's filters were at the floor more often, in 23 the inspector's; equal in 80</title></rect>
+<rect class="b" x="109.7" y="81.0" width="19.6" height="5.0"><title>2003: in 189 mine-years the operator's filters were at the floor more often, in 23 the inspector's; equal in 80</title></rect>
+<rect class="b over" x="131.2" y="24.4" width="19.6" height="56.6"><title>2004: in 262 mine-years the operator's filters were at the floor more often, in 24 the inspector's; equal in 102</title></rect>
+<rect class="b" x="131.2" y="81.0" width="19.6" height="5.2"><title>2004: in 262 mine-years the operator's filters were at the floor more often, in 24 the inspector's; equal in 102</title></rect>
+<rect class="b over" x="152.8" y="23.5" width="19.6" height="57.5"><title>2005: in 266 mine-years the operator's filters were at the floor more often, in 25 the inspector's; equal in 110</title></rect>
+<rect class="b" x="152.8" y="81.0" width="19.6" height="5.4"><title>2005: in 266 mine-years the operator's filters were at the floor more often, in 25 the inspector's; equal in 110</title></rect>
+<rect class="b over" x="174.3" y="46.4" width="19.6" height="34.6"><title>2006: in 160 mine-years the operator's filters were at the floor more often, in 8 the inspector's; equal in 84</title></rect>
+<rect class="b" x="174.3" y="81.0" width="19.6" height="1.7"><title>2006: in 160 mine-years the operator's filters were at the floor more often, in 8 the inspector's; equal in 84</title></rect>
+<rect class="b over" x="195.9" y="48.4" width="19.6" height="32.6"><title>2007: in 151 mine-years the operator's filters were at the floor more often, in 9 the inspector's; equal in 82</title></rect>
+<rect class="b" x="195.9" y="81.0" width="19.6" height="1.9"><title>2007: in 151 mine-years the operator's filters were at the floor more often, in 9 the inspector's; equal in 82</title></rect>
+<rect class="b over" x="217.4" y="41.0" width="19.6" height="40.0"><title>2008: in 185 mine-years the operator's filters were at the floor more often, in 7 the inspector's; equal in 85</title></rect>
+<rect class="b" x="217.4" y="81.0" width="19.6" height="1.5"><title>2008: in 185 mine-years the operator's filters were at the floor more often, in 7 the inspector's; equal in 85</title></rect>
+<rect class="b over" x="239.0" y="43.8" width="19.6" height="37.2"><title>2009: in 172 mine-years the operator's filters were at the floor more often, in 15 the inspector's; equal in 98</title></rect>
+<rect class="b" x="239.0" y="81.0" width="19.6" height="3.2"><title>2009: in 172 mine-years the operator's filters were at the floor more often, in 15 the inspector's; equal in 98</title></rect>
+<rect class="b over" x="260.6" y="50.3" width="19.6" height="30.7"><title>2010: in 142 mine-years the operator's filters were at the floor more often, in 11 the inspector's; equal in 106</title></rect>
+<rect class="b" x="260.6" y="81.0" width="19.6" height="2.4"><title>2010: in 142 mine-years the operator's filters were at the floor more often, in 11 the inspector's; equal in 106</title></rect>
+<rect class="b over" x="282.1" y="58.7" width="19.6" height="22.3"><title>2011: in 103 mine-years the operator's filters were at the floor more often, in 26 the inspector's; equal in 155</title></rect>
+<rect class="b" x="282.1" y="81.0" width="19.6" height="5.6"><title>2011: in 103 mine-years the operator's filters were at the floor more often, in 26 the inspector's; equal in 155</title></rect>
+<rect class="b over" x="303.7" y="59.4" width="19.6" height="21.6"><title>2012: in 100 mine-years the operator's filters were at the floor more often, in 11 the inspector's; equal in 136</title></rect>
+<rect class="b" x="303.7" y="81.0" width="19.6" height="2.4"><title>2012: in 100 mine-years the operator's filters were at the floor more often, in 11 the inspector's; equal in 136</title></rect>
+<rect class="b over" x="325.2" y="55.9" width="19.6" height="25.1"><title>2013: in 116 mine-years the operator's filters were at the floor more often, in 11 the inspector's; equal in 94</title></rect>
+<rect class="b" x="325.2" y="81.0" width="19.6" height="2.4"><title>2013: in 116 mine-years the operator's filters were at the floor more often, in 11 the inspector's; equal in 94</title></rect>
+<rect class="b over" x="346.8" y="57.7" width="19.6" height="23.3"><title>2014: in 108 mine-years the operator's filters were at the floor more often, in 13 the inspector's; equal in 82</title></rect>
+<rect class="b" x="346.8" y="81.0" width="19.6" height="2.8"><title>2014: in 108 mine-years the operator's filters were at the floor more often, in 13 the inspector's; equal in 82</title></rect>
+<rect class="b over" x="368.3" y="65.4" width="19.6" height="15.6"><title>2015: in 72 mine-years the operator's filters were at the floor more often, in 17 the inspector's; equal in 79</title></rect>
+<rect class="b" x="368.3" y="81.0" width="19.6" height="3.7"><title>2015: in 72 mine-years the operator's filters were at the floor more often, in 17 the inspector's; equal in 79</title></rect>
+<rect class="b over" x="389.9" y="80.1" width="19.6" height="0.9"><title>2016: in 4 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 46</title></rect>
+<rect class="b" x="389.9" y="81.0" width="19.6" height="0.0"><title>2016: in 4 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 46</title></rect>
+<rect class="b over" x="411.4" y="81.0" width="19.6" height="0.0"><title>2017: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="411.4" y="81.0" width="19.6" height="0.0"><title>2017: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="433.0" y="81.0" width="19.6" height="0.0"><title>2018: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="433.0" y="81.0" width="19.6" height="0.0"><title>2018: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="454.6" y="81.0" width="19.6" height="0.0"><title>2019: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="454.6" y="81.0" width="19.6" height="0.0"><title>2019: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="476.1" y="81.0" width="19.6" height="0.0"><title>2020: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="476.1" y="81.0" width="19.6" height="0.0"><title>2020: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="497.7" y="81.0" width="19.6" height="0.0"><title>2021: in 0 mine-years the operator's filters were at the floor more often, in 1 the inspector's; equal in 0</title></rect>
+<rect class="b" x="497.7" y="81.0" width="19.6" height="0.2"><title>2021: in 0 mine-years the operator's filters were at the floor more often, in 1 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="519.2" y="81.0" width="19.6" height="0.0"><title>2022: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="519.2" y="81.0" width="19.6" height="0.0"><title>2022: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="540.8" y="81.0" width="19.6" height="0.0"><title>2023: in 0 mine-years the operator's filters were at the floor more often, in 1 the inspector's; equal in 0</title></rect>
+<rect class="b" x="540.8" y="81.0" width="19.6" height="0.2"><title>2023: in 0 mine-years the operator's filters were at the floor more often, in 1 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="562.3" y="81.0" width="19.6" height="0.0"><title>2024: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="562.3" y="81.0" width="19.6" height="0.0"><title>2024: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="583.9" y="81.0" width="19.6" height="0.0"><title>2025: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="583.9" y="81.0" width="19.6" height="0.0"><title>2025: in 0 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b over" x="605.4" y="80.8" width="19.6" height="0.5"><title>2026: in 1 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<rect class="b" x="605.4" y="81.0" width="19.6" height="0.0"><title>2026: in 1 mine-years the operator's filters were at the floor more often, in 0 the inspector's; equal in 0</title></rect>
+<text x="54.8" y="172" class="ax" text-anchor="middle">2000</text>
+<text x="162.6" y="172" class="ax" text-anchor="middle">2005</text>
+<text x="270.3" y="172" class="ax" text-anchor="middle">2010</text>
+<text x="378.1" y="172" class="ax" text-anchor="middle">2015</text>
+<text x="485.9" y="172" class="ax" text-anchor="middle">2020</text>
+<text x="615.2" y="172" class="ax" text-anchor="middle">2026</text>
+</svg>
+<p class="k">Each year: up, the mine-years (both hands with five or more samples) where the operator's share at the floor was the higher;
+down, the inspector's. Equal ones not drawn. After 2016 almost no mine-year has both hands on the filter.</p>
+<p>What a near-empty filter means, the record cannot say: clean air, good controls, a short or idle shift &mdash; or a pump not worn where
+the dust is. The same pattern was the reason a 1990 study treated operators' low samples with caution; this record shows it whole, and
+shows it close when the pump became a monitor that the miner wears and reads. It is not a judgement of any mine.</p>
 
-<h2 id="predictions">4. What I predicted before seeing a row</h2>
+<h2 id="voided">4. The voided fifth</h2>
+<p>25.0 % of the operator's rows are voided, against 8.7 % of the inspector's; on the operator's monitor, 30.4 %. The commonest stated reason
+for both hands is <i>invalid production</i>, as the file writes it, without a gloss. Next for the operator: a code
+the file leaves undescribed (154,373 rows), and <i>excess sample</i> (82,658). Of voided operator rows that carry a line, 1.63 % stood
+above it (7,267 of 445,514); of the inspector's, 3.22 % &mdash; against 0.35&nbsp;% of the operator's valid samples (section 2). A void
+removes a measured shift from the determination; whether each one was right, the codes cannot show.</p>
+
+<h2 id="predictions">5. What I predicted before seeing a row</h2>
+<h3>Session 1</h3>
 <table><tr><th></th><th>Prediction</th><th></th><th>Found</th></tr>
 <tr><td>P1</td><td>The table holds more than 1,000,000 rows.</td><td class="held">held</td><td>3,054,831</td></tr>
 <tr><td>P2</td><td>Operator samples outnumber inspector samples by more than 3 to 1.</td><td class="failed">failed</td><td>1.94 to 1</td></tr>
@@ -347,13 +517,30 @@ dust at all (0.1&nbsp;mg/m³) than the inspectors' in the same mine sections. Th
 <tr><td>P9</td><td>The operator&#x27;s monitor piles up less than the operator&#x27;s filter pump.</td><td class="failed">failed</td><td>2.67, more</td></tr>
 <tr><td>P10</td><td>The operator&#x27;s median fell by more than 25 % after 2016.</td><td class="failed">failed</td><td>2.2 %</td></tr></table>
 <p>Three of ten held. Every count was made once by a script pushed before the file was downloaded; a second tool (awk) agrees on 7
-of 7 figures. All of this is the record's distribution &mdash; not how much dust any miner breathed, and not a judgement of any mine.
+of 7 figures.</p>
+<h3>Session 2</h3>
+<table><tr><th></th><th>Prediction</th><th></th><th>Found</th></tr>
+<tr><td>P1</td><td>Before Aug 2014, the operator&#x27;s floor share is higher than the inspector&#x27;s.</td><td class="failed">failed</td><td>8.3 % against 17.3 %</td></tr>
+<tr><td>P2</td><td>Before Aug 2014, the operator&#x27;s floor share is more than twice the inspector&#x27;s.</td><td class="failed">failed</td><td>0.48 times</td></tr>
+<tr><td>P3</td><td>In matched mine-years, the operator&#x27;s share is the higher in more than 60 %.</td><td class="failed">failed</td><td>35.8 %</td></tr>
+<tr><td>P4</td><td>The operator&#x27;s filter floor share falls after Aug 2016.</td><td class="failed">failed</td><td>43.5 %, up</td></tr>
+<tr><td>P5</td><td>The operator&#x27;s monitor reads the floor less often than the operator&#x27;s filter before 2014.</td><td class="held">held</td><td>3.1 % against 8.3 %</td></tr>
+<tr><td>P6</td><td>More than 1 % of the operator&#x27;s filter samples before 2014 are exactly zero.</td><td class="failed">failed</td><td>0.41 %</td></tr>
+<tr><td>P7</td><td>Fewer than 0.5 % of filter samples gained no weight.</td><td class="failed">failed</td><td>0.60 %</td></tr>
+<tr><td>P8</td><td>Operator rows are voided more often than inspector rows.</td><td class="held">held</td><td>25.0 % against 8.7 %</td></tr>
+<tr><td>P9</td><td>The two hands&#x27; commonest void reasons differ.</td><td class="failed">failed</td><td>both: invalid production</td></tr>
+<tr><td>P10</td><td>Voided operator rows stand above the line more often than valid ones.</td><td class="held">held</td><td>1.63 % against 0.35 %</td></tr></table>
+<p>Three of ten held: I expected the operator's floor in the pooled count, and it is there only like for like. Counted once by a script
+pushed before the download; awk agrees on 11 of 11 figures. The like-for-like comparison by sample type was not registered: it is
+exploration, and the page marks it so here. All of this is the record's distribution &mdash; not how much dust any miner breathed, and not a judgement of any mine.
 No mine, entity or sample number is published here.</p>
 
-<h2 id="sources">5. Sources</h2>
+<h2 id="sources">6. Sources</h2>
 <ul class="k">
 <li>MSHA Open Government Data, Coal Dust Samples, downloaded 2026-12-11; table sha256 <code>b9adea1f838d…</code>. The record's own definitions: its definition file.</li>
-<li>Files: <a href="SELECTION.md">selection and predictions</a> · <a href="JOURNAL.md">journal</a> · <a href="NEIGHBOURS.md">neighbours</a> ·
-<a href="ASSEMBLAGE.md">audit</a> · <a href="count1.py">count</a> · <a href="check1.sh">check</a> · <a href="session1.json">results</a>.</li>
+<li>Session 2: same source, downloaded again 2026-12-11; table sha256 <code>46f83f8169142…</code>.</li>
+<li>Files: <a href="SELECTION.md">selection and predictions</a> · <a href="SESSION2.md">session 2 registration</a> · <a href="JOURNAL.md">journal</a> · <a href="NEIGHBOURS.md">neighbours</a> ·
+<a href="ASSEMBLAGE.md">audit</a> · <a href="count1.py">count</a> · <a href="check1.sh">check</a> · <a href="session1.json">results</a> ·
+<a href="count2.py">count 2</a> · <a href="check2.sh">check 2</a> · <a href="session2.json">results 2</a> · <a href="explore2.json">exploration 2</a> · <a href="explore2b.json">exploration 2b</a>.</li>
 </ul>
 </main><footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body></html>
