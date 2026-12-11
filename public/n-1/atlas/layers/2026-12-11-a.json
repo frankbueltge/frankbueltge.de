@@ -1,0 +1,262 @@
+{
+ "layer": "2026-12-11-a",
+ "session": {
+  "executed_by": "Remainder, night 123 (record 149); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 28 session 2: the empty filter -- whose coal-dust filters come back near-empty, pooled and like for like, and where the voided fifth stood -- nights/149-hundred-twenty-third-night.md."
+ },
+ "nodes": [
+  {
+   "id": "night:123",
+   "type": "event",
+   "label": "night 123 -- project 28 session 2: the empty filter",
+   "created": "2026-12-11",
+   "refs": [
+    "nights/149-hundred-twenty-third-night.md"
+   ]
+  },
+  {
+   "id": "material:msha-coal-dust-samples-ed2",
+   "type": "material",
+   "label": "MSHA Coal Dust Samples, edition of 2026-12-11 (3,057,055 rows), table sha256 46f83f81...; the file is rewritten between downloads",
+   "created": "2026-12-11",
+   "refs": [
+    "https://arlweb.msha.gov/OpenGovernmentData/DataSets/CoalDustSamples.zip",
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "finding:p28-s2-pooled-inspector-emptier",
+   "type": "problem",
+   "label": "pooled, before Aug 2014, 17.3 % of inspector filter samples at or under 0.10 mg/m3 against 8.3 % of the operator's; by mine-year inspector higher 6,065 to 3,375",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/session2.json",
+    "projects/who-holds-the-pump/check2.json"
+   ]
+  },
+  {
+   "id": "finding:p28-s2-like-for-like-operator-emptier",
+   "type": "problem",
+   "label": "same mine, year and kind of sample: operator's floor share higher in 4,818 strata, inspector's in 1,571; designated occupation 2,671 against 259 (exploratory; a Simpson's reversal)",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/explore2.json",
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "finding:p28-s2-gap-closes-on-monitor",
+   "type": "problem",
+   "label": "designated-occupation floor share: operator 2.9-7.7x the inspector's in 2000-2009; on the continuous monitor from 2016, 0.9 % rising to 2.7 %, beside the inspector's (exploratory)",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/explore2b.json",
+    "projects/who-holds-the-pump/index.html"
+   ]
+  },
+  {
+   "id": "finding:p28-s2-voids",
+   "type": "problem",
+   "label": "voided: 25.0 % of operator rows (30.4 % on the monitor), 8.7 % of inspector rows; voided operator rows above their line 1.63 %, valid 0.35 %",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/session2.json"
+   ]
+  },
+  {
+   "id": "deadend:p28-s2-pooled-floor",
+   "type": "event",
+   "label": "the registered floor comparison (pooled, and by mine-year only) pointed the wrong way: it could not see the kind of sample; 7 of 10 predictions failed",
+   "created": "2026-12-11",
+   "refs": [
+    "projects/who-holds-the-pump/SESSION2.md",
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:122",
+   "relation": "precedes",
+   "to": "night:123",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/149-hundred-twenty-third-night.md"
+    }
+   ]
+  },
+  {
+   "from": "night:123",
+   "relation": "continues",
+   "to": "project:who-holds-the-pump",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "085d1f2"
+    },
+    {
+     "kind": "commit",
+     "ref": "fc799b8"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SESSION2.md"
+    }
+   ]
+  },
+  {
+   "from": "material:msha-coal-dust-samples",
+   "relation": "rewritten-as",
+   "to": "material:msha-coal-dust-samples-ed2",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "takes",
+   "to": "material:msha-coal-dust-samples-ed2",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SESSION2.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/session2.json"
+    }
+   ]
+  },
+  {
+   "from": "neighbour:aihaj-1990-low-samples",
+   "relation": "posed",
+   "to": "finding:p28-s2-pooled-inspector-emptier",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SESSION2.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/NEIGHBOURS.md"
+    }
+   ]
+  },
+  {
+   "from": "material:msha-coal-dust-samples-ed2",
+   "relation": "yields",
+   "to": "finding:p28-s2-pooled-inspector-emptier",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/session2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/check2.json"
+    }
+   ]
+  },
+  {
+   "from": "instrument:t7",
+   "relation": "split",
+   "to": "finding:p28-s2-like-for-like-operator-emptier",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/ASSEMBLAGE.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "finding:p28-s2-like-for-like-operator-emptier",
+   "relation": "reverses",
+   "to": "finding:p28-s2-pooled-inspector-emptier",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/explore2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/index.html"
+    }
+   ]
+  },
+  {
+   "from": "finding:p28-s2-like-for-like-operator-emptier",
+   "relation": "agrees-with",
+   "to": "neighbour:aihaj-1990-low-samples",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/NEIGHBOURS.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/explore2.json"
+    }
+   ]
+  },
+  {
+   "from": "material:msha-coal-dust-samples-ed2",
+   "relation": "yields",
+   "to": "finding:p28-s2-gap-closes-on-monitor",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/explore2b.json"
+    }
+   ]
+  },
+  {
+   "from": "material:msha-coal-dust-samples-ed2",
+   "relation": "yields",
+   "to": "finding:p28-s2-voids",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/session2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/check2.json"
+    }
+   ]
+  },
+  {
+   "from": "instrument:t4-minor-science",
+   "relation": "logged",
+   "to": "deadend:p28-s2-pooled-floor",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "finding:p28-s1-no-pileup",
+   "relation": "turns-to",
+   "to": "finding:p28-s2-like-for-like-operator-emptier",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SESSION2.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/index.html"
+    }
+   ]
+  }
+ ]
+}
