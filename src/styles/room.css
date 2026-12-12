@@ -53,6 +53,9 @@
   --rm-line: rgb(255 255 255 / 0.13);
   --rm-soft: rgb(255 255 255 / 0.07);
   --rm-serif: 'Literata Variable', 'Iowan Old Style', Georgia, serif;
+  /* the headings' face since 2026-12-12 (Frank's choice, wording private); the research house's
+     name keeps its own serif italic wherever it stands among them */
+  --rm-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --rm-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --rm-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --rm-gutter: clamp(16px, 4.45vw, 64px);
@@ -129,33 +132,22 @@
 
 /* ——— the headline ——— */
 .wall-intro {
-  container-type: inline-size;
   padding-top: clamp(30px, 4.6vw, 70px);
   padding-bottom: clamp(22px, 3vw, 40px);
 }
-/* The headline fills the measure. Set on one line in this face, at this optical size and this
-   tracking, the sentence is 40.67em long (measured in Chromium on 2026-12-11), so n lines of it
-   fill 100cqi; the factor under 1 is the slack a line break leaves. A new sentence needs a new
-   measurement: render it with white-space: nowrap and divide its width by its font size. */
+/* Since 2026-12-12 the headline no longer fills the measure: smaller, on a measure of its own
+   (Frank's call of that day, wording private). */
 .wall-h1 {
-  font-family: var(--rm-serif);
-  font-weight: 400;
-  font-size: calc(100cqi * 4 / 40.67 * 0.92);
-  font-variation-settings: 'opsz' 72;
-  line-height: 1.04;
-  letter-spacing: -0.022em;
+  max-width: 20em;
+  font-family: var(--rm-display);
+  font-weight: 520;
+  font-size: clamp(31px, 3.3vw, 48px);
+  font-variation-settings: 'opsz' 60;
+  line-height: 1.06;
+  letter-spacing: -0.006em;
+  word-spacing: 0.03em;
   color: var(--rm-ink);
   text-wrap: pretty;
-}
-@media (min-width: 560px) {
-  .wall-h1 {
-    font-size: calc(100cqi * 3 / 40.67 * 0.9);
-  }
-}
-@media (min-width: 1100px) {
-  .wall-h1 {
-    font-size: calc(100cqi * 2 / 40.67 * 0.94);
-  }
 }
 
 /* ——— the wall ——— */
@@ -508,11 +500,14 @@
   padding: 15px 2px 0;
 }
 .wall-cap-h {
-  font: 450 clamp(23px, 1.9vw, 30px) / 1.08 var(--rm-serif);
-  letter-spacing: -0.012em;
+  font: 640 clamp(21px, 1.7vw, 26px) / 1.1 var(--rm-display);
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.006em;
 }
 .wall-ch[data-ch='research'] .wall-cap-h {
-  font-style: italic;
+  font: italic 450 clamp(23px, 1.9vw, 29px) / 1.08 var(--rm-serif);
+  font-variation-settings: normal;
+  letter-spacing: -0.012em;
 }
 .wall-cap-line {
   max-width: 48ch;
@@ -575,7 +570,8 @@
   background: #0f0f11;
 }
 .wall-you-h {
-  font: 450 18px/1.2 var(--rm-serif);
+  font: 620 18px/1.2 var(--rm-display);
+  font-variation-settings: 'opsz' 24;
 }
 .wall-you-list {
   flex: 1;
@@ -722,8 +718,13 @@
   margin-bottom: 34px;
 }
 .wall-inside-h {
-  font: 400 clamp(30px, 3.6vw, 52px) / 1.04 var(--rm-serif);
-  letter-spacing: -0.02em;
+  font: 600 clamp(26px, 2.6vw, 38px) / 1.08 var(--rm-display);
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.01em;
+}
+.wall-inside-h em {
+  font: italic 400 1.04em/1 var(--rm-serif);
+  letter-spacing: -0.015em;
 }
 .wall-inside-head p {
   max-width: 56ch;
@@ -749,7 +750,8 @@
   text-decoration: none;
 }
 .wall-grid h3 {
-  font: 450 21px/1.15 var(--rm-serif);
+  font: 620 19px/1.2 var(--rm-display);
+  font-variation-settings: 'opsz' 24;
 }
 .wall-grid a:hover h3 {
   text-decoration: underline;
@@ -905,8 +907,9 @@
   transform: translateY(-1px);
 }
 .pr-h1 {
-  font: 400 clamp(48px, 7vw, 108px) / 0.92 var(--rm-serif);
-  letter-spacing: -0.03em;
+  font: 680 clamp(40px, 5.4vw, 80px) / 0.96 var(--rm-display);
+  font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.02em;
 }
 .pr-tag {
   font: 400 clamp(18px, 1.6vw, 23px) / 1.4 var(--rm-serif);
@@ -1064,11 +1067,13 @@
 .pr-next b {
   display: block;
   margin-top: 6px;
-  font: 400 22px/1.2 var(--rm-serif);
+  font: 600 22px/1.2 var(--rm-display);
+  font-variation-settings: 'opsz' 24;
   color: var(--rm-ink);
 }
 .pr-next .is-research b {
-  font-style: italic;
+  font: italic 400 23px/1.2 var(--rm-serif);
+  font-variation-settings: normal;
 }
 
 /* ——— the screen grows into its page (the router's view transition) ——— */

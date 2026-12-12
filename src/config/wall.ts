@@ -33,10 +33,12 @@ export interface ChannelWords {
 }
 
 export const WALL = {
-  /** Frank's own sentence (2026-12-11), released by him as the page's headline. It is the page's
-   *  only heading line: no name above it (his decision of the same evening) and no list after it.
-   *  The name stays where the name query reads it: the page title, the top bar, the Person data. */
-  headline: 'I work with data and AI and use both to build my projects in creative, forward-thinking ways.',
+  /** The page's headline, in Frank's own direction and chosen by him (2026-12-12, wording private;
+   *  the first, of 2026-12-11, was "I work with data and AI and use both to build my projects in
+   *  creative, forward-thinking ways."). It is the page's only heading line: no name above it and
+   *  no list after it. The name stays where the name query reads it: the page title, the top bar,
+   *  the Person data. */
+  headline: 'I love working with data and AI and turning both into innovative, forward-looking projects.',
 
   aria: { wall: 'Projects', ticker: 'Latest from the projects' },
 
