@@ -104,6 +104,16 @@ describe('the snapshot of the projects that live elsewhere', () => {
       expect(existsSync(publicFile(f)), f).toBe(true)
     }
   })
+
+  it('offers the H.264 film before the WebM one, so Safari does not pick the VP9 file and stay black', () => {
+    for (const page of ['../../components/pages/HomeWall.astro', '../../components/pages/ProjectRoom.astro']) {
+      const src = readFileSync(fileURLToPath(new URL(page, import.meta.url)), 'utf8')
+      const mp4 = src.indexOf('MEDIA.painPoint.mp4')
+      const webm = src.indexOf('MEDIA.painPoint.webm')
+      expect(mp4, page).toBeGreaterThan(-1)
+      expect(webm === -1 || mp4 < webm, page).toBe(true)
+    }
+  })
 })
 
 describe('the channels', () => {

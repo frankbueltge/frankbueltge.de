@@ -136,9 +136,10 @@
   padding-bottom: clamp(22px, 3vw, 40px);
 }
 /* Since 2026-12-12 the headline no longer fills the measure: smaller, on a measure of its own
-   (Frank's call of that day, wording private). */
+   that holds it on two balanced lines from tablet up, four on a phone (Frank's calls of that
+   day, wording private). */
 .wall-h1 {
-  max-width: 20em;
+  max-width: 24em;
   font-family: var(--rm-display);
   font-weight: 520;
   font-size: clamp(31px, 3.3vw, 48px);
@@ -147,7 +148,7 @@
   letter-spacing: -0.006em;
   word-spacing: 0.03em;
   color: var(--rm-ink);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* ——— the wall ——— */
