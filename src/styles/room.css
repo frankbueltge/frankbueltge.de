@@ -201,23 +201,28 @@
   outline: none;
 }
 /* the formats and the light each screen throws */
-.wall-ch[data-ch='pain-point'] {
+.wall-ch[data-ch='pain-point'],
+.wall-you-list li[data-for='pain-point'] {
   --tint: #5b8cff;
   --ar: 16 / 9;
 }
-.wall-ch[data-ch='research'] {
+.wall-ch[data-ch='research'],
+.wall-you-list li[data-for='research'] {
   --tint: #efe2c6;
   --ar: 3 / 4;
 }
-.wall-ch[data-ch='mr-more'] {
+.wall-ch[data-ch='mr-more'],
+.wall-you-list li[data-for='mr-more'] {
   --tint: #f5b800;
   --ar: 9 / 16;
 }
-.wall-ch[data-ch='data-snack'] {
+.wall-ch[data-ch='data-snack'],
+.wall-you-list li[data-for='data-snack'] {
   --tint: #23dde3;
   --ar: 16 / 10;
 }
-.wall-ch[data-ch='datavism'] {
+.wall-ch[data-ch='datavism'],
+.wall-you-list li[data-for='datavism'] {
   --tint: #5fe486;
   --ar: 16 / 10;
 }
@@ -607,7 +612,9 @@
   width: 100%;
   height: 100%;
   border-radius: 4px;
-  background: var(--rm-mute);
+  /* each bar in the light of its own screen; the name beside it says the same, so the colour
+     only repeats what the row already reads (Frank, 2026-12-12: grey bars read as switched off) */
+  background: var(--tint, var(--rm-mute));
   transform: scaleX(var(--share, 0));
   transform-origin: left center;
   transition: transform 0.9s ease;
