@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { numberWord } from '@/lib/atelier/sessions'
 import { NAMING } from './naming'
 import { SITE } from '@/lib/site'
+import { seoOf } from '@/lib/wall/wall'
 
 /** Kanon-Regel: Zahlen werden aus Daten gerendert, nie in Beschreibungstexte geschrieben.
  *  Die Catalogues-Einleitung ist die begründete Ausnahme — dort trägt das Zahlwort den
@@ -223,7 +224,9 @@ describe('the entrance carries the name', () => {
     // Frank's decision of 2026-12-11 (wording private): the wall's one heading is his own
     // sentence, with no name above it. The name query reads the page title, the top bar (above)
     // and the Person data, so the title must open with the name.
-    expect(index).toMatch(/const seoTitle = `Frank Bültge — /)
+    expect(index).toContain("seoOf('front')")
+    expect(seoOf('front').title.startsWith(`${SITE.name} — `)).toBe(true)
+    expect(seoOf('front').description.startsWith(`${SITE.name}, `)).toBe(true)
     const wall = read('../components/pages/HomeWall.astro')
     expect(wall).toContain('<h1 class="wall-h1">{WALL.headline}</h1>')
   })

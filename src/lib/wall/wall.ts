@@ -26,6 +26,7 @@ import type { CycleState } from '@/lib/ecology/v3'
 import { arrivalsByDay, daysBefore, entryInstant, lineOf, newestOf } from '@/lib/ops/edition'
 import type { FeedEntry, HouseId } from '@/lib/ops/house-feed'
 import { arrivedAfter, counted, DAY_MS, dayOf } from '@/lib/ops/since'
+import { SITE } from '@/lib/site'
 
 // ── the snapshot ─────────────────────────────────────────────────────────────────────────────
 
@@ -268,6 +269,29 @@ export function insideEntries(): NavEntry[] {
     }
     return { id: item.id, name: item.name, href: item.href, line: item.line }
   })
+}
+
+// ── the tab and the search snippet ──────────────────────────────────────────────────────────
+
+/**
+ * The titles and descriptions of the front page and the research front page. The front page is
+ * the authority page for the name query, so its title and description open with the name and the
+ * role (src/pages/index.astro tells why); its heading is Frank's sentence instead. Both fit the
+ * windows a search result shows: a title of at most sixty characters, a description of at most
+ * a hundred and sixty (wall.test.ts holds both).
+ */
+export function seoOf(page: 'front' | 'research'): { title: string; description: string } {
+  if (page === 'research') {
+    return {
+      title: `${NAMING.title} | ${SITE.name}`,
+      description: `How AI can support artistic research: a federated research ecology, Machine Attention, a lab of experiments and its catalogues. Git is the archive.`,
+    }
+  }
+  const names = projectEntries().map((e) => e.name)
+  return {
+    title: `${SITE.name} — ${SITE.role.en} · Projects`,
+    description: `${SITE.name}, ${SITE.role.en}: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`,
+  }
 }
 
 // ── the index's live lines ───────────────────────────────────────────────────────────────────

@@ -22,6 +22,7 @@ import {
   programmeLead,
   projectEntries,
   readScreens,
+  seoOf,
   showRows,
   sinceLine,
   sinceYesterday,
@@ -269,6 +270,27 @@ describe('the ticker', () => {
     for (const s of standing) {
       expect(s.date).toBeNull()
       expect(s.href.startsWith('/work/')).toBe(true)
+    }
+  })
+})
+
+describe('the tab and the search snippet', () => {
+  it('fit a search result’s windows, on the front page and on the research front page', () => {
+    for (const page of ['front', 'research'] as const) {
+      const { title, description } = seoOf(page)
+      expect(title.length, title).toBeLessThanOrEqual(60)
+      expect(description.length, description).toBeLessThanOrEqual(160)
+      expect(description.length, description).toBeGreaterThan(70)
+    }
+  })
+
+  it('name every project in the front page’s description, in the wall’s order', () => {
+    const { description } = seoOf('front')
+    let at = -1
+    for (const e of projectEntries()) {
+      const i = description.indexOf(e.name)
+      expect(i, e.name).toBeGreaterThan(at)
+      at = i
     }
   })
 })

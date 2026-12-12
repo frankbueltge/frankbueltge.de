@@ -8,12 +8,11 @@
 // earlier entrances kept unlinked in the repo, are told in src/pages/index.astro.
 import Page from '@/layouts/Page.astro'
 import HomeEdition from '@/components/pages/HomeEdition.astro'
-import { NAMING } from '@/config/naming'
+import { seoOf } from '@/lib/wall/wall'
 
-const title = `${NAMING.title} | Frank Bültge`
-const description =
-  'How AI and automation can support and extend artistic research: machine-run practices, instruments and studies, every claim tied to its evidence — a federated research ecology, Machine Attention, the lab and its catalogues. Git is the archive.'
+// Its own title and description, which fit a search result's windows (src/lib/wall/wall.ts).
+const seo = seoOf('research')
 ---
-<Page title={title} description={description} surface="paper">
+<Page title={seo.title} description={seo.description} surface="paper">
   <HomeEdition />
 </Page>

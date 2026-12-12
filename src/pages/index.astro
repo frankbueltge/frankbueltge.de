@@ -35,9 +35,7 @@
 // entrance; the approval trail is docs/decision-log.md.
 import Page from '@/layouts/Page.astro'
 import HomeWall from '@/components/pages/HomeWall.astro'
-import { SITE } from '@/lib/site'
-import { projectEntries } from '@/lib/wall/wall'
-import { WALL } from '@/config/wall'
+import { seoOf } from '@/lib/wall/wall'
 
 // SEO: the home page is the authority page for the name query Frank Bültge. Title and
 // description therefore lead with name and role (the strongest entity signal for a name query),
@@ -55,10 +53,9 @@ import { WALL } from '@/config/wall'
 // 2026-12-11: the wall's h1 is Frank's own sentence, without his name (his decision, wording
 // private). The name stays where the name query reads it: first in this title and this
 // description, in the top bar, and in the Person data of every page; naming.test.ts holds all three.
-const names = projectEntries().map((p) => p.name)
-const seoTitle = `Frank Bültge — ${SITE.role.en} · Projects`
-const seoDescription = `Frank Bültge, ${SITE.role.en}: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. ${WALL.headline}`
+// The title and the description are src/lib/wall/wall.ts's (seoOf), where a test holds their length.
+const seo = seoOf('front')
 ---
-<Page title={seoTitle} description={seoDescription} surface="room">
+<Page title={seo.title} description={seo.description} surface="room">
   <HomeWall />
 </Page>
