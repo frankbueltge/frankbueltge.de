@@ -416,8 +416,8 @@ export const NAMING = {
       {
         name: 'data-snack.com',
         href: 'https://data-snack.com',
-        description: 'A character-driven data magazine (a cyber-diner with a cast of its own). A main project in its own right.',
-        short: 'A character-driven data magazine; its Plenum keeps its minutes in its own repository.',
+        description: 'Five-minute games about the systems that play you, in a 3D diner that runs in the browser, hosted by a cast of its own. A main project in its own right.',
+        short: 'Five-minute games in a 3D diner; its Plenum keeps its minutes in its own repository.',
         /* The cast of that magazine sits as the Plenum. Until 2026-10-17 its minutes were mirrored
          * into this repo and rendered at /plenum; with the publication rule of that day (the site
          * publishes the practices' finished works and presentations, src/lib/engines/publication.mjs)

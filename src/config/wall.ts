@@ -49,7 +49,7 @@ export const WALL = {
     { id: 'pain-point', project: 'pain-point', short: 'an interactive drama for the browser', kind: 'Interactive drama' },
     { id: 'research', short: 'machine-run research: practices, a machine, a lab', kind: 'Research house' },
     { id: 'mr-more', project: 'mr-more', short: 'a satire of the attention economy', kind: 'Satire show' },
-    { id: 'data-snack', project: 'data-snack', short: 'a character-driven data magazine', kind: 'Data magazine' },
+    { id: 'data-snack', project: 'data-snack', short: 'five-minute games in a 3D diner', kind: 'Browser games' },
     { id: 'datavism', project: 'datavism', short: 'a data-activism lab', kind: 'Data-activism lab' },
   ] as ChannelWords[],
 

@@ -133,9 +133,11 @@ export const MEDIA = {
   mrMore: (id: string) => `/projects/mr-more/${id}.webp`,
   mrMoreSize: { width: 404, height: 720 },
   dataSnack: {
-    /** the whole front page, top to bottom, for the screen to scroll through */
+    /** the whole front page, top to bottom, for the screen to scroll through: since 2026-12-12 the
+     *  new front page under the 3D diner (data-snack.com/counter), its top and foot are the diner */
     scroll: '/projects/data-snack/scroll.webp',
-    scrollSize: { width: 720, height: 2138 },
+    scrollSize: { width: 720, height: 1720 },
+    /** the project's own page: a frame from inside the 3D diner (Cookie Roulette), 16:10 */
     front: '/projects/data-snack/front.webp',
   },
   datavism: { front: '/projects/datavism/front.webp' },
