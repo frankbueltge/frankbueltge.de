@@ -10,6 +10,7 @@ import { t } from '@/i18n/ui'
 import { ogSlug } from '@/lib/og'
 import { workForPath, workJsonLd } from '@/lib/structured-data'
 import { alternatesFor } from '@/lib/seo/languages'
+import { ABOUT_REVISED } from '@/data/about'
 
 // Skin fest auf mono (data-skin am <html>) — der Zyklus ist stillgelegt. Skins
 // + SkinSwitcher bleiben im Repo; Reaktivierung = SkinSwitcher wieder mounten
@@ -63,6 +64,10 @@ const person = {
   image: `${SITE.url}/frank-bueltge.webp`,
   email: `mailto:${SITE.email}`,
   jobTitle: SITE.role[locale],
+  // The byline a profile page shows under the name (2026-12-12; Google reads `description` on the
+  // ProfilePage's main entity): role and city, then his own sentence from the front page
+  // (src/config/wall.ts, WALL.headline) in the third person.
+  description: `${SITE.role[locale]} in ${SITE.city}. Works with data and AI and turns both into innovative, forward-looking projects of his own.`,
   address: {
     '@type': 'PostalAddress',
     addressLocality: SITE.city,
@@ -117,6 +122,9 @@ const profilePage = profileLanguage
       url: canonical,
       name: `${profileLanguage === 'de' ? 'Über' : 'About'} ${SITE.name}`,
       inLanguage: profileLanguage,
+      // the day the profile's texts last changed, the one /about and /de/ show at their foot
+      // (src/data/about.ts; about.test.ts keeps it from going stale)
+      dateModified: ABOUT_REVISED.date,
       mainEntity: { '@id': `${SITE.url}/#person` },
       isPartOf: { '@id': `${SITE.url}/#website` },
     }
