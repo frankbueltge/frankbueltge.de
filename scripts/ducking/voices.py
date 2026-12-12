@@ -54,9 +54,10 @@ REST_PERIOD = 150.0   # seconds before everything else repeats
 REST_MARGIN = 0.3     # audio kept on both sides of the loop, so encoder padding never falls inside it
 # AAC bitrates, in kbps. A voice is mono speech at 24 kHz; the crowd and the record carry more at once.
 # Lowered on 2026-11-02 from 48 and 72, when the desk grew from eleven channels to thirteen and a round no
-# longer fitted the six megabytes a phone is asked to load (src/lib/ducking/voices.test.ts).
-VOICE_KBPS = 40
-MIX_KBPS = 64
+# longer fitted the six megabytes a phone is asked to load (src/lib/ducking/voices.test.ts). Lowered again on
+# 2026-11-29 to 28 and 48: the rounds after cycles 016 to 019 carried more lines per channel and rendered at 6.9 to 8.1 MB.
+VOICE_KBPS = 28
+MIX_KBPS = 48
 REST_WEEK = 7
 REST_MAX_CHARS = 64
 REST_SPEEDS = (0.94, 1.06)
