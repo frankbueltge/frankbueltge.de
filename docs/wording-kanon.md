@@ -585,6 +585,11 @@ human", „the architect & conductor", „the human decides".
 *Addendum 2026-10-17:* the press bio on `/dossier` is a place like `/about`: the name stands there
 once in prose, in the third person, and the rest of the page speaks in roles.
 
+*Addendum 2026-12-12:* `/de/` is `/about` in German (Frank's go, wording private), the one page the
+site keeps in two languages; the name stands there as on `/about`. Its text is the German half of
+`src/data/about.ts` and follows the English half section by section (`about.test.ts`); whoever
+changes one half changes the other in the same commit. The rest of the site stays English.
+
 ## Prinzipien
 
 - **Stets aktuell (Frank, 25.07., verbindlich):** Die Site erzählt immer den neuesten

@@ -278,8 +278,9 @@ describe('the prune, on a built site in miniature', () => {
   }
   for (const path of PAGES) put(dist, path, '<p>page</p>')
   put(base, 'src/content/studio/works/s2/meta.json', JSON.stringify({ status: 'in progress: increment 1 of 3, 2026-10-16' }))
-  // a rule that shadows a published file, so the warning has something to report
-  put(dist, '_redirects', '/attention/* /elsewhere 301\n')
+  // a rule that shadows a published file, so the warning has something to report, and one that
+  // only sends a file's index.html address to its own directory, which shadows nothing
+  put(dist, '_redirects', '/arch/index.html /arch/ 301\n/attention/* /elsewhere 301\n')
 
   const result = prunePublication({ dist, publicDir: pub, root: base, readWorks: () => new Set(['n-1/projects/p1/index.html']) })
   const gone = new Set(result.removed)
@@ -334,6 +335,10 @@ describe('the prune, on a built site in miniature', () => {
   it('reports a redirect that would take a published file off the site', () => {
     expect(result.shadowed.some((s) => s.startsWith('/attention/ → /elsewhere'))).toBe(true)
     expect(result.warnings.some((w) => w.includes('caught by a redirect rule'))).toBe(true)
+  })
+
+  it('does not report a redirect to another address of the same file (/de/index.html → /de/)', () => {
+    expect(result.shadowed.filter((s) => s.startsWith('/arch/'))).toEqual([])
   })
 
   it('decides without deleting on a dry run', () => {

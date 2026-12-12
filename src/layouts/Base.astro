@@ -9,6 +9,7 @@ import { SITE, type Locale } from '@/lib/site'
 import { t } from '@/i18n/ui'
 import { ogSlug } from '@/lib/og'
 import { workForPath, workJsonLd } from '@/lib/structured-data'
+import { alternatesFor } from '@/lib/seo/languages'
 
 // Skin fest auf mono (data-skin am <html>) — der Zyklus ist stillgelegt. Skins
 // + SkinSwitcher bleiben im Repo; Reaktivierung = SkinSwitcher wieder mounten
@@ -104,18 +105,23 @@ const website = {
   publisher: { '@id': `${SITE.url}/#person` },
 }
 // /about is the page about the person (2026-10-17): marked as a ProfilePage whose main entity is
-// the Person above, so the name query has one authoritative page to resolve to.
-const profilePage = /^\/about\/?$/.test(Astro.url.pathname)
+// the Person above, so the name query has one authoritative page to resolve to. Its German twin
+// /de/ (2026-12-12) is the same profile in German: a ProfilePage in its own language about the
+// same Person, and each names the other as its alternate below (src/lib/seo/languages.ts).
+const profileLanguage = /^\/about\/?$/.test(Astro.url.pathname) ? 'en' : /^\/de\/?$/.test(Astro.url.pathname) ? 'de' : null
+const profilePage = profileLanguage
   ? {
       '@context': 'https://schema.org',
       '@type': 'ProfilePage',
-      '@id': `${SITE.url}/about/#profile`,
+      '@id': `${SITE.url}${profileLanguage === 'de' ? '/de/' : '/about/'}#profile`,
       url: canonical,
-      name: `About ${SITE.name}`,
+      name: `${profileLanguage === 'de' ? 'Über' : 'About'} ${SITE.name}`,
+      inLanguage: profileLanguage,
       mainEntity: { '@id': `${SITE.url}/#person` },
       isPartOf: { '@id': `${SITE.url}/#website` },
     }
   : null
+const alternates = alternatesFor(Astro.url.pathname)
 // Per-instrument CreativeWork, attributed to Frank — only on work pages.
 const work = workForPath(Astro.url.pathname)
 const workLd = work ? workJsonLd(work, locale, canonical) : null
@@ -165,6 +171,7 @@ const workLd = work ? workJsonLd(work, locale, canonical) : null
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <link rel="alternate" type="application/rss+xml" title="Protocol" href="/protocol/feed.xml" />
     <link rel="alternate" type="application/rss+xml" title="Trending" href="/trending/feed.xml" />
     <link rel="alternate" type="application/rss+xml" title="Playbook for Human Extinction" href="/playbook/feed.xml" />

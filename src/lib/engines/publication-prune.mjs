@@ -287,9 +287,12 @@ export function prunePublication({ dist, publicDir, root, readWorks = n1Publishe
     text = rewritten
     const rules = parseRedirects(text)
     for (const path of remaining) {
-      for (const address of servedAt(path)) {
+      const addresses = servedAt(path)
+      for (const address of addresses) {
         const hit = matchRedirect(rules, address)
-        if (hit && hit.rule.status !== 200) shadowed.push(`${address} → ${hit.location} (_redirects line ${hit.rule.line})`)
+        // A rule that sends one address of a file to another of its own (/de/index.html → /de/,
+        // 2026-12-12) keeps the file on the site.
+        if (hit && hit.rule.status !== 200 && !addresses.includes(hit.location)) shadowed.push(`${address} → ${hit.location} (_redirects line ${hit.rule.line})`)
       }
     }
   }

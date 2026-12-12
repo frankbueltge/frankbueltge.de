@@ -10,15 +10,38 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/ui/cn'
 import EmailVisible from '@/components/EmailVisible.astro'
 
-const locale = (Astro.currentLocale ?? 'en') as Locale
+interface Props {
+  /** The page's language: English on /about, German on /de/ (2026-12-12, src/pages/de/). */
+  locale?: Locale
+}
+const locale: Locale = Astro.props.locale ?? ((Astro.currentLocale ?? 'en') as Locale)
 const a = aboutContent[locale]
+// The few words the page says itself, outside src/data/about.ts, in both languages. `twin` is the
+// same page in the other language (src/lib/seo/languages.ts); `rest` tells a German reader that
+// the pages these sections lead to are English.
+const COPY = {
+  en: {
+    reach: 'Reachable directly by',
+    reachRest: 'or on LinkedIn. For projects, conversations, or just a good question about data — see also',
+    mrMore: 'MR. MORE on YouTube',
+    twin: { href: '/de/', lang: 'de', label: 'Diese Seite auf Deutsch' },
+    rest: null,
+  },
+  de: {
+    reach: 'Direkt erreichbar unter',
+    reachRest: 'oder auf LinkedIn. Für Projekte, Austausch oder einfach eine gute Frage zu Daten; das Kontaktformular steht unter',
+    mrMore: 'MR. MORE auf YouTube',
+    twin: { href: '/about/', lang: 'en', label: 'This page in English' },
+    rest: 'Die übrige Site ist englisch.',
+  },
+}[locale]
 // `me` marks the person's own profiles (rel="me", the identity link a profile can confirm back);
 // the projects are links to his works, not to him.
 const links = [
   { label: 'LinkedIn', href: SITE.social.linkedin, rel: 'me noreferrer' },
   { label: 'GitHub', href: SITE.social.github, rel: 'me noreferrer' },
   { label: 'Pain Point', href: SITE.projects.painPoint, rel: 'noreferrer' },
-  { label: 'MR. MORE on YouTube', href: SITE.projects.mrMore, rel: 'noreferrer' },
+  { label: COPY.mrMore, href: SITE.projects.mrMore, rel: 'noreferrer' },
   { label: 'datavism.org', href: SITE.projects.datavism, rel: 'noreferrer' },
   { label: 'data-snack.com', href: SITE.projects.dataSnack, rel: 'noreferrer' },
 ]
@@ -58,6 +81,10 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
     <div>
       <h1 class="text-display font-bold">Frank Bültge</h1>
       <p class="mt-2 font-mono text-mono uppercase tracking-[0.2em] text-fg-muted">{SITE.role[locale]} · {SITE.city}</p>
+      <p class="mt-3 font-mono text-mono-sm text-fg-muted">
+        <a href={COPY.twin.href} hreflang={COPY.twin.lang} lang={COPY.twin.lang} class="underline underline-offset-4 hover:text-fg">{COPY.twin.label} →</a>
+        {COPY.rest && <span> · {COPY.rest}</span>}
+      </p>
     </div>
   </div>
   <p class="mt-8 max-w-2xl text-h2 font-normal text-fg">{a.lede}</p>
@@ -78,11 +105,10 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
     ))}
   </div>
 
-  <h2 class={cn(kicker, 'mt-12')}>Contact</h2>
+  <h2 class={cn(kicker, 'mt-12')}>{t(locale, 'contact.title')}</h2>
   <p class="mt-3 max-w-lg text-body text-fg-muted">
-    Reachable directly by <EmailVisible><a href={`mailto:${SITE.email}`} class={quietLink}>{SITE.email}</a></EmailVisible>
-    or on LinkedIn. For projects, conversations, or just a good question about data — see
-    also <a href="/contact" class={quietLink}>/contact</a>.
+    {COPY.reach} <EmailVisible><a href={`mailto:${SITE.email}`} class={quietLink}>{SITE.email}</a></EmailVisible>
+    {COPY.reachRest} <a href="/contact" class={quietLink}>/contact</a>.
   </p>
 
   <h2 class={cn(kicker, 'mt-10')}>{t(locale, 'about.name')}</h2>

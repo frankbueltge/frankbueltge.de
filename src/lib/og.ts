@@ -22,6 +22,11 @@ export const OG_PAGES: Record<string, { title: string; description: string }> = 
     title: 'Frank Bültge',
     description: 'Data & AI Engineer — the person behind the site: work, method, contact',
   },
+  // /de/, the German twin of /about (2026-12-12): the one card in German, like the page it is for.
+  'about-de': {
+    title: 'Frank Bültge',
+    description: 'Data & AI Engineer in Karlsruhe — eigene Projekte, Methode, Kontakt',
+  },
   projects: {
     title: 'Projects',
     description: 'Own projects at the intersection of data, AI and design',
@@ -130,6 +135,9 @@ export const OG_PAGES: Record<string, { title: string; description: string }> = 
 
 /** Pfad (mit/ohne /en, mit/ohne Trailing-Slash) → OG-Slug; Default 'home'. */
 export function ogSlug(pathname: string): keyof typeof OG_PAGES {
+  // /de/ is a page of its own again (2026-12-12), the German /about; every other /de path is an
+  // old German address and keeps its English card.
+  if (/^\/de\/?$/.test(pathname)) return 'about-de'
   const p = pathname.replace(/^\/de/, '').replace(/\/+$/, '') || '/'
   if (p === '/') return 'home'
   if (p === '/research') return 'research'

@@ -1,0 +1,13 @@
+---
+// /de/: /about in German (2026-12-12, Frank's go, wording private). The one page the site keeps in
+// two languages, for German readers and the German name query (src/lib/seo/languages.ts). Same
+// page, same texts: the German half of src/data/about.ts, the frame around it stays English like
+// on the imprint.
+import Page from '@/layouts/Page.astro'
+import AboutPage from '@/components/pages/AboutPage.astro'
+import { aboutContent } from '@/data/about'
+const a = aboutContent.de
+---
+<Page title={a.metaTitle} description={a.metaDesc} lang="de">
+  <AboutPage locale="de" />
+</Page>
