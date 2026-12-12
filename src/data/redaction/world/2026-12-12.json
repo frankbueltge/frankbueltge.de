@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-12",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-12T05:36:21Z",
+    "counts": {
+      "botwall": 10,
+      "gone_404": 2,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 285,
+      "other": 1,
+      "server_error": 0,
+      "unreachable": 2
+    },
+    "decided": 288,
+    "excluded_unverifiable": 12,
+    "gone": 2,
+    "gone_ci95": [
+      0.0019,
+      0.025
+    ],
+    "gone_rate": 0.0069,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0132
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-10",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "989wclz.com",
+        "first_seen": "20261210020000",
+        "http_code": 404,
+        "title": "Man Taken Into Custody After Extended Police Presence at Kittery Motel",
+        "url": "https://989wclz.com/news/074470-man-taken-into-custody-after-extended-police-presence-at-kittery-motel/"
+      },
+      {
+        "class": "gone_404",
+        "domain": "illawarramercury.com.au",
+        "first_seen": "20261210040000",
+        "http_code": 404,
+        "title": "Prison 'hell' for Thai teen murder accused if convicted",
+        "url": "https://www.illawarramercury.com.au/story/9406812/prison-hell-for-thai-teen-murder-accused-if-convicted/"
+      }
+    ],
+    "sample_drawn_at": "2026-12-11T05:32:59Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4713,
+      "replaced": 4322,
+      "trivial": 679,
+      "update": 390
+    },
+    "day": "2026-12-11",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Mallikarjun",
+          "Kharge",
+          "India",
+          "News"
+        ],
+        "after": "Mallikarjun Kharge: '850-seat Lok Sabha could resemble Chinese parliament': Kharge at CWC meet; INDIA bloc's future on agenda | India News",
+        "before": "'850-seat Lok Sabha could resemble Chinese parliament': M Kharge at CWC meet; INDIA bloc's future on agenda",
+        "detected": "2026-12-11T06:32:59Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "M"
+        ],
+        "similarity": 0.857,
+        "url": "https://timesofindia.indiatimes.com/india/850-seat-lok-sabha-could-resemble-chinese-parliament-m-kharge-at-cwc-meet-india-blocs-future-on-agenda/articleshow/136613061.cms",
+        "weight": 10,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Xbox",
+          "Play",
+          "Anywhere"
+        ],
+        "after": "Xbox leaks a surprise Star Wars: Knights of the Old Republic Remake trailer before The Game Awards, confirming Xbox Play Anywhere",
+        "before": "Xbox leaks a surprise Star Wars: Knights of the Old Republic Remake trailer before The Game Awards, confirming Game Pass",
+        "detected": "2026-12-11T12:46:21Z",
+        "domain": "windowscentral.com",
+        "removed": [
+          "Game",
+          "Pass"
+        ],
+        "similarity": 0.85,
+        "url": "https://www.windowscentral.com/gaming/xbox/xbox-leaks-star-wars-knights-of-the-old-republic-remake-trailer",
+        "weight": 10,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "TNF"
+        ],
+        "after": "BetMGM Bonus Code FOXNEWS Covers Your First Vikings vs Patriots Bet up to $1500 Ahead of TNF",
+        "before": "BetMGM Bonus Code FOXNEWS Covers Your First Vikings vs Patriots Bet up to $1500 Ahead of Thursday Night Footba",
+        "detected": "2026-12-11T21:03:02Z",
+        "domain": "foxnews.com",
+        "removed": [
+          "Thursday",
+          "Night",
+          "Footba"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.foxnews.com/outkick-betting/betmgm-bonus-code-foxnews-covers-your-first-vikings-vs-patriots-bet-up-1500-ahead-thursday-night-footba",
+        "weight": 8,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 14336,
+      "PAGE_TEXTCHANGE": 127695,
+      "PAGE_TITLECHANGE": 47362,
+      "UNCHANGED_CONTENT": 728750
+    },
+    "title_changes_en": 10104,
+    "trace": [
+      {
+        "bytes_billed": 25165824,
+        "created": "1797053539931",
+        "job_id": "world_gdg_counts_20261211",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 231735296,
+        "created": "1797053545372",
+        "job_id": "world_gdg_titles_20261211",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-12T05:36:21Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-11.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}

@@ -1,7 +1,7 @@
 {
   "changed_count": 0,
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T05:32:28Z",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T05:32:03Z",
   "pick": null,
   "pipeline_version": "0.2.0",
   "redactions": [],
@@ -14,7 +14,7 @@
     "url": "https://web.archive.org/"
   },
   "unverifiable": {
-    "count": 4,
+    "count": 6,
     "items": [
       {
         "detail": "live page answers 200",
@@ -23,7 +23,16 @@
         "reason": "archive_error",
         "side": "live",
         "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide",
-        "wayback_ts": "20261209124136"
+        "wayback_ts": "20261211062504"
+      },
+      {
+        "detail": "live page answers 200",
+        "institution": "NOAA",
+        "label": "Globale Temperatur (Erklärstück)",
+        "reason": "archive_error",
+        "side": "live",
+        "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature",
+        "wayback_ts": "20261211011306"
       },
       {
         "detail": "captcha",
@@ -51,10 +60,20 @@
         "side": "live",
         "url": "https://www.unhcr.org/refugee-statistics/",
         "wayback_ts": "20261210042855"
+      },
+      {
+        "detail": "no prose sentence",
+        "institution": "White House",
+        "label": "Prioritäten",
+        "reason": "boilerplate",
+        "side": "before",
+        "url": "https://www.whitehouse.gov/priorities/",
+        "wayback_ts": "20261209165325"
       }
     ],
     "reasons": {
-      "archive_error": 1,
+      "archive_error": 2,
+      "boilerplate": 1,
       "botwall": 2,
       "challenge": 1
     }
