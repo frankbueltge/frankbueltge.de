@@ -1,0 +1,1226 @@
+/* src/styles/room.css — the room: the front page's wall of screens and the projects' own pages
+ * (2026-12-11, Frank's decision of that day, wording private; src/config/wall.ts has the reason).
+ *
+ * HOW A PAGE GETS IT. A page passes `surface="room"` to Page.astro, which stamps
+ * <html data-surface="room">. The room is dark under both themes — screens light a dark room,
+ * the way a control room or a cinema is dark — so the block below pins the frame's tokens to
+ * the room's values on the top bar and on the page's own `.room` container, the way paper.css
+ * does for the paper ground. The frame's footer is a black island anyway.
+ *
+ * THE LIGHT. Three registered custom properties carry the room's light: --room (the colour of
+ * the screen that is on) and --rx / --ry (where that screen stands in the wall). The wall's
+ * script writes them with style.setProperty, never a style attribute (the CSP drops those), and
+ * the stylesheet eases them, so the room's light slides from screen to screen.
+ *
+ * FORMATS. Every screen has its medium's own format (--ar): a film 16:9, a Short 9:16, a page of
+ * paper 3:4, a website 16:10. Size is a format, never a rank. The tints (--tint) are the light a
+ * screen throws, not a category of a figure: every screen is named by its caption.
+ */
+
+@property --room {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0);
+}
+@property --rx {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 400px;
+}
+@property --ry {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 300px;
+}
+
+:root[data-surface='room'] {
+  --surface-color: #0b0b0c;
+  color-scheme: dark;
+}
+:root[data-surface='room'] body {
+  background-color: var(--surface-color);
+}
+/* the frame's vignette darkens every page's edges; the room keeps its own light */
+:root[data-surface='room'] .vignette {
+  display: none;
+}
+
+:root[data-surface='room'] :is(.site-bar, .room) {
+  --rm-ground: #0b0b0c;
+  --rm-ink: #edebe6;
+  --rm-mute: #a9a6a0;
+  --rm-faint: #8a8781;
+  --rm-line: rgb(255 255 255 / 0.13);
+  --rm-soft: rgb(255 255 255 / 0.07);
+  --rm-serif: 'Literata Variable', 'Iowan Old Style', Georgia, serif;
+  --rm-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --rm-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --rm-gutter: clamp(16px, 4.45vw, 64px);
+
+  /* the frame's tokens, pinned to the room under both themes */
+  --color-bg: var(--rm-ground);
+  --color-panel: #121214;
+  --color-panel-2: #18181b;
+  --color-fg: var(--rm-ink);
+  --color-fg-muted: var(--rm-mute);
+  --color-fg-faint: var(--rm-faint);
+  --color-accent: var(--rm-ink);
+  --color-accent-soft: var(--rm-mute);
+  --color-line: var(--rm-line);
+  --color-line-lift: rgb(255 255 255 / 0.3);
+  --line-soft: var(--rm-soft);
+  --color-ring: #fff;
+  --rgb-bg: 11 11 12;
+  --rgb-accent: 237 235 230;
+}
+
+/* ———————————————————————————————————————————————————————————————————————————————————————————
+   The room itself
+   ——————————————————————————————————————————————————————————————————————————————————————————— */
+.room {
+  --room: rgb(0 0 0 / 0);
+  flex: 1;
+  width: 100%;
+  overflow-x: clip;
+  background: color-mix(in oklab, var(--room) 7%, var(--rm-ground));
+  color: var(--rm-ink);
+  font-family: var(--rm-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  transition:
+    --room 1s ease,
+    --rx 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    --ry 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.room *,
+.room *::before,
+.room *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.room a {
+  color: inherit;
+}
+.room :where(h1, h2, h3, p, ol, ul, dl, dd, figure) {
+  margin: 0;
+}
+.room :where(img, video) {
+  display: block;
+  max-width: 100%;
+}
+.room :where(button) {
+  font: inherit;
+  color: inherit;
+}
+.room [hidden] {
+  display: none !important;
+}
+.room :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* the page's measure: the top bar's, so the wall's left edge stands under the name */
+.room-band {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--rm-gutter);
+}
+
+/* ——— the headline ——— */
+.wall-intro {
+  container-type: inline-size;
+  padding-top: clamp(30px, 4.6vw, 70px);
+  padding-bottom: clamp(22px, 3vw, 40px);
+}
+/* The headline fills the measure. Set on one line in this face, at this optical size and this
+   tracking, the sentence is 40.67em long (measured in Chromium on 2026-12-11), so n lines of it
+   fill 100cqi; the factor under 1 is the slack a line break leaves. A new sentence needs a new
+   measurement: render it with white-space: nowrap and divide its width by its font size. */
+.wall-h1 {
+  font-family: var(--rm-serif);
+  font-weight: 400;
+  font-size: calc(100cqi * 4 / 40.67 * 0.92);
+  font-variation-settings: 'opsz' 72;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  color: var(--rm-ink);
+  text-wrap: pretty;
+}
+@media (min-width: 560px) {
+  .wall-h1 {
+    font-size: calc(100cqi * 3 / 40.67 * 0.9);
+  }
+}
+@media (min-width: 1100px) {
+  .wall-h1 {
+    font-size: calc(100cqi * 2 / 40.67 * 0.94);
+  }
+}
+.wall-how {
+  margin-top: 16px;
+  font: 13px/1.4 var(--rm-mono);
+  color: var(--rm-faint);
+}
+.wall-how-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .wall-how-pointer {
+    display: none;
+  }
+  .wall-how-touch {
+    display: inline;
+  }
+}
+
+/* ——— the wall ——— */
+.wall-wrap {
+  position: relative;
+  isolation: isolate;
+}
+/* the room's light: a wide pool of the lit screen's colour, centred on it */
+.wall-wrap::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: calc(var(--rx) - 700px);
+  top: calc(var(--ry) - 520px);
+  width: 1400px;
+  height: 1040px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--room) 42%, transparent),
+    color-mix(in oklab, var(--room) 12%, transparent) 55%,
+    transparent
+  );
+}
+.wall {
+  display: grid;
+  gap: 34px;
+}
+.wall-row {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+/* each row's columns in proportion to its screens' formats, so the screens of a row stand equally tall */
+.wall-r1 {
+  grid-template-columns: 1.7778fr 0.75fr 0.5625fr;
+}
+.wall-r2 {
+  grid-template-columns: 1.6fr 1.6fr 1.3333fr;
+}
+
+.wall-ch {
+  --tint: #ffffff;
+  --ar: 16 / 9;
+  position: relative;
+  display: block;
+  isolation: isolate;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+/* the formats and the light each screen throws */
+.wall-ch[data-ch='pain-point'] {
+  --tint: #5b8cff;
+  --ar: 16 / 9;
+}
+.wall-ch[data-ch='research'] {
+  --tint: #efe2c6;
+  --ar: 3 / 4;
+}
+.wall-ch[data-ch='mr-more'] {
+  --tint: #f5b800;
+  --ar: 9 / 16;
+}
+.wall-ch[data-ch='data-snack'] {
+  --tint: #23dde3;
+  --ar: 16 / 10;
+}
+.wall-ch[data-ch='datavism'] {
+  --tint: #5fe486;
+  --ar: 16 / 10;
+}
+.wall-ch[data-ch='you'] {
+  --tint: #ffffff;
+  --ar: 4 / 3;
+}
+
+/* the glow behind a lit screen */
+.wall-glow {
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  top: -9%;
+  width: 124%;
+  aspect-ratio: var(--ar);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tint) 55%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.wall-ch.is-on .wall-glow {
+  opacity: 0.5;
+}
+
+.wall-scr {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ar);
+  border-radius: 7px;
+  background: #050506;
+  box-shadow:
+    0 0 0 1px var(--rm-line),
+    0 20px 50px -30px rgb(0 0 0 / 0.9);
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.7s ease;
+  container-type: size;
+}
+.wall-scr > img,
+.wall-scr > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a screen that is not on goes quiet: dimmed, and a step back */
+.wall-scr::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #070708;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.wall.is-live .wall-ch[data-ch]:not(.is-on):not([data-ch='you']) .wall-scr::after {
+  opacity: 0.66;
+}
+.wall.is-live .wall-ch[data-ch]:not(.is-on):not([data-ch='you']) .wall-scr {
+  transform: scale(0.982);
+}
+.wall-ch.is-on .wall-scr {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tint) 70%, transparent),
+    0 34px 90px -24px color-mix(in oklab, var(--tint) 60%, transparent);
+}
+.wall-ch:focus-visible .wall-scr {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* the on-screen display: the channel's number and its label */
+.wall-osd {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.wall-num {
+  font: 500 13px/1 var(--rm-mono);
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+}
+/* The research screen is a sheet of paper: its number is printed on it. */
+.wall-ch[data-ch='research'] .wall-num {
+  color: #18171a;
+  text-shadow: none;
+}
+.wall-bug {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px 4px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font: 500 10.5px/1 var(--rm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wall-bug::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tint);
+  opacity: 0.35;
+}
+.wall-ch.is-on .wall-bug::before {
+  opacity: 1;
+  animation: wall-blink 1.6s steps(2, jump-none) infinite;
+}
+@keyframes wall-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+/* the line a picture tube draws when it comes on */
+.wall-sweep {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.wall-ch.is-on .wall-sweep {
+  animation: wall-sweep 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) 1;
+}
+@keyframes wall-sweep {
+  0% {
+    top: -3px;
+    opacity: 0.95;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* what a screen does while it is watched: a page scrolls, a picture leans in, a reel turns */
+.wall-scr > .wall-pan {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  animation: wall-pan 46s linear infinite alternate;
+  animation-play-state: paused;
+}
+.wall-ch.is-on .wall-pan {
+  animation-play-state: running;
+}
+@keyframes wall-pan {
+  to {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+.wall-zoom {
+  transform-origin: 30% 30%;
+  animation: wall-zoom 18s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.wall-ch.is-on .wall-zoom {
+  animation-play-state: running;
+}
+@keyframes wall-zoom {
+  to {
+    transform: scale(1.12);
+  }
+}
+.wall-reel {
+  position: absolute;
+  inset: 0;
+}
+.wall-reel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.wall-reel img.is-cur {
+  opacity: 1;
+}
+
+/* ——— the research house's screen: its own front page, small, on paper ——— */
+.wall-ch[data-ch='research'] .wall-scr {
+  background: #f2efe8;
+}
+.wall-paper {
+  padding: 13cqw 7.5cqw 9cqw;
+  color: #18171a;
+  font-family: var(--rm-sans);
+  text-align: left;
+}
+.wall-paper-kicker {
+  font-size: 3.1cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #4e4b45;
+}
+.wall-paper-title {
+  margin-top: 2.2cqw;
+  font: italic 400 8.6cqw/1.04 var(--rm-serif);
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+.wall-paper-date {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4cqw;
+  padding: 1.6cqw 0;
+  border-top: 3px double #18171a;
+  border-bottom: 1px solid #18171a;
+  font-size: 2.9cqw;
+  letter-spacing: 0.04em;
+  color: #3a352d;
+}
+.wall-paper-k {
+  margin-top: 6cqw;
+  font-size: 2.9cqw;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #bb391c;
+}
+.wall-paper-lead {
+  margin-top: 2cqw;
+  font: 400 6.4cqw/1.12 var(--rm-serif);
+  letter-spacing: -0.01em;
+}
+.wall-paper-since {
+  margin-top: 6cqw;
+  padding: 2.4cqw 3cqw;
+  background: #ebe6da;
+  font-size: 3.3cqw;
+  color: #3a352d;
+}
+.wall-paper-list {
+  margin-top: 4cqw;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #d8d2c4;
+}
+.wall-paper-list li {
+  display: grid;
+  gap: 0.6cqw;
+  padding: 2.6cqw 0;
+  border-bottom: 1px solid #d8d2c4;
+  font: 400 3.9cqw/1.3 var(--rm-serif);
+}
+.wall-paper-list b {
+  font: 600 2.6cqw/1.2 var(--rm-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6a645a;
+}
+
+/* ——— captions ——— */
+.wall-cap {
+  display: grid;
+  gap: 5px;
+  padding: 15px 2px 0;
+}
+.wall-cap-h {
+  font: 450 clamp(23px, 1.9vw, 30px) / 1.08 var(--rm-serif);
+  letter-spacing: -0.012em;
+}
+.wall-ch[data-ch='research'] .wall-cap-h {
+  font-style: italic;
+}
+.wall-cap-line {
+  max-width: 48ch;
+  color: var(--rm-mute);
+  font-size: 15px;
+  line-height: 1.45;
+}
+/* what the screen is showing: ink once it is on, with the screen's light as a dot, never as the
+   colour of the text */
+.wall-cap-live {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 12.5px/1.45 var(--rm-mono);
+  color: var(--rm-faint);
+  transition: color 0.5s;
+}
+.wall-cap-live::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tint);
+  opacity: 0.45;
+  transform: translateY(-1px);
+  transition: opacity 0.5s;
+}
+.wall-ch.is-on .wall-cap-live {
+  color: var(--rm-ink);
+}
+.wall-ch.is-on .wall-cap-live::before {
+  opacity: 1;
+}
+.wall-arrow {
+  display: inline-block;
+  margin-left: 0.2em;
+  font-family: var(--rm-sans);
+  font-size: 0.7em;
+  vertical-align: 0.12em;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.wall-ch.is-on .wall-arrow,
+.wall-ch:hover .wall-arrow,
+.wall-ch:focus-visible .wall-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* ——— the sixth screen: you ——— */
+.wall-ch[data-ch='you'] .wall-scr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 44px 18px 16px;
+  background: #0f0f11;
+}
+.wall-you-h {
+  font: 450 18px/1.2 var(--rm-serif);
+}
+.wall-you-list {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 0;
+  list-style: none;
+}
+.wall-you-list li {
+  display: grid;
+  grid-template-columns: 7.6em minmax(0, 1fr) 3.2em;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--rm-mute);
+}
+/* names and bars stay in ink: the list is read by its names, and no colour stands for a project */
+.wall-you-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wall-you-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--rm-soft);
+}
+.wall-you-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--rm-mute);
+  transform: scaleX(var(--share, 0));
+  transform-origin: left center;
+  transition: transform 0.9s ease;
+}
+.wall-you-time {
+  font: 500 12px/1 var(--rm-mono);
+  color: var(--rm-ink);
+  text-align: right;
+}
+.wall-you-fine {
+  font: 11.5px/1.4 var(--rm-mono);
+  color: var(--rm-faint);
+}
+.wall-you-total {
+  color: var(--rm-ink);
+}
+/* ——— the ticker ——— */
+.wall-ticker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: clamp(36px, 4vw, 56px);
+  border-block: 1px solid var(--rm-line);
+  background: rgb(0 0 0 / 0.25);
+}
+.wall-ticker-label {
+  flex: none;
+  padding: 13px var(--rm-gutter) 12px;
+  border-right: 1px solid var(--rm-line);
+  font: 500 11.5px/1 var(--rm-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rm-ink);
+}
+.wall-lane {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.wall-crawl {
+  display: flex;
+  width: max-content;
+  animation: wall-crawl 90s linear infinite;
+}
+.wall-ticker.is-paused .wall-crawl,
+.wall-ticker:hover .wall-crawl,
+.wall-ticker:focus-within .wall-crawl {
+  animation-play-state: paused;
+}
+@keyframes wall-crawl {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.wall-crawl ul {
+  display: flex;
+  gap: 44px;
+  margin: 0;
+  padding: 0 44px 0 28px;
+  list-style: none;
+}
+.wall-crawl li {
+  white-space: nowrap;
+  font: 13px/1 var(--rm-mono);
+  color: var(--rm-mute);
+}
+.wall-crawl a {
+  display: inline-block;
+  padding: 13px 0 12px;
+  text-decoration: none;
+}
+.wall-crawl a:hover {
+  color: #fff;
+}
+.wall-crawl b {
+  color: var(--rm-ink);
+  font-weight: 500;
+}
+.wall-crawl time {
+  margin-right: 10px;
+  color: var(--rm-faint);
+}
+.wall-pause {
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-left: 1px solid var(--rm-line);
+  background: none;
+  color: var(--rm-mute);
+  font: 12px/1 var(--rm-mono);
+  cursor: pointer;
+}
+.wall-pause:hover {
+  color: #fff;
+}
+
+/* ——— inside the research ——— */
+.wall-inside {
+  padding-top: clamp(56px, 7vw, 104px);
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+.wall-inside-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 56px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+.wall-inside-h {
+  font: 400 clamp(30px, 3.6vw, 52px) / 1.04 var(--rm-serif);
+  letter-spacing: -0.02em;
+}
+.wall-inside-head p {
+  max-width: 56ch;
+  color: var(--rm-mute);
+}
+.wall-inside-head p a {
+  color: var(--rm-ink);
+}
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rm-line);
+}
+.wall-grid a {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  padding: 20px 22px 24px 0;
+  border-bottom: 1px solid var(--rm-line);
+  text-decoration: none;
+}
+.wall-grid h3 {
+  font: 450 21px/1.15 var(--rm-serif);
+}
+.wall-grid a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.wall-grid p {
+  color: var(--rm-mute);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.wall-grid-live {
+  font: 12px/1.45 var(--rm-mono);
+  color: var(--rm-faint);
+}
+.wall-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: #f2efe8;
+  color: #121212 !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wall-enter:hover {
+  background: #fff;
+}
+
+/* ——— about ——— */
+.wall-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px 56px;
+  align-items: start;
+  padding-top: 40px;
+  padding-bottom: 56px;
+  border-top: 1px solid var(--rm-line);
+}
+.wall-about p {
+  max-width: 40ch;
+  font: 400 clamp(19px, 1.6vw, 24px) / 1.4 var(--rm-serif);
+}
+.wall-about nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 6px;
+}
+.wall-about nav a {
+  color: var(--rm-mute);
+}
+.wall-about nav a:hover {
+  color: #fff;
+}
+
+/* ——— a project's own page ——— */
+.pr {
+  --tint: #ffffff;
+  --ar: 16 / 9;
+  padding-bottom: 80px;
+}
+.pr[data-ch='pain-point'] {
+  --tint: #5b8cff;
+  --ar: 16 / 9;
+}
+.pr[data-ch='mr-more'] {
+  --tint: #f5b800;
+  --ar: 9 / 16;
+}
+.pr[data-ch='data-snack'] {
+  --tint: #23dde3;
+  --ar: 16 / 10;
+}
+.pr[data-ch='datavism'] {
+  --tint: #5fe486;
+  --ar: 16 / 10;
+}
+/* The room takes the colour of the channel it shows, as it does on the wall. */
+.room:has(> .pr[data-ch='pain-point']) {
+  --room: #5b8cff;
+}
+.room:has(> .pr[data-ch='mr-more']) {
+  --room: #f5b800;
+}
+.room:has(> .pr[data-ch='data-snack']) {
+  --room: #23dde3;
+}
+.room:has(> .pr[data-ch='datavism']) {
+  --room: #5fe486;
+}
+.pr-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  font: 13px/1 var(--rm-mono);
+  color: var(--rm-mute);
+}
+.pr-top a {
+  padding-block: 12px;
+  text-decoration: none;
+}
+.pr-top a:hover {
+  color: #fff;
+}
+.pr-hero {
+  position: relative;
+  width: 100%;
+  max-height: 76vh;
+  margin-inline: auto;
+  overflow: hidden;
+  aspect-ratio: var(--ar);
+  border-radius: 8px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tint) 45%, transparent),
+    0 50px 140px -40px color-mix(in oklab, var(--tint) 55%, transparent);
+}
+.pr-hero > img,
+.pr-hero > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pr-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px 56px;
+  align-items: end;
+  padding-top: 34px;
+}
+.pr-kind {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  font: 12.5px/1.4 var(--rm-mono);
+  color: var(--rm-mute);
+}
+.pr-kind::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tint);
+  transform: translateY(-1px);
+}
+.pr-h1 {
+  font: 400 clamp(48px, 7vw, 108px) / 0.92 var(--rm-serif);
+  letter-spacing: -0.03em;
+}
+.pr-tag {
+  font: 400 clamp(18px, 1.6vw, 23px) / 1.4 var(--rm-serif);
+  color: var(--rm-ink);
+}
+.pr-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.pr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: #0b0b0c !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pr-btn:hover {
+  background: color-mix(in oklab, var(--tint) 80%, #fff);
+}
+.pr-btn--ghost {
+  background: none;
+  color: var(--rm-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--rm-line);
+}
+.pr-btn--ghost:hover {
+  background: var(--rm-soft);
+}
+.pr-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px 56px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rm-line);
+}
+.pr-text p {
+  max-width: 64ch;
+  margin-bottom: 16px;
+  color: var(--rm-ink);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.pr-text ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--rm-mute);
+}
+.pr-text li {
+  margin-bottom: 6px;
+}
+.pr-text li::marker {
+  color: var(--tint);
+}
+.pr-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 22px;
+  align-content: start;
+  font-size: 15px;
+}
+.pr-facts dt {
+  font: 12px/1.6 var(--rm-mono);
+  color: var(--rm-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pr-facts dd {
+  color: var(--rm-ink);
+}
+.pr-facts dd a {
+  text-underline-offset: 3px;
+}
+.pr-facts dd a + a::before {
+  content: ' · ';
+  display: inline-block;
+  margin-inline: 0.3em;
+  color: var(--rm-faint);
+}
+.pr-eps-h {
+  margin-top: 36px;
+  font: 500 12px/1 var(--rm-mono);
+  color: var(--rm-faint);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pr-eps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+.pr-ep {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.pr-ep-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--rm-line);
+}
+.pr-ep-img img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.pr-ep small {
+  font: 12px/1 var(--rm-mono);
+  color: var(--rm-faint);
+}
+.pr-ep-title {
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.pr-ep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font: 12.5px/1.4 var(--rm-mono);
+  color: var(--rm-mute);
+}
+.pr-ep-links a:hover {
+  color: #fff;
+}
+.pr-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rm-line);
+  font: 13px/1.4 var(--rm-mono);
+  color: var(--rm-mute);
+}
+.pr-next a {
+  text-decoration: none;
+}
+.pr-next a:hover {
+  color: #fff;
+}
+.pr-next-to {
+  text-align: right;
+}
+.pr-next b {
+  display: block;
+  margin-top: 6px;
+  font: 400 22px/1.2 var(--rm-serif);
+  color: var(--rm-ink);
+}
+.pr-next .is-research b {
+  font-style: italic;
+}
+
+/* ——— the screen grows into its page (the router's view transition) ——— */
+.wall-ch[data-ch='pain-point'] .wall-scr,
+.pr[data-ch='pain-point'] .pr-hero {
+  view-transition-name: screen-pain-point;
+}
+.wall-ch[data-ch='mr-more'] .wall-scr,
+.pr[data-ch='mr-more'] .pr-ep.is-newest .pr-ep-img {
+  view-transition-name: screen-mr-more;
+}
+.wall-ch[data-ch='data-snack'] .wall-scr,
+.pr[data-ch='data-snack'] .pr-hero {
+  view-transition-name: screen-data-snack;
+}
+.wall-ch[data-ch='datavism'] .wall-scr,
+.pr[data-ch='datavism'] .pr-hero {
+  view-transition-name: screen-datavism;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(screen-pain-point),
+  ::view-transition-group(screen-mr-more),
+  ::view-transition-group(screen-data-snack),
+  ::view-transition-group(screen-datavism) {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  ::view-transition-old(screen-pain-point),
+  ::view-transition-new(screen-pain-point),
+  ::view-transition-old(screen-mr-more),
+  ::view-transition-new(screen-mr-more),
+  ::view-transition-old(screen-data-snack),
+  ::view-transition-new(screen-data-snack),
+  ::view-transition-old(screen-datavism),
+  ::view-transition-new(screen-datavism) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    overflow: clip;
+  }
+}
+
+/* ——— a tablet ——— */
+@media (max-width: 1099.98px) {
+  .wall-r1 {
+    grid-template-columns: 0.75fr 0.5625fr;
+  }
+  .wall-r1 .wall-ch[data-ch='pain-point'] {
+    grid-column: 1 / -1;
+  }
+  .wall-r2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wall-r2 .wall-ch[data-ch='you'] {
+    grid-column: 1 / -1;
+  }
+  .wall-ch[data-ch='you'] .wall-scr {
+    aspect-ratio: auto;
+    min-height: 280px;
+  }
+  .wall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pr-eps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* ——— a phone ——— */
+@media (max-width: 699.98px) {
+  .wall-intro {
+    padding-top: 30px;
+  }
+  .wall,
+  .wall-row {
+    gap: 44px;
+  }
+  .wall-r1,
+  .wall-r2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* a tall screen on a phone is as tall as most of the display allows, and centred */
+  .wall-ch:is([data-ch='mr-more'], [data-ch='research']) .wall-scr {
+    width: min(100%, 62vh * var(--ar));
+    margin-inline: auto;
+  }
+  .wall-glow {
+    left: -6%;
+    top: -5%;
+    width: 112%;
+  }
+  .wall-ch:is([data-ch='mr-more'], [data-ch='research']) .wall-glow {
+    left: 50%;
+    width: calc(min(100%, 62vh * var(--ar)) * 1.12);
+    translate: -50% 0;
+  }
+  .wall-ticker-label {
+    padding-inline: 16px 12px;
+  }
+  .wall-inside-head,
+  .wall-about,
+  .pr-head,
+  .pr-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wall-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pr-hero {
+    max-height: 70vh;
+  }
+}
+
+/* ——— less motion: everything stands still, and the ticker is a list ——— */
+@media (prefers-reduced-motion: reduce) {
+  .room {
+    transition: none;
+  }
+  .wall-pan,
+  .wall-zoom,
+  .wall-crawl,
+  .wall-ch.is-on .wall-bug::before,
+  .wall-ch.is-on .wall-sweep {
+    animation: none !important;
+  }
+  .wall-crawl {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .wall-crawl ul {
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+  .wall-crawl ul + ul {
+    display: none;
+  }
+  .wall-pause {
+    display: none;
+  }
+}

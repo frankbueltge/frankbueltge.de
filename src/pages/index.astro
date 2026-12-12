@@ -28,10 +28,14 @@
 // 2026-11-02: the edition leads with the lab — a carousel of the lab's experiments under the
 // masthead, and the selected works under it holding the practices' pieces only (Frank's decision,
 // wording private; docs/decision-log.md). Everything else on the page follows them unchanged.
+// 2026-12-11: THE WALL — the front page shows every project, each as a screen in its medium's own
+// format (Frank's decision of that day, wording private; src/config/wall.ts). The research house is
+// one of the projects now: the edition above moved whole and unchanged to /research
+// (src/pages/research/index.astro), and HomeEdition.astro is mounted there. HomeWall.astro is the
+// entrance; the approval trail is docs/decision-log.md.
 import Page from '@/layouts/Page.astro'
-import HomeEdition from '@/components/pages/HomeEdition.astro'
-import { NAMING } from '@/config/naming'
-import { SITE } from '@/lib/site'
+import HomeWall from '@/components/pages/HomeWall.astro'
+import { seoOf } from '@/lib/wall/wall'
 
 // SEO: the home page is the authority page for the name query Frank Bültge. Title and
 // description therefore lead with name and role (the strongest entity signal for a name query),
@@ -46,10 +50,12 @@ import { SITE } from '@/lib/site'
 // 2026-10-11: The name line moved from the entrance's own eyebrow to the left end of the top
 // bar (TopBar.astro renders NAMING.eyebrow), where it stands on every page, this one included;
 // naming.test.ts and front-door.test.ts hold it there.
-const seoTitle = `Frank Bültge — ${SITE.role.en} · ${NAMING.title}`
-const seoDescription =
-  `Frank Bültge — ${SITE.role.en}. Projects and experiments on how AI and automation can support and extend artistic research — machine-run practices, instruments and studies, every claim tied to its evidence. Among them: a federated research ecology, Machine Attention, datavism.org and data-snack.com. Git is the archive.`
+// 2026-12-11: the wall's h1 is Frank's own sentence, without his name (his decision, wording
+// private). The name stays where the name query reads it: first in this title and this
+// description, in the top bar, and in the Person data of every page; naming.test.ts holds all three.
+// The title and the description are src/lib/wall/wall.ts's (seoOf), where a test holds their length.
+const seo = seoOf('front')
 ---
-<Page title={seoTitle} description={seoDescription} surface="paper">
-  <HomeEdition />
+<Page title={seo.title} description={seo.description} surface="room">
+  <HomeWall />
 </Page>

@@ -13,7 +13,7 @@ interface Props {
   noindex?: boolean
   canonicalPath?: string
   /** see Base.astro — the ground this page stands on, where it is not the mono skin */
-  surface?: 'paper'
+  surface?: 'paper' | 'room'
   /** see Base.astro — a page's own preview image; extra head matter goes into the `head` slot */
   ogImage?: string
   /** see Base.astro — false keeps the page out of the visitor count (the analytics opt-out) */

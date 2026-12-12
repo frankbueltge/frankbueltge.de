@@ -1,15 +1,19 @@
 ---
+// A project's own page (2026-12-11): the projects on the front page's wall, each in the room
+// (src/components/pages/ProjectRoom.astro). Atlas is not one of them — it is a catalogue of the
+// research house, and /work/atlas leads to /atlas (public/_redirects). The card pages before
+// (WorkDetail.astro) stay in the repo unmounted.
 import Page from '@/layouts/Page.astro'
-import WorkDetail from '@/components/pages/WorkDetail.astro'
-import { getProjects, getProject } from '@/data/projects'
+import ProjectRoom from '@/components/pages/ProjectRoom.astro'
+import { getProject } from '@/data/projects'
+import { WALL } from '@/config/wall'
 
 export function getStaticPaths() {
-  return getProjects().map((p) => ({ params: { slug: p.slug } }))
+  return WALL.channels.flatMap((c) => (c.project ? [{ params: { slug: c.project } }] : []))
 }
 const { slug } = Astro.params
 const p = getProject(slug!)!
-const locale = 'en' as const
 ---
-<Page title={`${p.name} | Frank Bültge`} description={p.tagline[locale] + ' — ' + p.description[locale]}>
-  <WorkDetail slug={slug!} />
+<Page title={`${p.name} | Frank Bültge`} description={p.tagline.en + ' — ' + p.description.en} surface="room">
+  <ProjectRoom slug={slug!} />
 </Page>

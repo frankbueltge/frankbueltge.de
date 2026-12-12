@@ -538,6 +538,22 @@ Quelle: `docs/design_handoff_homepage_ecology/README.md` (Franks Handoff, 2026-1
   curators & press seemed too lofty, so both footers, the page's kicker and its title say Dossier.
   The page itself is unchanged; the lab's picks keep their place on it.
 
+### Addendum 2026-12-11: the front page shows every project
+
+- **The front page is a wall of the projects** (Frank's decision of 2026-12-11, wording private):
+  Pain Point, *how AI can support artistic research*, MR. MORE, data-snack.com and datavism.org,
+  each as a screen in its medium's own format; a size is a format, never a rank. The research
+  house is one of the projects: the edition of 2026-10-11 moved whole and unchanged to
+  `/research`. Words in `src/config/wall.ts`, every derivation in `src/lib/wall/wall.ts`.
+- **The headline is `WALL.headline`, Frank's own sentence**, released by him for the page: the
+  page's only h1, no name above it, nothing listed after it. The page never frames the projects as
+  made with AI; he works with data and AI and uses both to build them (wording private; guarded in
+  `src/lib/wall/wall.test.ts`). The name stays in the page title, the top bar and the Person data.
+- **The menu** is Projects · About · Contact. The Projects sheet lists the five projects and, under
+  *Inside the research*, the parts of the research house (`NAMING.nav`). `/work` 301s to the front
+  page and `/work/atlas` to `/atlas`; the project pages stay at `/work/<slug>`, in the wall's dark
+  room.
+
 ## Schwarze Liste (zurückgezogen — nie als aktuell verwenden)
 
 | Phrase | Status |
