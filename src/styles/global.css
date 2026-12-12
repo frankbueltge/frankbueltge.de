@@ -683,3 +683,17 @@ body {
    backdrop); the modal body scrolls itself and keeps its overscroll from escaping. */
 html:has(#mdref-modal[open]) { overflow: hidden; }
 #mdref-body { overscroll-behavior: contain; }
+
+/* ── The catalogues: entries off screen wait until they come near (2026-12-12) ──
+   /papers, /atlas and /datasets render every entry on the server, so the whole catalogue stands
+   without JavaScript and a crawler reads all of it. On a phone that used to mean laying out
+   thousands of cards before the first screen settled (22,000 elements on /papers). An entry far
+   off screen is now skipped in layout and paint until the reader scrolls near it; it stays in the
+   page, in find-in-page and in the accessibility tree. Measured on a phone profile with the CPU
+   slowed fourfold: main-thread work on /papers 5.4 s → 2.3 s, its longest task 1.5 s → 0.5 s;
+   /atlas 2.5 s → 1.0 s. The height is a first guess until a card has been drawn once, then its
+   own (`auto`). The DOM contract is src/lib/catalogue/controller.ts's. */
+[data-catalogue] [data-list] > [data-card] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20rem;
+}

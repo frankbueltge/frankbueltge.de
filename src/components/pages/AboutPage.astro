@@ -8,6 +8,7 @@ import { aboutContent } from '@/data/about'
 import { SITE, type Locale } from '@/lib/site'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/ui/cn'
+import EmailVisible from '@/components/EmailVisible.astro'
 
 const locale = (Astro.currentLocale ?? 'en') as Locale
 const a = aboutContent[locale]
@@ -79,7 +80,7 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
 
   <h2 class={cn(kicker, 'mt-12')}>Contact</h2>
   <p class="mt-3 max-w-lg text-body text-fg-muted">
-    Reachable directly by <a href={`mailto:${SITE.email}`} class={quietLink}>{SITE.email}</a>
+    Reachable directly by <EmailVisible><a href={`mailto:${SITE.email}`} class={quietLink}>{SITE.email}</a></EmailVisible>
     or on LinkedIn. For projects, conversations, or just a good question about data — see
     also <a href="/contact" class={quietLink}>/contact</a>.
   </p>
@@ -92,7 +93,7 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
     {links.map((l) => (
       <li><a href={l.href} target="_blank" rel={l.rel} class={chip}>{l.label} ↗</a></li>
     ))}
-    <li><a href={`mailto:${SITE.email}`} class={chip}>{SITE.email}</a></li>
+    <li><EmailVisible><a href={`mailto:${SITE.email}`} class={chip}>{SITE.email}</a></EmailVisible></li>
   </ul>
 
   {/* The ProfilePage node is emitted once, by Base.astro (/about/#profile). This page used to

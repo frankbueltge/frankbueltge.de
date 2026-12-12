@@ -71,6 +71,13 @@ describe('the practices’ sitemap', () => {
     expect(xml.indexOf('/a/?x=1&amp;y=2')).toBeLessThan(xml.indexOf('/b/'))
   })
 
+  it('dates a page only where the date is known to be true', () => {
+    const xml = sitemapXml(['/studio/werke-html/2026-10-16-filed-under/', '/studio/'], 'https://example.org', '2026-12-12')
+    expect(xml).toContain('<loc>https://example.org/studio/werke-html/2026-10-16-filed-under/</loc><lastmod>2026-10-16</lastmod>')
+    expect(xml).toContain('<loc>https://example.org/studio/</loc></url>')
+    expect(xml.match(/<lastmod>/g)).toHaveLength(1)
+  })
+
   it('is added to the index once, however often the build runs', () => {
     const index = '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://frankbueltge.de/sitemap-0.xml</loc></sitemap></sitemapindex>'
     const once = withSitemap(index, 'https://frankbueltge.de/sitemap-practices.xml')

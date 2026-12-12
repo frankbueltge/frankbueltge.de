@@ -7,6 +7,7 @@ import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import rehypeRepoLinks from './src/lib/engines/rehype-repo-links.mjs'
 import publicationPrune from './src/lib/engines/publication-prune.mjs'
+import { buildDay, lastmodFor } from './src/lib/seo/lastmod.mjs'
 
 // Other sessions' checkouts of this repository, which the dev server leaves alone (vite.server).
 const worktrees = fileURLToPath(new URL('./.claude/worktrees', import.meta.url))
@@ -128,6 +129,13 @@ export default defineConfig({
         // the analytics opt-out is a noindex tool, not a page to find (the /society/room conflict)
         !/\/analytics-opt-out(\/|$)/.test(page) &&
         !/\/werke\/?$/.test(page),
+      // A date only where it is true (2026-12-12): the date in a dated page's own address, the day
+      // of the build for a page that shows nightly data, nothing for the rest
+      // (src/lib/seo/lastmod.mjs). The deploy's IndexNow step reads these dates back.
+      serialize(item) {
+        const lastmod = lastmodFor(item.url, buildDay())
+        return lastmod ? { ...item, lastmod } : item
+      },
     }),
     mdx(),
     // The publication rule (Frank's decision of 2026-10-17, wording private): the practices'

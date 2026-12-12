@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SITE } from '@/lib/site'
+import { buildDay, lastmodFor } from '../seo/lastmod.mjs'
 import { sharePages, type SharePage } from './share-pages'
 
 /** The practices' sitemap, beside Astro's `sitemap-0.xml`. */
@@ -47,9 +48,15 @@ export function matchesRule(pattern: string, path: string): boolean {
 
 const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-/** A sitemap of the given addresses on the site, each once, in a stable order. */
-export function sitemapXml(hrefs: readonly string[], site: string = SITE.url): string {
-  const urls = [...new Set(hrefs)].sort().map((href) => `<url><loc>${escapeXml(site + href)}</loc></url>`)
+/** A sitemap of the given addresses on the site, each once, in a stable order. An address carries
+ *  a `<lastmod>` only where the house's rule knows a true date for it (src/lib/seo/lastmod.mjs,
+ *  2026-12-12): for a practice page, mostly the day in its own address. `today` is the day of the
+ *  build. */
+export function sitemapXml(hrefs: readonly string[], site: string = SITE.url, today: string = buildDay()): string {
+  const urls = [...new Set(hrefs)].sort().map((href) => {
+    const lastmod = lastmodFor(href, today)
+    return `<url><loc>${escapeXml(site + href)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`
+  })
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`
 }
 

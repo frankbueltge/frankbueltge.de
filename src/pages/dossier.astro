@@ -30,6 +30,7 @@ import { loadLedger } from '@/lib/post/ledger'
 import { dayMonthYear } from '@/lib/ops/since'
 import { SITE } from '@/lib/site'
 import '@fontsource-variable/literata/opsz-italic.css'
+import EmailVisible from '@/components/EmailVisible.astro'
 import '@/styles/paper.css'
 import '@/styles/edition.css'
 import '@/styles/dossier.css'
@@ -332,7 +333,7 @@ const aboutRole = aboutContent.en.sections.find((s) => s.heading === D.role.head
         </div>
         <p class="ds-prose">{D.contact.lead}</p>
         <ul class="ds-channels">
-          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><EmailVisible><a href={`mailto:${SITE.email}`}>{SITE.email}</a></EmailVisible></li>
           <li><a href="/contact">{D.contact.channels.form} →</a></li>
           <li><a href={SITE.social.linkedin} target="_blank" rel="noreferrer">{D.contact.channels.linkedin} ↗</a></li>
           <li><a href={SITE.social.github} target="_blank" rel="noreferrer">{D.contact.channels.github} ↗</a></li>
