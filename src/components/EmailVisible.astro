@@ -1,0 +1,17 @@
+---
+// Shows the house's own address to every reader, with or without JavaScript (2026-12-12).
+//
+// Cloudflare's Email Address Obfuscation is switched on for this zone. It rewrites every address
+// it finds in a page into a /cdn-cgi/l/email-protection link and the text "[email protected]",
+// and a script it injects decodes them in the browser. A reader without JavaScript, which is most
+// search and answer-engine fetchers, saw no address at all on /contact, /about, /dossier and the
+// legal pages; the imprint has to name one. Cloudflare leaves alone whatever stands between the
+// two comments below (developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation),
+// and Astro keeps HTML comments in its output. The address is public anyway: the Person data and
+// llms.txt carry it in plain text, where the obfuscation never reached.
+//
+// Only for hello@frankbueltge.de. Addresses of other people (the post office's recipients) stay
+// under the obfuscation.
+---
+
+<!--email_off--><slot /><!--/email_off-->

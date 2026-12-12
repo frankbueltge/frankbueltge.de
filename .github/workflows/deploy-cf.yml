@@ -171,32 +171,45 @@ jobs:
           # Secret kann beim Einfügen ein \n/Leerzeichen enthalten → trimmen (sonst „invalid header value").
           export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CF_TOKEN_RAW" | tr -d '[:space:]')"
           npx --yes wrangler@4 pages deploy dist --project-name=frankbueltge-de --branch=main --commit-dirty=true
-      # After the deploy: tell the IndexNow engines (Bing, Yandex, Seznam, Naver, Yep — Google
-      # does not take part) which pages changed. Only the trending surfaces change daily, and
-      # only the nightly changes them, so the step runs on that trigger and on a manual deploy
-      # rather than on all ten-odd deploys a day: submitting unchanged URLs over and over is
-      # what the protocol asks callers not to do. Never fails the job — a missing key skips, a
-      # failed ping is printed and ignored; the deploy above is the thing that matters.
-      - name: IndexNow ping for the trending surfaces (never fails the deploy)
+      # After the deploy: tell the IndexNow engines (Bing, Yandex, Seznam, Naver, Yep; Google
+      # does not take part) which pages changed. Once a day, after the trending nightly's deploy
+      # (and on a manual deploy), rather than on all ten-odd deploys a day: submitting unchanged
+      # URLs over and over is what the protocol asks callers not to do. Since 2026-12-12 the list
+      # is every page the two sitemaps date to the day of the build or the day before, so not only
+      # the trending surfaces but the front pages, the catalogues, the experiments with daily data
+      # and every new dated page (a new ledger day, a practice's new work) reach Bing the day they
+      # change; the day before catches what arrived after yesterday's ping. Which page carries
+      # which date is decided in src/lib/seo/lastmod.mjs. Until then the step sent all pages under
+      # /trending every night (186 on 2026-12-11), the archived days with them. Never fails the
+      # job: a missing key skips, a failed list or ping is printed and ignored; the deploy above is
+      # what matters.
+      - name: IndexNow ping for the pages changed today (never fails the deploy)
         if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Trending nightly') }}
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
           if [ -z "$INDEXNOW_KEY" ]; then echo "No INDEXNOW_KEY configured — skipping."; exit 0; fi
-          # Every page the build produced under /trending: today's ledger, the archived days,
-          # the topics hub and one landing page per watched term.
-          python3 - "$INDEXNOW_KEY" <<'PY' > /tmp/indexnow.json
-          import json, sys, pathlib
+          python3 - "$INDEXNOW_KEY" <<'PY' > /tmp/indexnow.json || { echo "IndexNow list failed — ignored."; exit 0; }
+          import datetime, html, json, pathlib, re, sys
           key = sys.argv[1]
-          root = pathlib.Path("dist")
-          urls = sorted(
-              "https://frankbueltge.de/" + str(p.parent.relative_to(root)) + "/"
-              for p in root.glob("trending/**/index.html")
-          )
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          since = (today - datetime.timedelta(days=1)).isoformat()
+          urls = set()
+          for sitemap in sorted(pathlib.Path("dist").glob("sitemap-*.xml")):
+              if sitemap.name == "sitemap-index.xml":
+                  continue
+              for block in re.findall(r"<url>(.*?)</url>", sitemap.read_text(encoding="utf-8"), re.S):
+                  loc = re.search(r"<loc>([^<]+)</loc>", block)
+                  day = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})", block)
+                  if loc and day and day.group(1) >= since:
+                      urls.add(html.unescape(loc.group(1)))
+          if not urls:
+              sys.exit("no page in the sitemaps is dated since " + since)
+          urls = sorted(urls)
           json.dump({"host": "frankbueltge.de", "key": key,
                      "keyLocation": f"https://frankbueltge.de/{key}.txt",
                      "urlList": urls[:10000]}, sys.stdout)
-          print(f"IndexNow: submitting {len(urls)} pages", file=sys.stderr)
+          print(f"IndexNow: submitting {len(urls)} pages dated since {since}", file=sys.stderr)
           PY
           curl -sS -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' \

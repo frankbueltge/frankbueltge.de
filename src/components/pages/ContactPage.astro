@@ -19,6 +19,7 @@ import { SITE, type Locale } from '@/lib/site'
 import { buttonVariants } from '@/components/ui/button'
 import { fieldLabel, fieldVariants } from '@/lib/ui/field'
 import { cn } from '@/lib/ui/cn'
+import EmailVisible from '@/components/EmailVisible.astro'
 const locale = (Astro.currentLocale ?? 'en') as Locale
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined
 
@@ -69,7 +70,7 @@ const channel = cn(buttonVariants({ variant: 'outline' }), 'text-fg')
   <section class="mt-14 border-t border-line/60 pt-8" aria-label="Other channels">
     <p class={kicker}><b class="text-fg">Prefer your own client?</b> · or another channel</p>
     <div class="mt-5 flex flex-wrap gap-3">
-      <a href={`mailto:${SITE.email}`} class={channel}>{SITE.email} →</a>
+      <EmailVisible><a href={`mailto:${SITE.email}`} class={channel}>{SITE.email} →</a></EmailVisible>
       <a href={SITE.social.linkedin} target="_blank" rel="noreferrer" class={channel}>LinkedIn ↗</a>
       <a href={SITE.social.github} target="_blank" rel="noreferrer" class={channel}>GitHub ↗</a>
     </div>

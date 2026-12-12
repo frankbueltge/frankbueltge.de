@@ -17,6 +17,7 @@
 import type { LegalPage } from '@/data/legal'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/ui/cn'
+import EmailVisible from '@/components/EmailVisible.astro'
 
 interface Props {
   page: LegalPage
@@ -49,6 +50,9 @@ const quietLink = cn(buttonVariants({ variant: 'ghost', size: 'sm' }), '-mx-2 px
       <span aria-hidden="true">⚠</span><p>{page.draftNote}</p>
     </div>
   )}
+  {/* The legal texts name the house's address in their own sentences; the imprint has to show it
+      to every reader, so the whole text stands outside Cloudflare's obfuscation (EmailVisible). */}
+  <EmailVisible>
   <div class="mt-10 space-y-8">
     {page.sections.map((s) => (
       <section>
@@ -59,4 +63,5 @@ const quietLink = cn(buttonVariants({ variant: 'ghost', size: 'sm' }), '-mx-2 px
       </section>
     ))}
   </div>
+  </EmailVisible>
 </main>
