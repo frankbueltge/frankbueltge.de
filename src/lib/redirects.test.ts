@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { NAMING } from '@/config/naming'
+import { matchRedirect, parseRedirects as parseCloudflare } from './engines/publication.mjs'
 
 const REDIRECTS_PATH = fileURLToPath(new URL('../../public/_redirects', import.meta.url))
 const raw = readFileSync(REDIRECTS_PATH, 'utf8')
@@ -61,8 +62,9 @@ const WERKE_SUBPAGES = [
   'tell',
 ]
 
+// '/de', the German front page until 2026-07-16, is not on this list since 2026-12-12: /de/ is a
+// page again, /about in German (the describe block below the next one).
 const REMOVED_DE_ROUTES = [
-  '/de',
   '/de/about',
   '/de/atelier',
   '/de/atelier/cockpit',
@@ -96,10 +98,28 @@ const REMOVED_DE_ROUTES = [
 ]
 
 describe('removed DE routes are covered by public/_redirects', () => {
-  const rules = parseRedirects(raw)
+  // Read the way Cloudflare reads the file: since 2026-12-12 the general /de/ rules are
+  // placeholder patterns, which isCovered() above does not understand.
+  const rules = parseCloudflare(raw)
 
   it.each(REMOVED_DE_ROUTES)('%s', (route) => {
-    expect(isCovered(route, rules)).toBe(true)
+    expect(matchRedirect(rules, route), route).not.toBeNull()
+  })
+})
+
+describe('the German /about at /de/ (2026-12-12)', () => {
+  const rules = parseCloudflare(raw)
+
+  it('is not redirected, with or without its slash', () => {
+    expect(matchRedirect(rules, '/de/')).toBeNull()
+    expect(matchRedirect(rules, '/de')).toBeNull()
+  })
+
+  it('still sends every old German address below it to its English page', () => {
+    expect(matchRedirect(rules, '/de/about')?.location).toBe('/about')
+    expect(matchRedirect(rules, '/de/about/')?.location).toBe('/about/')
+    expect(matchRedirect(rules, '/de/protokoll/2026-07-15')?.location).toBe('/protokoll/2026-07-15')
+    expect(matchRedirect(rules, '/de/index.html')?.location).toBe('/de/')
   })
 })
 

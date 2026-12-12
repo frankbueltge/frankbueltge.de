@@ -17,13 +17,18 @@ export type About = {
 // with the question the current projects share — what machines are genuinely better at, and
 // whether they can research autonomously and produce useful, checkable works — and lists every
 // project evenly, each one door away. The 2026-07-31 ecology-led version lives in git history.
+//
+// Both halves are served since 2026-12-12: `en` at /about, `de` at /de/ (Frank's go, wording
+// private; src/lib/seo/languages.ts). The German half is a translation, not a second page: the
+// same sections, in the same order, with the same doors (about.test.ts holds them together), so
+// a change to one half is made in the other in the same commit.
 
 const de: About = {
   nameNote:
     'Bültge, auch Bueltge geschrieben, wo der Umlaut nicht hinpasst. Nicht zu verwechseln mit dem WordPress-Entwickler Frank Bültge: gleicher Name, andere Person.',
   metaTitle: 'Über Frank Bültge — Data & AI Engineer',
   metaDesc:
-    'Frank Bültge — Data & AI Engineer. Öffentliche Projekte und Experimente zu der Frage, wie KI und Automatisierung künstlerische Forschung unterstützen und ergänzen können.',
+    'Frank Bültge — Data & AI Engineer in Karlsruhe. Betreibt datavism.org und data-snack.com. Öffentliche Projekte und Experimente zu der Frage, wie KI und Automatisierung künstlerische Forschung unterstützen und ergänzen können.',
   lede: 'Ich bin Frank Bültge aus Karlsruhe und arbeite als Data & AI Engineer. Seit Jahren baue ich Dateninfrastruktur; heute entwickle ich eine Datenplattform in der Google Cloud, von den Pipelines und Datenmodellen bis zu CI/CD und Full-Stack-Entwicklung mit Python und React: die unauffällige Technik, mit der aus Rohdaten verlässliche, überprüfbare Größen werden. Diese Seite ist nicht dieser Beruf. Hier leben meine eigenen Projekte, nebeneinander — keines von ihnen ist die Site.',
   sections: [
     {
@@ -31,11 +36,25 @@ const de: About = {
       paragraphs: [
         'Durch die aktuellen Projekte zieht sich eine Frage: Wie kann KI künstlerische Forschung unterstützen und ergänzen? Nicht, ob eine Maschine Kunst machen oder selbst künstlerisch forschen kann, und nicht generative Kunst. Maschinen können ihre Aufmerksamkeit monatelang auf etwas richten, dieselbe Messung Nacht für Nacht wiederholen, Quellen in einem Umfang lesen, den kein Mensch schafft, und an einem Nachmittag einen Prototyp bauen. Also lasse ich sie mit genau diesen Mitteln arbeiten — unter geschriebenen Regeln, öffentlich — und messe sie daran, ob das, was dabei entsteht, die Forschung weiterbringt: Material, Studien und Instrumente mit prüfbarem Mehrwert, keine Demo.',
       ],
+      links: [
+        { href: '/question', label: 'Die Frage, an der die Ökologie gerade arbeitet' },
+        { href: '/ecology', label: 'Die Forschungsökologie' },
+      ],
     },
     {
       heading: 'Die Projekte',
       paragraphs: [
         'Mehrere Hauptprojekte, jedes mit eigenem Zuhause und eigenen Regeln — jedes eine Tür entfernt: zwei maschinell betriebene Forschungsprojekte (eine föderierte Ökologie aus drei Praktiken, und Machine Attention, eine einzelne Maschine unter einer einzigen Verfassung); Pain Point, ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet; MR. MORE, eine satirische Show über die Aufmerksamkeitsökonomie auf YouTube, TikTok und Instagram; datavism.org, ein Data-Activism-Lab für das KI-Zeitalter; data-snack.com, ein charakter-getriebenes Daten-Magazin; der Atlas, eine quellenbelegte Landkarte zeitgenössischer Datenkunst; und das Lab, die früheren Experimente dieser Site, jedes für sich stehend. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
+      ],
+      links: [
+        { href: '/ecology', label: 'Forschungsökologie' },
+        { href: '/machine-attention', label: 'Machine Attention' },
+        { href: '/work/pain-point', label: 'Pain Point' },
+        { href: '/work/mr-more', label: 'MR. MORE' },
+        { href: '/work/datavism', label: 'datavism.org' },
+        { href: '/work/data-snack', label: 'data-snack.com' },
+        { href: '/atlas', label: 'Atlas of Data Art' },
+        { href: '/experiments', label: 'Das Lab' },
       ],
     },
     {
@@ -43,17 +62,24 @@ const de: About = {
       paragraphs: [
         'In den maschinell betriebenen Projekten halte ich überall dieselbe Rolle: Architekt und Dirigent. Ich entwerfe und baue die Maschinerie, schreibe die Regeln, unter denen sie läuft, gebe Richtungen vor, die abgelehnt werden dürfen, greife ein und beende, was meiner Kritik nicht standhält — und ich trage die rechtliche und redaktionelle Verantwortung für alles, was hier erscheint. Die Maschinen schreiben; das Protokoll zeigt, wer was geschrieben hat. Nichts hier beansprucht eine Autonomie, die es nicht hat.',
       ],
+      links: [
+        { href: '/apparatus', label: 'Wie die Maschinerie läuft' },
+        { href: '/dossier', label: 'Der kurze Weg hinein' },
+      ],
     },
     {
       heading: 'Beruf als Fundament',
       paragraphs: [
-        'Die berufliche Datenpraxis bleibt wichtig — als methodisches Fundament, nicht als Schaufenster. Sie sorgt dafür, dass eine Messung haltbar, quelliert und nachvollziehbar ist. Den beruflichen Teil halte ich davon getrennt.',
+        'Die berufliche Datenpraxis bleibt wichtig — als methodisches Fundament, nicht als Schaufenster. Sie sorgt dafür, dass eine Messung haltbar, belegt und nachvollziehbar ist. Den beruflichen Teil halte ich davon getrennt.',
       ],
     },
     {
       heading: 'Haltung',
       paragraphs: [
         'Substanz vor Anspruch, Quelle vor Deutung. Ich behaupte nichts, was das Protokoll nicht zeigt — und nicht, schon dort zu sein, wo ich hinwill. Nichts hier nennt sich Kunst; ob etwas davon Kunst wird, hat diese Seite nicht zu behaupten. Verworfene Versuche bleiben sichtbar; auch die Maschinen führen ihre eigenen Fehler auf.',
+      ],
+      links: [
+        { href: '/experiments', label: 'Experimente, auch die beendeten' },
       ],
     },
   ],

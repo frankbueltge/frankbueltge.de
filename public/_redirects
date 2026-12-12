@@ -97,12 +97,15 @@
 # site-v2 (2026-07-16, decisions doc §1.5): German is dropped entirely (Frank's decision that night)
 # — every /de/* route gets its English counterpart. The special cases stand here so they reach
 # their real target in one hop instead of a second redirect through /lab or /; the general /de/*
-# pattern is in PART 2.
+# patterns are in PART 2.
+# Since 2026-12-12 (Frank's go, wording private) /de/ itself is a page again: /about in German,
+# the one page the site keeps in two languages. So /de is no longer sent to /, and the patterns
+# in PART 2 leave /de/ alone. /de/index.html goes where Pages itself would send it.
+/de/index.html /de/ 301
 /de/lab /experiments 301
 /de/lab/ /experiments 301
 /de/praktiken / 301
 /de/praktiken/ / 301
-/de / 301
 /encounters/enc-2026-001/ /encounters/ 301
 
 # ── research ecology v3, the four-level pyramid (2026-08-12) ──────────────────────────────────
@@ -1450,7 +1453,10 @@
 # deploy the target becomes its own route again.
 /akte/* https://github.com/frankbueltge/research-ecology/tree/main/fixtures 302
 
-/de/* /:splat 301
+# Every old German address below /de/ to its English page: one segment, then anything deeper. A
+# placeholder is never empty, so neither pattern catches /de/, the German /about (PART 1).
+/de/:page /:page 301
+/de/:page/* /:page/:splat 301
 /n-1/map/* /n-1/:splat 301
 
 # ── the publication rule (2026-10-17), see PART 1 ─────────────────────────────────────────────

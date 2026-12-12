@@ -134,7 +134,9 @@ cd pipelines/protokoll && source .venv/bin/activate && pytest -q
 ## Architektur in einem Absatz
 
 Astro 6, statisch, **English-only seit 2026-07-16** (deutsche Alt-Routen 301en via
-`public/_redirects`; Impressum/Datenschutz bleiben deutsch; Werk-Slugs englisch seit
+`public/_redirects`; Impressum/Datenschutz bleiben deutsch; seit 2026-12-12 ist `/de/` das
+deutsche `/about`, die einzige zweisprachige Seite, Franks Go, Wortlaut privat,
+`src/lib/seo/languages.ts`; Werk-Slugs englisch seit
 2026-07-20: `/protocol`, `/policy`, `/headroom`), Tailwind v4,
 Mono-Skin fest. **Git ist das Archiv der Instrumente:** Pipelines committen versionierte
 JSON-Snapshots ins Repo; ein Befund muss aus committeten Daten nachrechenbar bleiben und
