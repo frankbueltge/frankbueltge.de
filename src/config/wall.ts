@@ -38,12 +38,6 @@ export const WALL = {
    *  The name stays where the name query reads it: the page title, the top bar, the Person data. */
   headline: 'I work with data and AI and use both to build my projects in creative, forward-thinking ways.',
 
-  /** how the wall is worked, by pointer and by touch; the page shows the one that fits */
-  how: {
-    pointer: 'Point at a screen and it comes on. The rest goes quiet.',
-    touch: 'Scroll: the screen in the middle comes on.',
-  },
-
   aria: { wall: 'Projects', ticker: 'Latest from the projects' },
 
   /** the channels, in the wall's order: channel 1 is the first screen */
