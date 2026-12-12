@@ -68,8 +68,12 @@ const person = {
     addressRegion: 'Baden-Württemberg',
     addressCountry: 'DE',
   },
+  // What answer engines repeat about the person, so it follows /about (2026-12-12): the projects
+  // side by side, the question the research asks, and the namesake it must not be mistaken for.
+  // It used to frame the site as probing "what machines do better than people", a framing the
+  // site dropped on 2026-11-01 (#1220: the question is how AI can support artistic research).
   disambiguatingDescription:
-    `${SITE.role[locale]}, by profession developing a data platform on Google Cloud. Builds and runs frankbueltge.de as a public field probing what machines actually do better than people — constant attention, nightly measurement, evidence at scale. The projects, side by side: a federated research ecology, Machine Attention, datavism.org and data-snack.com. Git is the archive.`,
+    `${SITE.role[locale]} in ${SITE.city}, by profession developing a data platform on Google Cloud. Works with data and AI and uses both to build his own projects: Pain Point, an interactive drama for the browser; MR. MORE, a satire of the attention economy; datavism.org; data-snack.com; and machine-run research on how AI can support and extend artistic research (a federated research ecology and Machine Attention). Not the WordPress developer of the same name.`,
   knowsAbout: [
     'Data Engineering',
     'Data Platforms',
