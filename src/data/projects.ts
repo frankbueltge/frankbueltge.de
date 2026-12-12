@@ -44,19 +44,22 @@ export const projects: Project[] = [
     ],
     status: { de: 'Aktiv', en: 'Active' },
     role: { de: 'Eigenprojekt · Konzept & Entwicklung', en: 'Personal project · concept & build' },
+    // Brought up to date 2026-12-12 (Frank's ask, wording private): data-snack.com is now a 3D
+    // diner that runs in the browser, and its new front page says what it is in its own words
+    // (data-snack.com/counter, the front page to be). Everything below follows that page.
     tagline: {
-      de: 'Daten zum Anbeißen — interaktive Mini-Experimente.',
-      en: 'Bite-sized data — interactive mini-experiments.',
+      de: 'Spiel die Systeme, die mit dir spielen: Fünf-Minuten-Spiele in einem 3D-Diner, der im Browser läuft.',
+      en: 'Play the systems that play you: five-minute games in a 3D diner that runs in the browser.',
     },
     description: {
-      de: 'data-snack.com ist ein charakter-getriebenes Daten-Magazin im neon-beleuchteten „Cyber-Diner“: Ein wiederkehrender Cast moderiert kurze, cinematische Mini-Episoden — die „Data Snacks“ —, die Tracking, Privatsphäre und Alltagsdaten in spielbare, teilbare Geschichten für eine Sitzung verwandeln. Entertainment zuerst, Datenkompetenz als Nachgeschmack — fortgeführt über eigene Social-Kanäle.',
-      en: 'data-snack.com is a character-driven data magazine set in a neon-lit “Cyber-Diner”: a recurring cast hosts short, cinematic mini-episodes — the “Data Snacks” — that turn tracking, privacy and everyday data into playable, shareable stories you finish in one sitting. Entertainment first, data literacy as the after-taste — carried on across its own social channels.',
+      de: 'data-snack.com ist ein Underground-Daten-Diner, gebaut als 3D-Welt, die im Browser läuft. Du trittst ein, und eine Figur aus dem festen Cast führt dich durch ein Fünf-Minuten-Spiel über Cookie-Banner, Feeds, Preise und die Firmen dahinter; am Ende gehst du mit einem Kassenbon. Gerade serviert: Cookie Roulette mit Key, vier Minuten über den Knopf, den du immer drückst. Weitere Snacks sind in Arbeit, fortgeführt über eigene Social-Kanäle.',
+      en: 'data-snack.com is an underground data diner, built as a 3D world that runs in the browser. You step inside, and a host from its recurring cast talks you through a five-minute game about cookie banners, feeds, prices and the companies behind them; you leave with a receipt. Now serving: Cookie Roulette with Key, four minutes about the button you always press. More snacks are cooking, carried on across its own social channels.',
     },
     highlights: {
-      de: ['Cinematische Mini-Episoden statt trockener Theorie', 'Wiederkehrender Cast als Hosts im „Cyber-Diner“', 'Privacy-first gedacht', 'Eigene Marke mit Cross-Channel-Präsenz'],
-      en: ['Cinematic mini-episodes instead of dry theory', 'A recurring cast hosting the “Cyber-Diner”', 'Privacy-first by design', 'Own brand with cross-channel presence'],
+      de: ['Ein 3D-Diner im Browser, ohne Konto', 'Ein Host aus dem Cast führt durch jedes Spiel', 'Fünf Minuten über Cookie-Banner, Feeds und Preise', 'Am Ende gibt es einen Kassenbon'],
+      en: ['A 3D diner in the browser, no account', 'A host from the cast talks you through each game', 'Five minutes on cookie banners, feeds and prices', 'You leave with a receipt'],
     },
-    tech: ['Astro', 'Svelte', 'MDX', 'Firestore', 'Vercel AI SDK'],
+    tech: ['three.js', 'WebGL', 'Astro', 'Svelte', 'MDX', 'Firestore', 'Vercel AI SDK'],
     badge: 'live',
     order: 2,
   },

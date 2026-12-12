@@ -45,7 +45,7 @@ const de: About = {
     {
       heading: 'Die Projekte',
       paragraphs: [
-        'Jedes Projekt hat ein eigenes Zuhause und eigene Regeln, und jedes ist eine Tür entfernt. Pain Point ist ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet. Das Forschungshaus, „how AI can support artistic research“, ist maschinell betriebene Forschung, mit Praktiken, einer Maschine und einem eigenen Lab. MR. MORE ist eine satirische Show über die Aufmerksamkeitsökonomie, auf YouTube, TikTok und Instagram. data-snack.com ist ein charakter-getriebenes Daten-Magazin, datavism.org ein Data-Activism-Lab für das KI-Zeitalter. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
+        'Jedes Projekt hat ein eigenes Zuhause und eigene Regeln, und jedes ist eine Tür entfernt. Pain Point ist ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet. Das Forschungshaus, „how AI can support artistic research“, ist maschinell betriebene Forschung, mit Praktiken, einer Maschine und einem eigenen Lab. MR. MORE ist eine satirische Show über die Aufmerksamkeitsökonomie, auf YouTube, TikTok und Instagram. data-snack.com ist ein 3D-Diner, der im Browser läuft, mit Fünf-Minuten-Spielen über die Systeme, die mit dir spielen, und datavism.org ein Data-Activism-Lab für das KI-Zeitalter. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
       ],
       links: [
         { href: '/work/pain-point', label: 'Pain Point' },
@@ -108,7 +108,7 @@ const en: About = {
     {
       heading: 'The projects',
       paragraphs: [
-        'Each project has its own home and its own rules, and each is one door away. Pain Point is an interactive drama for the browser about the people who review what an AI decides. The research house, “how AI can support artistic research”, is machine-run research, with practices, a machine and a lab of its own. MR. MORE is a satirical show about the attention economy, on YouTube, TikTok and Instagram. data-snack.com is a character-driven data magazine, and datavism.org a data-activism lab for the AI era. New ones may join; works travel between them, in both directions.',
+        'Each project has its own home and its own rules, and each is one door away. Pain Point is an interactive drama for the browser about the people who review what an AI decides. The research house, “how AI can support artistic research”, is machine-run research, with practices, a machine and a lab of its own. MR. MORE is a satirical show about the attention economy, on YouTube, TikTok and Instagram. data-snack.com is a 3D diner that runs in the browser, with five-minute games about the systems that play you, and datavism.org is a data-activism lab for the AI era. New ones may join; works travel between them, in both directions.',
       ],
       links: [
         { href: '/work/pain-point', label: 'Pain Point' },
@@ -166,4 +166,4 @@ export const aboutContent: Record<Locale, About> = { de, en }
  *  and /de/ gives it as dateModified, and the foot of the page shows it. `fingerprint` is the first
  *  twelve hex digits of the SHA-256 of JSON.stringify(aboutContent): about.test.ts recomputes it and
  *  fails on any change to the texts until both values are moved to the day of that change. */
-export const ABOUT_REVISED = { date: '2026-12-12', fingerprint: 'e8e464c077ec' } as const
+export const ABOUT_REVISED = { date: '2026-12-12', fingerprint: '6e8580a5a185' } as const
