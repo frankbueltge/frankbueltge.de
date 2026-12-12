@@ -3,8 +3,10 @@
 // the name on the display step of the type scale, the sections as panels with the frame's
 // resting depth, the channels as ghost and outline buttons cut from the shadcn recipe. What the
 // page SAYS is untouched — the texts come from src/data/about and src/lib/site as before.
+import { getRelativeLocaleUrl } from 'astro:i18n'
 import { t } from '@/i18n/ui'
-import { aboutContent } from '@/data/about'
+import { ABOUT_REVISED, aboutContent } from '@/data/about'
+import { localeHref } from '@/lib/locale-href'
 import { SITE, type Locale } from '@/lib/site'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/ui/cn'
@@ -16,6 +18,12 @@ interface Props {
 }
 const locale: Locale = Astro.props.locale ?? ((Astro.currentLocale ?? 'en') as Locale)
 const a = aboutContent[locale]
+// The pages these sections lead to are English, and served with the trailing slash: a bare `/ecology`
+// costs every reader and crawler a redirect first (2026-12-12).
+const url = (href: string) => localeHref(href, (path) => getRelativeLocaleUrl('en', path))
+// The day the texts last changed (src/data/about.ts), as the page's own language writes a date. The
+// ProfilePage data in Base.astro gives the same day as dateModified.
+const revised = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ABOUT_REVISED.date}T00:00:00Z`))
 // The few words the page says itself, outside src/data/about.ts, in both languages. `twin` is the
 // same page in the other language (src/lib/seo/languages.ts); `rest` tells a German reader that
 // the pages these sections lead to are English.
@@ -24,6 +32,7 @@ const COPY = {
     reach: 'Reachable directly by',
     reachRest: 'or on LinkedIn. For projects, conversations, or just a good question about data — see also',
     mrMore: 'MR. MORE on YouTube',
+    revised: 'Last revised',
     twin: { href: '/de/', lang: 'de', label: 'Diese Seite auf Deutsch' },
     rest: null,
   },
@@ -31,19 +40,20 @@ const COPY = {
     reach: 'Direkt erreichbar unter',
     reachRest: 'oder auf LinkedIn. Für Projekte, Austausch oder einfach eine gute Frage zu Daten; das Kontaktformular steht unter',
     mrMore: 'MR. MORE auf YouTube',
+    revised: 'Zuletzt überarbeitet am',
     twin: { href: '/about/', lang: 'en', label: 'This page in English' },
     rest: 'Die übrige Site ist englisch.',
   },
 }[locale]
 // `me` marks the person's own profiles (rel="me", the identity link a profile can confirm back);
-// the projects are links to his works, not to him.
+// the projects are links to his works, not to him, in the front page's order (2026-12-12).
 const links = [
   { label: 'LinkedIn', href: SITE.social.linkedin, rel: 'me noreferrer' },
   { label: 'GitHub', href: SITE.social.github, rel: 'me noreferrer' },
   { label: 'Pain Point', href: SITE.projects.painPoint, rel: 'noreferrer' },
   { label: COPY.mrMore, href: SITE.projects.mrMore, rel: 'noreferrer' },
-  { label: 'datavism.org', href: SITE.projects.datavism, rel: 'noreferrer' },
   { label: 'data-snack.com', href: SITE.projects.dataSnack, rel: 'noreferrer' },
+  { label: 'datavism.org', href: SITE.projects.datavism, rel: 'noreferrer' },
 ]
 
 const kicker = 'kicker'
@@ -98,7 +108,7 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
         </div>
         {s.links && (
           <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-body">
-            {s.links.map((l) => <li><a href={l.href} class="text-fg underline">{l.label} →</a></li>)}
+            {s.links.map((l) => <li><a href={url(l.href)} class="text-fg underline">{l.label} →</a></li>)}
           </ul>
         )}
       </section>
@@ -108,7 +118,7 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
   <h2 class={cn(kicker, 'mt-12')}>{t(locale, 'contact.title')}</h2>
   <p class="mt-3 max-w-lg text-body text-fg-muted">
     {COPY.reach} <EmailVisible><a href={`mailto:${SITE.email}`} class={quietLink}>{SITE.email}</a></EmailVisible>
-    {COPY.reachRest} <a href="/contact" class={quietLink}>/contact</a>.
+    {COPY.reachRest} <a href={url('/contact')} class={quietLink}>/contact</a>.
   </p>
 
   <h2 class={cn(kicker, 'mt-10')}>{t(locale, 'about.name')}</h2>
@@ -121,6 +131,8 @@ const chip = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'text-fg-mut
     ))}
     <li><EmailVisible><a href={`mailto:${SITE.email}`} class={chip}>{SITE.email}</a></EmailVisible></li>
   </ul>
+
+  <p class="mt-10 font-mono text-mono-sm text-fg-muted">{COPY.revised} <time datetime={ABOUT_REVISED.date}>{revised}</time></p>
 
   {/* The ProfilePage node is emitted once, by Base.astro (/about/#profile). This page used to
       emit a second one (/about/#profilepage) for the same URL until 2026-10-23. */}

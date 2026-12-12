@@ -453,8 +453,9 @@ Franks Anweisung: kein Projekt wird fokussiert — nicht die Ecology, nicht „t
   verarbeiten; autonom mit eigenen Mitteln forschen; konkrete, nützliche Werke mit prüfbarem
   Mehrwert), nicht mit einer Projekt-Inszenierung. Die Two-Houses-Hero-Zeile vom Vormittag
   ist datiert abgelöst; ihr Gleichrangigkeits-Kern lebt in der OVERVIEW-Sektion weiter.
-- **About:** führt mit derselben Frage, listet alle Projekte gleichrangig (je eine Tür),
-  Rolle generalisiert („in den maschinell betriebenen Projekten überall dieselbe Rolle").
+- **About (2026-08-09 – 2026-12-12):** führte mit derselben Frage, listete alle Projekte gleichrangig
+  (je eine Tür), Rolle generalisiert („in den maschinell betriebenen Projekten überall dieselbe
+  Rolle"). Seit 2026-12-12 folgt /about der Wand: s. „Addendum 2026-12-11", letzter Punkt.
 
 ### Ergänzung 2026-10-11: die Leiste und der Eingang des Design-Handoffs
 
@@ -553,6 +554,12 @@ Quelle: `docs/design_handoff_homepage_ecology/README.md` (Franks Handoff, 2026-1
   *Inside the research*, the parts of the research house (`NAMING.nav`). `/work` 301s to the front
   page and `/work/atlas` to `/atlas`; the project pages stay at `/work/<slug>`, in the wall's dark
   room.
+- **`/about` and `/de/` follow the wall** (2026-12-12, Frank's ask, wording private): the lede
+  carries `WALL.headline`, *The projects* comes first and leads to every project in the wall's
+  order, and the question is the research house's (*The question the research asks*), no longer
+  one that runs through every project. *The role I hold* keeps its heading and words, because the
+  dossier reads them. `ABOUT_REVISED` in `src/data/about.ts` dates the texts for the page's foot
+  and the ProfilePage's `dateModified`; `about.test.ts` holds the order, the headline and the date.
 
 ## Schwarze Liste (zurückgezogen — nie als aktuell verwenden)
 

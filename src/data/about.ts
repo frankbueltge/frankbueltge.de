@@ -13,48 +13,60 @@ export type About = {
 }
 
 // Rewritten 2026-08-09 (late; Frank's objection, wording private: the page was focused too
-// strongly on the research ecology, and no project should be in focus): the page now leads
-// with the question the current projects share — what machines are genuinely better at, and
-// whether they can research autonomously and produce useful, checkable works — and lists every
-// project evenly, each one door away. The 2026-07-31 ecology-led version lives in git history.
+// strongly on the research ecology, and no project should be in focus): it led with the question
+// the projects then shared and listed every project evenly, each one door away. The 2026-07-31
+// ecology-led version lives in git history.
 //
 // Both halves are served since 2026-12-12: `en` at /about, `de` at /de/ (Frank's go, wording
 // private; src/lib/seo/languages.ts). The German half is a translation, not a second page: the
 // same sections, in the same order, with the same doors (about.test.ts holds them together), so
 // a change to one half is made in the other in the same commit.
+//
+// Brought in line with the front page on 2026-12-12 (Frank's ask, wording private): since
+// 2026-12-11 the front page shows every project side by side (src/config/wall.ts), and the
+// research house is one of them. So the page now opens with his own sentence from the front
+// page, lists the projects in the wall's order, and gives the question to the research house
+// that asks it instead of to every project. The job's details moved from the lede into
+// "Profession as foundation". "The role I hold" keeps its heading and words: the dossier reads
+// them (src/pages/dossier.astro).
+//
+// ABOUT_REVISED below dates the texts. The ProfilePage data says when the profile last changed
+// (dateModified) and the page shows the same day; about.test.ts recomputes the fingerprint, so a
+// change to either half fails the suite until the date is moved with it.
 
 const de: About = {
   nameNote:
     'Bültge, auch Bueltge geschrieben, wo der Umlaut nicht hinpasst. Nicht zu verwechseln mit dem WordPress-Entwickler Frank Bültge: gleicher Name, andere Person.',
   metaTitle: 'Über Frank Bültge — Data & AI Engineer',
   metaDesc:
-    'Frank Bültge — Data & AI Engineer in Karlsruhe. Betreibt datavism.org und data-snack.com. Öffentliche Projekte und Experimente zu der Frage, wie KI und Automatisierung künstlerische Forschung unterstützen und ergänzen können.',
-  lede: 'Ich bin Frank Bültge aus Karlsruhe und arbeite als Data & AI Engineer. Seit Jahren baue ich Dateninfrastruktur; heute entwickle ich eine Datenplattform in der Google Cloud, von den Pipelines und Datenmodellen bis zu CI/CD und Full-Stack-Entwicklung mit Python und React: die unauffällige Technik, mit der aus Rohdaten verlässliche, überprüfbare Größen werden. Diese Seite ist nicht dieser Beruf. Hier leben meine eigenen Projekte, nebeneinander — keines von ihnen ist die Site.',
+    'Frank Bültge, Data & AI Engineer in Karlsruhe. Seine Projekte: Pain Point, MR. MORE, data-snack.com, datavism.org und Forschung dazu, wie KI künstlerische Forschung unterstützen kann.',
+  lede: 'Ich bin Frank Bültge, Data & AI Engineer in Karlsruhe. Ich arbeite mit Daten und KI und nutze beides, um meine Projekte kreativ und zukunftsgewandt zu bauen. Beruflich entwickle ich eine Datenplattform in der Google Cloud; auf dieser Seite leben meine eigenen Projekte, nebeneinander.',
   sections: [
     {
-      heading: 'Die Frage darunter',
+      heading: 'Die Projekte',
       paragraphs: [
-        'Durch die aktuellen Projekte zieht sich eine Frage: Wie kann KI künstlerische Forschung unterstützen und ergänzen? Nicht, ob eine Maschine Kunst machen oder selbst künstlerisch forschen kann, und nicht generative Kunst. Maschinen können ihre Aufmerksamkeit monatelang auf etwas richten, dieselbe Messung Nacht für Nacht wiederholen, Quellen in einem Umfang lesen, den kein Mensch schafft, und an einem Nachmittag einen Prototyp bauen. Also lasse ich sie mit genau diesen Mitteln arbeiten — unter geschriebenen Regeln, öffentlich — und messe sie daran, ob das, was dabei entsteht, die Forschung weiterbringt: Material, Studien und Instrumente mit prüfbarem Mehrwert, keine Demo.',
+        'Jedes Projekt hat ein eigenes Zuhause und eigene Regeln, und jedes ist eine Tür entfernt. Pain Point ist ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet. Das Forschungshaus, „how AI can support artistic research“, ist maschinell betriebene Forschung, mit Praktiken, einer Maschine und einem eigenen Lab. MR. MORE ist eine satirische Show über die Aufmerksamkeitsökonomie, auf YouTube, TikTok und Instagram. data-snack.com ist ein charakter-getriebenes Daten-Magazin, datavism.org ein Data-Activism-Lab für das KI-Zeitalter. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
+      ],
+      links: [
+        { href: '/work/pain-point', label: 'Pain Point' },
+        { href: '/research', label: 'Das Forschungshaus' },
+        { href: '/work/mr-more', label: 'MR. MORE' },
+        { href: '/work/data-snack', label: 'data-snack.com' },
+        { href: '/work/datavism', label: 'datavism.org' },
+      ],
+    },
+    {
+      heading: 'Die Frage der Forschung',
+      paragraphs: [
+        'Das Forschungshaus stellt eine Frage: Wie kann KI künstlerische Forschung unterstützen und ergänzen? Nicht, ob eine Maschine Kunst machen oder selbst künstlerisch forschen kann, und nicht generative Kunst. Maschinen können ihre Aufmerksamkeit monatelang auf etwas richten, dieselbe Messung Nacht für Nacht wiederholen, Quellen in einem Umfang lesen, den kein Mensch schafft, und an einem Nachmittag einen Prototyp bauen. Also lasse ich sie mit genau diesen Mitteln arbeiten — unter geschriebenen Regeln, öffentlich — und messe sie daran, ob das, was dabei entsteht, die Forschung weiterbringt: Material, Studien und Instrumente mit prüfbarem Mehrwert, keine Demo.',
+        'Im Haus: eine föderierte Ökologie aus drei Praktiken; Machine Attention, eine einzelne Maschine unter einer einzigen Verfassung; das Lab, die früheren Experimente dieser Site, jedes für sich stehend; und Kataloge wie der Atlas, eine quellenbelegte Landkarte zeitgenössischer Datenkunst.',
       ],
       links: [
         { href: '/question', label: 'Die Frage, an der die Ökologie gerade arbeitet' },
         { href: '/ecology', label: 'Die Forschungsökologie' },
-      ],
-    },
-    {
-      heading: 'Die Projekte',
-      paragraphs: [
-        'Mehrere Hauptprojekte, jedes mit eigenem Zuhause und eigenen Regeln — jedes eine Tür entfernt: zwei maschinell betriebene Forschungsprojekte (eine föderierte Ökologie aus drei Praktiken, und Machine Attention, eine einzelne Maschine unter einer einzigen Verfassung); Pain Point, ein interaktives Drama für den Browser über Menschen, die prüfen, was eine KI entscheidet; MR. MORE, eine satirische Show über die Aufmerksamkeitsökonomie auf YouTube, TikTok und Instagram; datavism.org, ein Data-Activism-Lab für das KI-Zeitalter; data-snack.com, ein charakter-getriebenes Daten-Magazin; der Atlas, eine quellenbelegte Landkarte zeitgenössischer Datenkunst; und das Lab, die früheren Experimente dieser Site, jedes für sich stehend. Neue können dazukommen; Werke wandern zwischen ihnen, in beide Richtungen.',
-      ],
-      links: [
-        { href: '/ecology', label: 'Forschungsökologie' },
         { href: '/machine-attention', label: 'Machine Attention' },
-        { href: '/work/pain-point', label: 'Pain Point' },
-        { href: '/work/mr-more', label: 'MR. MORE' },
-        { href: '/work/datavism', label: 'datavism.org' },
-        { href: '/work/data-snack', label: 'data-snack.com' },
-        { href: '/atlas', label: 'Atlas of Data Art' },
         { href: '/experiments', label: 'Das Lab' },
+        { href: '/atlas', label: 'Atlas of Data Art' },
       ],
     },
     {
@@ -70,7 +82,7 @@ const de: About = {
     {
       heading: 'Beruf als Fundament',
       paragraphs: [
-        'Die berufliche Datenpraxis bleibt wichtig — als methodisches Fundament, nicht als Schaufenster. Sie sorgt dafür, dass eine Messung haltbar, belegt und nachvollziehbar ist. Den beruflichen Teil halte ich davon getrennt.',
+        'Seit Jahren baue ich Dateninfrastruktur. An der Plattform, die ich heute entwickle, arbeite ich von den Pipelines und Datenmodellen bis zu CI/CD und Full-Stack-Entwicklung mit Python und React: die unauffällige Technik, mit der aus Rohdaten verlässliche, überprüfbare Größen werden. Diese Praxis bleibt auch hier wichtig — als methodisches Fundament, nicht als Schaufenster. Sie sorgt dafür, dass eine Messung haltbar, belegt und nachvollziehbar ist. Den beruflichen Teil halte ich davon getrennt.',
       ],
     },
     {
@@ -90,33 +102,34 @@ const en: About = {
     'Bültge, written Bueltge where the umlaut cannot go. Not to be confused with the WordPress developer Frank Bültge: same name, different person.',
   metaTitle: 'About Frank Bültge — Data & AI Engineer',
   metaDesc:
-    'Frank Bültge — Data & AI Engineer. Creator of datavism.org and data-snack.com. Public projects and experiments on how AI and automation can support and extend artistic research.',
-  lede: 'I am Frank Bültge from Karlsruhe, and I work as a Data & AI Engineer. I have built data infrastructure for years; today I develop a data platform on Google Cloud, from the pipelines and data models to CI/CD and full-stack development in Python and React: the unglamorous machinery that turns raw records into reliable, verifiable quantities. This site is not that job. It is where my own projects live, side by side — none of them is the site.',
+    'Frank Bültge, Data & AI Engineer in Karlsruhe. His projects: Pain Point, MR. MORE, data-snack.com, datavism.org and machine-run research on how AI can support artistic research.',
+  lede: 'I am Frank Bültge, a Data & AI Engineer in Karlsruhe, Germany. I work with data and AI and use both to build my projects in creative, forward-thinking ways. By day I develop a data platform on Google Cloud; this site is where my own projects live, side by side.',
   sections: [
     {
-      heading: 'The question underneath',
+      heading: 'The projects',
       paragraphs: [
-        'One question runs through the current projects: how can AI support and extend artistic research? Not whether a machine can make art or do artistic research on its own, and not generative art. Machines can hold attention for months, repeat a measurement every night, read sources at a scale no person could and build a prototype in an afternoon. So I let them work with exactly those means — under written rules, in public — and judge them by whether what comes out carries the research further: material, studies and instruments with a value you can check, not a demo.',
+        'Each project has its own home and its own rules, and each is one door away. Pain Point is an interactive drama for the browser about the people who review what an AI decides. The research house, “how AI can support artistic research”, is machine-run research, with practices, a machine and a lab of its own. MR. MORE is a satirical show about the attention economy, on YouTube, TikTok and Instagram. data-snack.com is a character-driven data magazine, and datavism.org a data-activism lab for the AI era. New ones may join; works travel between them, in both directions.',
+      ],
+      links: [
+        { href: '/work/pain-point', label: 'Pain Point' },
+        { href: '/research', label: 'The research house' },
+        { href: '/work/mr-more', label: 'MR. MORE' },
+        { href: '/work/data-snack', label: 'data-snack.com' },
+        { href: '/work/datavism', label: 'datavism.org' },
+      ],
+    },
+    {
+      heading: 'The question the research asks',
+      paragraphs: [
+        'The research house asks one question: how can AI support and extend artistic research? Not whether a machine can make art or do artistic research on its own, and not generative art. Machines can hold attention for months, repeat a measurement every night, read sources at a scale no person could and build a prototype in an afternoon. So I let them work with exactly those means — under written rules, in public — and judge them by whether what comes out carries the research further: material, studies and instruments with a value you can check, not a demo.',
+        'Inside the house: a federated ecology of three practices; Machine Attention, a single machine under a single constitution; the Lab, this site’s earlier experiments, each standing on its own; and catalogues such as the Atlas, a source-cited map of contemporary data art.',
       ],
       links: [
         { href: '/question', label: 'The question the ecology works on now' },
         { href: '/ecology', label: 'The research ecology' },
-      ],
-    },
-    {
-      heading: 'The projects',
-      paragraphs: [
-        'Several main projects, each with its own home and its own rules — each one door away: two machine-run research projects (a federated ecology of three practices, and Machine Attention, a single machine under a single constitution); Pain Point, an interactive drama for the browser about the people who review what an AI decides; MR. MORE, a satirical show about the attention economy on YouTube, TikTok and Instagram; datavism.org, a data-activism lab for the AI era; data-snack.com, a character-driven data magazine; the Atlas, a source-cited map of contemporary data art; and the Lab, this site’s earlier experiments, each standing on its own. New ones may join; works travel between them, in both directions.',
-      ],
-      links: [
-        { href: '/ecology', label: 'Research ecology' },
         { href: '/machine-attention', label: 'Machine Attention' },
-        { href: '/work/pain-point', label: 'Pain Point' },
-        { href: '/work/mr-more', label: 'MR. MORE' },
-        { href: '/work/datavism', label: 'datavism.org' },
-        { href: '/work/data-snack', label: 'data-snack.com' },
-        { href: '/atlas', label: 'Atlas of Data Art' },
         { href: '/experiments', label: 'The Lab' },
+        { href: '/atlas', label: 'Atlas of Data Art' },
       ],
     },
     {
@@ -132,7 +145,7 @@ const en: About = {
     {
       heading: 'Profession as foundation',
       paragraphs: [
-        'The professional data practice still matters — as a methodological foundation, not a shop window. It is what keeps a measurement durable, sourced, and traceable. I keep the professional side separate.',
+        'I have built data infrastructure for years. On the platform I develop today I work from the pipelines and data models to CI/CD and full-stack development in Python and React: the unglamorous machinery that turns raw records into reliable, verifiable quantities. That practice matters here too — as a methodological foundation, not a shop window. It is what keeps a measurement durable, sourced, and traceable. I keep the professional side separate.',
       ],
     },
     {
@@ -148,3 +161,9 @@ const en: About = {
 }
 
 export const aboutContent: Record<Locale, About> = { de, en }
+
+/** When the texts above last changed (both halves change together). The ProfilePage data of /about
+ *  and /de/ gives it as dateModified, and the foot of the page shows it. `fingerprint` is the first
+ *  twelve hex digits of the SHA-256 of JSON.stringify(aboutContent): about.test.ts recomputes it and
+ *  fails on any change to the texts until both values are moved to the day of that change. */
+export const ABOUT_REVISED = { date: '2026-12-12', fingerprint: 'c7a5ba63d796' } as const
