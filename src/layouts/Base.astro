@@ -23,9 +23,11 @@ interface Props {
    *  Fassungsgeschichte steht und nicht dieselbe Angabe ein zweites Mal. */
   canonicalPath?: string
   /** The ground a page stands on, where it is not the mono skin. `paper` (2026-10-11) is the
-   *  printed-page ground of the entrance and the research ecology — src/styles/paper.css keys
-   *  every one of its tokens off the attribute this stamps on <html>. */
-  surface?: 'paper'
+   *  printed-page ground of the research front page and the research ecology —
+   *  src/styles/paper.css keys every one of its tokens off the attribute this stamps on <html>.
+   *  `room` (2026-12-11) is the dark room of the front page's wall of screens and the projects'
+   *  own pages — src/styles/room.css, the same way. */
+  surface?: 'paper' | 'room'
   /** A page's own preview image (a site path, 1200×630), where the per-section card of
    *  src/pages/og/[...route].ts would say less than the page does: the Field's papers carry their
    *  own (src/pages/og/papers/, 2026-10-18). Extra head matter (citation tags) goes into the

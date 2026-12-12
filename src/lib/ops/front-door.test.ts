@@ -94,18 +94,43 @@ describe('the stream’s two surfaces (Frank, 2026-10-05; the entrance redrawn 2
   })
 })
 
-describe('the front page mounts the edition', () => {
+describe('the front page mounts the wall, and the research front page the edition (2026-12-11)', () => {
   // The name guard in naming.test.ts reads the top bar and the page layout; this is what keeps
-  // the other half honest — the front page mounts exactly one entrance, and it is this one.
-  it('imports HomeEdition.astro and mounts nothing else as the entrance', () => {
-    expect(indexPage).toContain('@/components/pages/HomeEdition.astro')
-    expect(indexPage).toContain('<HomeEdition />')
+  // the other half honest — the front page mounts exactly one entrance, and it is this one. Since
+  // 2026-12-11 (Frank's decision, wording private) that entrance is the wall of projects, and the
+  // edition it replaced stands whole and unchanged at /research, the research house's front page.
+  const researchPage = read('../../pages/research/index.astro')
+
+  it('imports HomeWall.astro and mounts nothing else as the entrance', () => {
+    expect(indexPage).toContain('@/components/pages/HomeWall.astro')
+    expect(indexPage).toContain('<HomeWall />')
+    expect(indexPage).not.toContain('<HomeEdition />')
     expect(indexPage).not.toContain('<OpsRoom />')
     expect(indexPage).not.toContain('<FrontDoor />')
   })
 
-  it('stands on the paper ground', () => {
-    expect(indexPage).toContain('surface="paper"')
+  it('stands the wall in the dark room', () => {
+    expect(indexPage).toContain('surface="room"')
+  })
+
+  it('mounts the edition at /research, on the paper ground', () => {
+    expect(researchPage).toContain('@/components/pages/HomeEdition.astro')
+    expect(researchPage).toContain('<HomeEdition />')
+    expect(researchPage).toContain('surface="paper"')
+  })
+
+  it('keeps the wall and the project pages off the network and off the reader’s device', () => {
+    // The wall's script moves light, answers the pointer and counts the sixth screen in memory;
+    // a project page's script starts and stops its film. Neither asks the network for anything,
+    // and neither keeps anything on the device (§ 25 TDDDG: nothing kept, no consent needed).
+    for (const file of ['HomeWall.astro', 'ProjectRoom.astro']) {
+      const src = read(`../../components/pages/${file}`)
+      const script = src.slice(src.indexOf('<script>'))
+      expect(script.length, file).toBeGreaterThan(0)
+      expect(script, file).not.toMatch(/\bfetch\(|XMLHttpRequest|EventSource|WebSocket|sendBeacon/)
+      expect(script, file).not.toMatch(/sessionStorage|localStorage|document\.cookie|indexedDB/)
+      expect(script, file).not.toMatch(/\.style\.(?!setProperty)|setAttribute\('style'/)
+    }
   })
 
   it('keeps the earlier entrances in the repo, dated, rather than deleting them', () => {

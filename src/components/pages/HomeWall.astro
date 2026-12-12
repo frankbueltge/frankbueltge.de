@@ -1,0 +1,516 @@
+---
+// THE WALL — the front page since 2026-12-11 (Frank's decision of that day, wording private;
+// src/config/wall.ts has the reason and the words, src/lib/wall/wall.ts every derivation).
+//
+// Every project as a screen in its medium's own format. The screen a reader points at comes on —
+// on a phone, the one in the middle of the display — the others go quiet, and the room takes its
+// light; with a resting pointer and no reader yet, the wall tunes through its channels by itself.
+// A click grows the screen into the project's own page (the router's view transition, room.css).
+// A sixth screen shows the reader where their attention went, counted in the page's memory only.
+// Under the wall: a ticker of what is new, an index of the parts inside the research house, and
+// one line about the person.
+//
+// It replaces HomeEdition.astro as the entrance, which moved whole and unchanged to /research
+// (src/pages/research/index.astro): the research house is one of the projects now.
+//
+// The properties the entrances before it kept, kept here (src/lib/wall/wall.test.ts and
+// src/lib/ops/front-door.test.ts hold them):
+//   · NO NUMBER IS TYPED. Counts, dates and episode numbers come from the records.
+//   · NO CLIENT DATA FETCHING. Everything is in the HTML; the script moves light and time only,
+//     answers the pointer and counts the sixth screen in memory. Nothing is stored or sent.
+//   · THE SERVER RENDER IS THE FLOOR. Without JavaScript the wall is five linked screens with
+//     their captions, in the same order; nothing on it is reachable only by script.
+import { NAMING } from '@/config/naming'
+import { WALL } from '@/config/wall'
+import { EDITION } from '@/config/edition-wording'
+import { SITE } from '@/lib/site'
+import pulseData from '@/data/pulse/pulse.json'
+import screensData from '@/data/wall/screens.json'
+import attentionViews from '@/data/attention/views.json'
+import { WERKE_BY_LINE } from '@/data/werke'
+import { latestNight, readViews } from '@/lib/attention/views'
+import { buildHouseFeed } from '@/lib/ops/live-feed'
+import { houseNames } from '@/lib/ops/house-feed'
+import { daysBefore, editionInstant } from '@/lib/ops/edition'
+import { dayOf, longDate } from '@/lib/ops/since'
+import { loadCycle } from '@/lib/ecology/v3'
+import {
+  MEDIA,
+  buildChannels,
+  dayMonth,
+  houseRows,
+  insideEntries,
+  insideLive,
+  programmeLead,
+  readScreens,
+  showRows,
+  sinceYesterday,
+  standingRows,
+  tickerRows,
+  type Channel,
+  type TickerRow,
+} from '@/lib/wall/wall'
+import '@fontsource-variable/literata/opsz-italic.css'
+import '@/styles/room.css'
+
+// ── the records ───────────────────────────────────────────────────────────────────────────────
+const screens = readScreens(screensData)
+const feed = buildHouseFeed()
+const editionMs = editionInstant(feed, (pulseData as { as_of: string }).as_of)
+const editionDay = dayOf(editionMs)
+const cycle = loadCycle()
+const night = latestNight(readViews(attentionViews))
+const nightLine = night ? EDITION.overnight.attention.night(night) : null
+const experiments = WERKE_BY_LINE.reduce((n, g) => n + g.werke.length, 0)
+
+// ── the channels ──────────────────────────────────────────────────────────────────────────────
+const channels = buildChannels(screens, {
+  experiments,
+  catalogues: NAMING.catalogues.items.length,
+  arrivals: sinceYesterday(feed, editionMs),
+})
+const ch = Object.fromEntries(channels.map((c) => [c.id, c])) as Record<Channel['id'], Channel>
+const row1 = [ch['pain-point'], ch.research, ch['mr-more']]
+const row2 = [ch['data-snack'], ch.datavism]
+const episodes = screens.mrMore.episodes
+const newestN = Math.max(...episodes.map((e) => e.n))
+
+// The research house's small front page, on its screen: the lead its page leads with, and what
+// arrived last, one line per house.
+const lead = programmeLead(cycle)
+const arrivals = houseRows(feed, editionDay, 3, 1).slice(0, 6)
+
+// ── the ticker ────────────────────────────────────────────────────────────────────────────────
+const TICKER_DAYS = 14
+const names = houseNames()
+const attentionRow: TickerRow[] =
+  night && nightLine && night.day >= daysBefore(editionDay, TICKER_DAYS - 1)
+    ? [{ date: night.day, name: names.attention, text: nightLine, href: '/machine-attention' }]
+    : []
+const ticker = tickerRows(
+  [
+    ...showRows(episodes, ch['mr-more'].name, ch['mr-more'].project?.url ?? ch['mr-more'].href),
+    ...houseRows(feed, editionDay, TICKER_DAYS),
+    ...attentionRow,
+  ],
+  standingRows(screens, { 'pain-point': ch['pain-point'].name, 'data-snack': ch['data-snack'].name, datavism: ch.datavism.name }),
+)
+const external = (href: string) => /^https?:/.test(href)
+
+// ── inside the research ───────────────────────────────────────────────────────────────────────
+const inside = insideEntries()
+const live = insideLive(feed, {
+  question: cycle.programme?.status === 'running' ? cycle.programme.question : null,
+  attentionNight: nightLine,
+  experiments,
+  lines: WERKE_BY_LINE.length,
+})
+const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+// ── the sixth screen's list, and the words the script fills ─────────────────────────────────
+const you = channels.map((c) => ({ id: c.id, name: c.id === 'research' ? WALL.research.you : c.name }))
+const forScript = { none: WALL.you.none, total: WALL.you.total, pause: WALL.ticker.pause, play: WALL.ticker.play }
+
+// The projects as a list, for the engines that read one: the wall is their index.
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: WALL.aria.wall,
+  itemListElement: channels.map((c) => ({ '@type': 'ListItem', position: c.n, name: c.name, url: `${SITE.url}${c.href}` })),
+}
+---
+
+<main id="main" class="room" data-wall-room data-wall-words={JSON.stringify(forScript)}>
+  <section class="room-band wall-intro">
+    <h1 class="wall-h1">{WALL.headline}</h1>
+    {/* how the wall is worked; shown once the script that works it has run */}
+    <p class="wall-how" data-wall-how hidden>
+      <span class="wall-how-pointer">{WALL.how.pointer}</span><span class="wall-how-touch">{WALL.how.touch}</span>
+    </p>
+  </section>
+
+  <section class="room-band wall-wrap" data-wall-wrap aria-label={WALL.aria.wall}>
+    <div class="wall" data-wall>
+      {[row1, row2].map((row, r) => (
+        <div class={`wall-row ${r === 0 ? 'wall-r1' : 'wall-r2'}`}>
+          {row.map((c) => (
+            <a class="wall-ch" data-ch={c.id} href={c.href} aria-labelledby={`wall-${c.id}-h`} aria-describedby={`wall-${c.id}-d wall-${c.id}-l`}>
+              <span class="wall-glow" aria-hidden="true"></span>
+              <div class="wall-scr" aria-hidden="true">
+                {c.id === 'pain-point' && (
+                  <video muted loop playsinline preload="none" poster={MEDIA.painPoint.poster} width={MEDIA.painPoint.width} height={MEDIA.painPoint.height}>
+                    <source src={MEDIA.painPoint.webm} type="video/webm" />
+                    <source src={MEDIA.painPoint.mp4} type="video/mp4" />
+                  </video>
+                )}
+                {c.id === 'research' && (
+                  <div class="wall-pan wall-paper">
+                    <p class="wall-paper-kicker">{SITE.name} · {NAMING.focusKicker}</p>
+                    <p class="wall-paper-title">{NAMING.title}</p>
+                    <p class="wall-paper-date"><span>{longDate(editionDay)}</span><span>{WALL.research.paper.kicker}</span></p>
+                    {lead && (
+                      <>
+                        <p class="wall-paper-k">{lead.kicker}</p>
+                        <p class="wall-paper-lead">{lead.title}</p>
+                      </>
+                    )}
+                    <p class="wall-paper-since">{c.live}</p>
+                    <ol class="wall-paper-list">
+                      {arrivals.map((a) => (
+                        <li><b>{a.name}</b><span>{a.text}</span></li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+                {c.id === 'mr-more' && (
+                  <div class="wall-reel">
+                    {episodes.map((e) => (
+                      <img
+                        src={MEDIA.mrMore(e.short.id)}
+                        alt=""
+                        width={MEDIA.mrMoreSize.width}
+                        height={MEDIA.mrMoreSize.height}
+                        decoding="async"
+                        class={e.n === newestN ? 'is-cur' : undefined}
+                        data-bug={WALL.bug.episode(e.n)}
+                      />
+                    ))}
+                  </div>
+                )}
+                {c.id === 'data-snack' && (
+                  <img class="wall-pan" src={MEDIA.dataSnack.scroll} alt="" width={MEDIA.dataSnack.scrollSize.width} height={MEDIA.dataSnack.scrollSize.height} loading="lazy" decoding="async" />
+                )}
+                {c.id === 'datavism' && (
+                  <img class="wall-zoom" src={MEDIA.datavism.front} alt="" width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} loading="lazy" decoding="async" />
+                )}
+                <div class="wall-osd"><span class="wall-num">{c.n}</span><span class="wall-bug" data-wall-bug>{c.bug}</span></div>
+                <i class="wall-sweep"></i>
+              </div>
+              <div class="wall-cap">
+                <h2 class="wall-cap-h" id={`wall-${c.id}-h`}>{c.name}<span class="wall-arrow" aria-hidden="true">→</span></h2>
+                <p class="wall-cap-line" id={`wall-${c.id}-d`}>{c.line}</p>
+                <p class="wall-cap-live" id={`wall-${c.id}-l`}>{c.live}</p>
+              </div>
+            </a>
+          ))}
+          {r === 1 && (
+            <section class="wall-ch" data-ch="you" aria-labelledby="wall-you-h">
+              <div class="wall-scr">
+                <div class="wall-osd" aria-hidden="true"><span class="wall-num">{channels.length + 1}</span><span class="wall-bug">{WALL.you.title}</span></div>
+                <p class="wall-you-h">{WALL.you.heading}</p>
+                <ol class="wall-you-list">
+                  {you.map((y) => (
+                    <li data-for={y.id}>
+                      <span class="wall-you-name">{y.name}</span>
+                      <span class="wall-you-track" aria-hidden="true"><i class="wall-you-bar"></i></span>
+                      <b class="wall-you-time" data-wall-time>0:00</b>
+                    </li>
+                  ))}
+                </ol>
+                <p class="wall-you-fine"><span class="wall-you-total" data-wall-total>{WALL.you.none}</span> {WALL.you.fine}</p>
+              </div>
+              <div class="wall-cap">
+                <h2 class="wall-cap-h" id="wall-you-h">{WALL.you.title}</h2>
+                <p class="wall-cap-line">{WALL.you.lead}</p>
+              </div>
+            </section>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="wall-ticker" data-wall-ticker role="region" aria-label={WALL.aria.ticker}>
+    <span class="wall-ticker-label">{WALL.ticker.label}</span>
+    <div class="wall-lane">
+      <div class="wall-crawl">
+        {[0, 1].map((copy) => (
+          <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+            {ticker.map((row) => (
+              <li>
+                <a
+                  href={row.href}
+                  tabindex={copy === 1 ? -1 : undefined}
+                  target={external(row.href) ? '_blank' : undefined}
+                  rel={external(row.href) ? 'noreferrer' : undefined}
+                >
+                  {row.date && <time datetime={row.date}>{dayMonth(row.date)}</time>}<b>{row.name}</b> · {row.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+    <button type="button" class="wall-pause" data-wall-pause aria-pressed="false" hidden>{WALL.ticker.pause}</button>
+  </div>
+
+  <section class="room-band wall-inside" aria-labelledby="wall-inside-h">
+    <header class="wall-inside-head">
+      <h2 class="wall-inside-h" id="wall-inside-h">{WALL.inside.before} <em>{NAMING.title}</em></h2>
+      <p>{WALL.inside.lead} <a href="/research">frankbueltge.de/research</a>.</p>
+    </header>
+    <ul class="wall-grid">
+      {inside.map((it) => (
+        <li>
+          <a href={it.href}>
+            <h3>{it.name}</h3>
+            <p>{sentence(it.line)}.</p>
+            {live[it.id] && <span class="wall-grid-live">{live[it.id]}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="wall-enter" href="/research">{WALL.inside.enter}</a>
+  </section>
+
+  <section class="room-band wall-about" aria-label={WALL.about.links[0].label}>
+    <p>{WALL.about.line({ name: SITE.name, role: SITE.role.en, city: SITE.city })}</p>
+    <nav aria-label={WALL.about.links[0].label}>
+      {WALL.about.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={SITE.social.github} rel="me noreferrer" target="_blank">GitHub</a>
+      <a href={SITE.social.linkedin} rel="me noreferrer" target="_blank">LinkedIn</a>
+    </nav>
+  </section>
+</main>
+
+<script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+
+<script>
+  // The wall's behaviour. Everything it shows is in the HTML already; this moves the light,
+  // starts and stops the one moving picture of the screen that is on, turns the show's reel,
+  // counts the sixth screen in memory and pauses the ticker. Nothing is fetched, stored or sent.
+  // Bound per page-load and torn down before every swap (the router keeps this module alive
+  // across pages, so a second wall would otherwise inherit the first one's timers).
+  import { setVars } from '@/lib/dataviz/runtime'
+  import { clock, shares, total } from '@/lib/wall/you'
+
+  type Words = { none: string; total: string; pause: string; play: string }
+
+  function mount(room: HTMLElement): () => void {
+    const wall = room.querySelector<HTMLElement>('[data-wall]')
+    const wrap = room.querySelector<HTMLElement>('[data-wall-wrap]')
+    if (!wall || !wrap) return () => {}
+    const chans = [...wall.querySelectorAll<HTMLElement>('.wall-ch[data-ch]:not([data-ch="you"])')]
+    const words = JSON.parse(room.dataset.wallWords ?? '{}') as Words
+    const fine = matchMedia('(hover: hover) and (pointer: fine)')
+    const calm = matchMedia('(prefers-reduced-motion: reduce)')
+    const ac = new AbortController()
+    const { signal } = ac
+    const timers = new Set<number>()
+    const every = (fn: () => void, ms: number) => {
+      const id = window.setInterval(fn, ms)
+      timers.add(id)
+      return id
+    }
+    const later = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(fn, ms)
+      timers.add(id)
+      return id
+    }
+    const stop = (id: number) => {
+      clearInterval(id)
+      clearTimeout(id)
+      timers.delete(id)
+    }
+
+    let on: HTMLElement | null = null
+    let by: 'you' | 'auto' | null = null
+    let auto = 0
+    let idle = 0
+    let reel = 0
+
+    const screenOf = (c: HTMLElement) => c.querySelector<HTMLElement>('.wall-scr')
+    const tintOf = (c: HTMLElement) => getComputedStyle(c).getPropertyValue('--tint').trim()
+
+    // where the lit screen stands, for the room's light
+    const place = (c: HTMLElement) => {
+      const scr = screenOf(c)
+      if (!scr) return
+      const w = wrap.getBoundingClientRect()
+      const r = scr.getBoundingClientRect()
+      setVars(room, { '--rx': `${Math.round(r.left - w.left + r.width / 2)}px`, '--ry': `${Math.round(r.top - w.top + r.height / 2)}px` })
+    }
+    const play = (c: HTMLElement) => {
+      if (calm.matches) return
+      const video = c.querySelector('video')
+      if (video) {
+        video.preload = 'auto'
+        video.play().catch(() => {})
+      }
+      const imgs = [...c.querySelectorAll<HTMLImageElement>('.wall-reel img')]
+      const bug = c.querySelector<HTMLElement>('[data-wall-bug]')
+      if (imgs.length > 1) {
+        let i = Math.max(0, imgs.findIndex((img) => img.classList.contains('is-cur')))
+        reel = every(() => {
+          imgs[i].classList.remove('is-cur')
+          i = (i + 1) % imgs.length
+          imgs[i].classList.add('is-cur')
+          if (bug && imgs[i].dataset.bug) bug.textContent = imgs[i].dataset.bug ?? ''
+        }, 2100)
+      }
+    }
+    const hush = (c: HTMLElement) => {
+      c.querySelector('video')?.pause()
+      if (reel) stop(reel)
+      reel = 0
+    }
+    const setOn = (c: HTMLElement | null, who: 'you' | 'auto') => {
+      by = who
+      if (on === c) return
+      if (on) hush(on)
+      on = c
+      for (const x of chans) x.classList.toggle('is-on', x === c)
+      wall.classList.toggle('is-live', !!c)
+      if (c) {
+        setVars(room, { '--room': tintOf(c) })
+        place(c)
+        play(c)
+      } else setVars(room, { '--room': 'rgb(0 0 0 / 0)' })
+    }
+
+    // a resting pointer and nobody pointing yet: the wall tunes through its channels
+    const stopAuto = () => {
+      if (auto) stop(auto)
+      auto = 0
+    }
+    const autopilot = () => {
+      stopAuto()
+      if (!fine.matches || calm.matches) return
+      let i = Math.max(0, chans.indexOf(on as HTMLElement))
+      if (!on) setOn(chans[0], 'auto')
+      auto = every(() => {
+        i = (i + 1) % chans.length
+        setOn(chans[i], 'auto')
+      }, 3800)
+    }
+    for (const c of chans) {
+      c.addEventListener(
+        'pointerenter',
+        (e) => {
+          if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return
+          stopAuto()
+          if (idle) stop(idle)
+          setOn(c, 'you')
+        },
+        { signal },
+      )
+      c.addEventListener('focus', () => {
+        stopAuto()
+        if (idle) stop(idle)
+        setOn(c, 'you')
+      }, { signal })
+    }
+    wall.addEventListener(
+      'pointerleave',
+      (e) => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return
+        by = null
+        if (idle) stop(idle)
+        idle = later(autopilot, 2600)
+      },
+      { signal },
+    )
+
+    // touch: the screen in the middle of the display is on
+    const middle = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setOn(e.target as HTMLElement, 'you')
+      },
+      { rootMargin: '-46% 0px -46% 0px' },
+    )
+    const mode = () => {
+      stopAuto()
+      middle.disconnect()
+      if (fine.matches) autopilot()
+      else for (const c of chans) middle.observe(c)
+    }
+    fine.addEventListener('change', mode, { signal })
+    window.addEventListener('resize', () => on && place(on), { signal, passive: true })
+
+    // the number keys tune the wall; Enter opens through the link itself
+    window.addEventListener(
+      'keydown',
+      (e: KeyboardEvent) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return
+        const target = e.target as HTMLElement | null
+        if (target?.closest('input, textarea, select, [contenteditable]')) return
+        const n = Number(e.key)
+        if (!Number.isInteger(n) || n < 1 || n > chans.length) return
+        const c = chans[n - 1]
+        c.focus()
+        setOn(c, 'you')
+      },
+      { signal },
+    )
+
+    // the sixth screen: seconds per screen while the reader has it on, in memory only
+    const seen: Record<string, number> = Object.fromEntries(chans.map((c) => [c.dataset.ch ?? '', 0]))
+    const rows = [...room.querySelectorAll<HTMLElement>('.wall-you-list li[data-for]')]
+    const totalEl = room.querySelector<HTMLElement>('[data-wall-total]')
+    const draw = () => {
+      const share = shares(seen)
+      for (const li of rows) {
+        const id = li.dataset.for ?? ''
+        const bar = li.querySelector<HTMLElement>('.wall-you-bar')
+        const time = li.querySelector<HTMLElement>('[data-wall-time]')
+        if (bar) setVars(bar, { '--share': String(share[id] ?? 0) })
+        if (time) time.textContent = clock(seen[id] ?? 0)
+      }
+      const t = total(seen)
+      if (totalEl) totalEl.textContent = t >= 1 ? words.total.replace('{time}', clock(t)) : words.none
+    }
+    let tick = 0
+    every(() => {
+      const id = on?.dataset.ch
+      if (id && by === 'you' && !document.hidden) seen[id] = (seen[id] ?? 0) + 0.5
+      if (++tick % 2 === 0) draw()
+    }, 500)
+
+    // the ticker can be stopped
+    const ticker = room.querySelector<HTMLElement>('[data-wall-ticker]')
+    const pause = room.querySelector<HTMLButtonElement>('[data-wall-pause]')
+    if (ticker && pause) {
+      pause.hidden = false
+      pause.addEventListener(
+        'click',
+        () => {
+          const paused = ticker.classList.toggle('is-paused')
+          pause.textContent = paused ? words.play : words.pause
+          pause.setAttribute('aria-pressed', String(paused))
+        },
+        { signal },
+      )
+    }
+    const how = room.querySelector<HTMLElement>('[data-wall-how]')
+    if (how) how.hidden = false
+
+    later(mode, 900)
+
+    return () => {
+      ac.abort()
+      middle.disconnect()
+      for (const id of timers) {
+        clearInterval(id)
+        clearTimeout(id)
+      }
+      timers.clear()
+      if (on) hush(on)
+    }
+  }
+
+  let unmount: (() => void) | null = null
+  const start = () => {
+    const room = document.querySelector<HTMLElement>('[data-wall-room]')
+    if (!room || room.dataset.wallOn) return
+    unmount?.()
+    room.dataset.wallOn = 'on'
+    unmount = mount(room)
+  }
+  document.addEventListener('astro:page-load', start)
+  document.addEventListener('astro:before-swap', () => {
+    unmount?.()
+    unmount = null
+  })
+  start()
+</script>

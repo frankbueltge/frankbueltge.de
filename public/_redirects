@@ -36,6 +36,16 @@
 /work/research-ecology /ecology 301
 /work/research-ecology/ /ecology 301
 
+# The projects index became the front page on 2026-12-11 (Frank's decision, wording private): the
+# wall at / shows every project, and each keeps its own page at /work/<slug>. Atlas is not one of
+# the wall's projects but a catalogue of the research house, so its card page leads to the atlas.
+/work / 301
+/work/ / 301
+/de/work / 301
+/de/work/ / 301
+/work/atlas /atlas 301
+/work/atlas/ /atlas 301
+
 # The analytics-engineering post was removed (2026-07-02, Frank's call) — professional content that
 # does not belong in the lab.
 /lab/bigquery-dbt /experiments 301
@@ -148,7 +158,7 @@
 # The works register moved onto /ecology itself on 2026-09-03 (Frank): the ecology's catalogue
 # of what it has produced belongs on the page that is the ecology, not one click away. The
 # route it lived at since 2026-08-01 keeps working and lands on the register's own anchor.
-# NOT to be confused with /work (singular), the conductor's projects index, which is untouched.
+# NOT to be confused with /work (singular), the conductor's projects index — the front page since 2026-12-11.
 /works /ecology#register 301
 /works/ /ecology#register 301
 

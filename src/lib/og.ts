@@ -2,9 +2,15 @@
  * English-only seit 2026-07-16 — die Descriptions werden als Pixel in die Share-Bilder
  * gebacken, deshalb englisch; Keys folgen den aktuellen Routen (Alt-Slugs matchen weiter). */
 export const OG_PAGES: Record<string, { title: string; description: string }> = {
+  // The front page is the wall of every project since 2026-12-11; the research house's own
+  // front page moved to /research and keeps the card the entrance had before.
   home: {
     title: 'Frank Bültge',
-    description: 'Data & AI Engineer — a federated research ecology and a public field of experiments with data and AI',
+    description: 'Data & AI Engineer — Pain Point, how AI can support artistic research, MR. MORE, data-snack.com and datavism.org',
+  },
+  research: {
+    title: 'how AI can support artistic research',
+    description: 'A federated research ecology, Machine Attention, a lab of experiments and its catalogues: machine-run research with data and AI',
   },
   // Key = route segment, so it stays "holdings" (the URL did not change) while the visible
   // title went back to "Experiments" (Frank, 2026-07-31).
@@ -126,6 +132,7 @@ export const OG_PAGES: Record<string, { title: string; description: string }> = 
 export function ogSlug(pathname: string): keyof typeof OG_PAGES {
   const p = pathname.replace(/^\/de/, '').replace(/\/+$/, '') || '/'
   if (p === '/') return 'home'
+  if (p === '/research') return 'research'
   if (p.startsWith('/experiments') || p.startsWith('/lab')) return 'holdings'
   if (p.startsWith('/ueber') || p.startsWith('/about')) return 'about'
   if (p.startsWith('/work') || p.startsWith('/projekte')) return 'projects'

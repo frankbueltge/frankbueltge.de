@@ -545,10 +545,11 @@ export const NAMING = {
     honesty:
       'Nothing is left out to make the record look better: a withdrawn work stays on this list and carries its withdrawal in the practice’s own words, dated. Every line is read from the practice’s own committed record — a work’s metadata, an artifact’s own page — so a line missing here would be a line missing from the archive.',
     /** the distinction a visitor arriving from the nav needs first */
+    /** /work (the projects index) became the front page on 2026-12-11, the wall of projects */
     notThis: {
       lead: 'Looking for the conductor’s own projects instead?',
-      label: 'that is /work, in the singular →',
-      href: '/work',
+      label: 'they are on the front page →',
+      href: '/',
     },
     /** one entry per practice, in the doors' own order — the noun each practice uses for its
      *  own output, and the room where that work is at home */
@@ -1162,33 +1163,39 @@ export const NAMING = {
   },
 
   /**
-   * THE TOP BAR (2026-10-11, design handoff docs/design_handoff_homepage_ecology/README.md §1).
-   * Four points as before — Projects, Lab, About, Contact — and under Projects the two lists.
-   * What changed is that a research project now says in a few words what it is, and that n-1
-   * and the nightly line stand in the list beside the ecology they stand beside in the house.
+   * THE TOP BAR (2026-10-11, design handoff docs/design_handoff_homepage_ecology/README.md §1):
+   * the name line on the left, Projects ▾ and the points on the right; every entry says in a few
+   * words what it is.
    *
-   * A research entry names a `card` where the project has one in `overview.items` above: its
-   * name and its address are read from there, never retyped, so a renamed project moves the
-   * menu with it. Atlas has no overview card (it is a catalogue), so it carries its own; its
-   * line is the catalogue's `short`, read in the bar rather than restated here. "Other
-   * projects" are read from src/data/projects.ts, as they always were.
+   * 2026-12-11 — THE WALL (Frank's decision of that day, wording private): the front page shows
+   * every project as a screen (src/config/wall.ts), and the menu follows it. Projects ▾ holds
+   * two lists: the projects, in the wall's order and read from the wall's channels, and the parts
+   * inside the research house, which is one of those projects. "Lab" left the row of points and
+   * stands inside the research, where it belongs; the points are About and Contact. Atlas is
+   * reached through the catalogues it is one of. The two lists of 2026-10-11 (Research projects,
+   * Other projects) live in git history.
+   *
+   * An inside entry names a `card` where the part has one in `overview.items` above: its name
+   * and address are read from there, never retyped. `id` keys the live line the wall's index
+   * gives each part (src/lib/wall/wall.ts).
    */
   nav: {
     projects: 'Projects',
-    research: {
-      label: 'Research projects',
+    projectsLabel: 'Projects',
+    inside: {
+      label: 'Inside the research',
       items: [
-        { card: 'ecology', line: 'three practices, one shared question' },
-        { card: 'attention', line: 'one machine, its own investigations' },
-        { name: 'Atlas', href: '/atlas' },
-        { card: 'n-1', line: 'the Atelier’s third line' },
-        { card: 'nightly-line', line: 'Error as Method, forked from the Atelier' },
-        { name: 'Post office', href: '/post', line: 'what the practices lay out for the world' },
-      ] as ({ card: string; line: string } | { name: string; href: string; line?: string })[],
+        { id: 'ecology', card: 'ecology', line: 'three practices, one shared question' },
+        { id: 'attention', card: 'attention', line: 'one machine, its own investigations' },
+        { id: 'nightly-line', card: 'nightly-line', line: 'Error as Method, forked from the Atelier' },
+        { id: 'n-1', card: 'n-1', line: 'the Atelier’s third line' },
+        { id: 'lab', name: 'The Lab', href: '/experiments', line: 'experiments and instruments, by research line' },
+        { id: 'common-ground', name: 'Common Ground', href: '/trending', line: 'what the web is searching, reading and posting about' },
+        { id: 'catalogues', name: 'Catalogues', href: '/catalogues', line: 'the atlas, the papers, the datasets, the works' },
+        { id: 'post', name: 'Post office', href: '/post', line: 'what the practices lay out for the world' },
+      ] as ({ id: string; card: string; line: string } | { id: string; name: string; href: string; line: string })[],
     },
-    other: { label: 'Other projects', foot: { label: 'all projects →', href: '/work' } },
     points: [
-      { label: 'Lab', href: '/experiments' },
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
     ],

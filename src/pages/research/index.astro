@@ -1,0 +1,19 @@
+---
+// /research — the research house's front page (2026-12-11). Until that day this was the site's
+// entrance: the edition of 2026-10-11 with the lab's carousel, the ecology's pieces, the running
+// question, since yesterday, overnight, the timetable and the readings. When the front page became
+// a wall of every project (Frank's decision of that day, wording private; src/pages/index.astro,
+// src/config/wall.ts), the research house became one project among them, and its front page moved
+// here whole and unchanged: the same component, on the same paper ground. Its lineage, and the
+// earlier entrances kept unlinked in the repo, are told in src/pages/index.astro.
+import Page from '@/layouts/Page.astro'
+import HomeEdition from '@/components/pages/HomeEdition.astro'
+import { NAMING } from '@/config/naming'
+
+const title = `${NAMING.title} | Frank Bültge`
+const description =
+  'How AI and automation can support and extend artistic research: machine-run practices, instruments and studies, every claim tied to its evidence — a federated research ecology, Machine Attention, the lab and its catalogues. Git is the archive.'
+---
+<Page title={title} description={description} surface="paper">
+  <HomeEdition />
+</Page>

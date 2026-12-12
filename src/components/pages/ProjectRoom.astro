@@ -1,0 +1,164 @@
+---
+// A project's own page, in the room (2026-12-11). The front page shows every project as a screen
+// (HomeWall.astro); a click grows the screen into this page — the router's view transition carries
+// the screen into the hero (src/styles/room.css names both ends). It replaces the card page
+// WorkDetail.astro, which stays in the repo unmounted. What it says is the project register's
+// (src/data/projects.ts) and, for the show, the snapshot of its episodes
+// (src/data/wall/screens.json); the words around them are WALL.page.
+import { WALL } from '@/config/wall'
+import { getProject } from '@/data/projects'
+import screensData from '@/data/wall/screens.json'
+import { SITE } from '@/lib/site'
+import { MEDIA, curly, dayMonth, hostOf, projectEntries, readScreens, youtube } from '@/lib/wall/wall'
+import '@/styles/room.css'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+const p = getProject(slug)
+const words = WALL.channels.find((c) => c.project === slug)
+if (!p || !words) throw new Error(`ProjectRoom: "${slug}" is not a project on the wall`)
+
+// where this channel stands on the wall, and its neighbours either side (the wall wraps round)
+const entries = projectEntries()
+const at = entries.findIndex((e) => e.id === words.id)
+const prev = entries[(at - 1 + entries.length) % entries.length]
+const next = entries[(at + 1) % entries.length]
+
+const screens = readScreens(screensData)
+const episodes = slug === 'mr-more' ? screens.mrMore.episodes : []
+const newestN = episodes.length ? Math.max(...episodes.map((e) => e.n)) : 0
+const visit = p.url && /^https?:/.test(p.url) ? { href: p.url, label: `${hostOf(p.url)} ↗` } : null
+const F = WALL.page.facts
+---
+
+<main id="main" class="room">
+  <article class="room-band pr" data-ch={words.id}>
+    <div class="pr-top">
+      <a href="/">{WALL.page.back}</a>
+      <span>{WALL.page.channel({ n: at + 1, of: entries.length })}</span>
+    </div>
+
+    {slug === 'pain-point' && (
+      <div class="pr-hero">
+        <video data-pr-play muted loop playsinline preload="none" poster={MEDIA.painPoint.poster} width={MEDIA.painPoint.width} height={MEDIA.painPoint.height} aria-label={`${p.name}, a scene from the trailer`}>
+          <source src={MEDIA.painPoint.webm} type="video/webm" />
+          <source src={MEDIA.painPoint.mp4} type="video/mp4" />
+        </video>
+      </div>
+    )}
+    {slug === 'data-snack' && (
+      <div class="pr-hero">
+        <img src={MEDIA.dataSnack.front} alt={`The front page of ${p.name}`} width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} />
+      </div>
+    )}
+    {slug === 'datavism' && (
+      <div class="pr-hero">
+        <img src={MEDIA.datavism.front} alt={`The front page of ${p.name}`} width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} />
+      </div>
+    )}
+
+    <header class="pr-head">
+      <div>
+        <p class="pr-kind">{[words.kind, p.status.en, p.year].join(' · ')}</p>
+        <h1 class="pr-h1">{p.name}</h1>
+      </div>
+      <div>
+        <p class="pr-tag">{p.tagline.en}</p>
+        {visit && (
+          <div class="pr-cta">
+            <a class="pr-btn" href={visit.href} target="_blank" rel="noreferrer">{visit.label}</a>
+          </div>
+        )}
+      </div>
+    </header>
+
+    {episodes.length > 0 && (
+      <section aria-labelledby="pr-eps-h">
+        <h2 class="pr-eps-h" id="pr-eps-h">{WALL.page.episodes}</h2>
+        <ol class="pr-eps">
+          {episodes.map((e) => (
+            <li class:list={['pr-ep', e.n === newestN && 'is-newest']}>
+              <a class="pr-ep-img" href={e.full ? youtube.full(e.full.id) : youtube.short(e.short.id)} target="_blank" rel="noreferrer">
+                <img src={MEDIA.mrMore(e.short.id)} alt={`Episode ${e.n}: ${curly(e.title)}`} width={MEDIA.mrMoreSize.width} height={MEDIA.mrMoreSize.height} loading="lazy" decoding="async" />
+              </a>
+              <small>{WALL.bug.episode(e.n)} · {dayMonth(e.short.date)}</small>
+              <span class="pr-ep-title">{curly(e.title)}</span>
+              <span class="pr-ep-links">
+                <a href={youtube.short(e.short.id)} target="_blank" rel="noreferrer">{WALL.page.short} ↗</a>
+                {e.full && <a href={youtube.full(e.full.id)} target="_blank" rel="noreferrer">{WALL.page.full} ↗</a>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <div class="pr-body">
+      <div class="pr-text">
+        <p>{p.description.en}</p>
+        <ul>
+          {p.highlights.en.map((h) => <li>{h}</li>)}
+        </ul>
+      </div>
+      <dl class="pr-facts">
+        <dt>{F.status}</dt>
+        <dd>{p.status.en}</dd>
+        <dt>{F.since}</dt>
+        <dd>{p.year}</dd>
+        <dt>{F.role}</dt>
+        <dd>{p.role.en}</dd>
+        <dt>{F.made}</dt>
+        <dd>{p.tech.join(', ')}</dd>
+        {p.channels && (
+          <>
+            <dt>{F.channels}</dt>
+            <dd>
+              {p.channels.map((c) => (
+                <a href={c.href} target="_blank" rel="noreferrer">{c.label}</a>
+              ))}
+            </dd>
+          </>
+        )}
+      </dl>
+    </div>
+
+    <nav class="pr-next" aria-label={WALL.aria.wall}>
+      <a href={prev.href} class:list={[prev.id === 'research' && 'is-research']}>
+        ← {WALL.page.previous}<b>{prev.name}</b>
+      </a>
+      <a href={next.href} class:list={['pr-next-to', next.id === 'research' && 'is-research']}>
+        {WALL.page.next}<b>{next.name} →</b>
+      </a>
+    </nav>
+  </article>
+</main>
+
+{/* A project is software unless its entry says otherwise (MR. MORE is a show, 2026-11-23;
+    Pain Point a browser game, 2026-11-29); the application fields belong to software, a game
+    names its own category. Carried over unchanged from WorkDetail.astro. */}
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': p.schema ?? 'SoftwareApplication',
+  name: p.name,
+  description: p.description.en,
+  url: p.url ?? `${SITE.url}/work/${p.slug}`,
+  ...(p.schema ? {} : { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' }),
+  ...(p.schema === 'VideoGame' ? { applicationCategory: 'Game', operatingSystem: 'Web', gamePlatform: 'Web browser' } : {}),
+  author: { '@id': `${SITE.url}/#person` },
+  ...(p.channels ? { sameAs: p.channels.map((c) => c.href) } : {}),
+})} />
+
+<script>
+  // The trailer clip plays on its own page, muted and looping, unless the reader asked for less
+  // motion; it stops before the page is swapped away.
+  const start = () => {
+    const video = document.querySelector<HTMLVideoElement>('video[data-pr-play]')
+    if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    video.preload = 'auto'
+    video.play().catch(() => {})
+  }
+  document.addEventListener('astro:page-load', start)
+  document.addEventListener('astro:before-swap', () => document.querySelector<HTMLVideoElement>('video[data-pr-play]')?.pause())
+</script>

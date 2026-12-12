@@ -35,12 +35,18 @@
 // History: "Atlas" → "Catalogues" (Frank, 2026-07-26); DE/EN toggle removed with the
 // single-locale switch (site-v2 §1.5); the 2026-07-31 arrangement (Research Ecology ▾ /
 // Works ▾ / Talk back ▾) and the shadcn-recipe bar of 2026-09-02 live in git history.
+//
+// 2026-12-11 — the front page became a wall of every project (src/config/wall.ts; Frank's
+// decision, wording private), and the menu follows it: under Projects the projects in the wall's
+// order (the research house among them, at /research), and beside them the parts inside the
+// research house. Lab moved from the row of points into that second list; the points are About
+// and Contact. Both lists are derived (src/lib/wall/wall.ts: projectEntries, insideEntries).
 import '@fontsource-variable/schibsted-grotesk/wght.css'
 import '@fontsource-variable/literata/opsz.css'
 import { t } from '@/i18n/ui'
 import type { Locale } from '@/lib/site'
-import { getProjects } from '@/data/projects'
 import { NAMING } from '@/config/naming'
+import { insideEntries, projectEntries } from '@/lib/wall/wall'
 
 const locale = (Astro.currentLocale ?? 'en') as Locale
 const NAV = NAMING.nav
@@ -51,25 +57,10 @@ interface Entry {
   line?: string
 }
 
-// A research entry reads its name and address from its overview card where it has one; the
-// catalogue among them reads its line from the catalogue's own short description.
-const cards = new Map(NAMING.overview.items.map((c) => [c.id, c]))
-const research: Entry[] = NAV.research.items.map((item) => {
-  if ('card' in item) {
-    const card = cards.get(item.card)
-    if (!card?.title || !card.href) throw new Error(`TopBar: NAMING.overview.items has no "${item.card}" card to read`)
-    return { href: card.href, name: card.title, line: item.line }
-  }
-  const catalogue = NAMING.catalogues.items.find((c) => c.href === item.href)
-  return { href: item.href, name: item.name, line: item.line ?? catalogue?.short }
-})
-
-// Every project gets its card page; the external site is one click further, on that page.
-// Atlas is excluded here because it sits under Research projects with its direct door — one
-// menu, one address per thing.
-const other: Entry[] = getProjects()
-  .filter((p) => p.slug !== 'atlas')
-  .map((p) => ({ href: `/work/${p.slug}`, name: p.name }))
+// The projects, in the wall's order, and the parts inside the research house — each read from
+// where it is defined (the project register, the overview cards), never retyped here.
+const projects: Entry[] = projectEntries()
+const inside: Entry[] = insideEntries()
 
 // The name line, as one line on a desk and as two on a phone: the person, then the role.
 const [person, ...roleParts] = NAMING.eyebrow.split(' · ')
@@ -80,7 +71,7 @@ const role = roleParts.join(' · ')
 const here = Astro.url.pathname.replace(/\/+$/, '') || '/'
 const onPath = (href: string) => here === href || here.startsWith(`${href}/`)
 const mark = (href: string) => (onPath(href) ? 'on' : undefined)
-const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.href))
+const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
 ---
 
 <header transition:persist="site-topbar" class="site-bar">
@@ -101,8 +92,8 @@ const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.
         <div class="site-drop-hold">
           <div class="site-sheet">
             <section>
-              <p class="site-sheet-label">{NAV.research.label}</p>
-              {research.map((l) => (
+              <p class="site-sheet-label">{NAV.projectsLabel}</p>
+              {projects.map((l) => (
                 <a href={l.href} data-nav-point={l.href} data-current={mark(l.href)} class="site-sheet-entry">
                   <span class="site-sheet-name">{l.name}</span>
                   {l.line && <span class="site-sheet-line">{l.line}</span>}
@@ -110,13 +101,13 @@ const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.
               ))}
             </section>
             <section>
-              <p class="site-sheet-label">{NAV.other.label}</p>
-              {other.map((l) => (
-                <a href={l.href} data-nav-point={l.href} data-current={mark(l.href)} class="site-sheet-entry">
+              <p class="site-sheet-label">{NAV.inside.label}</p>
+              {inside.map((l) => (
+                <a href={l.href} data-nav-point={l.href} data-current={mark(l.href)} class="site-sheet-entry site-sheet-entry--inside">
                   <span class="site-sheet-name">{l.name}</span>
+                  {l.line && <span class="site-sheet-line">{l.line}</span>}
                 </a>
               ))}
-              <a href={NAV.other.foot.href} data-nav-point={NAV.other.foot.href} data-current={mark(NAV.other.foot.href)} class="site-sheet-foot">{NAV.other.foot.label}</a>
             </section>
           </div>
         </div>
@@ -149,8 +140,8 @@ const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.
     </summary>
     <nav class="site-menu-panel" aria-label={NAV.aria.site}>
       <section>
-        <p class="site-sheet-label">{NAV.research.label}</p>
-        {research.map((l) => (
+        <p class="site-sheet-label">{NAV.projectsLabel}</p>
+        {projects.map((l) => (
           <a href={l.href} data-nav-point={l.href} data-current={mark(l.href)} class="site-sheet-entry">
             <span class="site-sheet-name">{l.name}</span>
             {l.line && <span class="site-sheet-line">{l.line}</span>}
@@ -158,13 +149,13 @@ const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.
         ))}
       </section>
       <section>
-        <p class="site-sheet-label">{NAV.other.label}</p>
-        {other.map((l) => (
-          <a href={l.href} data-nav-point={l.href} data-current={mark(l.href)} class="site-sheet-entry">
+        <p class="site-sheet-label">{NAV.inside.label}</p>
+        {inside.map((l) => (
+          <a href={l.href} data-nav-point={l.href} data-current={mark(l.href)} class="site-sheet-entry site-sheet-entry--inside">
             <span class="site-sheet-name">{l.name}</span>
+            {l.line && <span class="site-sheet-line">{l.line}</span>}
           </a>
         ))}
-        <a href={NAV.other.foot.href} data-nav-point={NAV.other.foot.href} data-current={mark(NAV.other.foot.href)} class="site-sheet-foot">{NAV.other.foot.label}</a>
       </section>
       <div class="site-menu-points">
         {NAV.points.map((p) => (
@@ -320,6 +311,10 @@ const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.
     color: var(--color-fg-muted);
     font-size: 12px;
     line-height: 1.35;
+  }
+  /* the parts inside the research house stand a step below the projects they belong to */
+  .site-sheet-entry--inside .site-sheet-name {
+    font-size: 15px;
   }
   .site-sheet-entry:hover .site-sheet-name,
   .site-sheet-foot:hover {
@@ -482,7 +477,7 @@ const inProjects = [...research, ...other, NAV.other.foot].some((l) => onPath(l.
     }
     .site-menu-points {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
     .site-menu-points a {
