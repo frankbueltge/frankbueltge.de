@@ -123,10 +123,6 @@ const itemList = {
 <main id="main" class="room" data-wall-room data-wall-words={JSON.stringify(forScript)}>
   <section class="room-band wall-intro">
     <h1 class="wall-h1">{WALL.headline}</h1>
-    {/* how the wall is worked; shown once the script that works it has run */}
-    <p class="wall-how" data-wall-how hidden>
-      <span class="wall-how-pointer">{WALL.how.pointer}</span><span class="wall-how-touch">{WALL.how.touch}</span>
-    </p>
   </section>
 
   <section class="room-band wall-wrap" data-wall-wrap aria-label={WALL.aria.wall}>
@@ -482,9 +478,6 @@ const itemList = {
         { signal },
       )
     }
-    const how = room.querySelector<HTMLElement>('[data-wall-how]')
-    if (how) how.hidden = false
-
     later(mode, 900)
 
     return () => {
