@@ -40,7 +40,7 @@ const de: About = {
   metaTitle: 'Über Frank Bültge — Data & AI Engineer',
   metaDesc:
     'Frank Bültge, Data & AI Engineer in Karlsruhe. Seine Projekte: Pain Point, MR. MORE, data-snack.com, datavism.org und Forschung dazu, wie KI künstlerische Forschung unterstützen kann.',
-  lede: 'Ich bin Frank Bültge, Data & AI Engineer in Karlsruhe. Ich arbeite mit Daten und KI und nutze beides, um meine Projekte kreativ und zukunftsgewandt zu bauen. Beruflich entwickle ich eine Datenplattform in der Google Cloud; auf dieser Seite leben meine eigenen Projekte, nebeneinander.',
+  lede: 'Ich bin Frank Bültge, Data & AI Engineer in Karlsruhe. Ich arbeite leidenschaftlich gern mit Daten und KI und mache aus beidem innovative, zukunftsgewandte Projekte. Beruflich entwickle ich eine Datenplattform in der Google Cloud; auf dieser Seite leben meine eigenen Projekte, nebeneinander.',
   sections: [
     {
       heading: 'Die Projekte',
@@ -103,7 +103,7 @@ const en: About = {
   metaTitle: 'About Frank Bültge — Data & AI Engineer',
   metaDesc:
     'Frank Bültge, Data & AI Engineer in Karlsruhe. His projects: Pain Point, MR. MORE, data-snack.com, datavism.org and machine-run research on how AI can support artistic research.',
-  lede: 'I am Frank Bültge, a Data & AI Engineer in Karlsruhe, Germany. I work with data and AI and use both to build my projects in creative, forward-thinking ways. By day I develop a data platform on Google Cloud; this site is where my own projects live, side by side.',
+  lede: 'I am Frank Bültge, a Data & AI Engineer in Karlsruhe, Germany. I love working with data and AI and turning both into innovative, forward-looking projects. By day I develop a data platform on Google Cloud; this site is where my own projects live, side by side.',
   sections: [
     {
       heading: 'The projects',
@@ -166,4 +166,4 @@ export const aboutContent: Record<Locale, About> = { de, en }
  *  and /de/ gives it as dateModified, and the foot of the page shows it. `fingerprint` is the first
  *  twelve hex digits of the SHA-256 of JSON.stringify(aboutContent): about.test.ts recomputes it and
  *  fails on any change to the texts until both values are moved to the day of that change. */
-export const ABOUT_REVISED = { date: '2026-12-12', fingerprint: 'c7a5ba63d796' } as const
+export const ABOUT_REVISED = { date: '2026-12-12', fingerprint: 'b8e2b2c33a72' } as const
