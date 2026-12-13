@@ -3,7 +3,7 @@
 Persönliche Website von Frank Bültge (Rollen-Zeile: „Data & AI Engineer", seine Arbeit, kein
 Stellentitel, seit 2026-11-03; Franks Entscheidung — Verlauf im Wording-Kanon; nie „data artist") —
 öffentlicher Eingang zu **zwei Häusern** (Frank, 2026-08-09 — die Startseite inszeniert
-nicht mehr die Ökologie, sondern beide gleichrangig; Begriffsstaffel House · Practice ·
+nicht mehr die Ökologie, sondern beide gleichrangig; **seit 2026-12-11 zeigt die Startseite eine Wand aller Projekte, und die Forschungs-Edition liegt unter `/research`** — Franks Entscheidung, Wortlaut privat, `docs/wording-kanon.md` Addendum 2026-12-11; Begriffsstaffel House · Practice ·
 Project · Instrument · Experiment im Wording-Kanon):
 **(1) die federated research ecology** — drei lokal konstituierte, maschinell betriebene
 Forschungspraktiken und eine Kontaktzone: The Atelier (Assay — so benannt seit 2026-09-03, davor provisorisch „Ulysses“; `/atelier`), The Field
