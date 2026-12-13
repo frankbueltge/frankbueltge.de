@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-13",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-13T05:36:02Z",
+    "counts": {
+      "botwall": 15,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 281,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 4
+    },
+    "decided": 281,
+    "excluded_unverifiable": 19,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0135
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0135
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-11",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-12T05:32:37Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3820,
+      "replaced": 3762,
+      "trivial": 553,
+      "update": 293
+    },
+    "day": "2026-12-12",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "South",
+          "Sudan"
+        ],
+        "after": "South Sudan: Record 8.7 Million Face Severe Hunger As Famine Risk Looms in Five Counties",
+        "before": "Africa: Record 8.7 Million Face Severe Hunger As Famine Risk Looms in Five Counties",
+        "detected": "2026-12-12T05:16:46Z",
+        "domain": "allafrica.com",
+        "removed": [
+          "Africa"
+        ],
+        "similarity": 0.824,
+        "url": "https://allafrica.com/stories/202612110034.html",
+        "weight": 6,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Michael"
+        ],
+        "after": "Conservative MP Michael Kram won't seek re-election, citing family reasons – Brandon Sun",
+        "before": "CP NewsAlert: Conservative MP Kram won't seek re-election, citing family reasons – Brandon Sun",
+        "detected": "2026-12-12T14:48:42Z",
+        "domain": "brandonsun.com",
+        "removed": [
+          "CP",
+          "NewsAlert"
+        ],
+        "similarity": 0.812,
+        "url": "https://www.brandonsun.com/national/2026/12/11/cp-newsalert-conservative-mp-kram-wont-seek-re-election-citing-family-reasons",
+        "weight": 6,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "NSA"
+        ],
+        "after": "'Total Sleazebag': Trump Celebrates Former NSA Adviser John Bolton's 6-Month Jail Term For Retaining Classified Information",
+        "before": "'Total Sleazebag': Trump Celebrates Former National Security Adviser John Bolton's 6-Month Jail Term For Retaining Classified Information",
+        "detected": "2026-12-12T08:17:10Z",
+        "domain": "freepressjournal.in",
+        "removed": [
+          "National",
+          "Security"
+        ],
+        "similarity": 0.85,
+        "url": "https://www.freepressjournal.in/world/total-sleazebag-trump-celebrates-former-national-security-adviser-john-boltons-6-month-jail-term-for-retaining-classified-information",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 11409,
+      "PAGE_TEXTCHANGE": 100229,
+      "PAGE_TITLECHANGE": 38103,
+      "UNCHANGED_CONTENT": 619495
+    },
+    "title_changes_en": 8428,
+    "trace": [
+      {
+        "bytes_billed": 20971520,
+        "created": "1797139951254",
+        "job_id": "world_gdg_counts_20261212",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 192937984,
+        "created": "1797139956003",
+        "job_id": "world_gdg_titles_20261212",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-13T05:36:02Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-12.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
