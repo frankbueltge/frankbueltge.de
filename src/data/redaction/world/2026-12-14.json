@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-14",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-14T06:29:04Z",
+    "counts": {
+      "botwall": 12,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 286,
+      "other": 1,
+      "server_error": 0,
+      "unreachable": 1
+    },
+    "decided": 287,
+    "excluded_unverifiable": 13,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0132
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0132
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-12",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-13T05:32:46Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2936,
+      "replaced": 3341,
+      "trivial": 553,
+      "update": 336
+    },
+    "day": "2026-12-13",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Kirti",
+          "Azad"
+        ],
+        "after": "Kirti Azad: TMC moves to bar Kirti Azad; MP sues Mohua Moitra | India News",
+        "before": "Tmc Disqualification: TMC moves to bar Kirti Azad, MP sues Mohua Moitra | India News",
+        "detected": "2026-12-13T23:46:45Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Disqualification",
+          "TMC"
+        ],
+        "similarity": 0.923,
+        "url": "https://timesofindia.indiatimes.com/india/tmc-moves-to-bar-kirti-azad-mp-sues-mohua-moitra/articleshow/136511194.cms",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Manage",
+          "My",
+          "health"
+        ],
+        "after": "Manage My Health cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
+        "before": "ManageMyHealth cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
+        "detected": "2026-12-13T00:01:10Z",
+        "domain": "nzherald.co.nz",
+        "removed": [
+          "ManageMyHealth"
+        ],
+        "similarity": 0.833,
+        "url": "https://www.nzherald.co.nz/nz/managemyhealth-cyber-attack-person-arrested-in-morocco-in-relation-to-theft-of-100000-kiwis-health-data/MEBAMJNBXNEMRNX7WPP6RDE5GE/",
+        "weight": 7,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Collier",
+          "County"
+        ],
+        "after": "Tipsy Corner in Collier County damaged by fire ahead of its one-year anniversary",
+        "before": "Tipsy Corner in Naples damaged by fire ahead of its one-year anniversary",
+        "detected": "2026-12-13T01:46:51Z",
+        "domain": "gulfcoastnewsnow.com",
+        "removed": [
+          "Naples"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.gulfcoastnewsnow.com/article/naples-tipsy-corner-fire-damages-restaurant/74620462",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 10039,
+      "PAGE_TEXTCHANGE": 76750,
+      "PAGE_TITLECHANGE": 31556,
+      "UNCHANGED_CONTENT": 497174
+    },
+    "title_changes_en": 7166,
+    "trace": [
+      {
+        "bytes_billed": 16777216,
+        "created": "1797229526471",
+        "job_id": "world_gdg_counts_20261213",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 154140672,
+        "created": "1797229531510",
+        "job_id": "world_gdg_titles_20261213",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-14T06:29:04Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-13.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
