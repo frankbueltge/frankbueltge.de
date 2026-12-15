@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "deletion": {
     "available": true,
-    "checked_at": "2026-12-14T06:29:04Z",
+    "checked_at": "2026-12-15T05:37:51Z",
     "counts": {
-      "botwall": 12,
-      "gone_404": 0,
+      "botwall": 15,
+      "gone_404": 1,
       "gone_410": 0,
       "legal_451": 0,
-      "ok": 286,
-      "other": 1,
+      "ok": 284,
+      "other": 0,
       "server_error": 0,
-      "unreachable": 1
+      "unreachable": 0
     },
-    "decided": 287,
-    "excluded_unverifiable": 13,
-    "gone": 0,
+    "decided": 285,
+    "excluded_unverifiable": 15,
+    "gone": 1,
     "gone_ci95": [
-      0.0,
-      0.0132
+      0.0006,
+      0.0196
     ],
-    "gone_rate": 0.0,
+    "gone_rate": 0.0035,
     "legal_451": 0,
     "legal_451_ci95": [
       0.0,
-      0.0132
+      0.0133
     ],
     "legal_451_rate": 0.0,
     "notes": [
@@ -33,103 +33,113 @@
       "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
       "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
     ],
-    "pool_day": "2026-12-12",
-    "receipts": [],
-    "sample_drawn_at": "2026-12-13T05:32:46Z",
+    "pool_day": "2026-12-13",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "tribuneindia.com",
+        "first_seen": "20261213210000",
+        "http_code": 404,
+        "title": "A to-do list for Israel's new PM - The Tribune",
+        "url": "https://www.tribuneindia.com/news/comment/a-to-do-list-for-israels-new-pm/"
+      }
+    ],
+    "sample_drawn_at": "2026-12-14T06:25:40Z",
     "sample_size": 300
   },
   "filter_version": "v1",
   "gdg": {
     "available": true,
     "classes": {
-      "reframing": 2936,
-      "replaced": 3341,
-      "trivial": 553,
-      "update": 336
+      "reframing": 3468,
+      "replaced": 4027,
+      "trivial": 752,
+      "update": 306
     },
-    "day": "2026-12-13",
+    "day": "2026-12-14",
     "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
     "register": [
       {
         "added": [
-          "Kirti",
-          "Azad"
+          "Sai",
+          "Durgha",
+          "Tej",
+          "wedding"
         ],
-        "after": "Kirti Azad: TMC moves to bar Kirti Azad; MP sues Mohua Moitra | India News",
-        "before": "Tmc Disqualification: TMC moves to bar Kirti Azad, MP sues Mohua Moitra | India News",
-        "detected": "2026-12-13T23:46:45Z",
+        "after": "Sai Durgha Tej Wedding: Pawan Kalyan and former wife Anna Lezhneva attend nephew Sai Durgha Tej's wedding with children months after separation | Telugu Movie News",
+        "before": "Anna: Pawan Kalyan and former wife Anna Lezhneva attend nephew Sai Durgha Tej's wedding with children months after separation | Telugu Movie News",
+        "detected": "2026-12-14T02:32:01Z",
         "domain": "indiatimes.com",
         "removed": [
-          "Disqualification",
-          "TMC"
+          "Anna"
         ],
-        "similarity": 0.923,
-        "url": "https://timesofindia.indiatimes.com/india/tmc-moves-to-bar-kirti-azad-mp-sues-mohua-moitra/articleshow/136511194.cms",
-        "weight": 8,
-        "window": "1w"
-      },
-      {
-        "added": [
-          "Manage",
-          "My",
-          "health"
-        ],
-        "after": "Manage My Health cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
-        "before": "ManageMyHealth cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
-        "detected": "2026-12-13T00:01:10Z",
-        "domain": "nzherald.co.nz",
-        "removed": [
-          "ManageMyHealth"
-        ],
-        "similarity": 0.833,
-        "url": "https://www.nzherald.co.nz/nz/managemyhealth-cyber-attack-person-arrested-in-morocco-in-relation-to-theft-of-100000-kiwis-health-data/MEBAMJNBXNEMRNX7WPP6RDE5GE/",
-        "weight": 7,
+        "similarity": 1.0,
+        "url": "https://timesofindia.indiatimes.com/entertainment/telugu/movies/news/pawan-kalyan-and-former-wife-anna-lezhneva-attend-nephew-sai-durgha-tejs-wedding-with-children-months-after-separation/articleshow/136692854.cms",
+        "weight": 9,
         "window": "24h"
       },
       {
         "added": [
-          "Collier",
-          "County"
+          "Luxe",
+          "Royal",
+          "Cathay"
         ],
-        "after": "Tipsy Corner in Collier County damaged by fire ahead of its one-year anniversary",
-        "before": "Tipsy Corner in Naples damaged by fire ahead of its one-year anniversary",
-        "detected": "2026-12-13T01:46:51Z",
-        "domain": "gulfcoastnewsnow.com",
+        "after": "Luxe tea brand Royal Cathay leaves NYC in 'solidarity with Jacky Liang' as it blasts 'state of public safety'",
+        "before": "Lux tea brand leaves NYC in 'solidarity with Jacky Liang' as it blasts 'state of public safety'",
+        "detected": "2026-12-14T22:46:23Z",
+        "domain": "nypost.com",
         "removed": [
-          "Naples"
+          "Lux"
         ],
         "similarity": 0.8,
-        "url": "https://www.gulfcoastnewsnow.com/article/naples-tipsy-corner-fire-damages-restaurant/74620462",
+        "url": "https://nypost.com/2026/12/13/us-news/lux-tea-brand-leaves-nyc-in-solidarity-with-jacky-liang-as-it-blasts-state-of-public-safety/",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Labour"
+        ],
+        "after": "Labour's new pay-per-mile change blasted as 'punitive tax' on UK drivers",
+        "before": "Andy Burnham's new pay-per-mile change blasted as 'punitive tax' on UK drivers",
+        "detected": "2026-12-14T10:31:47Z",
+        "domain": "aol.co.uk",
+        "removed": [
+          "Andy",
+          "Burnham"
+        ],
+        "similarity": 0.812,
+        "url": "https://www.aol.co.uk/articles/andy-burnhams-pay-per-mile-095100000.html",
         "weight": 6,
-        "window": "1w"
+        "window": "24h"
       }
     ],
     "status_counts": {
-      "HTTP_REDIRECT": 10039,
-      "PAGE_TEXTCHANGE": 76750,
-      "PAGE_TITLECHANGE": 31556,
-      "UNCHANGED_CONTENT": 497174
+      "HTTP_REDIRECT": 12038,
+      "PAGE_TEXTCHANGE": 96800,
+      "PAGE_TITLECHANGE": 37872,
+      "UNCHANGED_CONTENT": 574115
     },
-    "title_changes_en": 7166,
+    "title_changes_en": 8553,
     "trace": [
       {
-        "bytes_billed": 16777216,
-        "created": "1797229526471",
-        "job_id": "world_gdg_counts_20261213",
+        "bytes_billed": 19922944,
+        "created": "1797312843825",
+        "job_id": "world_gdg_counts_20261214",
         "project": "gen-lang-client-0843427097"
       },
       {
-        "bytes_billed": 154140672,
-        "created": "1797229531510",
-        "job_id": "world_gdg_titles_20261213",
+        "bytes_billed": 180355072,
+        "created": "1797312848047",
+        "job_id": "world_gdg_titles_20261214",
         "project": "gen-lang-client-0843427097"
       }
     ]
   },
-  "generated_at": "2026-12-14T06:29:04Z",
+  "generated_at": "2026-12-15T05:37:51Z",
   "pipeline_version": "0.1.0",
   "register_bound": 3,
-  "sample_committed": "src/data/redaction/world/samples/2026-12-13.json",
+  "sample_committed": "src/data/redaction/world/samples/2026-12-14.json",
   "schema_version": "1",
   "selection_version": "v1"
 }
