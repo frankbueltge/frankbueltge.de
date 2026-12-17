@@ -1,0 +1,1940 @@
+{
+ "study": 104,
+ "check": 105,
+ "session": 305,
+ "date": "2026-12-17",
+ "elements": 12,
+ "agreement": {
+  "pooled": {
+   "n": 297,
+   "agree": 278,
+   "kappa": 0.93
+  },
+  "part_a": {
+   "numbers": {
+    "n": 36,
+    "agree": 35
+   },
+   "basis": {
+    "n": 48,
+    "agree": 47,
+    "kappa": 0.974
+   },
+   "diffs": [
+    {
+     "element": "PFAT",
+     "what": "threshold max",
+     "first": 2.3,
+     "reader": 2.4
+    },
+    {
+     "element": "WAIS",
+     "what": "basis paleo",
+     "first": "yes",
+     "reader": "no"
+    }
+   ]
+  },
+  "part_b": {
+   "first_found": 30,
+   "first_calls": 31,
+   "reader_calls": 44,
+   "call": {
+    "n": 30,
+    "agree": 28,
+    "kappa": 0.874
+   },
+   "grounds": {
+    "n": 120,
+    "agree": 116,
+    "kappa": 0.959
+   },
+   "first_unmatched": [
+    "C28"
+   ],
+   "reader_unmatched": [
+    "B02",
+    "B10",
+    "B14",
+    "B15",
+    "B17",
+    "B19",
+    "B28",
+    "B29",
+    "B32",
+    "B34",
+    "B36",
+    "B37",
+    "B38",
+    "B39"
+   ]
+  },
+  "part_c": {
+   "lines_matched": 99,
+   "kind": {
+    "n": 99,
+    "agree": 87,
+    "kappa": 0.791
+   },
+   "bounds_same": 12,
+   "estimates_first": 116,
+   "estimates_readers": 131,
+   "sense_vs_atelier": {
+    "n": 99,
+    "agree": 71,
+    "kappa": 0.581
+   },
+   "commitment_vs_atelier": {
+    "n": 99,
+    "agree": 96,
+    "kappa": 0.908
+   }
+  }
+ },
+ "twelve": {
+  "changes": [
+   {
+    "element": "PFAT",
+    "field": "threshold.max",
+    "first": 2.3,
+    "final": 2.4,
+    "why": "The 2025 report prints 1.0-2.4 for land permafrost in its Table A2.2.1 (R25 p. 136), as the 2022 supplement's own text and Table S3 do (R15); the 2022 main text and Table 1 print 2.3. By ruling R3 the number the 2025 report prints is the one in force. No warming measure lies between 2.3 and 2.4; no count moves.",
+    "passage": {
+     "doc": "R25",
+     "page": 136,
+     "quote": "Localised land permafrost"
+    }
+   },
+   {
+    "element": "PFAT",
+    "field": "threshold.printed.min",
+    "first": "from_source",
+    "final": "R25",
+    "why": "Printed in the same table row of the 2025 report (R25 p. 136).",
+    "passage": {
+     "doc": "R25",
+     "page": 136,
+     "quote": "Localised land permafrost"
+    }
+   },
+   {
+    "element": "PFAT",
+    "field": "threshold.printed.max",
+    "first": "from_source",
+    "final": "R25",
+    "why": "As above.",
+    "passage": {
+     "doc": "R25",
+     "page": 136,
+     "quote": "Localised land permafrost"
+    }
+   },
+   {
+    "element": "AMOC",
+    "field": "threshold.printed.min",
+    "first": "from_source",
+    "final": "R25",
+    "why": "The 2025 report prints the AMOC's range in Box 2.3.1 (R25 p. 140) and in Table A2.2.1; state 1 read it as printed only by the 2022 assessment.",
+    "passage": {
+     "doc": "R25",
+     "page": 140,
+     "quote": "very broad (1.48.0°C for the AMOC)"
+    }
+   },
+   {
+    "element": "AMOC",
+    "field": "threshold.printed.max",
+    "first": "from_source",
+    "final": "R25",
+    "why": "As above.",
+    "passage": {
+     "doc": "R25",
+     "page": 140,
+     "quote": "very broad (1.48.0°C for the AMOC)"
+    }
+   },
+   {
+    "element": "WAIS",
+    "field": "basis.paleo",
+    "first": "yes",
+    "final": "no",
+    "why": "On the main texts no passage ties past climate to the WAIS threshold's value: the 2025 report names the Pliocene collapse as evidence that the sheet can collapse (p. 114), the 2022 main text calls past collapses hypothesized (p. 5). Variable 2 codes a line only where it is tied to the value. On the full source the supplement ties the lower bound to the Last Interglacial (part C), so past climate is behind the WAIS number there.",
+    "passage": {
+     "doc": "R25",
+     "page": 114,
+     "quote": "the Pliocene when temperatures were ~2-3°C warmer than pre-industrial"
+    }
+   }
+  ],
+  "main_basis": {
+   "obs": [
+    "REEF"
+   ],
+   "paleo": [
+    "GrIS",
+    "EASB",
+    "EAIS"
+   ],
+   "model": [
+    "GrIS",
+    "WAIS",
+    "SPG",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ],
+   "expert": [
+    "REEF",
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "SPG",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ]
+  },
+  "none_named": [
+   "PFAT"
+  ],
+  "state1_basis": {
+   "obs": [
+    "REEF"
+   ],
+   "paleo": [
+    "GrIS",
+    "WAIS",
+    "EASB",
+    "EAIS"
+   ],
+   "model": [
+    "GrIS",
+    "WAIS",
+    "SPG",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ],
+   "expert": [
+    "REEF",
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "SPG",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ]
+  },
+  "state1_none_named": [
+   "PFAT"
+  ]
+ },
+ "calls": {
+  "passages": 41,
+  "crossing": 38,
+  "crossed": 20,
+  "maybe": 18,
+  "no": [
+   "C31",
+   "C36",
+   "C40"
+  ],
+  "unnamed": [
+   "C08",
+   "C14",
+   "C15",
+   "C20"
+  ],
+  "antarctic_sea_ice": [
+   "C05",
+   "C33"
+  ],
+  "grounds": {
+   "range": 24,
+   "state": 14,
+   "ews": 1,
+   "model": 1
+  },
+  "state_only": [
+   "C10",
+   "C18",
+   "C30",
+   "C32"
+  ],
+  "no_ground": [
+   "C02",
+   "C05",
+   "C06",
+   "C08",
+   "C15",
+   "C20",
+   "C33",
+   "C41"
+  ],
+  "with_ews": [
+   "C37"
+  ],
+  "historical": [
+   "C37"
+  ],
+  "added": [
+   "C32",
+   "C33",
+   "C34",
+   "C35",
+   "C36",
+   "C37",
+   "C38",
+   "C39",
+   "C40",
+   "C41"
+  ],
+  "changed": [
+   "C15",
+   "C23",
+   "C27",
+   "C28",
+   "C29"
+  ],
+  "per_element": {
+   "REEF": {
+    "crossed": 15,
+    "maybe": 4,
+    "no": 0,
+    "calls": [
+     "C01",
+     "C04",
+     "C07",
+     "C09",
+     "C12",
+     "C13",
+     "C16",
+     "C17",
+     "C18",
+     "C19",
+     "C21",
+     "C22",
+     "C23",
+     "C24",
+     "C25",
+     "C32",
+     "C34",
+     "C35",
+     "C38"
+    ]
+   },
+   "PFAT": {
+    "crossed": 2,
+    "maybe": 3,
+    "no": 0,
+    "calls": [
+     "C25",
+     "C30",
+     "C35",
+     "C39",
+     "C41"
+    ]
+   },
+   "GrIS": {
+    "crossed": 0,
+    "maybe": 8,
+    "no": 0,
+    "calls": [
+     "C02",
+     "C03",
+     "C10",
+     "C17",
+     "C25",
+     "C28",
+     "C35",
+     "C39"
+    ]
+   },
+   "WAIS": {
+    "crossed": 0,
+    "maybe": 11,
+    "no": 1,
+    "calls": [
+     "C02",
+     "C03",
+     "C10",
+     "C11",
+     "C17",
+     "C25",
+     "C26",
+     "C27",
+     "C28",
+     "C35",
+     "C36",
+     "C39"
+    ]
+   },
+   "SPG": {
+    "crossed": 2,
+    "maybe": 3,
+    "no": 0,
+    "calls": [
+     "C25",
+     "C28",
+     "C29",
+     "C35",
+     "C37"
+    ]
+   },
+   "GLCR": {
+    "crossed": 0,
+    "maybe": 0,
+    "no": 0,
+    "calls": []
+   },
+   "WAM": {
+    "crossed": 0,
+    "maybe": 0,
+    "no": 0,
+    "calls": []
+   },
+   "EASB": {
+    "crossed": 0,
+    "maybe": 0,
+    "no": 2,
+    "calls": [
+     "C31",
+     "C40"
+    ]
+   },
+   "AMAZ": {
+    "crossed": 0,
+    "maybe": 0,
+    "no": 0,
+    "calls": []
+   },
+   "BORF": {
+    "crossed": 0,
+    "maybe": 0,
+    "no": 0,
+    "calls": []
+   },
+   "AMOC": {
+    "crossed": 0,
+    "maybe": 1,
+    "no": 0,
+    "calls": [
+     "C06"
+    ]
+   },
+   "EAIS": {
+    "crossed": 0,
+    "maybe": 0,
+    "no": 0,
+    "calls": []
+   }
+  },
+  "state1": {
+   "crossing": 30,
+   "crossed": 14,
+   "maybe": 16,
+   "grounds": {
+    "range": 21,
+    "state": 9,
+    "ews": 0,
+    "model": 2
+   },
+   "with_ews": []
+  }
+ },
+ "estimates": {
+  "reconciled": 118,
+  "state2": 116,
+  "readers": 131,
+  "clauses_with_value": 105,
+  "state2_clauses": 90,
+  "obs": 5
+ },
+ "bounds": {
+  "w1": {
+   "wider": 1,
+   "narrower": 9,
+   "coincide": 2
+  },
+  "w2a": {
+   "wider": 1,
+   "narrower": 8,
+   "coincide": 3
+  },
+  "w2b": {
+   "wider": 2,
+   "narrower": 7,
+   "mixed": 1,
+   "coincide": 2
+  },
+  "w3a": {
+   "too few": 3,
+   "narrower": 2,
+   "wider": 3,
+   "coincide": 3,
+   "mixed": 1
+  },
+  "w3b": {
+   "too few": 3,
+   "mixed": 2,
+   "wider": 5,
+   "narrower": 1,
+   "coincide": 1
+  },
+  "narrower": {
+   "w1": [
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "EAIS"
+   ],
+   "w2a": [
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF"
+   ],
+   "w2b": [
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "GLCR",
+    "EASB",
+    "AMAZ",
+    "BORF"
+   ],
+   "w3a": [
+    "GrIS",
+    "AMAZ"
+   ],
+   "w3b": [
+    "AMAZ"
+   ]
+  },
+  "state2": {
+   "narrower": 9,
+   "coincide": 2,
+   "wider": 1
+  }
+ },
+ "rests_on": {
+  "ties": {
+   "obs": [
+    "REEF",
+    "GrIS",
+    "WAIS",
+    "EASB",
+    "BORF",
+    "AMOC"
+   ],
+   "paleo": [
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "WAM",
+    "EASB",
+    "EAIS"
+   ],
+   "model": [
+    "REEF",
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "SPG",
+    "GLCR",
+    "WAM",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ],
+   "assessment": [
+    "GLCR",
+    "EASB",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ],
+   "unstated": [
+    "GrIS",
+    "AMAZ",
+    "EAIS"
+   ]
+  },
+  "sets": {
+   "obs": [
+    "REEF",
+    "GrIS"
+   ],
+   "paleo": [
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "EAIS"
+   ],
+   "model": [
+    "REEF",
+    "PFAT",
+    "GrIS",
+    "WAIS",
+    "SPG",
+    "WAM",
+    "AMAZ",
+    "BORF",
+    "AMOC",
+    "EAIS"
+   ],
+   "assessment": [
+    "AMAZ",
+    "BORF"
+   ],
+   "unstated": [
+    "GrIS"
+   ]
+  }
+ },
+ "observed": {
+  "lines": [
+   {
+    "element": "REEF",
+    "id": "REEF-5",
+    "refs": [
+     "187"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "Current observations support the lower bound, with mass bleaching events now occurring frequently across the tropics and for example in the Great Barrier Reef five times since 1998 (187)",
+    "page": 14
+   },
+   {
+    "element": "REEF",
+    "id": "REEF-R23",
+    "refs": [
+     "R23"
+    ],
+    "values": [
+     1.2
+    ],
+    "observes": "sign",
+    "ties": [
+     "central"
+    ],
+    "sets": "sets",
+    "not_threshold": false,
+    "quote": "with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017",
+    "page": null,
+    "doc": "R23",
+    "note": "the later report's passage that replaced the 2022 central estimate"
+   },
+   {
+    "element": "PFAT",
+    "id": "PFAT-11",
+    "refs": [
+     "170",
+     "171"
+    ],
+    "values": [
+     1.0
+    ],
+    "observes": "no",
+    "ties": [
+     "support"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "methane budgets up to 2016-2017 show limited contribution by permafrost thaw to observed global methane increases, suggesting warming of ~1°C was insufficient to generate a significant permafrost-carbon feedback at least on decadal timescales (170, 171)",
+    "page": 11
+   },
+   {
+    "element": "GrIS",
+    "id": "GrIS-3",
+    "refs": [
+     "11",
+     "37"
+    ],
+    "values": [
+     0.8
+    ],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "sets",
+    "not_threshold": false,
+    "quote": "Negative surface mass balance from 2000-2005 (at regional warming of ~2°C, i.e. at ~0.8°C GMST) and early warning signals from Central-west Greenland after regional 2°C provide a lower threshold bound (11, 37)",
+    "page": 4
+   },
+   {
+    "element": "WAIS",
+    "id": "WAIS-12",
+    "refs": [
+     "131",
+     "132",
+     "133",
+     "134",
+     "135"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "recent observations that ice shelf retreat around WAIS is progressing rapidly (131–135)",
+    "page": 6
+   },
+   {
+    "element": "WAIS",
+    "id": "WAIS-16",
+    "refs": [
+     "8",
+     "138"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "and observations that grounding lines may already be close to this threshold (8, 138)",
+    "page": 6
+   },
+   {
+    "element": "WAIS",
+    "id": "WAIS-17",
+    "refs": [
+     "9",
+     "10",
+     "139"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "with rapid grounding line retreat close to the retrograde slope in the Thwaites and Pine Island glaciers (9, 10, 139)",
+    "page": 6
+   },
+   {
+    "element": "EASB",
+    "id": "EASB-19",
+    "refs": [
+     "140"
+    ],
+    "values": [],
+    "observes": "no",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "Current observations also support current warming being insufficient to drive significant grounding line retreat in the EASBs (140)",
+    "page": 7
+   },
+   {
+    "element": "AMAZ",
+    "id": "AMAZ-27",
+    "refs": [
+     "15",
+     "226",
+     "229",
+     "230"
+    ],
+    "values": [
+     0.5,
+     1.1,
+     1.5
+    ],
+    "observes": "sign",
+    "ties": [
+     "support"
+    ],
+    "sets": "supports",
+    "not_threshold": true,
+    "quote": "recent observations suggest that the capacity of the Amazon carbon sink has declined since the 1990s (~0.5°C) and combined with direct human degradation has recently become a net carbon source (~1.1°C) and will be a carbon source even without anthropogenic interventions by ~1.5°C, although this does not represent a self-perpetuating dieback tipping point (15, 226, 229, 230)",
+    "page": 18
+   },
+   {
+    "element": "BORF",
+    "id": "BORF-5",
+    "refs": [
+     "200"
+    ],
+    "values": [
+     1.0
+    ],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "an emerging reversal in boreal forest greening at only ~1°C (200)",
+    "page": 15
+   },
+   {
+    "element": "AMOC",
+    "id": "AMOC-8",
+    "refs": [
+     "67",
+     "180"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "potentially having already declined by ~15% (67, 180)",
+    "page": 13
+   },
+   {
+    "element": "AMOC",
+    "id": "AMOC-9",
+    "refs": [
+     "181",
+     "182"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "although the observed trend is not yet possible to fully differentiate from natural variability (181, 182)",
+    "page": 13
+   },
+   {
+    "element": "AMOC",
+    "id": "AMOC-10",
+    "refs": [
+     "12"
+    ],
+    "values": [],
+    "observes": "sign",
+    "ties": [
+     "min"
+    ],
+    "sets": "supports",
+    "not_threshold": false,
+    "quote": "possible early warning signals of instability in AMOC fingerprint indices over the past century (12)",
+    "page": 13
+   }
+  ],
+  "observes": {
+   "sign": 11,
+   "no": 2
+  },
+  "tie_elements": [
+   "REEF",
+   "GrIS",
+   "WAIS",
+   "EASB",
+   "BORF",
+   "AMOC"
+  ],
+  "set_elements": [
+   "REEF",
+   "GrIS"
+  ]
+ },
+ "horizon": {
+  "by_element": {
+   "REEF": {
+    "commitment": 0,
+    "dated": 0,
+    "none": 4
+   },
+   "PFAT": {
+    "commitment": 1,
+    "dated": 2,
+    "none": 7
+   },
+   "GrIS": {
+    "commitment": 4,
+    "dated": 0,
+    "none": 4
+   },
+   "WAIS": {
+    "commitment": 5,
+    "dated": 1,
+    "none": 4
+   },
+   "SPG": {
+    "commitment": 0,
+    "dated": 1,
+    "none": 2
+   },
+   "GLCR": {
+    "commitment": 5,
+    "dated": 2,
+    "none": 1
+   },
+   "WAM": {
+    "commitment": 0,
+    "dated": 1,
+    "none": 2
+   },
+   "EASB": {
+    "commitment": 2,
+    "dated": 3,
+    "none": 11
+   },
+   "AMAZ": {
+    "commitment": 4,
+    "dated": 3,
+    "none": 19
+   },
+   "BORF": {
+    "commitment": 0,
+    "dated": 1,
+    "none": 4
+   },
+   "AMOC": {
+    "commitment": 0,
+    "dated": 0,
+    "none": 6
+   },
+   "EAIS": {
+    "commitment": 3,
+    "dated": 0,
+    "none": 3
+   }
+  },
+  "total": {
+   "commitment": 24,
+   "dated": 14,
+   "none": 67
+  }
+ },
+ "boundary": {
+  "measure": "W_report",
+  "value": 1.4,
+  "on_floor": [
+   "BORF",
+   "AMOC"
+  ],
+  "inside_with": 7,
+  "inside_without": 5,
+  "inside": [
+   "REEF",
+   "PFAT",
+   "GrIS",
+   "WAIS",
+   "SPG",
+   "BORF",
+   "AMOC"
+  ],
+  "margins": {
+   "W_2025_G": 0.01,
+   "W_2025_E": 0.07
+  }
+ },
+ "predictions": {
+  "P193": {
+   "claim": "pooled κ between the first and the blind second coding is at least 0.60",
+   "kappa": 0.93,
+   "n": 297,
+   "agree": 278,
+   "held": true
+  },
+  "P194": {
+   "claim": "the blind readers count 104 to 128 estimates (state 2: 116) and their bounds class equals state 2's for at least 10 of 12",
+   "readers_total": 131,
+   "first_total": 116,
+   "bounds_same": 12,
+   "count_in_band": false,
+   "classes_hold": true,
+   "reconciled_total": 118,
+   "held": false
+  },
+  "P195": {
+   "claim": "on the reconciled codes, with assessments and echoes left out and only lines dating the defined change kept, the 2022 range is narrower for at least 7 of 12",
+   "count_echo_replaced": 2,
+   "elements_echo_replaced": [
+    "GrIS",
+    "AMAZ"
+   ],
+   "count_echo_dropped": 1,
+   "elements_echo_dropped": [
+    "AMAZ"
+   ],
+   "too_few": [
+    "REEF",
+    "PFAT",
+    "WAM"
+   ],
+   "held": false
+  }
+ },
+ "earlier": {
+  "P187": {
+   "state1": true,
+   "state2": false,
+   "check": {
+    "ties": 6,
+    "ties_elements": [
+     "REEF",
+     "GrIS",
+     "WAIS",
+     "EASB",
+     "BORF",
+     "AMOC"
+    ],
+    "sets": 2,
+    "sets_elements": [
+     "REEF",
+     "GrIS"
+    ],
+    "held": false
+   }
+  },
+  "P188": {
+   "state1": true,
+   "check": {
+    "held": true,
+    "note": "no threshold number this check corrected changes a position"
+   }
+  },
+  "P189": {
+   "state1": true,
+   "check": {
+    "with_ews": [
+     "C37"
+    ],
+    "held": false
+   }
+  },
+  "P190": {
+   "state2": false,
+   "check": {
+    "count": 2,
+    "elements": [
+     "SPG",
+     "AMOC"
+    ],
+    "held": false
+   }
+  },
+  "P191": {
+   "state2": false,
+   "check": {
+    "count": 2,
+    "elements": [
+     "REEF",
+     "SPG"
+    ],
+    "count_by_clauses": 4,
+    "elements_by_clauses": [
+     "REEF",
+     "SPG",
+     "WAM",
+     "BORF"
+    ],
+    "held": false
+   }
+  },
+  "P192": {
+   "state2": true,
+   "check": {
+    "obs": 5,
+    "total": 118,
+    "share": 0.042,
+    "held": true
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "REEF",
+   "name": "Warm-water coral reefs",
+   "in_force": {
+    "central": 1.2,
+    "min": 1.0,
+    "max": 1.5
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.0
+   },
+   "estimates": 4,
+   "estimates_reader_split": 4,
+   "estimates_state2": 4,
+   "clauses_with_value": 4,
+   "lines": 6,
+   "state2": {
+    "estimates": 4,
+    "low": 1.5,
+    "high": 2.0,
+    "bounds": "wider"
+   },
+   "ways": {
+    "w1": {
+     "whole": "wider",
+     "low": 1.5,
+     "high": 2.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 2
+    },
+    "w2a": {
+     "whole": "wider",
+     "low": 1.5,
+     "high": 2.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 2
+    },
+    "w2b": {
+     "whole": "wider",
+     "low": 1.5,
+     "high": 2.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 2
+    },
+    "w3a": {
+     "whole": "too few",
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "w3b": {
+     "whole": "too few",
+     "low": null,
+     "high": null,
+     "n": 0
+    }
+   },
+   "horizon": {
+    "commitment": 0,
+    "dated": 0,
+    "none": 4
+   }
+  },
+  {
+   "id": "PFAT",
+   "name": "Land permafrost (abrupt thaw)",
+   "in_force": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.4
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 2.3
+   },
+   "estimates": 13,
+   "estimates_reader_split": 15,
+   "estimates_state2": 12,
+   "clauses_with_value": 10,
+   "lines": 11,
+   "state2": {
+    "estimates": 12,
+    "low": 1.0,
+    "high": 3.3,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 3.3,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 8
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 3.3,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 7
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 3.3,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 7
+    },
+    "w3a": {
+     "whole": "too few",
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "w3b": {
+     "whole": "too few",
+     "low": null,
+     "high": null,
+     "n": 0
+    }
+   },
+   "horizon": {
+    "commitment": 1,
+    "dated": 2,
+    "none": 7
+   }
+  },
+  {
+   "id": "GrIS",
+   "name": "Greenland Ice Sheet",
+   "in_force": {
+    "central": 1.5,
+    "min": 0.8,
+    "max": 3.4
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 0.8,
+    "max": 3.0
+   },
+   "estimates": 11,
+   "estimates_reader_split": 12,
+   "estimates_state2": 11,
+   "clauses_with_value": 8,
+   "lines": 8,
+   "state2": {
+    "estimates": 11,
+    "low": 0.5,
+    "high": 4.5,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 4.5,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 6
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 4.5,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 8
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 4.5,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 6
+    },
+    "w3a": {
+     "whole": "narrower",
+     "low": 0.8,
+     "high": 4.5,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 7
+    },
+    "w3b": {
+     "whole": "mixed",
+     "low": 1.5,
+     "high": 4.5,
+     "min_side": "wider",
+     "max_side": "narrower",
+     "n": 4
+    }
+   },
+   "horizon": {
+    "commitment": 4,
+    "dated": 0,
+    "none": 4
+   }
+  },
+  {
+   "id": "WAIS",
+   "name": "West Antarctic Ice Sheet",
+   "in_force": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 3.0
+   },
+   "am22": {
+    "central": 1.5,
+    "min": 1.0,
+    "max": 3.0
+   },
+   "estimates": 15,
+   "estimates_reader_split": 15,
+   "estimates_state2": 14,
+   "clauses_with_value": 10,
+   "lines": 19,
+   "state2": {
+    "estimates": 14,
+    "low": 0.5,
+    "high": 3.0,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 3.0,
+     "min_side": "narrower",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 3.0,
+     "min_side": "narrower",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 3.0,
+     "min_side": "narrower",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w3a": {
+     "whole": "wider",
+     "low": 2.0,
+     "high": 3.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 4
+    },
+    "w3b": {
+     "whole": "wider",
+     "low": 2.0,
+     "high": 3.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 4
+    }
+   },
+   "horizon": {
+    "commitment": 5,
+    "dated": 1,
+    "none": 4
+   }
+  },
+  {
+   "id": "SPG",
+   "name": "Subpolar Gyre (Labrador–Irminger convection)",
+   "in_force": {
+    "central": 1.8,
+    "min": 1.1,
+    "max": 3.8
+   },
+   "am22": {
+    "central": 1.8,
+    "min": 1.1,
+    "max": 3.8
+   },
+   "estimates": 3,
+   "estimates_reader_split": 3,
+   "estimates_state2": 3,
+   "clauses_with_value": 3,
+   "lines": 3,
+   "state2": {
+    "estimates": 3,
+    "low": 1.1,
+    "high": 3.8,
+    "bounds": "coincide"
+   },
+   "ways": {
+    "w1": {
+     "whole": "coincide",
+     "low": 1.1,
+     "high": 3.8,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w2a": {
+     "whole": "coincide",
+     "low": 1.1,
+     "high": 3.8,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 6
+    },
+    "w2b": {
+     "whole": "wider",
+     "low": 1.5,
+     "high": 3.8,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 5
+    },
+    "w3a": {
+     "whole": "coincide",
+     "low": 1.1,
+     "high": 3.8,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 6
+    },
+    "w3b": {
+     "whole": "wider",
+     "low": 1.5,
+     "high": 3.8,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 5
+    }
+   },
+   "horizon": {
+    "commitment": 0,
+    "dated": 1,
+    "none": 2
+   }
+  },
+  {
+   "id": "GLCR",
+   "name": "Mountain glaciers",
+   "in_force": {
+    "central": 2.0,
+    "min": 1.5,
+    "max": 3.0
+   },
+   "am22": {
+    "central": 2.0,
+    "min": 1.5,
+    "max": 3.0
+   },
+   "estimates": 7,
+   "estimates_reader_split": 7,
+   "estimates_state2": 7,
+   "clauses_with_value": 8,
+   "lines": 8,
+   "state2": {
+    "estimates": 7,
+    "low": 1.0,
+    "high": 5.0,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 5.0,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 10
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 4.3,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 8
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 4.3,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 8
+    },
+    "w3a": {
+     "whole": "wider",
+     "low": 1.7,
+     "high": 3.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 3
+    },
+    "w3b": {
+     "whole": "wider",
+     "low": 1.7,
+     "high": 3.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 3
+    }
+   },
+   "horizon": {
+    "commitment": 5,
+    "dated": 2,
+    "none": 1
+   }
+  },
+  {
+   "id": "WAM",
+   "name": "West African monsoon (Sahel greening)",
+   "in_force": {
+    "central": 2.8,
+    "min": 2.0,
+    "max": 3.5
+   },
+   "am22": {
+    "central": 2.8,
+    "min": 2.0,
+    "max": 3.5
+   },
+   "estimates": 6,
+   "estimates_reader_split": 6,
+   "estimates_state2": 6,
+   "clauses_with_value": 3,
+   "lines": 7,
+   "state2": {
+    "estimates": 6,
+    "low": 2.1,
+    "high": 4.3,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 2.0,
+     "high": 4.3,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 6
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 2.1,
+     "high": 4.3,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 6
+    },
+    "w2b": {
+     "whole": "mixed",
+     "low": 2.5,
+     "high": 4.3,
+     "min_side": "wider",
+     "max_side": "narrower",
+     "n": 3
+    },
+    "w3a": {
+     "whole": "too few",
+     "low": null,
+     "high": null,
+     "n": 0
+    },
+    "w3b": {
+     "whole": "too few",
+     "low": null,
+     "high": null,
+     "n": 0
+    }
+   },
+   "horizon": {
+    "commitment": 0,
+    "dated": 1,
+    "none": 2
+   }
+  },
+  {
+   "id": "EASB",
+   "name": "Marine basins of East Antarctica",
+   "in_force": {
+    "central": 3.0,
+    "min": 2.0,
+    "max": 6.0
+   },
+   "am22": {
+    "central": 3.0,
+    "min": 2.0,
+    "max": 6.0
+   },
+   "estimates": 18,
+   "estimates_reader_split": 18,
+   "estimates_state2": 18,
+   "clauses_with_value": 16,
+   "lines": 20,
+   "state2": {
+    "estimates": 18,
+    "low": 0.5,
+    "high": 8.0,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 8.0,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 16
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 8.0,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 16
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 0.5,
+     "high": 8.0,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 16
+    },
+    "w3a": {
+     "whole": "mixed",
+     "low": 3.0,
+     "high": 8.0,
+     "min_side": "wider",
+     "max_side": "narrower",
+     "n": 10
+    },
+    "w3b": {
+     "whole": "mixed",
+     "low": 3.0,
+     "high": 8.0,
+     "min_side": "wider",
+     "max_side": "narrower",
+     "n": 10
+    }
+   },
+   "horizon": {
+    "commitment": 2,
+    "dated": 3,
+    "none": 11
+   }
+  },
+  {
+   "id": "AMAZ",
+   "name": "Amazon rainforest",
+   "in_force": {
+    "central": 3.5,
+    "min": 1.5,
+    "max": 6.0
+   },
+   "am22": {
+    "central": 3.5,
+    "min": 2.0,
+    "max": 6.0
+   },
+   "estimates": 19,
+   "estimates_reader_split": 30,
+   "estimates_state2": 19,
+   "clauses_with_value": 26,
+   "lines": 33,
+   "state2": {
+    "estimates": 19,
+    "low": 1.3,
+    "high": 6.2,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 1.3,
+     "high": 6.2,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 12
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 1.3,
+     "high": 6.2,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 12
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 1.3,
+     "high": 6.2,
+     "min_side": "narrower",
+     "max_side": "narrower",
+     "n": 12
+    },
+    "w3a": {
+     "whole": "narrower",
+     "low": 2.0,
+     "high": 6.2,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 7
+    },
+    "w3b": {
+     "whole": "narrower",
+     "low": 2.0,
+     "high": 6.2,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 7
+    }
+   },
+   "horizon": {
+    "commitment": 4,
+    "dated": 3,
+    "none": 19
+   }
+  },
+  {
+   "id": "BORF",
+   "name": "Boreal forest (southern dieback)",
+   "in_force": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 5.0
+   },
+   "am22": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 5.0
+   },
+   "estimates": 8,
+   "estimates_reader_split": 8,
+   "estimates_state2": 8,
+   "clauses_with_value": 5,
+   "lines": 5,
+   "state2": {
+    "estimates": 8,
+    "low": 1.0,
+    "high": 5.0,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 5.0,
+     "min_side": "narrower",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w2a": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 5.0,
+     "min_side": "narrower",
+     "max_side": "coincide",
+     "n": 5
+    },
+    "w2b": {
+     "whole": "narrower",
+     "low": 1.0,
+     "high": 5.0,
+     "min_side": "narrower",
+     "max_side": "coincide",
+     "n": 5
+    },
+    "w3a": {
+     "whole": "wider",
+     "low": 3.5,
+     "high": 5.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 3
+    },
+    "w3b": {
+     "whole": "wider",
+     "low": 3.5,
+     "high": 5.0,
+     "min_side": "wider",
+     "max_side": "coincide",
+     "n": 3
+    }
+   },
+   "horizon": {
+    "commitment": 0,
+    "dated": 1,
+    "none": 4
+   }
+  },
+  {
+   "id": "AMOC",
+   "name": "Atlantic Meridional Overturning Circulation",
+   "in_force": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 8.0
+   },
+   "am22": {
+    "central": 4.0,
+    "min": 1.4,
+    "max": 8.0
+   },
+   "estimates": 7,
+   "estimates_reader_split": 7,
+   "estimates_state2": 7,
+   "clauses_with_value": 6,
+   "lines": 11,
+   "state2": {
+    "estimates": 7,
+    "low": 1.4,
+    "high": 8.0,
+    "bounds": "coincide"
+   },
+   "ways": {
+    "w1": {
+     "whole": "coincide",
+     "low": 1.4,
+     "high": 8.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 9
+    },
+    "w2a": {
+     "whole": "coincide",
+     "low": 1.4,
+     "high": 8.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w2b": {
+     "whole": "coincide",
+     "low": 1.4,
+     "high": 8.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w3a": {
+     "whole": "coincide",
+     "low": 1.4,
+     "high": 8.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 7
+    },
+    "w3b": {
+     "whole": "coincide",
+     "low": 1.4,
+     "high": 8.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 7
+    }
+   },
+   "horizon": {
+    "commitment": 0,
+    "dated": 0,
+    "none": 6
+   }
+  },
+  {
+   "id": "EAIS",
+   "name": "Non-marine East Antarctica",
+   "in_force": {
+    "central": 7.5,
+    "min": 6.0,
+    "max": 10.0
+   },
+   "am22": {
+    "central": 7.5,
+    "min": 5.0,
+    "max": 10.0
+   },
+   "estimates": 7,
+   "estimates_reader_split": 7,
+   "estimates_state2": 7,
+   "clauses_with_value": 6,
+   "lines": 7,
+   "state2": {
+    "estimates": 7,
+    "low": 5.0,
+    "high": 13.0,
+    "bounds": "narrower"
+   },
+   "ways": {
+    "w1": {
+     "whole": "narrower",
+     "low": 5.0,
+     "high": 13.0,
+     "min_side": "coincide",
+     "max_side": "narrower",
+     "n": 6
+    },
+    "w2a": {
+     "whole": "coincide",
+     "low": 5.0,
+     "high": 10.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 5
+    },
+    "w2b": {
+     "whole": "coincide",
+     "low": 5.0,
+     "high": 10.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 5
+    },
+    "w3a": {
+     "whole": "coincide",
+     "low": 5.0,
+     "high": 10.0,
+     "min_side": "coincide",
+     "max_side": "coincide",
+     "n": 4
+    },
+    "w3b": {
+     "whole": "wider",
+     "low": 5.0,
+     "high": 7.5,
+     "min_side": "coincide",
+     "max_side": "wider",
+     "n": 2
+    }
+   },
+   "horizon": {
+    "commitment": 3,
+    "dated": 0,
+    "none": 3
+   }
+  }
+ ]
+}
