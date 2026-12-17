@@ -1,5 +1,7 @@
 // WITHIN RANGE: the page's figures, read from the page a visitor sees and held against data.js and the siblings' files.
 // Usage (from this folder, with the folder served at http://localhost:8731/): node check.mjs [shot.png]
+// State 3 (17 December 2026, the check): the counts stand on the Field's check 105; its results105.json is read from
+// the build cache (WR_CACHE, default /tmp/wrcache) that build.py fills, and every figure is recounted here from data.js.
 import { createRequire } from 'module'; import fs from 'fs';
 const require = createRequire('/opt/node-tools/node_modules/'); const { chromium } = require('playwright');
 const url = process.env.WR_URL || 'http://localhost:8731/index.html?still';
@@ -9,49 +11,81 @@ const ok = (c, what) => { if (c) pass++; else fails.push(what); };
 
 const src = fs.readFileSync(new URL('./data.js', import.meta.url), 'utf8');
 const D = JSON.parse(src.slice(src.indexOf('=') + 1).trim().replace(/;\s*$/, ''));
+const S3 = D.state3;
 const inside = (e, h) => h > e.min && h < e.max, past = (e, h) => h >= e.max, pastC = (e, h) => h >= e.central;
-ok(D.elements.length === 12 && D.calls.length === 31, 'twelve elements and 31 passages in data.js');
+ok(D.elements.length === 12 && D.calls.length === 41, 'twelve elements and 41 passages in data.js');
 const field = D.readings.filter((r) => r.id !== 'W_day');
 ok(field.map((r) => r.value).join() === '1.06,1.4,1.41,1.47,1.55', "the Field's five readings: " + field.map((r) => r.value).join(', '));
+// the one number in force the check moved
+const pf = D.elements.find((e) => e.id === 'PFAT');
+ok(pf.max === 2.4 && pf.printed.max === 'R25' && S3.moved.length === 1 && S3.moved[0].first === 2.3 && S3.moved[0].check === 2.4, "permafrost's top is the 2025 report's 2.4 (the check's one moved number)");
 // the Atelier's verdict across the five readings: open where a reading falls inside or past, false where every one is below
 for (const e of D.elements) {
   const allBelow = field.every((r) => r.value <= e.min), allPast = field.every((r) => past(e, r.value));
   ok(e.settled === (allPast ? 'true' : allBelow ? 'false' : 'open'), e.id + ": the Atelier's verdict '" + e.settled + "' is where the five readings leave the range");
 }
 const crossing = D.calls.filter((c) => c.call !== 'no');
+const noGround = (c) => Object.values(c.grounds).every((v) => v === 'no');
 const want = {
-  calls: 31, crossing: crossing.length,
+  calls: 41, calls1: 31, crossing: crossing.length, crossed: D.calls.filter((c) => c.call === 'crossed').length, maybe: D.calls.filter((c) => c.call === 'maybe').length,
+  notyet: D.calls.filter((c) => c.call === 'no').length, pastcalls: D.calls.filter((c) => c.past).length,
   'on-range': crossing.filter((c) => c.grounds.range === 'yes').length, 'on-state': crossing.filter((c) => c.grounds.state === 'yes').length,
-  'on-ews': crossing.filter((c) => c.grounds.ews === 'yes').length, 'no-ground': crossing.filter((c) => Object.values(c.grounds).every((v) => v === 'no')).length,
+  'on-ews': crossing.filter((c) => c.grounds.ews === 'yes').length, 'on-model': crossing.filter((c) => c.grounds.model === 'yes').length,
+  'no-ground': crossing.filter(noGround).length,
   r25: D.calls.filter((c) => c.doc === 'R25').length, b26: D.calls.filter((c) => c.doc === 'B26').length,
   obs: D.elements.filter((e) => e.basis.obs === 'yes').length, model: D.elements.filter((e) => e.basis.model === 'yes').length, paleo: D.elements.filter((e) => e.basis.paleo === 'yes').length,
 };
-ok(want.crossing === 30 && want['on-range'] === 21 && want['on-state'] === 9 && want['on-ews'] === 0 && want['no-ground'] === 5,
-  "the Field's bulletin: of 30 calls, 21 on the range, 9 on a seen change, none on an early-warning signal, 5 on no ground (" + [want.crossing, want['on-range'], want['on-state'], want['on-ews'], want['no-ground']].join(', ') + ')');
-ok(want.obs === 1, "the Field's state 1: 1 of 12 thresholds rests on an observed record of the element (corrected in state 2, kept struck through)");
 
-// ---------- state 2: the lines behind each threshold, recounted here from the lenses and held against the Field's results ----------
-const S2 = D.state2;
+// ---------- the Field's check 105, held against what data.js carries ----------
 const cache = process.env.WR_CACHE || '/tmp/wrcache';
-let RES = null; try { RES = JSON.parse(fs.readFileSync(cache + '/results104s2', 'utf8')); } catch { /* the Field's file is read when build.py has cached it */ }
-const sup = S2.lenses.filter((x) => !x.later);
+let R5 = null; try { R5 = JSON.parse(fs.readFileSync(cache + '/results105', 'utf8')); } catch { /* read when build.py has cached it */ }
+const sup = S3.lenses.filter((x) => !x.later);
 const outside = (e) => sup.filter((x) => x.el === e.id && (x.value < e.min - 1e-9 || x.value > e.max + 1e-9));
+const cols = S3.cols;
+if (R5) {
+  const c5 = R5.calls;
+  ok(c5.passages === 41 && c5.crossing === want.crossing && c5.crossed === want.crossed && c5.maybe === want.maybe && c5.no.join() === D.calls.filter((c) => c.call === 'no').map((c) => c.id).join(),
+    "the Field's check: 41 passages, 38 crossing (20 crossed, 18 possibly), not yet C31, C36, C40");
+  ok(['range', 'state', 'ews', 'model'].every((k) => c5.grounds[k] === want['on-' + k]) && c5.no_ground.join() === crossing.filter(noGround).map((c) => c.id).join(),
+    "the Field's check: grounds 24, 14, 1, 1 and the eight that name none");
+  ok(c5.historical.join() === D.calls.filter((c) => c.past).map((c) => c.id).join(), "the one passage of the past is the Field's historical one (C37)");
+  ok(R5.estimates.reconciled === 118 && R5.estimates.clauses_with_value === 105, "the Field's totals: 118 estimates, 105 lines with a number");
+  ok(R5.rows.every((r) => { const pe = S3.per[r.id]; return pe.estimates === r.estimates && pe.clauses === r.clauses_with_value && pe.w1 === r.ways.w1.whole && pe.w3a === r.ways.w3a.whole; }),
+    "per element: estimates, lines with a number and the bounds two ways are the Field's rows");
+  ok(R5.rows.every((r) => { const e = D.elements.find((x) => x.id === r.id); return ['min', 'central', 'max'].every((k) => e[k] === r.in_force[k]); }), 'every range drawn is the one in force in the check');
+  const ol = R5.observed.lines.filter((l) => !l.not_threshold);
+  ok(ol.length === cols.length && ol.every((l, i) => l.id === cols[i].line && l.observes === cols[i].observes && l.sets === cols[i].sets), "the columns are the Field's observed lines, each with what it observes and whether it sets a number");
+  ok(R5.agreement.pooled.n === S3.totals.agreement.n && R5.agreement.pooled.agree === S3.totals.agreement.agree, "the agreement on the page is the Field's pooled agreement");
+} else ok(false, "the Field's results105.json is in the build cache (" + cache + ')');
+ok(sup.length === 158 && S3.lenses.length - sup.length === 5 && cols.length === 12, '158 numbers from the supplement, 5 later, 12 observed lines as columns (data.js)');
+const cnt = (way, k) => D.elements.filter((e) => S3.per[e.id][way] === k).length;
+const want3 = {
+  't-est': 118, 't-cl': 105, 't-num': sup.length, 't-later': S3.lenses.length - sup.length,
+  't-out': D.elements.reduce((n, e) => n + outside(e).length, 0), 'c-narrower': cnt('w1', 'narrower'), 'c-coincide': cnt('w1', 'coincide'), 'c-wider': cnt('w1', 'wider'),
+  'd-narrower': cnt('w3a', 'narrower'), 'd-wider': cnt('w3a', 'wider'), 'd-coincide': cnt('w3a', 'coincide'), 'd-mixed': cnt('w3a', 'mixed'), 'd-few': cnt('w3a', 'too few'),
+  's-defined': sup.filter((x) => x.sense === 'defined').length, 's-part': sup.filter((x) => x.sense === 'part').length,
+  's-other': sup.filter((x) => x.sense === 'other').length, 's-no': sup.filter((x) => x.sense === 'no').length,
+  't-ties': cols.length, cols: cols.length, 'col-els': new Set(cols.map((t) => t.el)).size, 'col-sign': cols.filter((t) => t.observes === 'sign').length,
+  'col-no': cols.filter((t) => t.observes === 'no').length, 'col-sets': cols.filter((t) => t.sets === 'sets').length,
+  agree: S3.totals.agreement.agree, cells: S3.totals.agreement.n, 'obs-in': 6, 'obs-c': 1,
+  'chk-calls': 41, 'chk-calls2': 41, 'chk-crossing': want.crossing, 'chk-not': want.notyet, 'chk-narrower': cnt('w3a', 'narrower'),
+};
+ok(want3['d-narrower'] === 2 && want3['c-narrower'] === 9 && want3['col-sign'] === 10 && want3['col-no'] === 2 && want3['col-sets'] === 2, 'narrower on all lines 9, on the defined change 2; columns 10 sign, 2 no; 2 numbers set by observation');
+ok(want3['s-defined'] + want3['s-part'] + want3['s-other'] + want3['s-no'] === sup.length, 'every number dates something the page names');
+const topCol = cols.reduce((a, t) => (t.top > a.top ? t : a));
+ok(topCol.top === 2 && topCol.el === 'EASB' && topCol.observes === 'no', "the highest column is the East Antarctic basins' “no” at 2.00 °C");
+ok(cols.every((t) => t.observes !== 'change'), 'no observed line observes the defined change itself');
+
+// per element, as the page should print it
+const W = { narrower: 'narrower', coincide: 'coincides', wider: 'wider', mixed: 'mixed', 'too few': 'too few' };
 const per = Object.fromEntries(D.elements.map((e) => {
   const ls = sup.filter((x) => x.el === e.id), vals = ls.map((x) => x.value);
-  return [e.id, { est: S2.per[e.id].estimates, cl: new Set(ls.map((x) => x.line)).size, num: ls.length, span: Math.min(...vals).toFixed(2) + '–' + Math.max(...vals).toFixed(2),
-    out: outside(e).length, tied: S2.ties.filter((t) => t.el === e.id).length, cmp: { narrower: 'narrower', coincide: 'coincides', wider: 'wider' }[S2.per[e.id].am22_vs_listed] }];
+  return [e.id, { est: S3.per[e.id].estimates, cl: new Set(ls.map((x) => x.line)).size, num: ls.length, span: Math.min(...vals).toFixed(2) + '–' + Math.max(...vals).toFixed(2),
+    out: outside(e).length, w1: W[S3.per[e.id].w1], w3a: W[S3.per[e.id].w3a], tied: cols.filter((t) => t.el === e.id).length }];
 }));
-if (RES) {
-  ok(RES.rows.every((r) => per[r.id].est === r.estimates && per[r.id].cl === r.clauses_with_value), "per element, estimates and lines with a number are the Field's results104s2.json");
-  ok(RES.estimates_total === 116 && RES.clauses_with_value_total === 90, "the Field's totals: 116 estimates, 90 lines with a number");
-  ok(RES.rows.every((r) => r.bounds.whole === S2.per[r.id].am22_vs_listed), "per element, the 2022 range against the numbers is the Field's comparison");
-} else ok(false, "the Field's results104s2.json is in the build cache (" + cache + ')');
-const want2 = {
-  't-est': 116, 't-cl': 90, 't-num': sup.length, 't-later': S2.lenses.length - sup.length,
-  't-out': D.elements.reduce((n, e) => n + outside(e).length, 0), 'c-narrower': 9, 'c-coincide': 2, 'c-wider': 1,
-  't-ties': S2.ties.length, 't-tiedel': new Set(S2.ties.map((t) => t.el)).size, 'obs-in': 6, 'obs-c': 1, 'obs-in2': 6,
-};
-ok(sup.length === 149 && want2['t-later'] === 5 && want2['t-ties'] === 11, '149 numbers from the supplement, 5 later, 11 observed lines (data.js)');
+// the readings, and the line where the reports place it (the place the hold starts from)
+const rows = [...D.readings].sort((a, b) => a.value - b.value);
+const cseq = rows.map((r) => D.elements.filter((e) => pastC(e, r.value)).length).join(', ');
 
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [w, h] of [[1100, 700], [390, 800]]) {
@@ -59,35 +93,47 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(url); await p.waitForTimeout(1500);
   ok(await p.evaluate(() => window.__wr && window.__wr.path === 'webgl2'), w + ': the sky draws on WebGL2');
-  ok(/^In progress · state 2 of 4 · 5 December 2026/.test(await p.locator('.wip').textContent()), w + ': in progress, state and date at the top');
-  // state 2: the page's counts of what each range rests on
-  for (const [k, v] of Object.entries(want2)) {
+  ok(/^In progress · state 3 of 4 · 17 December 2026/.test(await p.locator('.wip').textContent()), w + ': in progress, state and date at the top');
+  for (const [k, v] of Object.entries(want3)) {
     const t = await p.locator(`[data-k="${k}"]`).first().textContent();
     ok(parseInt(t, 10) === v, w + ': "' + k + '" on the page is ' + t + ', recounted ' + v);
   }
-  ok(Math.abs(parseFloat(await p.locator('[data-k="t-toptie"]').textContent()) - Math.max(...S2.ties.map((t) => t.top))) < 0.005, w + ': the highest column on the page is the highest observed line');
+  ok((await p.locator('[data-k="col-change"]').textContent()) === 'None', w + ': the page says no observed line observes the defined change');
+  ok(Math.abs(parseFloat(await p.locator('[data-k="t-toptie"]').textContent()) - topCol.top) < 0.005 && Math.abs(parseFloat(await p.locator('[data-k="chk-top"]').textContent()) - topCol.top) < 0.005, w + ': the highest column on the page is the highest observed line');
   for (const e of D.elements) {
     const row = p.locator(`#restson tr[data-e="${e.id}"]`), got = {};
-    for (const k of ['est', 'cl', 'num', 'span', 'out', 'cmp', 'tied']) got[k] = (await row.locator(`[data-k="${k}"]`).textContent()).trim();
+    for (const k of ['est', 'cl', 'num', 'span', 'out', 'w1', 'w3a', 'tied']) got[k] = (await row.locator(`[data-k="${k}"]`).textContent()).trim();
     const exp = per[e.id];
-    ok(+got.est === exp.est && +got.cl === exp.cl && +got.num === exp.num && got.span === exp.span && +got.out === exp.out && got.cmp === exp.cmp && +got.tied === exp.tied,
+    ok(+got.est === exp.est && +got.cl === exp.cl && +got.num === exp.num && got.span === exp.span && +got.out === exp.out && got.w1 === exp.w1 && got.w3a === exp.w3a && +got.tied === exp.tied,
       w + ': ' + e.id + ' rests on ' + JSON.stringify(got) + ' (recounted ' + JSON.stringify(exp) + ')');
+    const sn = parseInt(await p.locator(`#twelve tr[data-e="${e.id}"] [data-k="sense-n"]`).textContent(), 10);
+    ok(sn === exp.num, w + ': ' + e.id + ': what its ' + sn + ' numbers date');
   }
+  ok((await p.locator('#twelve tr[data-e="PFAT"] s').textContent()) === '2.30', w + ': permafrost’s first top of 2.30 is struck through where it stood');
   // the sky holds every number at its height, in its element's twelfth, and every observed line as a column no higher than its number or bound
-  const sky = await p.evaluate(() => ({ L: window.__wr.lenses(), T: window.__wr.ties(), S: window.__wr.sectors() }));
-  ok(sky.L.length === S2.lenses.length, w + ': ' + sky.L.length + ' lenses in the sky');
+  const sky = await p.evaluate(() => ({ L: window.__wr.lenses(), T: window.__wr.cols(), S: window.__wr.sectors(), C: window.__wr.calls() }));
+  ok(sky.L.length === S3.lenses.length, w + ': ' + sky.L.length + ' lenses in the sky');
   const secAz = Object.fromEntries(sky.S.map((x) => [x.id, x.az]));
-  const angd = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
-  ok(sky.L.every((l, i) => Math.abs(l.value - S2.lenses[i].value) < 1e-9 && l.el === S2.lenses[i].el && angd(l.az, secAz[l.el]) < Math.PI / 12), w + ': every lens at its number, in its element’s twelfth of the sky');
-  ok(sky.T.length === 11 && sky.T.every((t, i) => t.top === S2.ties[i].top && angd(Math.atan2(t.x, t.z), secAz[t.el]) < Math.PI / 12), w + ': eleven columns, each in its element’s twelfth, each up to its number or bound');
-  // touching a lens reads its line
+  const angd = (a, c) => Math.abs(Math.atan2(Math.sin(a - c), Math.cos(a - c)));
+  ok(sky.L.every((l, i) => Math.abs(l.value - S3.lenses[i].value) < 1e-9 && l.el === S3.lenses[i].el && angd(l.az, secAz[l.el]) < Math.PI / 12), w + ': every lens at its number, in its element’s twelfth of the sky');
+  ok(sky.T.length === 12 && sky.T.every((t, i) => t.top === cols[i].top && t.no === (cols[i].observes === 'no') && angd(Math.atan2(t.x, t.z), secAz[t.el]) < Math.PI / 12), w + ': twelve columns, each in its element’s twelfth, up to its number or bound, dark where it observes a “no”');
+  ok(sky.C.length === 41 && sky.C.filter((c) => c.past).length === 1 && sky.C.every((c) => (c.past ? c.y < 0.05 : Math.abs(c.y - 1.4) < 1e-9)), w + ': 40 lights at 1.4 km, the one of the fourteenth century on the plain');
+  // the hold places the line: at the central estimates first, at the floors and tops when dragged all the way
+  const at = async (u) => p.evaluate(([x]) => { window.__wr.place(x); return window.__wr.sheets(); }, [u]);
+  const s0 = await at(0), s5 = await at(0.5), s1 = await at(1);
+  ok(D.elements.every((e, i) => Math.abs(s0[i].h - e.min) < 1e-9 && Math.abs(s5[i].h - e.central) < 1e-9 && Math.abs(s1[i].h - e.max) < 1e-9), w + ': a held line can be placed at every floor, every central estimate or every top');
+  // held at the floors, the twelve months stand past the line of every range whose floor lies below them
+  await at(0);
+  const st0 = await p.evaluate(([hh]) => window.__wr.standing(hh, true), [D.readings.find((r) => r.id === 'W_12m').value]);
+  ok(st0.filter((x) => x.st === 'past').length === D.elements.filter((e) => e.min <= D.readings.find((r) => r.id === 'W_12m').value).length, w + ': held at the floors, the line passed is the floor');
+  await at(0.5);
+  // touching a lens reads its line and what it dates
   await p.evaluate(() => { window.__wr.rest('W_12m'); });
-  const target = sky.L.find((l) => l.el === 'GrIS' && l.line === 'G3');
-  const az = Math.atan2(target.x, target.z);
-  await p.evaluate(([a]) => window.__wr.look(a, -0.08), [az]); await p.waitForTimeout(600);
+  const target = sky.L.find((l) => l.el === 'GrIS' && l.line === 'GrIS-3');
+  await p.evaluate(([a]) => window.__wr.look(a, -0.08), [Math.atan2(target.x, target.z)]); await p.waitForTimeout(600);
   const xy = await p.evaluate(([x, y, z]) => window.__wr.project(x, y, z), [target.x, target.value, target.z]);
   const txt = xy ? await p.evaluate(([x, y]) => window.__wr.pickAt(x, y), xy) : null;
-  ok(txt && txt.includes('line G3') && txt.includes('0.80 °C') && txt.includes('observed record'), w + ': touching Greenland’s observed lens reads its line (' + (txt || 'nothing').slice(0, 90) + '…)');
+  ok(txt && txt.includes('line GrIS-3') && txt.includes('0.80 °C') && txt.includes('observed record') && txt.includes('a sign of it') && txt.includes('which it sets'), w + ': touching Greenland’s observed lens reads its line and what it dates (' + (txt || 'nothing').slice(0, 90) + '…)');
   // the table of readings, as the page wrote it
   for (const r of D.readings) {
     const row = p.locator(`#atreadings tr[data-r="${r.id}"]`);
@@ -95,19 +141,20 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
       past: parseInt(await row.locator('[data-k="past"]').textContent(), 10), central: parseInt(await row.locator('[data-k="central"]').textContent(), 10) };
     const exp = { v: +r.value.toFixed(2), inside: D.elements.filter((e) => inside(e, r.value)).length, past: D.elements.filter((e) => past(e, r.value)).length, central: D.elements.filter((e) => pastC(e, r.value)).length };
     ok(JSON.stringify(got) === JSON.stringify(exp), w + ': ' + r.id + ' reads ' + JSON.stringify(got) + ' (data: ' + JSON.stringify(exp) + ')');
-    // the sky's own reckoning at that height agrees with the text
     const st = await p.evaluate(([hh]) => window.__wr.standing(hh, false), [r.value]);
     ok(st.filter((x) => x.st === 'inside').length === exp.inside && st.filter((x) => x.st === 'past').length === exp.past, w + ': ' + r.id + ', the sky stands where the table says');
     const ln = await p.evaluate(([hh]) => window.__wr.standing(hh, true), [r.value]);
     ok(ln.filter((x) => x.st === 'past').length === exp.central, w + ': ' + r.id + ', held to the line, ' + exp.central + ' central estimates passed');
   }
-  ok((await p.locator('[data-k="c-seq"]').textContent()) === '0, 1, 1, 1, 4, 6', w + ": past the central estimate, lowest reading to highest: 0, 1, 1, 1, 4, 6 (the Field's 0, 1, 4 at 1.06, 1.4, 1.55)");
-  ok((await p.locator('#correction s').count()) === 1 && /Corrected, 5 December 2026/.test(await p.locator('#correction').textContent()), w + ': the state-1 claim on observed records is struck through and marked corrected, dated');
-  for (const k of ['calls', 'crossing', 'on-range', 'on-state', 'on-ews', 'no-ground', 'r25', 'b26', 'obs', 'model', 'paleo']) {
+  ok((await p.locator('[data-k="c-seq"]').textContent()) === cseq && cseq.startsWith('0, 1, 1, 1, 4'), w + ": past the central estimate, lowest reading to highest: " + cseq + " (the Field's 0, 1, 4 at 1.06, 1.4, 1.55)");
+  ok(parseInt(await p.locator('[data-k="rep-in-floor"]').textContent(), 10) === 7 && parseInt(await p.locator('[data-k="rep-in"]').textContent(), 10) === 5, w + ": at 1.40, inside 5, or 7 with the two ranges that begin there (the Field's boundary)");
+  ok((await p.locator('#correction s').count()) === 1 && /Corrected, 5 December 2026/.test(await p.locator('#correction').textContent()) && /Corrected again, 17 December 2026/.test(await p.locator('#correction').textContent()), w + ': the earlier claims on observed records stay struck through and dated');
+  ok((await p.locator('#check ~ ul.chk').count()) === 2 && (await p.locator('ul.chk li').count()) === 12, w + ': the check stands on the page: five held, seven corrected');
+  for (const k of ['calls', 'calls1', 'crossing', 'crossed', 'maybe', 'notyet', 'pastcalls', 'on-range', 'on-state', 'on-ews', 'on-model', 'no-ground', 'r25', 'b26', 'obs', 'model', 'paleo']) {
     const t = await p.locator(`[data-k="${k}"]`).first().textContent();
     ok(parseInt(t, 10) === want[k], w + ': "' + k + '" on the page is ' + t + ', data ' + want[k]);
   }
-  ok(await p.locator('#twelve tbody tr').count() === 12 && await p.locator('#calllist li').count() === 31, w + ': all twelve and all 31 passages stand in the text');
+  ok(await p.locator('#twelve tbody tr').count() === 12 && await p.locator('#calllist li').count() === 41 && (await p.locator('#callcount').textContent()) === '41', w + ': all twelve and all 41 passages stand in the text');
   for (const e of D.elements) {
     const t = await p.locator(`#twelve tr[data-e="${e.id}"] [data-k="range"]`).textContent();
     ok(t === e.min.toFixed(2) + '–' + e.max.toFixed(2), w + ': ' + e.id + ' range ' + t);
@@ -117,19 +164,24 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const lit = async (iso) => p.evaluate(([d]) => { window.__wr.at(d); return window.__wr.state().lit; }, [iso]);
   ok(await lit('2025-10-12') === 0, w + ': no light before 13 October 2025');
   ok(await lit('2025-10-13') === want.r25, w + ': the report’s ' + want.r25 + ' lights on 13 October 2025');
-  ok(await lit('2026-11-13') === 31, w + ': all 31 after the briefing');
-  // the ride: the page's twelve-month mean at 30 November 2026 is the Field's 1.55
+  ok(await lit('2026-11-13') === 41, w + ': all 41 after the briefing');
   ok(Math.abs(await p.evaluate(() => window.__wr.m12('2026-11-30')) - 1.5547) < 5e-4, w + ': twelve months to 30 November 2026, 1.555 on the page');
   await p.evaluate(() => { window.__wr.rest('W_12m'); window.__wr.look(2.3, -0.12); });
   await p.waitForTimeout(1500);
   const s = await p.evaluate(() => window.__wr.state());
-  ok(s.threads === want['on-state'] + D.calls.filter((c) => c.call === 'no' && c.grounds.state === 'yes').length, w + ': ' + s.threads + ' calls tied to the ground');
+  const threads = D.calls.filter((c) => c.grounds.state === 'yes' && !c.past).length;
+  ok(s.threads === threads, w + ': ' + s.threads + ' calls tied to the ground (' + threads + ' name a change seen in the element; the one of the past lies there already)');
   ok(errs.length === 0, w + ': no page errors' + (errs.length ? ' (' + errs.join('; ') + ')' : ''));
   if (shot && w === 1100) {
-    // the shot (state 2): at the twelve months to November 2026, looking towards Greenland and West Antarctica, a little down:
-    // the lenses of their numbers, the calls at 1.4 and the columns of their observed lines
-    await p.evaluate(() => { window.__wr.rest('W_12m'); window.__wr.look(1.6, -0.28); });
-    await p.waitForTimeout(4000); await p.screenshot({ path: shot, fullPage: true, timeout: 180000 });
+    // the shot (state 3): at the twelve months to November 2026, looking towards Greenland, a little down: its bank
+    // around the eye, the lenses by their matter, the columns of light and of dark, the calls at 1.4; no panel open
+    await p.evaluate(() => { document.querySelector('#call').hidden = true; window.__wr.line(0); window.__wr.place(0.5); window.__wr.rest('W_12m'); window.__wr.look(1.31, -0.15); });
+    await p.waitForTimeout(4000); await p.screenshot({ path: shot, fullPage: true, timeout: 240000 });
+  }
+  if (process.env.WR_SHOT390 && w === 390) {
+    // a look at the phone's stage, for the session only (not part of the record)
+    await p.evaluate(() => { document.querySelector('#call').hidden = true; window.__wr.rest('W_12m'); window.__wr.look(1.31, -0.15); });
+    await p.waitForTimeout(3000); await p.locator('#stage').screenshot({ path: process.env.WR_SHOT390, timeout: 120000 });
   }
   await p.close();
 }

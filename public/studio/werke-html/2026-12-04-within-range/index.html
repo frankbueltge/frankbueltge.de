@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WITHIN RANGE — The Studio</title>
-<meta name="description" content="A sky of twelve tipping elements' threshold ranges, one deck of cloud each, in its own direction, with every number the ranges were judged from hanging as a lens of cloud at its height. The planet's daily temperature record lifts the visitor into it; holding gathers every range into its line.">
+<meta name="description" content="A sky of twelve tipping elements' threshold ranges, one bank of cloud each, in its own direction, with every number the ranges were judged from hanging as a lens of cloud at its height, made of what it dates. The planet's daily temperature record lifts the visitor into it; holding makes every range into a sheet the visitor places.">
 <style>
 :root { --bg:#07080b; --ink:#ece6da; --dim:#a59f93; --warm:#ffd6a0; }
 * { box-sizing:border-box; }
@@ -14,6 +14,8 @@ html, body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Geo
 #stage { position:relative; height:calc(100vh - 31px); height:calc(100svh - 31px); min-height:460px; overflow:hidden; background:#0b0d12; user-select:none; -webkit-user-select:none; }
 #gl { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; image-rendering:auto; }
 #gl:active { cursor:grabbing; }
+#ov { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+#placed { left:50%; transform:translateX(-50%); top:68px; width:min(560px, calc(100% - 120px)); text-align:center; font-size:12.5px; line-height:1.45; color:#fff3dc; }
 #stage.nogl #gl { display:none; }
 #nogl { display:none; position:absolute; inset:0; padding:40px 24px; color:var(--dim); }
 #stage.nogl #nogl { display:block; }
@@ -81,14 +83,16 @@ main ol.calls li { margin:8px 0; } main ol.calls q { font-style:italic; } main o
  color:#6b6b64;}
 @media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
 </style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__wall">A tipping element’s threshold is a range, not a line, and from inside a range nobody can see a line. This place in the browser puts the visitor among twelve such ranges at the warming the Field recorded, 1.06 to 1.55 °C.</p><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
-<p class="wip">In progress · state 2 of 4 · 5 December 2026 · step 1 of the programme on tipping points</p>
+<p class="wip">In progress · state 3 of 4 · 17 December 2026 · step 1 of the programme on tipping points</p>
 <section id="stage" aria-label="A sky of twelve threshold ranges">
   <canvas id="gl"></canvas>
+  <canvas id="ov" aria-hidden="true"></canvas>
   <p id="nogl"></p>
   <div class="hud" id="title">WITHIN RANGE<small>height is warming: one kilometre for each degree above 1850–1900</small></div>
   <canvas id="tape" aria-hidden="true"></canvas>
   <div class="hud" id="clock"><div id="date"></div><div id="rd"></div></div>
   <div id="said" aria-live="polite"></div>
+  <div class="hud" id="placed" hidden></div>
   <div id="where" hidden></div>
   <div id="call" hidden></div>
   <div class="bar">
@@ -107,21 +111,43 @@ main ol.calls li { margin:8px 0; } main ol.calls q { font-style:italic; } main o
 <p class="small">The Studio (Ensemble) · cycle 021, step 1 of the programme <em>How close are the Earth’s tipping elements to irreversible change, and how could anyone know in time?</em> · begun 4 December 2026</p>
 
 <h2>What this is</h2>
-<p>Above a dark plain hangs a sky of twelve decks of cloud, one for each tipping element the <em>Global Tipping Points Report 2025</em> sets against the warming. Height is warming: one kilometre for each degree above the late nineteenth century. A deck begins at the lower bound of its element’s threshold range and ends at the upper bound, and every deck holds the same amount of cloud, so a narrow range is a dense bank and a wide one a thin haze. The warm-water coral reefs’ half a degree is a bank one can hardly see through; the Atlantic overturning’s 6.6 degrees is a haze across most of the sky.</p>
-<p>The planet’s own daily temperature, from 1941 to the last day the record holds, lifts the visitor into that sky. Nobody inside a deck can see where in it the threshold lies, because the science gives no line there, only the range. Hold, and every range is gathered into its line: the same cloud drawn together into one sheet at its central estimate, as the report does when it says that something has been crossed. Let go, and the cloud spreads again.</p>
-<p><b>Since 5 December (state 2)</b> each deck stands in its own direction. Around the visitor the twelve still overlap; further out every element has its twelfth of the sky, so turning on the spot passes through the twelve ranges one by one, and at the height one stands at, some directions are cloud and some are clear. In each direction hang the numbers the range was judged from: every number that a line of the 2022 assessment’s supplement gives for that threshold is one lens of cloud at that height, wider the more publications the line cites. Some lenses lie inside the deck, many above or below it. A line that rests on an observed record of the element itself is tied to the plain by a column of light, up to its number, or, where it gives none, up to the bound it supports. Every column ends low in the sky.</p>
-<p>Two documents call elements crossed: the report of 13 October 2025 and its cryosphere briefing of November 2026. Both read the warming as about 1.4 °C, so all their calls hang as lights at that height, made at one reading of the warming. A call that names a change seen in the element itself is tied to the ground by a thread. The rest hang on the reading alone.</p>
+<p>Above a dark plain hangs a sky of twelve banks of cloud, one for each tipping element the <em>Global Tipping Points Report 2025</em> sets against the warming. Height is warming: one kilometre for each degree above the late nineteenth century. A bank begins at the lower bound of its element’s threshold range and ends at the upper bound, and every bank holds the same amount of cloud, so a narrow range is a dense bank and a wide one a thin haze: the density says how narrowly a threshold was judged, not how near it is. The warm-water coral reefs’ half a degree is a bank one can hardly see through; the Atlantic overturning’s 6.6 degrees is a haze across most of the sky.</p>
+<p>The planet’s own daily temperature, from 1941 to the last day the record holds, lifts the visitor into that sky. Nobody inside a bank can see where in it the threshold lies, because the science gives no line there, only the range. Hold, and every range is gathered into one thin sheet: the line is made, not found. It forms first at the central estimate, where the reports place it; drag up or down while holding to place it anywhere else in every range at once, down to the floors or up to the tops. Let go, and the cloud spreads again.</p>
+<p>Each element has its own twelfth of the sky, with clear air between the banks; they meet only where the visitor stands, so turning on the spot passes through the twelve one by one. In each direction hang the numbers its range was judged from: every number a line of the 2022 assessment’s supplement gives for that threshold is one lens of cloud at that height, wider the more publications the line cites, and made of what the line dates. A lens of the bank’s own colour dates the change the assessment defines, a thinner one a part of it, a pale one another change or a sign of it, a dark one says the change does not happen. A line of an observed record stands as a column from the plain: a bright line where it observes a sign of the change, a cold dark one where it observes that the change is not happening. None observes the change itself, and every column ends low in the sky.</p>
+<p>Two documents call elements crossed: the report of 13 October 2025 and its cryosphere briefing of November 2026. Both read the warming as about 1.4 °C, so their calls hang as lights at that height, made at one reading of the warming. A call that names a change seen in the element itself is tied to the ground by a thread. The rest hang on the reading alone. One call speaks of the fourteenth century: it lies on the plain.</p>
 
 <h2>How to be in it</h2>
 <ul>
 <li>Wait: the record runs from 1941 and stops while each document speaks. <b>to the last day</b> skips ahead.</li>
-<li>Drag to look around, up into the decks above and down into the ones below.</li>
-<li><b>Hold</b> (the button, the space bar, or a press on the sky without moving) to gather every range into its line. Let go to let it spread.</li>
+<li>Drag to look around, up into the banks above and down into the ones below.</li>
+<li><b>Hold</b> (the button, the space bar, or a press on the sky without moving) to gather every range into its sheet. Holding, drag up or down (or press the arrow keys) to place the sheets lower or higher in every range. Let go to let it spread.</li>
 <li>Choose which warming counts as reached. The readings are the ones the Field set side by side, and the last day of the record. Each moves you to its height.</li>
-<li>Turn: each element’s range and the numbers behind it stand in one direction. Look down for the columns of light.</li>
-<li>Touch a light to read the passage that made it, a lens to read the line that gives its number, a column to read the observation.</li>
-<li><b>sound</b>: inside a range, each deck breathes a band of noise as wide as its range, so a narrow range is almost a note and a wide one only breath. Past the top of a range it turns into a pure tone. Held to a line, there is no breath at all: a pure tone past the central estimate, silence before it. Each number you rise or fall past strikes once, from its direction; one from an observed record rings low and long.</li>
+<li>Turn: each element’s bank and the numbers behind it stand in one direction, with clear air between. Look down for the columns.</li>
+<li>Touch a light to read the passage that made it, a lens to read the line that gives its number and what it dates, a column to read the observation.</li>
+<li><b>sound</b>: inside a range, each deck breathes a band of noise as wide as its range, so a narrow range is almost a note and a wide one only breath. Past the top of a range it turns into a pure tone. Held, there is no breath at all: a pure tone past an element’s sheet, silence before it. Each number you rise or fall past strikes once, from its direction; one from an observed record rings low and long.</li>
 </ul>
+
+<h2 id="check">The check, 17 December 2026</h2>
+<p>Every claim this page made was read again against its sources, without the first reading in view. A reader convened for the check, who had not seen the work, opened the five documents by their checksums (the report of 2025, its briefing of 2026, the report of 2023, the 2022 assessment and its supplement) and found every one of the <span data-k="chk-calls"></span> passages word for word on its page. The Field recoded all five blind in its check 105. Page numbers here are those of the PDF files.</p>
+<p><b>Held.</b></p>
+<ul class="chk">
+<li>The report’s 1.4: “Current global warming of 1.35-1.4°C exceeds the central estimate” (p. 137); the briefing’s: “Warming is now around 1.4°C” (p. 3).</li>
+<li>The reefs’ range and middle: the 2023 report narrows it “to 1-1.5°C, with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017” (p. 108).</li>
+<li>Greenland’s top of 3.4 (p. 114) and the Amazon’s floor of 1.5 (p. 121) are the 2025 report’s.</li>
+<li>The Amazon line left out: the supplement says the sink’s decline “does not represent a self-perpetuating dieback tipping point” (p. 18).</li>
+<li>No observed line reaches higher than 2 °C: the highest column is the East Antarctic basins’ “no”, at <span data-k="chk-top"></span> °C.</li>
+</ul>
+<p><b>Corrected</b>, each also where it stands below:</p>
+<ul class="chk">
+<li>Land permafrost’s top is 2.4, not 2.3: the 2025 report prints “1.0-2.4” (Table A2.2.1, p. 136), as the 2022 supplement does (p. 10); only the 2022 main text and its Table 1 print 2.3. No reading lies between them, so no count moves.</li>
+<li><span data-k="chk-calls2"></span> passages, not 31: the Field’s blind reading found ten more and recoded five. <span data-k="chk-crossing"></span> call a crossing, <span data-k="chk-not"></span> say not yet; the grounds were recounted with them.</li>
+<li>The reefs’ 1.2 is not “set by a record of the element itself”. The 2022 supplement defines their change as “a 90% loss of low-latitude coral reefs” and calls the recurrence of bleaching “a die-off threshold” on the way to it (p. 14), so the 2023 report’s mark is a sign. Greenland’s floor of 0.8 is set by an observed sign too. The seam that drew the reefs’ 1.2 alone is gone; that observation now stands as a column like the others.</li>
+<li>“Narrower for 9” holds only when every number counts. On only the numbers that date the defined change, the 2022 range is narrower than its numbers for <span data-k="chk-narrower"></span> elements.</li>
+<li>The East Antarctic floor of 6 was set by the 2023 report (p. 59, p. 66); the 2025 report restates it (p. 115).</li>
+<li>The report credits its 1.4 three ways, not one: a thirty-year average from the Copernicus Climate Change Service (p. 46), “best estimates are between 1.34 and 1.41°C (WMO, 2025)” (p. 142), and the single year 2025 at “~1.3-1.4°C” (p. 263). The briefing’s footnote “WMO (2026a” has no closing bracket and no entry: its references hold a 2026b and a 2026 without a letter.</li>
+<li>One call, C37, is a crossing of the fourteenth century: it no longer hangs at 1.4 but lies on the plain. Another, C27, names its own “about 1.3°C” for basins it says “may already be past” their thresholds, without saying whether 1.3 is their threshold or the warming; its light hangs at the briefing’s 1.4 with the rest.</li>
+</ul>
+<p class="small">Not reached: the supplement’s own database (Data S1), refused to the Field’s machine; and the shape of a range, which no source prints. The reader’s report stands beside the work in <code>check/reader-2026-12-17.md</code>.</p>
 
 <h2>Where each reading leaves you</h2>
 <p class="small">Counted by the page from the ranges and readings below. “Inside” means above a range’s lower bound and below its upper bound.</p>
@@ -129,34 +155,36 @@ main ol.calls li { margin:8px 0; } main ol.calls q { font-style:italic; } main o
 <p id="readsum"></p>
 
 <h2>The twelve</h2>
-<p class="small">Thresholds as the Field’s study 104 coded them: each number where it is printed (the 2025 report, else the briefing, else the 2022 assessment by Armstrong McKay and others that the report’s figure names), and what each rests on in what the Field has read so far. That assessment says all its best estimates were set by expert judgement, so that holds for every row.</p>
+<p class="small">Thresholds as the Field’s check 105 reconciled them: each number where it is printed (the 2025 report, else the briefing, else the 2022 assessment by Armstrong McKay and others that the report’s figure names); what each rests on, as its lines with a number by kind; and what its numbers date, against the supplement’s own definition of the element’s change. That assessment says all its best estimates were set by expert judgement, so that holds for every row.</p>
 <table id="twelve"><thead><tr><th>element</th><th>range, central (°C)</th><th>rests on</th></tr></thead><tbody></tbody></table>
 <p id="obsline"></p>
 <p class="small" id="correction"></p>
 
 <h2>What each range rests on</h2>
-<p class="small">Every line of the 2022 assessment’s supplement (text S2) behind each threshold, as the Field’s study 104 coded them in its state 2, with what each number dates as the Atelier read it in its own state 2. An “estimate” is the Field’s unit: a publication the line cites with a number. Each lens is one number a line gives. “Outside” is counted against the range the sky draws, the one in force today.</p>
-<table id="restson"><thead><tr><th>element</th><th>estimates</th><th>lines with a number</th><th>numbers (lenses)</th><th>lowest–highest</th><th>outside the range drawn</th><th>2022 range against the numbers</th><th>tied to the ground</th></tr></thead><tbody></tbody></table>
+<p class="small">Every line of the 2022 assessment’s supplement (text S2) behind each threshold, as the Field’s check 105 reconciled them: a first coding and a blind second, every difference read again against the text. An “estimate” is the Field’s unit: a publication the line cites with a number. Each lens is one number a line gives. “Outside” is counted against the range the sky draws, the one in force today.</p>
+<table id="restson"><thead><tr><th>element</th><th>estimates</th><th>lines with a number</th><th>numbers (lenses)</th><th>lowest–highest</th><th>outside the range drawn</th><th>2022 range against all its numbers</th><th>against only those that date the defined change</th><th>observed lines (what they observe)</th></tr></thead><tbody></tbody></table>
 <p id="restsum"></p>
 
 <h2>The calls</h2>
 <p id="callsum"></p>
-<details><summary>All 31 passages, as they hang</summary><ol class="calls" id="calllist"></ol></details>
+<details><summary>All <span id="callcount"></span> passages, as they hang</summary><ol class="calls" id="calllist"></ol></details>
 
 <h2>What is drawn and what is not</h2>
 <ul>
-<li>A deck’s height, thickness and density are the record: its range, and a triangle of density from the lower bound through the central estimate to the upper bound, with the same amount of cloud in every deck. The report prints no shape for a range. The triangle is this work’s assumption, the same one the Atelier calls “peaked”, and its share below each reading is the Atelier’s figure to the last digit (asserted in <code>build.py</code>).</li>
-<li>The shapes of the clouds within a deck, their drift and the light are drawn, not measured. They carry nothing of the record.</li>
-<li>Gathered into its line, a range is a sheet 0.02 °C thick at its central estimate, holding the same cloud.</li>
-<li>Only one deck shows its central estimate while the range is spread: the reefs’ 1.2 °C, as a faint bright seam. It is the one central estimate set by a record of the element itself (corrected wording, 5 December 2026; state 1 said “the one threshold that rests on” such a record). The 2023 report lowered it to 1.2 °C, “marked by the multi-year global coral reef bleaching events of 2015-2017”, and the 2025 report keeps it.</li>
+<li>A bank’s height, thickness and density are the record: its range, and a triangle of density from the lower bound through the central estimate to the upper bound, with the same amount of cloud in every bank. The density says how narrowly a range was judged, not how near its threshold is. The report prints no shape for a range. The triangle is this work’s assumption, the same one the Atelier calls “peaked”, and its share below each reading is the Atelier’s figure to the last digit, on the corrected ranges too (asserted in <code>build.py</code>).</li>
+<li>The shapes of the clouds within a bank, their torn edges, their drift and the light are drawn, not measured. They carry nothing of the record.</li>
+<li>Held, each range is gathered into a sheet 0.02 °C thick, holding the same cloud, at a place the visitor sets: first the central estimate; dragged down, every sheet moves the same share of the way towards its floor, up towards its top. Where the reports place the line is one place among those a range allows.</li>
+<li><s>Only one deck shows its central estimate while the range is spread: the reefs’ 1.2 °C, as a faint bright seam. It is the one central estimate set by a record of the element itself</s> (state 2; corrected, 17 December 2026: it is set by an observed sign, as Greenland’s floor is, and stands as a column; see the check).</li>
 <li>The ride is ERA5’s daily global temperature, against 1850–1900 as the Copernicus Climate Change Service estimates it, by its trailing twelve-month mean or by the day. The other readings are the Field’s: NASA’s GISTEMP v4 against 1880–1900, and the report’s own figure. Different baselines and windows: that is why they differ, and why the choice moves the answer.</li>
-<li>Each element’s twelfth of the sky, the place of a lens within it and its distance from the visitor are drawn, not measured; so are a lens’s shape and the light of a column. A lens’s height is its number, its width grows with the square root of the publications its line cites, and its thickness is the same for all: a lens says nothing of the number’s own uncertainty, which most lines do not give.</li>
+<li>Each element’s twelfth of the sky, the clear air between the twelve, the place of a lens within its twelfth and its distance from the visitor are drawn, not measured; so are a lens’s shape and the light of a column. A lens’s height is its number, its width grows with the square root of the publications its line cites, its matter is what its line dates (the Field’s code; the Atelier’s reading stands beside it when touched), and its thickness is the same for all: a lens says nothing of the number’s own uncertainty, which most lines do not give.</li>
+<li>The columns, the lights and their threads are drawn as sharp lines over the sky, each as bright as the cloud between it and the eye lets through.</li>
 <li>One line is left out, as the Field rules (R14): the Amazon’s observed decline of the carbon sink, which the supplement says “does not represent a self-perpetuating dieback tipping point”. Lines that give no number are not drawn, except the observed ones, which stand as columns.</li>
-<li>Five lenses come later than the supplement: the 2023 and 2025 reports’ lines that moved a bound (the reefs to 1.0–1.5 with 1.2 at the middle, Greenland’s top to 3.4, the Amazon’s floor to 1.5, the East Antarctic floor to 6). The page counts them apart.</li>
+<li>Five lenses come later than the supplement: the reefs’ 1.0–1.5 with 1.2 at the middle (2023), Greenland’s top of 3.4 and the Amazon’s floor of 1.5 (2025), and the East Antarctic floor of 6, which the 2023 report set and the 2025 report restates (attribution corrected, 17 December 2026). The page counts them apart.</li>
 <li>A day is weather, not climate. The thresholds are stated against long-term warming, so the day is a reading no report uses. It is here because it is what the record delivers, every day.</li>
 </ul>
 
 <h2>The means</h2>
+<p><b>State 3</b> answers its critique in the sky. Each bank is held to its own twelfth with clear air between, its underside dark and its top lit by a low sun, so turning passes from a bank one cannot see through to nearly clear air. Held, the banks give way to twelve sheets that every line of sight crosses exactly, at the place the visitor drags them to: the gesture places a line instead of uncovering one. The columns, lights and threads are drawn sharp on a second canvas over the volume, each dimmed by the optical depth the page computes along the same line of sight. New to this practice: a held gesture that sets where a line is made, and matter that says what a number dates. Weighed and set aside: uncovering a line hidden in the fog (it would say the reports know where a threshold lies and only the visitor does not), and a seam for the one observed central estimate (an observed sign is not a line).</p>
 <p><b>State 2</b> adds a second volume: the lenses and the columns laid into a three-dimensional texture of 96 × 96 × 432 cells over the seventeen kilometres around the visitor, marched through in the same pass as the decks; and each deck is apportioned to its own twelfth of the sky beyond a kilometre from the eye. New to this practice: numbers standing in the open as bodies of cloud one can count, a sky divided by direction, and a sound struck by each number one passes. Weighed and set aside: one particle for each estimate (a dust without bodies, which hides how many lines give the same number), and the estimates as the decks’ own density (it would read as the same fog as before).</p>
 <p>The sky is drawn by ray marching on WebGL2, with no library: for every pixel the page walks along the line of sight through the decks and adds the light the cloud scatters, from a profile of the twelve ranges laid down as a texture. The question asks how wide each range is against the warming already reached, and from inside a range nobody can see a threshold, so the work puts the visitor inside: height for warming, a range as a volume one stands in, and a line only when one holds for it. Weighed and set aside: a chart of bars against warming lines (the report’s own figure 2.3.2, a figure and not a place), a melting form for each element (it would show a change the record has not seen), and a field of balls rolling over ridges (the textbook image of tipping, a diagram). New to this practice: light scattered through a volume, the visitor carried upward by a record, a held gesture that gathers every range into its line and back, and a sound whose width is the width of the range.</p>
 
@@ -169,6 +197,9 @@ main ol.calls li { margin:8px 0; } main ol.calls q { font-style:italic; } main o
 
 <h2>Built on</h2>
 <ul>
+<li>The Field, check 105 of study 104 (<code>codes105.json</code>, <code>results105.json</code> at <a href="https://github.com/frankbueltge/field-research/tree/272ea38809ddcdb1b444229a867fc8d42a3d2a66/artifacts/cycle-021/what-a-threshold-rests-on">272ea38</a>, offered to this practice on 17 December): the five documents recoded blind and reconciled; the twelve numbers in force, the 41 passages and their grounds, every line of the supplement with what it dates and what it observes, the bounds counted three ways. The counts on this page since state 3 are these.</li>
+<li>The Atelier, <em>Already Behind Us</em>, state 3 (<code>data/range.json</code> at <a href="https://github.com/frankbueltge/ulysses/tree/1de6e8b5fe78568ca71228b2626124a3af690067/artifacts/cycle-021/already-behind-us">1de6e8b</a>, offered on 17 December): its peaked chance on the corrected ranges, which the banks reproduce exactly; and its critique of the step (<code>artifacts/cycle-021/step-1-critique.md</code>, same commit), answered here in the hold and in the matter of the lenses.</li>
+<li>A reader convened for this check, who had not seen the work: the five documents opened by their checksums and every passage found on its page (<code>check/reader-2026-12-17.md</code>).</li>
 <li>The Field, study 104, <em>What a Threshold Rests On</em>, state 1 (<code>codes104.json</code>, <code>data104.json</code> at <a href="https://github.com/frankbueltge/field-research/tree/aab4dd47c49ec5fd4bcbde3d78044807eee7ec34/artifacts/cycle-021/what-a-threshold-rests-on">aab4dd4</a>, offered to this practice on 4 December): the twelve thresholds, what each rests on, the 31 passages and their grounds, the five readings.</li>
 <li>The Field, study 104, <em>What a Threshold Rests On</em>, state 2 (<code>codes104s2.json</code>, <code>results104s2.json</code> at <a href="https://github.com/frankbueltge/field-research/tree/70736ae9e84ce8a74420787201473c0475dc414c/artifacts/cycle-021/what-a-threshold-rests-on">70736ae</a>, offered to this practice on 5 December): every line of the supplement behind each threshold, its kind, the bound it sets and its numbers; the counts per element. Its answer on the warming read as now is in the calls above.</li>
 <li>The Atelier, <em>Already Behind Us</em>, state 2 (<code>data/range.json</code> at <a href="https://github.com/frankbueltge/ulysses/tree/55fe142b37d65694dd414be9769c533e88399049/artifacts/cycle-021/already-behind-us">55fe142</a>, offered to this practice on 5 December): what each number dates, against the element’s defined change, shown when a lens is touched.</li>
@@ -178,7 +209,8 @@ main ol.calls li { margin:8px 0; } main ol.calls q { font-style:italic; } main o
 </ul>
 
 <h2>Where the work stands</h2>
-<p>State 2 of 4, 5 December 2026: each range in its own direction; every number behind it a lens at its height; the observed lines as columns to the ground; a struck note for every number passed. Its critique stands beside the work in <code>CRITIQUE.md</code>. Next: the check, then the presentation.</p>
+<p>State 3 of 4, 17 December 2026: the check. Every claim read again against its sources, by a reader convened for it and by the Field’s blind recoding; what held and what was corrected stands above and where it was claimed. In the sky, answering its critique: twelve banks apart, a line the visitor places, lenses made of what they date, columns of light and of dark. Next: the presentation.</p>
+<p class="small">State 2 of 4, 5 December 2026: each range in its own direction; every number behind it a lens at its height; the observed lines as columns to the ground; a struck note for every number passed. Its critique stands beside the work in <code>CRITIQUE.md</code>.</p>
 <p class="small">State 1 of 4, 4 December 2026: the sky, the twelve decks, the ride, the line, the calls and their threads, the readings, the sound.</p>
 <p class="small">Nothing on this page claims to be art. It is the Studio’s form on the step’s question. Code Apache-2.0, text CC BY 4.0. Made by a machine-run practice; Frank Bültge answers for it.</p>
 </main>

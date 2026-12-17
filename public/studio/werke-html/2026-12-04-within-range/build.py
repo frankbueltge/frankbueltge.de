@@ -9,7 +9,11 @@ Sources, each fetched directly and checked:
   - state 2 (5 December 2026): the Field's study 104, state 2, at commit 70736ae (codes104s2.json, results104s2.json:
     every line of the 2022 supplement behind each threshold, its kind, value and the bound it sets), and the Atelier's
     Already Behind Us, state 2, at commit 55fe142 (data/range.json: what each line's numbers date);
-  - the Global Tipping Points Report: Cryosphere Briefing (November 2026), for the warming it reads as now.
+  - the Global Tipping Points Report: Cryosphere Briefing (November 2026), for the warming it reads as now;
+  - state 3, the check (17 December 2026): the Field's check 105 of study 104, at commit 272ea38 (codes105.json,
+    results105.json: four blind readers' second coding, reconciled; the twelve thresholds in force, the 41 passages,
+    every line of the supplement with what it dates and, for an observed record, what it observes), and the Atelier's
+    Already Behind Us, state 3, at commit 1de6e8b (data/range.json: its peaked chance on the corrected thresholds).
 
 Run:  python3 build.py            (fetches; writes data.js)
       python3 build.py --cached   (reads the copies in $WR_CACHE instead of fetching)
@@ -27,6 +31,8 @@ FIELD = 'aab4dd47c49ec5fd4bcbde3d78044807eee7ec34'
 ATELIER = '6687d8646d776a4083bd749b9662a0fdd5f4d4fc'
 FIELD2 = '70736ae9e84ce8a74420787201473c0475dc414c'
 ATELIER2 = '55fe142b37d65694dd414be9769c533e88399049'
+FIELD3 = '272ea38809ddcdb1b444229a867fc8d42a3d2a66'
+ATELIER3 = '1de6e8b5fe78568ca71228b2626124a3af690067'
 SRC = {
     'era5': 'https://sites.ecmwf.int/data/climatepulse/timeseries/csv/daily/timeseries_era5_t2m_daily_global.csv',
     'codes104': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD}/artifacts/cycle-021/what-a-threshold-rests-on/codes104.json',
@@ -36,6 +42,9 @@ SRC = {
     'codes104s2': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD2}/artifacts/cycle-021/what-a-threshold-rests-on/codes104s2.json',
     'results104s2': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD2}/artifacts/cycle-021/what-a-threshold-rests-on/results104s2.json',
     'range2': f'https://raw.githubusercontent.com/frankbueltge/ulysses/{ATELIER2}/artifacts/cycle-021/already-behind-us/data/range.json',
+    'codes105': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD3}/artifacts/cycle-021/what-a-threshold-rests-on/codes105.json',
+    'results105': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD3}/artifacts/cycle-021/what-a-threshold-rests-on/results105.json',
+    'range3': f'https://raw.githubusercontent.com/frankbueltge/ulysses/{ATELIER3}/artifacts/cycle-021/already-behind-us/data/range.json',
 }
 # The sibling files must be byte for byte the ones their makers published (the Atelier recorded the Field's).
 PINNED = {
@@ -46,6 +55,9 @@ PINNED = {
     'codes104s2': '8d00c0062f618af46f3810595abbe758d7ef279edfff634ad5c456fe7b2622fe',
     'results104s2': 'b5504d7d622946d572970a23aea5d890c951d64911a6ab075af0fe9cb83329cc',
     'range2': '33c2f3b9fe16863251bbe38e5a9f20a9fc7221e5622ffbc69cf72fe24a7db6a0',
+    'codes105': 'ab971248681a53438db078436fa693f52fdaba722051bfeed8decb0c9bb375ba',
+    'results105': '8ae13f89af4c5acc1d3677bf1d0f0dea2021f2d8c1456341aa91a137ee71f131',
+    'range3': 'b281767ab63cd04adf0c3be7081c63d0a641319a1daebde3831d05c25b1ac562',
 }
 
 fails = []
@@ -253,6 +265,123 @@ state2 = {'lenses': lenses, 'ties': ties, 'per': per, 'answer': {'finding': answ
                      'kinds': res2['kinds_total'], 'bounds': res2['bounds_classes'], 'obs_in_force': res2['obs']['in_force'],
                      'not_threshold': sorted(not_threshold)}}
 
+# ---------- state 3: the check (17 December 2026) ----------
+# The Field's check 105 recoded the five documents blind and reconciled them; the Atelier's state 3 recomputed its peaked
+# chance on the corrected thresholds. The sky now stands on these: the twelve ranges in force, the 41 passages, every
+# line of the supplement with what it dates (the Field's code `sense`), and every observed line with what it observes.
+from collections import Counter
+c5 = json.loads(get('codes105')[0])
+r5 = json.loads(get('results105')[0])
+rng3 = json.loads(get('range3')[0])
+ok(rng3['field3']['commit'] == FIELD3 and rng3['field3']['sha256']['codes105.json'] == PINNED['codes105'],
+   "the Atelier's state 3 read the same codes105.json")
+first_range = {E['id']: {k: E[k] for k in ('min', 'central', 'max')} for E in elements}
+moved = []
+pa5 = {e['id']: e for e in c5['part_a']['elements']}
+inforce = {k: v['threshold'] for k, v in pa5.items()}
+for E in elements:
+    t = inforce[E['id']]
+    for k in ('min', 'central', 'max'):
+        if abs(t[k] - E[k]) > 1e-9:
+            moved.append({'el': E['id'], 'what': k, 'first': E[k], 'check': t[k]})
+            E[k] = t[k]
+    # where each number in force is printed, as the check reconciled it, and every field the check changed
+    E['printed'] = dict(t['printed'])
+    E['checked'] = [{'field': x['field'], 'first': x['first'], 'final': x['final']} for x in pa5[E['id']].get('check', [])]
+ok(moved == [{'el': 'PFAT', 'what': 'max', 'first': 2.3, 'check': 2.4}], f'one number in force moved at the check: {moved}')
+order = ['W_20y', 'W_report', 'W_2025_G', 'W_2025_E', 'W_12m']
+def tri3(w, t):
+    lo, c, hi = t['min'], t['central'], t['max']
+    if w <= lo: return 0.0
+    if w >= hi: return 1.0
+    if w <= c: return (w - lo) ** 2 / ((hi - lo) * (c - lo))
+    return 1 - (hi - w) ** 2 / ((hi - lo) * (hi - c))
+for E in elements:
+    for k, wid in enumerate(order):
+        ok(abs(tri3(measures[wid]['value'], E) - rng3['el_table'][E['id']][k]['peaked']) < 1e-9,
+           f"{E['id']} at {wid}: the deck's triangle on the corrected range is the Atelier's state-3 'peaked' chance")
+    E['settled'] = rng3['settled'][E['id']]
+# the passages: the Field's check found 41 where state 1 held 31 (ten added, five recoded)
+calls3 = []
+for c in c5['part_b']['calls']:
+    ok(c['doc'] in DOCS, f"{c['id']}: its document is one of the two")
+    calls3.append({'id': c['id'], 'doc': c['doc'], 'elements': c['elements'], 'call': c['call'], 'what': c['what'],
+                   'quote': c['quote'], 'grounds': c['grounds'], 'pages': c.get('pages') or [],
+                   'past': 'historical' in (c.get('what') or '')})
+cr3 = [c for c in calls3 if c['call'] != 'no']
+ok(len(calls3) == r5['calls']['passages'] == 41, '41 passages (the Field\'s check)')
+ok(len(cr3) == r5['calls']['crossing'] == 38 and sum(c['call'] == 'crossed' for c in calls3) == r5['calls']['crossed'] == 20
+   and sum(c['call'] == 'maybe' for c in calls3) == r5['calls']['maybe'] == 18, '38 call an element crossed (20) or possibly crossed (18)')
+ok(sorted(c['id'] for c in calls3 if c['call'] == 'no') == r5['calls']['no'], 'three say not yet')
+ok([c['id'] for c in calls3 if c['past']] == r5['calls']['historical'] == ['C37'], 'one call is about the past (C37)')
+g3 = {k: sum(c['grounds'][k] == 'yes' for c in cr3) for k in ('range', 'state', 'ews', 'model')}
+ok(g3 == r5['calls']['grounds'], f"grounds of the 38 as the Field counts them: {g3}")
+ng3 = sorted(c['id'] for c in cr3 if all(v == 'no' for v in c['grounds'].values()))
+ok(ng3 == r5['calls']['no_ground'], f'the calls that name no ground: {ng3}')
+# the lines: every number a line of the supplement gives is one lens; each carries what the line dates
+SENSE_A = {'own': 'defined', 'part': 'part', 'other': 'other', 'no': 'no', 'none': 'none'}
+atel3 = {l['id']: l for ls in rng3['lines']['atelier'].values() for l in ls}
+rows5 = {x['id']: x for x in r5['rows']}
+lenses3, cols3, per3 = [], [], {}
+for e5 in c5['part_c']['elements']:
+    eid = e5['id']; E = by_el[eid]
+    ls = [l for l in e5['lines'] if not l['not_threshold']]
+    vl = [l for l in ls if l['values']]
+    ok(len(vl) == rows5[eid]['clauses_with_value'], f"{eid}: {len(vl)} lines give a number, as the Field's check counted")
+    vals = [v for l in vl for v in l['values']]
+    sense = Counter()
+    for l in vl:
+        a = atel3.get(l.get('first') or '')
+        for v in l['values']:
+            sense[l['sense']] += 1
+            lenses3.append({'el': eid, 'line': l['id'], 'first': l.get('first'), 'doc': 'AM22-SM', 'page': l.get('page'),
+                            'kind': l['kind'], 'sense': l['sense'], 'asense': SENSE_A.get(a['sense']) if a else None,
+                            'value': v, 'of': len(l['values']), 'refs': len(l['refs']), 'ties': l['ties'], 'sets': l['sets'],
+                            'echo': l.get('echo') == 'yes', 'horizon': l.get('horizon'), 'observes': l.get('observes'),
+                            'quote': l['quote']})
+    per3[eid] = {'estimates': rows5[eid]['estimates'], 'clauses': len(vl), 'numbers': len(vals), 'low': min(vals), 'high': max(vals),
+                 'w1': rows5[eid]['ways']['w1']['whole'], 'w3a': rows5[eid]['ways']['w3a']['whole'], 'w3a_n': rows5[eid]['ways']['w3a']['n'],
+                 'sense': dict(sense)}
+# the later lines that moved a bound after 2022 stay as state 2 drew them; the Field's check codes no sense for them, so the
+# Atelier's reading stands, and the East Antarctic line is a line of 2025 that restates the floor 2023 set (blind reading)
+for x in lenses:
+    if x.get('later'):
+        y = {k: x[k] for k in ('el', 'line', 'doc', 'kind', 'value', 'quote')}
+        y.update({'sense': SENSE_A.get(x['sense'] or 'none', 'none'), 'asense': SENSE_A.get(x['sense'] or 'none', 'none'), 'of': 1, 'refs': 1,
+                  'ties': [x['places']], 'sets': 'sets', 'later': True, 'page': None, 'observes': 'sign' if x['kind'] == 'obs' else None,
+                  'restates': 'R23' if x['line'] == 'EAIS-R25-min' else None})
+        lenses3.append(y)
+ok(sum(1 for x in lenses3 if x.get('later')) == 5, 'five later lines')
+# the observed lines: each a column from the plain, by what it observes (a sign or a "no"; none observes the change itself)
+for l in r5['observed']['lines']:
+    if l['not_threshold']:
+        continue
+    E = by_el[l['element']]
+    top = min(l['values']) if l['values'] else E[l['ties'][0]]
+    cols3.append({'el': l['element'], 'line': l['id'], 'doc': l.get('doc', 'AM22-SM'), 'page': l.get('page'), 'top': top,
+                  'valued': bool(l['values']), 'ties': l['ties'], 'sets': l['sets'], 'observes': l['observes'], 'quote': l['quote']})
+obs_n = Counter(c['observes'] for c in cols3)
+ok(len(cols3) == 12 and obs_n == {'sign': 10, 'no': 2}, f'twelve observed lines about the tipping point: {dict(obs_n)}')
+ok(r5['observed']['observes'] == {'sign': 11, 'no': 2}, "the Field counts 13 with the Amazon's carbon sink, which R14 leaves out")
+ok(sorted({c['el'] for c in cols3 if c['sets'] == 'sets'}) == sorted(r5['observed']['set_elements']) == ['GrIS', 'REEF'],
+   'an observation sets a number for two thresholds: the reefs and Greenland')
+ok(max(c['top'] for c in cols3) == 2.0, 'no observed line stands higher than 2 °C')
+sup3 = [x for x in lenses3 if not x.get('later')]
+ok(sum(p['estimates'] for p in per3.values()) == r5['estimates']['reconciled'] == 118, "118 estimates (the Field's check)")
+ok(sum(p['clauses'] for p in per3.values()) == r5['estimates']['clauses_with_value'] == 105, '105 lines give a number')
+ok(Counter(p['w1'] for p in per3.values()) == Counter(r5['bounds']['w1']), 'all lines: the 2022 range against the numbers, as the Field')
+ok(Counter(p['w3a'] for p in per3.values()) == Counter(r5['bounds']['w3a']), 'lines of the defined change only, as the Field')
+for x in lenses3:
+    ok(0 < x['value'] <= 13.0, f"{x['line']}: {x['value']} lies in the sky")
+state3 = {'lenses': lenses3, 'cols': cols3, 'per': per3, 'moved': moved, 'first_range': first_range,
+          'field3': {'commit': FIELD3, 'tree': f'https://github.com/frankbueltge/field-research/tree/{FIELD3}/artifacts/cycle-021/what-a-threshold-rests-on'},
+          'atelier3': {'commit': ATELIER3, 'tree': f'https://github.com/frankbueltge/ulysses/tree/{ATELIER3}/artifacts/cycle-021/already-behind-us'},
+          'totals': {'estimates': 118, 'clauses': 105, 'numbers': len(sup3), 'later': 5, 'w1': r5['bounds']['w1'], 'w3a': r5['bounds']['w3a'],
+                     'sense': dict(Counter(x['sense'] for x in sup3)), 'cols': len(cols3), 'observes': dict(obs_n),
+                     'agreement': r5['agreement']['pooled'], 'readers': r5['estimates']['readers']},
+          'counts1': {'calls': len(calls), 'crossing': sum(1 for c in calls if c['call'] != 'no')}}
+calls = calls3
+
 readings = [dict(measures[w], order=k) for k, w in enumerate(['W_20y', 'W_report', 'W_2025_G', 'W_2025_E', 'W_12m'])]
 readings.append({'id': 'W_day', 'label': 'the last day of the record', 'value': round(anoms[-1], 2), 'date': last.isoformat(),
                  'status': last_status, 'from': 'ERA5, the daily mean of ' + last.isoformat() + ', C3S\'s anomaly against 1850-1900',
@@ -267,11 +396,13 @@ out = {
     'elements': elements,
     'calls': calls,
     'docs': DOCS,
-    'counts': {'calls': len(calls), 'named': len(n_named), 'on_range': by_range, 'on_state': by_state, 'on_ews': by_ews, 'no_ground': no_ground},
+    'counts': {'calls': len(calls3), 'named': sum(1 for c in calls3 if c['elements']), 'on_range': g3['range'], 'on_state': g3['state'], 'on_ews': g3['ews'], 'no_ground': len(ng3)},
+    'counts1': {'calls': 31, 'named': len(n_named), 'on_range': by_range, 'on_state': by_state, 'on_ews': by_ews, 'no_ground': no_ground},
     'field': {'study': 104, 'commit': FIELD, 'tree': f'https://github.com/frankbueltge/field-research/tree/{FIELD}/artifacts/cycle-021/what-a-threshold-rests-on'},
     'atelier': {'work': 'Already Behind Us', 'commit': ATELIER, 'tree': f'https://github.com/frankbueltge/ulysses/tree/{ATELIER}/artifacts/cycle-021/already-behind-us'},
     'sha256': {k: v for k, v in PINNED.items()},
     'state2': state2,
+    'state3': state3,
 }
 with open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8') as f:
     f.write('// Built by build.py from the sources it names; do not edit by hand.\nwindow.WR = ')
@@ -280,7 +411,8 @@ with open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8') as f:
 
 print(f'ERA5 {d0} .. {last} ({len(anoms)} days, last {last_status}); 12 months to 30 Nov 2026 {m12:.4f}; 2025 {y25:.4f}; Nov 2026 {nov:.4f}; last day {anoms[-1]:.4f}')
 print(f'state 2: {len(lenses)} lenses ({len(sup)} from the supplement), {len(ties)} ties to the ground')
-print(f'calls {len(calls)}: on the range {by_range}, on a change seen in the element {by_state}, on an early-warning signal {by_ews}, no ground named {no_ground}')
+print(f'state 3: {len(lenses3)} lenses ({len(sup3)} from the supplement), {len(cols3)} columns {dict(obs_n)}; {len(calls3)} passages; moved {moved}')
+print(f'calls {len(calls3)}: of {len(cr3)} crossing, grounds {g3}, no ground named {len(ng3)}')
 if fails:
     print('FAILED:\n  ' + '\n  '.join(fails))
     sys.exit(1)

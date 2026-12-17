@@ -63,57 +63,69 @@
       profE[e.k][0][i] = d0; profE[e.k][1][i] = d1;
     }
   }
-  // ---------------- state 2: the numbers behind each range ----------------
+  // ---------------- the numbers behind each range (state 2; on the Field's check since state 3) ----------------
   // Every number a line of the 2022 supplement gives for a threshold is one lens of cloud at that height, in its
-  // element's twelfth of the sky; its width grows with the publications the line cites. A line of an observed record
-  // of the element is tied to the ground: a column of light from the plain up to its number, or, where it gives none,
-  // up to the bound it supports.
-  const S2 = D.state2;
+  // element's twelfth of the sky; its width grows with the publications the line cites. Since the check (state 3) a lens
+  // is made of what its line dates, against the supplement's own definition of the element's change (the Field's code
+  // `sense`): the change itself is cloud of the deck's own colour; a part of it, the same, thinner; a sign of it or
+  // another change, a pale cloud without the deck's colour; a line that names no change, paler still; a line that says
+  // the change does not happen there, a dark cloud. A line of an observed record stands as a column from the plain up to
+  // its number, or, where it gives none, up to the bound it supports: of light where it observes a sign, of dark where it
+  // observes that the change is not happening. No line observes the change itself.
+  const S3 = D.state3;
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const LT = 0.075;                                        // a lens's half thickness at its middle, km (= degrees)
   const lensR = (x) => 0.42 + 0.16 * Math.sqrt(x.refs);   // its radius, km
-  const lenses = S2.lenses.map((x, j) => {
+  const MAT = { defined: 'own', part: 'own', other: 'pale', none: 'pale', no: 'dark' };
+  const WEIGHT = { defined: 1, part: 0.55, other: 0.6, none: 0.32, no: 0.9 };
+  const lenses = S3.lenses.map((x, j) => {
     const e = ELI[x.el];
-    const az = e.az + (hash(j * 3.1 + 1) - 0.5) * (Math.PI * 2 / 12) * 0.7;
+    const az = e.az + (hash(j * 3.1 + 1) - 0.5) * (Math.PI * 2 / 12) * 0.62;
     const r = 1.9 + hash(j * 7.7 + 5) * 4.2;
-    return { x, e, j, px: Math.sin(az) * r, pz: Math.cos(az) * r, py: x.value, R: lensR(x), obs: /obs/.test(x.kind), later: !!x.later };
+    return { x, e, j, px: Math.sin(az) * r, pz: Math.cos(az) * r, py: x.value, R: lensR(x), obs: /obs/.test(x.kind), later: !!x.later,
+      mat: MAT[x.sense] || 'pale', w: WEIGHT[x.sense] ?? 0.32 };
   });
-  const ties = S2.ties.map((t, j) => {
-    const L = t.valued ? lenses.find((l) => l.x.line === t.line && Math.abs(l.x.value - t.top) < 1e-9) : null;
-    if (L) return { t, px: L.px, pz: L.pz, top: t.top - LT * 0.6, lens: L };
-    const e = ELI[t.el], az = e.az + (hash(j * 5.3 + 9) - 0.5) * (Math.PI * 2 / 12) * 0.6, r = 2.2 + hash(j * 2.9 + 3) * 3.2;
-    return { t, px: Math.sin(az) * r, pz: Math.cos(az) * r, top: t.top, lens: null };
+  const ties = S3.cols.map((t, j) => {
+    const L = t.valued ? lenses.find((l) => l.x.line === (t.line === 'REEF-R23' ? 'REEF-R23-central' : t.line) && Math.abs(l.x.value - t.top) < 1e-9) : null;
+    if (L) return { t, px: L.px, pz: L.pz, top: t.top - LT * 0.6, lens: L, no: t.observes === 'no' };
+    const e = ELI[t.el], az = e.az + (hash(j * 5.3 + 9) - 0.5) * (Math.PI * 2 / 12) * 0.55, r = 2.2 + hash(j * 2.9 + 3) * 3.2;
+    return { t, px: Math.sin(az) * r, pz: Math.cos(az) * r, top: t.top, lens: null, no: t.observes === 'no' };
   });
-  // the lens volume: R = lens density, G = the ties' light
+  // the lens volume: R = lenses of the deck's colour, G = the light of a column that observes a sign,
+  // B = pale lenses, A = dark lenses and the columns that observe a "no"
   const vol = new Uint8Array(LX * LY * LX * 4);
   {
-    const acc = new Float32Array(LX * LY * LX * 2);
+    const acc = new Float32Array(LX * LY * LX * 4);
     const tx = (x) => ((x + BR) / (2 * BR)) * LX - 0.5, ty = (y) => (y / HMAX) * LY - 0.5;
     const wx = (i) => ((i + 0.5) / LX) * 2 * BR - BR, wy = (i) => ((i + 0.5) / LY) * HMAX;
     const span = (lo, hi, f, n) => [Math.max(0, Math.floor(f(lo))), Math.min(n - 1, Math.ceil(f(hi)))];
+    const CH = { own: 0, pale: 2, dark: 3 };
     for (const L of lenses) {
+      const ch = CH[L.mat];
       const [x0, x1] = span(L.px - L.R, L.px + L.R, tx, LX), [z0, z1] = span(L.pz - L.R, L.pz + L.R, tx, LX), [y0, y1] = span(L.py - LT, L.py + LT, ty, LY);
       for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
         const rho = Math.hypot(wx(x) - L.px, wx(z) - L.pz) / L.R; if (rho >= 1) continue;
         const te = LT * (1 - 0.55 * rho * rho);
         for (let y = y0; y <= y1; y++) {
           const dy = (wy(y) - L.py) / te, q = rho * rho + dy * dy; if (q >= 1) continue;
-          acc[((y * LX + z) * LX + x) * 2] += Math.pow(1 - q, 1.5);
+          acc[((y * LX + z) * LX + x) * 4 + ch] += L.w * Math.pow(1 - q, 1.5);
         }
       }
     }
+    // a column: a glow around a line of light where it observes a sign; a dark column where it observes a "no"
+    // (the line itself is drawn sharp over the sky, below)
     for (const T of ties) {
-      const rt = 0.2;
+      const rt = 0.3, ch = T.no ? 3 : 1;
       const [x0, x1] = span(T.px - rt, T.px + rt, tx, LX), [z0, z1] = span(T.pz - rt, T.pz + rt, tx, LX), [y0, y1] = span(0, T.top, ty, LY);
       for (let y = y0; y <= y1; y++) {
-        const h = wy(y), w = 0.09 + 0.11 * (1 - h / Math.max(T.top, 0.2)), fade = Math.min(1, Math.max(0, (T.top - h) / 0.12));
+        const h = wy(y), w = 0.2 + 0.06 * (1 - h / Math.max(T.top, 0.2)), fade = Math.min(1, Math.max(0, (T.top - h) / 0.08));
         for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
           const d = Math.hypot(wx(x) - T.px, wx(z) - T.pz) / w; if (d >= 1) continue;
-          acc[((y * LX + z) * LX + x) * 2 + 1] += (1 - d * d) * fade;
+          acc[((y * LX + z) * LX + x) * 4 + ch] += (1 - d * d) * fade * (T.no ? 0.8 : 1);
         }
       }
     }
-    for (let i = 0, n = LX * LY * LX; i < n; i++) { vol[i * 4] = Math.min(255, Math.round(acc[i * 2] * 255)); vol[i * 4 + 1] = Math.min(255, Math.round(acc[i * 2 + 1] * 255)); }
+    for (let i = 0, n = LX * LY * LX * 4; i < n; i++) vol[i] = Math.min(255, Math.round(acc[i] * 255));
   }
   // heights where a lens or a tie stands: the march must not leap over them
   const occ = new Float32Array(N);
@@ -121,7 +133,8 @@
     const h = ((i + 0.5) / N) * HMAX;
     occ[i] = lenses.some((L) => Math.abs(h - L.py) < LT + 0.03) || ties.some((T) => h <= T.top + 0.03) ? 1 : 0;
   }
-  // skip rows: distance (in degrees) up and down to the nearest height where a profile holds fog, a lens or a tie
+  // skip rows: distance (in degrees) up and down to the nearest height where a profile holds fog, a lens or a column
+  // (the second row counts the lenses and columns alone: with the line held, the decks give way to analytic sheets)
   const EPS = 0.004;
   const skipRow = (p) => {
     const out = new Float32Array(N * 4); let last = -1e9;
@@ -130,7 +143,7 @@
     for (let i = N - 1; i >= 0; i--) { if (p[i * 4 + 3] > EPS || occ[i]) last = i; out[i * 4] = last > 1e8 ? 99 : Math.max(0, (last - i - 1) / N * HMAX); }
     return out;
   };
-  const skips = [skipRow(prof[0]), skipRow(prof[1])];
+  const skips = [skipRow(prof[0]), skipRow(new Float32Array(N * 4))];
   const cum = [new Float64Array(N + 1), new Float64Array(N + 1)];
   for (let r = 0; r < 2; r++) for (let i = 0; i < N; i++) cum[r][i + 1] = cum[r][i] + prof[r][i * 4 + 3] * (HMAX / N);
   const cumAt = (h, r) => { const x = Math.max(0, Math.min(N, (h / HMAX) * N)), i = Math.floor(x), f = x - i; return i >= N ? cum[r][N] : cum[r][i] + (cum[r][i + 1] - cum[r][i]) * f; };
@@ -162,26 +175,35 @@
     reading: 'W_12m',          // at rest
     runT: 0, runIdx: RUN0, pause: 0,
     h: Math.max(0.03, m12[RUN0]), hTarget: null, hFrom: null, flyT: 0,
-    yaw: 2.3, pitch: 0.32, dragging: false, userLooked: false,
+    yaw: 2.3, pitch: 0.16, dragging: false, userLooked: false,
     line: 0, lineWant: 0, lit: new Set(), lastTick: performance.now(), time: 0,
+    place: 0.5,                // where a held line forms in every range: 0 its floor, 0.5 its central estimate, 1 its top
   };
+  // the sheet a held line makes: the reports complete each range at its central estimate; the visitor may place it
+  // anywhere between the floor and the top, the same way in every range (state 3: the hold completes, it uncovers nothing)
+  const sheetH = (e) => { const u = S.place; return u <= 0.5 ? e.min + (e.central - e.min) * (u / 0.5) : e.central + (e.max - e.central) * ((u - 0.5) / 0.5); };
+  const placeWords = (u) => (Math.abs(u - 0.5) < 0.02 ? 'at the central estimates, where the reports place it' : u < 0.02 ? 'at the floor of every range'
+    : u > 0.98 ? 'at the top of every range' : u < 0.5 ? `${Math.round((u / 0.5) * 100)} % of the way from each floor to its central estimate`
+    : `${Math.round(((u - 0.5) / 0.5) * 100)} % of the way from each central estimate to its top`);
   const DOCS = D.docs;
   const callsBy = { R25: D.calls.filter((c) => c.doc === 'R25'), B26: D.calls.filter((c) => c.doc === 'B26') };
   const docIdx = { R25: idxOf(DOCS.R25.date), B26: idxOf(DOCS.B26.date) };
-  const CALL_H = 1.4; // both documents read the warming as about 1.4 degrees; every call hangs where it was made
-  // where each call hangs: around the visitor, in the sector of the first element it names
+  const CALL_H = 1.4; // both documents read the warming as about 1.4 degrees; every call about now hangs where it was made
+  // where each call hangs: around the visitor, in the twelfth of the first element it names; a call that names none of
+  // the twelve hangs between them, in clear air; the one call about the past (C37: the Subpolar Gyre, in the fourteenth
+  // century) lies on the plain, because it names no warming (state 3, the check)
   const sectorOf = (id) => { const i = EL.findIndex((e) => e.id === id); return i < 0 ? 12 : i; };
   const lights = D.calls.map((c, j) => {
     const sec = sectorOf(c.elements[0]);
     const same = D.calls.filter((x, jj) => jj < j && sectorOf(x.elements[0]) === sec).length;
-    // in the element's twelfth of the sky (state 2: the same twelfths as its lenses); a call naming none between them
-    const az = (sec < 12 ? EL[sec].az - 0.16 : (same + 0.5) * (Math.PI * 2 / 6)) + same * 0.07;
-    const r = 1.7 + ((j * 37) % 23) / 23 * 2.6;
-    return { c, k: sec, x: Math.sin(az) * r, z: Math.cos(az) * r, y: CALL_H, seen: c.grounds.state === 'yes', none: Object.values(c.grounds).every((v) => v === 'no'), on: 0 };
+    const az = sec < 12 ? EL[sec].az + (hash(j * 4.7 + 2) - 0.5) * 0.36 : (2 * same + 1) * (Math.PI / 6);
+    const r = 1.7 + hash(j * 9.1 + 4) * 2.8;
+    return { c, k: sec, x: Math.sin(az) * r, z: Math.cos(az) * r, y: c.past ? 0.012 : CALL_H, past: !!c.past,
+      seen: c.grounds.state === 'yes' && !c.past, none: Object.values(c.grounds).every((v) => v === 'no'), on: 0 };
   });
 
   // ---------------- WebGL2 ----------------
-  const cv = $('#gl');
+  const cv = $('#gl'), ov = $('#ov'), oc = ov.getContext('2d');
   const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
   const fallback = (msg) => { $('#stage').classList.add('nogl'); $('#nogl').textContent = msg; window.__wr = { path: 'none' }; };
   if (!gl) { fallback('This work draws a sky on WebGL2, which this browser does not offer. The text below holds everything the sky shows.'); return; }
@@ -190,51 +212,53 @@
 in vec2 aP; void main(){ gl_Position = vec4(aP,0.,1.); }`;
   const FS = `#version 300 es
 precision highp float; precision highp sampler3D;
-uniform vec2 uRes; uniform vec3 uCam; uniform vec2 uLook; uniform float uFov, uTime, uLine, uK, uHmax, uObs, uBR, uKL, uKS;
-uniform vec3 uSun; uniform sampler2D uProf; uniform sampler3D uNoise; uniform sampler3D uLens; uniform vec3 uTint[12];
+uniform vec2 uRes; uniform vec3 uCam; uniform vec2 uLook; uniform float uFov, uTime, uLine, uK, uHmax, uBR, uKL, uKS;
+uniform vec3 uSun; uniform sampler2D uProf; uniform sampler3D uNoise; uniform sampler3D uLens; uniform vec3 uTint[12]; uniform float uSheet[12];
+uniform vec2 uRng[12];
 out vec4 o;
 float rv(float r){ return (r + .5) / 29.; }
-vec4 prof(float h){ float u = clamp(h/uHmax, 0., 1.); return mix(texture(uProf, vec2(u, rv(0.))), texture(uProf, vec2(u, rv(1.))), uLine); }
-vec2 skp(float h){ float u = clamp(h/uHmax, 0., 1.); vec2 a = texture(uProf, vec2(u, rv(2.))).rg, b = texture(uProf, vec2(u, rv(3.))).rg;
-  return uLine < .002 ? a : uLine > .998 ? b : min(a, b); }
+vec4 profR(float h){ return texture(uProf, vec2(clamp(h/uHmax, 0., 1.), rv(0.))); }
+vec2 skpR(float h){ return texture(uProf, vec2(clamp(h/uHmax, 0., 1.), rv(2.))).rg; }
+vec2 skpO(float h){ return texture(uProf, vec2(clamp(h/uHmax, 0., 1.), rv(3.))).rg; }
 float occ(float h){ return texture(uProf, vec2(clamp(h/uHmax, 0., 1.), rv(4.))).r; }
-float eprof(float k, float h){ float u = clamp(h/uHmax, 0., 1.); return mix(texture(uProf, vec2(u, rv(5. + k))).r, texture(uProf, vec2(u, rv(17. + k))).r, uLine); }
-// the decks: all twelve overlap around the visitor; beyond about a kilometre each stands in its own twelfth of the sky
-vec4 deck(vec3 p, float hq, out float wReef){
-  vec4 g = prof(hq);
-  float sep = smoothstep(.12, .7, length(p.xz));
-  if (sep < .001){ wReef = 1.; return vec4(g.rgb / max(g.a, 1e-4), g.a); }
-  float a = atan(p.x, p.z); if (a < 0.) a += 6.2831853; float f = a / 6.2831853 * 12. - .5, i0 = floor(f), t = smoothstep(.3, .7, f - i0);
-  float k0 = mod(i0, 12.), k1 = mod(i0 + 1., 12.);
-  float d0 = t < .999 ? eprof(k0, hq) : 0., d1 = t > .001 ? eprof(k1, hq) : 0.;
-  float dw = mix(d0, d1, t); vec3 tw = mix(uTint[int(k0)], uTint[int(k1)], t);
-  wReef = mix(1., (k0 < .5 ? 1. - t : 0.) + (k1 < .5 ? t : 0.), sep);
-  return vec4(mix(g.rgb / max(g.a, 1e-4), tw, sep), mix(g.a, dw, sep));
+float eprof(float k, float h){ return texture(uProf, vec2(clamp(h/uHmax, 0., 1.), rv(5. + k))).r; }
+// state 3: each deck stands in its own twelfth of the sky, with clear air between the twelve;
+// they meet only at the visitor's own spot
+float secW(vec3 p, out float k){
+  float a = atan(p.x, p.z); if (a < 0.) a += 6.2831853;
+  float f = a / 6.2831853 * 12.; k = min(floor(f), 11.); float d = abs(fract(f) - .5);
+  float n = texture(uNoise, vec3(p.xz*.23, p.y*.31 + .17)).r;   // the edge of a bank is torn, not cut
+  return 1. - smoothstep(.385, .48, d + (n - .5)*.09);
 }
-vec2 lens(vec3 p){ vec3 q = vec3((p.x + uBR) / (2.*uBR), p.y / uHmax, (p.z + uBR) / (2.*uBR));
-  if (any(lessThan(q, vec3(0.))) || any(greaterThan(q, vec3(1.)))) return vec2(0.);
-  return texture(uLens, q.xzy).rg; }
-vec3 tintAt(vec3 p){ float a = atan(p.x, p.z); if (a < 0.) a += 6.2831853; float f = a / 6.2831853 * 12. - .5;
-  float i0 = floor(f); float t = smoothstep(.3, .7, f - i0); int a0 = int(mod(i0, 12.)), a1 = int(mod(i0 + 1., 12.));
-  return mix(uTint[a0], uTint[a1], t); }
+float apex(vec3 p){ return smoothstep(.03, .22, length(p.xz)); }
+vec4 deck(vec3 p, float hq){
+  vec4 g = profR(hq);
+  float sep = apex(p);
+  float k; float w = secW(p, k);
+  float dk = eprof(k, hq) * w;
+  return vec4(mix(g.rgb / max(g.a, 1e-4), uTint[int(k)], sep), mix(g.a, dk, sep));
+}
+vec4 lens(vec3 p){ vec3 q = vec3((p.x + uBR) / (2.*uBR), p.y / uHmax, (p.z + uBR) / (2.*uBR));
+  if (any(lessThan(q, vec3(0.))) || any(greaterThan(q, vec3(1.)))) return vec4(0.);
+  return texture(uLens, q.xzy); }
+vec3 tintAt(vec3 p){ float k; secW(p, k); return uTint[int(k)]; }
 float shape(vec3 p, float d){
   vec3 q = p*vec3(.21, .85, .21) + vec3(uTime*.006, 0., uTime*.002);
   float n = texture(uNoise, q).r*.6 + texture(uNoise, q*2.73 + .31).r*.28 + texture(uNoise, q*7.37 + .67).r*.12;
   float thr = .6 - .17*(1. - exp(-d*.55));
-  float f = pow(clamp((n - thr) / .2, 0., 1.), 1.4) * 2.4;
-  return mix(f, .15 + 2.2*n*n, uLine);
+  return pow(clamp((n - thr) / .2, 0., 1.), 1.4) * 2.4;
 }
 float hg(float c, float g){ float g2 = g*g; return (1. - g2) / (12.566 * pow(1. + g2 - 2.*g*c, 1.5)); }
 vec3 sky(vec3 rd){
   float y = max(rd.y, 0.); float sd = max(dot(rd, uSun), 0.);
-  vec3 c = mix(vec3(.98, .7, .5), vec3(.06, .13, .36), pow(y, .5));
-  c += vec3(1., .62, .32) * pow(sd, 6.) * .55 + vec3(1., .85, .6) * pow(sd, 900.) * 8.;
+  vec3 c = mix(vec3(.52, .33, .23), vec3(.012, .024, .07), pow(y, .36));
+  c += vec3(1., .55, .28) * pow(sd, 8.) * .42 + vec3(1., .85, .6) * pow(sd, 900.) * 6.;
   return c;
 }
 vec3 ground(vec3 p, float t){
   float n = texture(uNoise, vec3(p.xz*.35, .5)).r;
-  vec3 g = vec3(.045, .042, .038) * (.7 + .6*n);
-  return mix(g, vec3(.3, .26, .24), 1. - exp(-t*.035));
+  vec3 g = vec3(.011, .010, .009) * (.7 + .6*n);
+  return mix(g, vec3(.075, .05, .04), 1. - exp(-t*.018));
 }
 void main(){
   vec2 uv = (gl_FragCoord.xy - .5*uRes) / uRes.y;
@@ -245,72 +269,96 @@ void main(){
   float tMax = min(tG, 90.);
   if (rd.y > 1e-4) tMax = min(tMax, (uHmax - ro.y) / rd.y);
   float mu = dot(rd, uSun), ph = mix(hg(mu, .55), hg(mu, -.2), .35);
-  vec3 SUN = vec3(1., .84, .64) * 6.5, AMB = vec3(.38, .48, .72) * .5;
+  vec3 SUN = vec3(1., .76, .52) * 4.8, AMB = vec3(.3, .38, .6) * .36;
+  float kd = 1. - uLine;   // held, the decks give way to their sheets
+  // where this ray crosses each sheet a held line makes (each in its own twelfth)
+  float ts[12];
+  for (int k = 0; k < 12; k++){ float tk = abs(rd.y) > 1e-4 ? (uSheet[k] - ro.y) / rd.y : -1.; ts[k] = (uLine > .002 && tk > 0. && tk < tMax) ? tk : -1.; }
   float T = 1., t = .01 + .06 * fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
   vec3 C = vec3(0.);
-  for (int i = 0; i < 240; i++){
+  for (int i = 0; i < 260; i++){
     if (t >= tMax || T < .012) break;
-    vec3 p = ro + rd*t; float hq = p.y + (texture(uNoise, vec3(p.xz*.32 + uTime*.004, .37)).r - .5) * .09 * uLine; vec4 pr = prof(hq);
+    vec3 p = ro + rd*t;
+    vec4 pr = profR(p.y); float pa = pr.a * kd;
     float oc = occ(p.y);
-    if (pr.a < .004 && oc < .5){
-      vec2 s2 = skp(p.y); float dy = rd.y > 0. ? s2.x : s2.y;
-      float adv = abs(rd.y) > 1e-4 ? (dy + .006) / abs(rd.y) : 1e9;
-      t += max(adv, .04); continue;
+    bool inBox = abs(p.x) < uBR && abs(p.z) < uBR;
+    float tn;
+    if (pa < .004 && (oc < .5 || !inBox)){
+      if (kd < .01 && !inBox){
+        // nothing but sheets out here: go to the next one
+        float nx = tMax; for (int k = 0; k < 12; k++) if (ts[k] > t && ts[k] < nx) nx = ts[k];
+        tn = min(tMax, nx + 1e-4);
+      } else {
+        vec2 a2 = skpR(p.y), b2 = skpO(p.y); vec2 s2 = kd < .01 ? b2 : min(a2, b2);
+        float dy = rd.y > 0. ? s2.x : s2.y;
+        float adv = abs(rd.y) > 1e-4 ? (dy + .006) / abs(rd.y) : 1e9;
+        tn = t + max(adv, .04);
+      }
+    } else {
+      float dt = clamp(.035 + t*.03, .035, 1.4);
+      if (oc > .5 && inBox) dt = min(dt, max(.03, .04 / max(abs(rd.y), .02)));
+      vec4 LG = (oc > .5 && inBox) ? lens(p) : vec4(0.);
+      vec4 dk = pa < .004 ? vec4(0.) : deck(p, p.y);
+      float dd = dk.a * kd;
+      float s = dd < .002 ? 0. : shape(p, dk.a), sigD = uK * dd * s;
+      float nl = .6 + .8*texture(uNoise, p*vec3(.7, 2.2, .7) + vec3(uTime*.003, 0., 0.)).r;
+      float sigL = uKL * LG.r * nl, sigP = uKL * .8 * LG.b * nl, sigN = uKL * 1.3 * LG.a * nl;
+      float sigS = LG.g > .002 ? uKS * LG.g * (.25 + 1.1*texture(uNoise, vec3(p.x*2.6, p.y*.11 + uTime*.025, p.z*2.6)).r) : 0.;
+      float sig = sigD + sigL + sigP + sigN + sigS;
+      if (sig > 1e-4){
+        vec3 p1 = p + uSun*.22, p2 = p + uSun*.8;
+        vec4 q1 = deck(p1, p1.y), q2 = deck(p2, p2.y);
+        vec4 l1 = oc > .5 ? lens(p1) : vec4(0.), l2 = oc > .5 ? lens(p2) : vec4(0.);
+        float od = (uK*kd*(q1.a*shape(p1, q1.a)*.22 + q2.a*shape(p2, q2.a)*.6) + uKL*((l1.r + l1.b + l1.a)*.22 + (l2.r + l2.b + l2.a)*.6)*.8) * 1.5;
+        // a deck is dark at its underside and light at its top: the sky's light comes from above, the sun's from low
+        float kq; secW(p, kq); vec2 rg = uRng[int(kq)];
+        float hgt = clamp((p.y - rg.x) / max(rg.y - rg.x, .2), 0., 1.);
+        vec3 sunL = SUN*(ph*exp(-od) + .04*exp(-od*.35));
+        vec3 Ld = sunL + AMB*(.08 + .92*hgt*hgt), Ll = sunL + AMB*.8;
+        vec3 Sc = sigD * dk.rgb * Ld + (sigL * mix(tintAt(p), vec3(1.), .3) + sigP * vec3(.6, .62, .66) + sigN * vec3(.02, .02, .025) + sigS * vec3(.92, .94, 1.)) * Ll;
+        float Td = exp(-sig*dt);
+        C += T * (Sc - Sc*Td) / sig; T *= Td;
+      }
+      C += T * vec3(1., .88, .7) * sigS * .7 * min(dt, .3);
+      tn = t + dt;
     }
-    float dt = clamp(.035 + t*.03, .035, 1.4);
-    if (uLine > .01) dt = min(dt, .012 / max(abs(rd.y), .01));
-    vec2 LG = oc > .5 ? lens(p) : vec2(0.);
-    if (oc > .5 && abs(p.x) < uBR && abs(p.z) < uBR) dt = min(dt, max(.03, .04 / max(abs(rd.y), .02)));
-    float wR; vec4 dk = pr.a < .004 ? vec4(0.) : deck(p, hq, wR); if (pr.a < .004) wR = 0.;
-    float s = dk.a < .002 ? 0. : shape(p, dk.a), sigD = uK * dk.a * s;
-    float sigL = LG.r > .002 ? uKL * LG.r * (.6 + .8*texture(uNoise, p*vec3(.7, 2.2, .7) + vec3(uTime*.003, 0., 0.)).r) : 0.;
-    float sigS = LG.g > .002 ? uKS * LG.g * (.25 + 1.1*texture(uNoise, vec3(p.x*2.6, p.y*.11 + uTime*.025, p.z*2.6)).r) : 0.;
-    float sig = sigD + sigL + sigS;
-    if (sig > 1e-4){
-      vec3 p1 = p + uSun*.22, p2 = p + uSun*.8;
-      float w1, w2; vec4 q1 = deck(p1, p1.y + hq - p.y, w1), q2 = deck(p2, p2.y + hq - p.y, w2);
-      float l1 = oc > .5 ? lens(p1).r : 0., l2 = oc > .5 ? lens(p2).r : 0.;
-      float od = (uK*q1.a*shape(p1, q1.a)*.22 + uK*q2.a*shape(p2, q2.a)*.6 + uKL*(l1*.22 + l2*.6)*.8) * 1.5;
-      float hgt = clamp((p.y - ro.y)*.6 + .5, 0., 1.);
-      vec3 L = SUN*(ph*exp(-od) + .05*exp(-od*.35)) + AMB*(.3 + .7*hgt);
-      vec3 alb = (sigD * dk.rgb + sigL * mix(tintAt(p), vec3(1.), .45) + sigS * vec3(.92, .94, 1.)) / sig;
-      vec3 Sc = sig * L * alb;
-      float Td = exp(-sig*dt);
-      C += T * (Sc - Sc*Td) / sig; T *= Td;
+    // a sheet crossed in this step: hard and thin, in its own twelfth, with clear air above and below
+    if (uLine > .002){
+      for (int k = 0; k < 12; k++){
+        float tk = ts[k];
+        if (tk >= t && tk < tn){
+          vec3 hp = ro + rd*tk; float kk; float w = secW(hp, kk);
+          float wk = mix(1., abs(kk - float(k)) < .5 ? w : 0., apex(hp));
+          if (wk > .001){
+            float n = texture(uNoise, vec3(hp.xz*.16 + uTime*.002, .61)).r*.65 + texture(uNoise, vec3(hp.xz*.6, .23)).r*.35;
+            float shp = 1.7*smoothstep(.36, .66, n);   // a sheet is torn into floes: the plain shows through
+            float a = (1. - exp(-uK * shp * wk * uLine / max(abs(rd.y), .02))) * mix(.3, 1., exp(-tk*.03));
+            float above = step(uSheet[k], ro.y);
+            vec3 Ls = mix(SUN*(.02 + ph*.25) + AMB*.3, SUN*(ph*.7 + .03) + AMB*.6, above);
+            C += T * a * Ls * (.55 + .9*n) * mix(uTint[k], vec3(1.), .3);
+            T *= 1. - a;
+          }
+        }
+      }
     }
-    C += T * vec3(1., .88, .7) * sigS * .5 * min(dt, .3);
-    float g = exp(-pow((p.y - uObs) / .01, 2.)) * (1. - uLine) * wR;
-    C += T * vec3(1., .95, .86) * g * .9 * min(dt, .3) * (.35 + .65*s);
-    t += dt;
+    t = tn;
   }
   vec3 bg = (tG < 90. && rd.y < 0.) ? ground(ro + rd*tG, tG) : sky(rd);
   C += T * bg;
   C = 1. - exp(-C * 1.05);
   o = vec4(pow(C, vec3(.4545)), 1.);
 }`;
-  const LVS = `#version 300 es
-in vec2 aP; in float aS; in float aA; out float vA; uniform float uPx;
-void main(){ gl_Position = vec4(aP, 0., 1.); gl_PointSize = aS*uPx; vA = aA; }`;
-  const LFS = `#version 300 es
-precision mediump float; in float vA; out vec4 o; uniform vec3 uCol;
-void main(){ vec2 d = gl_PointCoord*2. - 1.; float r = dot(d, d); if (r > 1.) discard;
-  float a = (exp(-r*9.)*1.2 + exp(-r*2.2)*.35) * vA; o = vec4(uCol*a, a); }`;
-  const TVS = `#version 300 es
-in vec2 aP; in float aA; out float vA; void main(){ gl_Position = vec4(aP, 0., 1.); vA = aA; }`;
-  const TFS = `#version 300 es
-precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1., .93, .8)*vA, vA); }`;
-
   const prog = (vs, fs) => {
     const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
       if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
     const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p;
   };
-  let P, PL, PT;
-  try { P = prog(VS, FS); PL = prog(LVS, LFS); PT = prog(TVS, TFS); }
+  let P;
+  try { P = prog(VS, FS); }
   catch (err) { fallback('The sky could not be drawn here (' + String(err.message || err).slice(0, 120) + '). The text below holds everything the sky shows.'); return; }
 
-  // profile texture: N x 5 rows (range, line, skip for range, skip for line, where a lens or a tie stands)
+  // profile texture: N x 5 rows (range, line, skip for range, skip for lenses and columns alone, where a lens or a column stands)
   // rows 5-16: each element's range; rows 17-28: each element's line
   const ROWS = 29, tex = new Float32Array(N * 4 * ROWS);
   tex.set(prof[0], 0); tex.set(prof[1], N * 4); tex.set(skips[0], N * 8); tex.set(skips[1], N * 12);
@@ -355,13 +403,11 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const vaoQ = gl.createVertexArray(); gl.bindVertexArray(vaoQ);
   gl.enableVertexAttribArray(gl.getAttribLocation(P, 'aP')); gl.vertexAttribPointer(gl.getAttribLocation(P, 'aP'), 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ['uRes', 'uCam', 'uLook', 'uFov', 'uTime', 'uLine', 'uK', 'uHmax', 'uObs', 'uSun', 'uProf', 'uNoise', 'uLens', 'uBR', 'uKL', 'uKS', 'uTint']) U[n] = gl.getUniformLocation(P, n);
+  const U = {}; for (const n of ['uRes', 'uCam', 'uLook', 'uFov', 'uTime', 'uLine', 'uK', 'uHmax', 'uSun', 'uProf', 'uNoise', 'uLens', 'uBR', 'uKL', 'uKS', 'uTint', 'uSheet', 'uRng']) U[n] = gl.getUniformLocation(P, n);
+  const RNGS = new Float32Array(24); EL.forEach((e, k) => RNGS.set([e.min, e.max], k * 2));
   const TINTS = new Float32Array(36); EL.forEach((e, k) => TINTS.set(e.tint, k * 3));
-  const lBuf = gl.createBuffer(), vaoL = gl.createVertexArray(); gl.bindVertexArray(vaoL); gl.bindBuffer(gl.ARRAY_BUFFER, lBuf);
-  for (const [n, sz, off] of [['aP', 2, 0], ['aS', 1, 8], ['aA', 1, 12]]) { const l = gl.getAttribLocation(PL, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sz, gl.FLOAT, false, 16, off); }
-  const tBuf = gl.createBuffer(), vaoT = gl.createVertexArray(); gl.bindVertexArray(vaoT); gl.bindBuffer(gl.ARRAY_BUFFER, tBuf);
-  for (const [n, sz, off] of [['aP', 2, 0], ['aA', 1, 8]]) { const l = gl.getAttribLocation(PT, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sz, gl.FLOAT, false, 12, off); }
   gl.bindVertexArray(null);
+  const SHEETS = new Float32Array(12);
 
   const SUNV = (() => { const el = 0.3, az = 2.3 + 0.55; return [Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)]; })();
   const FOV = 0.78;
@@ -382,17 +428,14 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
     return [2 * ux / asp, 2 * uy, z];
   };
   // optical depth from the eye to a point, through the decks (the cloud's mean shape taken as 0.55)
-  // state 2: a light or a lens stands in one element's twelfth, so it is seen through that element's deck
+  // a light or a lens stands in one element's twelfth, so it is seen through that element's deck; between the
+  // twelfths the air is clear (state 3). Held, the deck gives way to its sheet, crossed or not.
   const opticalDepth = (P3, k) => {
     const v = [P3[0], P3[1] - S.h, P3[2]], L = Math.hypot(v[0], v[1], v[2]), dh = Math.abs(v[1]);
-    if (k === undefined || k < 0 || k > 11) {
-      if (dh < 1e-3) return densAt(S.h, S.line) * KD * 0.55 * L;
-      const m = (r) => Math.abs(cumAt(P3[1], r) - cumAt(S.h, r));
-      return KD * 0.55 * (m(0) * (1 - S.line) + m(1) * S.line) * (L / dh);
-    }
-    if (dh < 1e-3) return densEAt(k, S.h, S.line) * KD * 0.55 * L;
-    const m = (r) => Math.abs(cumEAt(k, P3[1], r) - cumEAt(k, S.h, r));
-    return KD * 0.55 * (m(0) * (1 - S.line) + m(1) * S.line) * (L / dh);
+    if (k === undefined || k < 0 || k > 11) return 0;
+    const rng = dh < 1e-3 ? densEAt(k, S.h, 0) * L : Math.abs(cumEAt(k, P3[1], 0) - cumEAt(k, S.h, 0)) * (L / dh);
+    const s = sheetH(EL[k]), crossed = dh >= 1e-3 && s > Math.min(S.h, P3[1]) && s < Math.max(S.h, P3[1]) ? Math.min(30, L / dh) : 0;
+    return KD * (0.55 * rng * (1 - S.line) + 0.75 * crossed * S.line);
   };
 
   // ---------------- sound ----------------
@@ -446,7 +489,7 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
       // inside the range: a band of noise as wide as the range (a narrow range nearly a note, a wide one breath);
       // past its top: a pure tone; with the line held: a pure tone past the point, silence before it
       const breath = (1 - ln) * Math.min(0.11, 0.05 * Math.sqrt(pd)) * v.gainComp * 0.5;
-      const past = h >= e.max ? 1 : 0, pastPoint = h >= e.central ? 1 : 0;
+      const past = h >= e.max ? 1 : 0, pastPoint = h >= sheetH(e) ? 1 : 0;
       const tone = (1 - ln) * past * 0.018 + ln * pastPoint * 0.024;
       v.g.gain.setTargetAtTime(breath, t, 0.12); v.og.gain.setTargetAtTime(tone, t, 0.12);
     }
@@ -475,12 +518,13 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
     const h = S.h, ln = S.line > 0.5;
     const groups = { inside: [], past: [], below: [] };
     for (const e of EL) {
-      const st = ln ? (h >= e.central ? 'past' : 'below') : standing(e, h);
+      const st = ln ? (h >= sheetH(e) ? 'past' : 'below') : standing(e, h);
       groups[st].push(e);
     }
-    const li = (e) => { const pe = S2.per[e.id], ls = lenses.filter((L) => L.e === e && !L.later), out = ls.filter((L) => L.py < e.min - 1e-9 || L.py > e.max + 1e-9).length;
-      return `<li><b>${e.name}</b> <span class="k">${fmt(e.min)}–${fmt(e.max)} °C, central ${fmt(e.central)}</span> <span class="rest">behind it: ${pe.estimates} estimates in ${pe.clauses} lines, ${ls.length} numbers from ${fmt(pe.low)} to ${fmt(pe.high)} °C, ${out} outside the range drawn; ${ties.filter((T) => T.t.el === e.id).length ? 'tied to the ground by ' + ties.filter((T) => T.t.el === e.id).length + ' observed line' + (ties.filter((T) => T.t.el === e.id).length > 1 ? 's' : '') : 'nothing tied to the ground'}</span></li>`; };
-    const head = ln ? 'With the line held, each range is gathered into its central estimate.' : 'Each deck is one element’s threshold range, as dense as the range is narrow.';
+    const li = (e) => { const pe = S3.per[e.id], ls = lenses.filter((L) => L.e === e && !L.later), out = ls.filter((L) => L.py < e.min - 1e-9 || L.py > e.max + 1e-9).length;
+      const own = ls.filter((L) => L.x.sense === 'defined').length, cs = ties.filter((T) => T.t.el === e.id);
+      return `<li><b>${e.name}</b> <span class="k">${fmt(e.min)}–${fmt(e.max)} °C, central ${fmt(e.central)}</span> <span class="rest">behind it: ${pe.estimates} estimates in ${pe.clauses} lines, ${ls.length} numbers from ${fmt(pe.low)} to ${fmt(pe.high)} °C, ${out} outside the range drawn; ${own} of the ${ls.length} date the change itself; ${cs.length ? cs.length + ' observed line' + (cs.length > 1 ? 's' : '') + ' (' + cs.map((T) => T.t.observes === 'no' ? 'a no' : 'a sign').join(', ') + ')' : 'no observed line'}</span></li>`; };
+    const head = ln ? 'With the line held, each range is completed into one sheet, ' + placeWords(S.place) + '. The line is made, not found.' : 'Each deck is one element’s threshold range, as dense as the range is narrow: how narrowly it was judged, not how near its threshold is. The triangle of density inside it is this work’s assumption.';
     return `<p class="small">${head}</p>` +
       (ln ? '' : `<h3>You are inside ${groups.inside.length}</h3><ul>${groups.inside.map(li).join('') || '<li class="none">none</li>'}</ul>`) +
       `<h3>${ln ? 'Past their line' : 'Past the top of their range'}: ${groups.past.length}</h3><ul>${groups.past.map(li).join('') || '<li class="none">none</li>'}</ul>` +
@@ -497,23 +541,30 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
   const callWord = { crossed: 'called crossed', maybe: 'called possibly crossed', no: 'called not yet crossed' };
   const callHtml = (c) => {
     const d = DOCS[c.doc], names = c.elements.map((id) => (EL.find((e) => e.id === id) || { name: id }).name);
-    return `<q>${c.quote}</q><span class="src">${d.cite}, ${c.pages.length ? 'p. ' + c.pages.join(', ') : ''} · ${callWord[c.call] || c.call}${names.length ? ': ' + names.join(', ') : ', no element named'} · ${groundsText(c.grounds)}</span>`;
+    return `<q>${c.quote}</q><span class="src">${d.cite}, ${c.pages.length ? 'p. ' + c.pages.join(', ') : ''} · ${callWord[c.call] || c.call}${names.length ? ': ' + names.join(', ') : ', no element named'} · ${groundsText(c.grounds)}${c.past ? ' · a crossing in the past, the fourteenth century: the passage names no warming, so its light lies on the plain' : ''}</span>`;
   };
   const KIND = { model: 'a model', paleo: 'a past climate', 'paleo+model': 'a past climate and a model', obs: 'an observed record of the element',
     assessment: 'an earlier assessment', 'assessment+model': 'an earlier assessment and a model', unstated: 'a kind the line does not state', expert: 'the authors’ judgement' };
   const PLACES = { min: 'the lower bound', max: 'the upper bound', central: 'the central estimate', range: 'the whole range', support: 'no bound: it supports',
     'central+min': 'the central estimate and the lower bound', 'central+max': 'the central estimate and the upper bound', 'central+min+max': 'all three numbers', 'min+max': 'both bounds' };
-  const SENSE = { own: 'the element’s own change as the supplement defines it', part: 'a part of that change', other: 'a sign of it or another change', no: 'that the change did not happen there', none: 'no change' };
+  const SENSE3 = { defined: 'the element’s own change, as the supplement defines it', part: 'a part of that change', other: 'a sign of it or another change', no: 'that the change does not happen at that warming', none: 'no change' };
+  const MATW = { defined: 'cloud of the deck’s own colour', part: 'thinner cloud of the deck’s colour', other: 'pale cloud', none: 'the palest cloud', no: 'dark cloud' };
+  const PL3 = { min: 'the lower bound', max: 'the upper bound', central: 'the central estimate', range: 'the whole range', support: 'no single number' };
+  const tiesW = (ts) => (ts || []).map((t) => PL3[t] || t).join(' and ');
   const DOCNAME = { 'AM22-SM': 'the 2022 assessment’s supplement (Armstrong McKay et al.)', R25: 'the Global Tipping Points Report 2025', R23: 'the Global Tipping Points Report 2023' };
   const lensHtml = (L) => {
     const x = L.x, e = L.e;
-    return `<q>${x.quote}</q><span class="src">${DOCNAME[x.doc] || x.doc}, line ${x.line} · ${e.name} · ${fmt(x.value)} °C, ${x.of > 1 ? 'one of ' + x.of + ' numbers the line gives' : 'the number the line gives'}`
-      + ` · from ${KIND[x.kind] || x.kind}${x.ews ? ' with an early-warning signal' : ''} · ${x.refs} publication${x.refs > 1 ? 's' : ''} cited · it sets ${PLACES[x.places] || x.places}`
-      + ` · the range drawn: ${fmt(e.min)}–${fmt(e.max)} °C, so this number lies ${x.value < e.min - 1e-9 ? 'below its floor' : x.value > e.max + 1e-9 ? 'above its top' : 'inside it'}`
-      + (x.sense ? ` · the Atelier reads it as dating ${SENSE[x.sense] || x.sense}` : '') + `</span>`;
+    return `<q>${x.quote}</q><span class="src">${DOCNAME[x.doc] || x.doc}${x.page ? ', p. ' + x.page : ''}, line ${x.line} · ${e.name} · ${fmt(x.value)} °C, ${x.of > 1 ? 'one of ' + x.of + ' numbers the line gives' : 'the number the line gives'}`
+      + ` · from ${KIND[x.kind] || x.kind} · ${x.refs} publication${x.refs > 1 ? 's' : ''} cited · tied to ${tiesW(x.ties)}${x.sets === 'sets' ? ', which it sets' : ', which it supports'}${x.echo ? ' · it restates the 2022 range' : ''}`
+      + ` · it dates ${SENSE3[x.sense] || x.sense} (${x.later ? 'the Atelier’s reading' : 'the Field’s blind check'}), so it hangs as ${MATW[x.sense] || 'pale cloud'}`
+      + (x.asense && x.asense !== x.sense && !x.later ? ` · the Atelier reads it as dating ${SENSE3[x.asense] || x.asense}` : '')
+      + (x.horizon === 'commitment' ? ' · it speaks of a commitment that unfolds later' : x.horizon === 'dated' ? ' · it speaks of a change by a date or within a model run' : '')
+      + (x.restates ? ' · a line of 2025 that restates the floor the 2023 report set' : '')
+      + ` · the range drawn: ${fmt(e.min)}–${fmt(e.max)} °C, so this number lies ${x.value < e.min - 1e-9 ? 'below its floor' : x.value > e.max + 1e-9 ? 'above its top' : 'inside it'}</span>`;
   };
-  const tieHtml = (T) => `<q>${T.t.quote}</q><span class="src">${DOCNAME[T.t.doc] || T.t.doc}, line ${T.t.line} · ${ELI[T.t.el].name} · an observed record of the element, tied to the ground`
-    + ` · ${T.t.valued ? 'it gives ' + fmt(T.t.top) + ' °C' : 'it gives no number and supports ' + (PLACES[T.t.places] || T.t.places) + ', ' + fmt(T.t.top) + ' °C'}${T.t.ews ? ' · an early-warning signal' : ''}</span>`;
+  const tieHtml = (T) => `<q>${T.t.quote}</q><span class="src">${DOCNAME[T.t.doc] || T.t.doc}${T.t.page ? ', p. ' + T.t.page : ''}, line ${T.t.line} · ${ELI[T.t.el].name} · an observed record`
+    + ` · it observes ${T.t.observes === 'no' ? 'that the change is not happening (a “no”), so its line is cold and its column dark' : 'a sign of the change or another change, not the change the supplement defines'}`
+    + ` · ${T.t.valued ? 'it gives ' + fmt(T.t.top) + ' °C' : 'it gives no number and supports ' + tiesW(T.t.ties) + ', ' + fmt(T.t.top) + ' °C'}${T.t.sets === 'sets' ? ', a number it sets' : ''}</span>`;
   const say = (html, ms) => {
     const box = $('#said'); const p = document.createElement('p'); p.innerHTML = html; box.prepend(p);
     while (box.children.length > 2) box.lastChild.remove();
@@ -578,16 +629,27 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
   $('#whereBtn').addEventListener('click', () => { const w = $('#where'); w.hidden = !w.hidden; $('#whereBtn').setAttribute('aria-expanded', String(!w.hidden)); w.innerHTML = where(); });
 
   // ---------------- looking and holding ----------------
-  let down = null, holdTimer = null;
-  const setLine = (on) => { S.lineWant = on ? 1 : 0; $('#hold').setAttribute('aria-pressed', on ? 'true' : 'false'); $('#stage').classList.toggle('lined', on); };
+  let down = null, holdTimer = null, held = null;
+  const setLine = (on, y) => {
+    S.lineWant = on ? 1 : 0; $('#hold').setAttribute('aria-pressed', on ? 'true' : 'false'); $('#stage').classList.toggle('lined', on);
+    held = on ? { y: y ?? null, place: S.place } : null;
+  };
+  // held, a drag up or down places the sheet in every range at once; the central estimate holds it a little
+  const placeBy = (y) => {
+    if (!held || held.y === null) { if (held) held.y = y; return; }
+    let u = Math.max(0, Math.min(1, held.place - (y - held.y) * 0.0024));
+    if (Math.abs(u - 0.5) < 0.03) u = 0.5;
+    S.place = u; if (!$('#where').hidden) $('#where').innerHTML = where();
+  };
   cv.addEventListener('pointerdown', (ev) => {
     cv.setPointerCapture(ev.pointerId); down = { x: ev.clientX, y: ev.clientY, yaw: S.yaw, pitch: S.pitch, moved: false };
-    clearTimeout(holdTimer); holdTimer = setTimeout(() => { if (down && !down.moved) setLine(true); }, 280);
+    clearTimeout(holdTimer); holdTimer = setTimeout(() => { if (down && !down.moved) setLine(true, down.lastY ?? down.y); }, 280);
     if (!A.ctx) startSound();
   });
   cv.addEventListener('pointermove', (ev) => {
     if (!down) return;
-    const dx = ev.clientX - down.x, dy = ev.clientY - down.y;
+    const dx = ev.clientX - down.x, dy = ev.clientY - down.y; down.lastY = ev.clientY;
+    if (S.lineWant === 1) { placeBy(ev.clientY); return; }
     if (!down.moved && Math.hypot(dx, dy) > 6) { down.moved = true; clearTimeout(holdTimer); }
     if (down.moved && S.lineWant === 0) {
       S.userLooked = true;
@@ -601,13 +663,15 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   const hb = $('#hold');
-  hb.addEventListener('pointerdown', (ev) => { ev.preventDefault(); hb.setPointerCapture(ev.pointerId); setLine(true); });
+  hb.addEventListener('pointerdown', (ev) => { ev.preventDefault(); hb.setPointerCapture(ev.pointerId); setLine(true, ev.clientY); });
+  hb.addEventListener('pointermove', (ev) => { if (S.lineWant === 1) placeBy(ev.clientY); });
   hb.addEventListener('pointerup', () => setLine(false)); hb.addEventListener('pointercancel', () => setLine(false));
   hb.addEventListener('contextmenu', (ev) => ev.preventDefault());
   addEventListener('keydown', (ev) => {
     if (ev.target && /INPUT|TEXTAREA/.test(ev.target.tagName)) return;
     if (ev.code === 'Space' && !ev.repeat) { const r = $('#stage').getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { ev.preventDefault(); setLine(true); } }
     if (ev.code === 'ArrowLeft') { S.yaw += 0.08; S.userLooked = true; } if (ev.code === 'ArrowRight') { S.yaw -= 0.08; S.userLooked = true; }
+    if (S.lineWant === 1 && (ev.code === 'ArrowUp' || ev.code === 'ArrowDown')) { ev.preventDefault(); S.place = Math.max(0, Math.min(1, Math.round((S.place + (ev.code === 'ArrowUp' ? 0.05 : -0.05)) * 20) / 20)); return; }
     if (ev.code === 'ArrowUp') { S.pitch = Math.min(1.35, S.pitch + 0.06); S.userLooked = true; } if (ev.code === 'ArrowDown') { S.pitch = Math.max(-1.35, S.pitch - 0.06); S.userLooked = true; }
   });
   addEventListener('keyup', (ev) => { if (ev.code === 'Space') setLine(false); });
@@ -656,7 +720,7 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
       if (S.runIdx >= LAST && !S.speaking) endRun(true);
       $('#date').textContent = longDate(isoOf(Math.min(i, S.series === 'day' ? LAST : M12_END)));
       $('#rd').textContent = (S.series === 'day' ? 'the day' : 'twelve months to this day') + ' · ' + fmt(v) + ' °C';
-      if (!S.userLooked) { S.pitch += (0.3 - S.pitch) * dt * 0.5; S.yaw += dt * 0.012; }
+      if (!S.userLooked) { S.pitch += (0.16 - S.pitch) * dt * 0.5; S.yaw += dt * 0.012; }
     } else if (S.mode === 'rest') {
       if (S.hTarget !== null && S.flyT < 1) { S.flyT = Math.min(1, S.flyT + dt / 2.6); S.h = S.hFrom + (S.hTarget - S.hFrom) * ease(S.flyT); if (S.flyT >= 1) $('#where').innerHTML = where(); }
       const r = R[S.reading];
@@ -670,52 +734,74 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
 
     resize();
     const W = cv.width, H = cv.height, asp = W / H;
+    EL.forEach((e, k) => { SHEETS[k] = sheetH(e); });
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND);
     gl.useProgram(P); gl.bindVertexArray(vaoQ);
     gl.uniform2f(U.uRes, W, H); gl.uniform3f(U.uCam, 0, S.h, 0); gl.uniform2f(U.uLook, S.yaw, S.pitch);
     gl.uniform1f(U.uFov, FOV); gl.uniform1f(U.uTime, S.time); gl.uniform1f(U.uLine, S.line); gl.uniform1f(U.uK, KD);
     gl.uniform1f(U.uBR, BR); gl.uniform1f(U.uKL, 6.0); gl.uniform1f(U.uKS, 1.3); gl.uniform3fv(U.uTint, TINTS); gl.uniform1i(U.uLens, 2);
-    gl.uniform1f(U.uHmax, HMAX); gl.uniform1f(U.uObs, EL.find((e) => e.id === 'REEF').central); gl.uniform3fv(U.uSun, SUNV);
+    gl.uniform1f(U.uHmax, HMAX); gl.uniform3fv(U.uSun, SUNV); gl.uniform1fv(U.uSheet, SHEETS); gl.uniform2fv(U.uRng, RNGS);
     gl.uniform1i(U.uProf, 0); gl.uniform1i(U.uNoise, 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindVertexArray(null);
 
-    // the calls: lights where they were made, seen through the decks; a call that names a change seen in the
-    // element is tied to the ground by a thread
-    const B = basis(), pts = [], thr = [], css = cv.getBoundingClientRect(); projected = [];
+    // over the sky, sharp at the screen's own resolution (state 3): the columns' lines, the calls' lights and threads,
+    // each as bright as the cloud between it and the eye lets it be
+    const B = basis(), css = cv.getBoundingClientRect(), cw = css.width, ch = css.height; projected = [];
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    if (ov.width !== Math.round(cw * dpr) || ov.height !== Math.round(ch * dpr)) { ov.width = Math.round(cw * dpr); ov.height = Math.round(ch * dpr); }
+    oc.setTransform(dpr, 0, 0, dpr, 0, 0); oc.clearRect(0, 0, cw, ch);
+    const scr = (pr) => [(pr[0] * 0.5 + 0.5) * cw, (0.5 - pr[1] * 0.5) * ch];
+    const seg = (a, b, rgba, wdt) => { oc.strokeStyle = rgba; oc.lineWidth = wdt; oc.beginPath(); oc.moveTo(a[0], a[1]); oc.lineTo(b[0], b[1]); oc.stroke(); };
+    oc.globalCompositeOperation = 'lighter'; oc.lineCap = 'butt';
+    // a column: a line of light from the plain up to the number an observed line gives or supports, where it observed a
+    // sign; a cold, dim line where it observed that the change is not happening
+    for (const T of ties) {
+      const k = ELI[T.t.el].k; let prev = null;
+      for (let s = 0; s <= 20; s++) {
+        const y = T.top * (s / 20), q = project([T.px, y, T.pz], B, asp);
+        const tr = q ? Math.exp(-opticalDepth([T.px, y, T.pz], k)) : 0, sq = q ? scr(q) : null;
+        if (q && prev) {
+          const a = (T.no ? 0.42 : 0.95) * Math.min(tr, prev[2]);
+          if (a > 0.01) seg(prev, sq, T.no ? `rgba(130,160,215,${a})` : `rgba(255,241,218,${a})`, Math.max(1, Math.min(3, 3.4 / Math.sqrt(q[2]))));
+        }
+        prev = q ? [sq[0], sq[1], tr] : null;
+      }
+      const qt = project([T.px, T.top, T.pz], B, asp);
+      if (qt) { const [x, y] = scr(qt); projected.push({ tie: T, sx: x, sy: y, r: 8 }); }
+    }
+    // the calls: lights where they were made; a call that names a change seen in the element hangs on a thread to the
+    // ground; the call about the past lies on the plain, red
     for (const L of lights) {
       if (!(L.on > 0)) continue;
       const pr = project([L.x, L.y, L.z], B, asp); if (!pr) continue;
-      const od = opticalDepth([L.x, L.y, L.z], L.k), tr = Math.exp(-od);
-      const size = (L.none ? 5 : 8) * (1 + Math.min(3, od * 0.6)) * (2.2 / Math.max(0.6, Math.sqrt(pr[2])));
-      const a = (L.none ? 0.35 : 1) * L.on * (0.03 + 0.97 * tr);
-      pts.push(pr[0], pr[1], size, a);
-      projected.push({ L, sx: (pr[0] * 0.5 + 0.5) * css.width, sy: (0.5 - pr[1] * 0.5) * css.height });
+      const od = opticalDepth([L.x, L.y, L.z], L.k), tr = Math.exp(-od), [x, y] = scr(pr);
+      const size = (L.none ? 2.6 : 4) * (1 + Math.min(2.5, od * 0.5)) * (2.2 / Math.max(0.6, Math.sqrt(pr[2]))) * Math.max(0.7, ch / 700);
+      const a = (L.none ? 0.42 : 1) * L.on * (0.02 + 0.98 * tr);
+      if (a > 0.004) {
+        const col = L.past ? '255,120,96' : '255,220,168', g = oc.createRadialGradient(x, y, 0, x, y, size * 3.4);
+        g.addColorStop(0, `rgba(255,248,234,${a})`); g.addColorStop(0.2, `rgba(${col},${a * 0.8})`); g.addColorStop(1, `rgba(${col},0)`);
+        oc.fillStyle = g; oc.beginPath(); oc.arc(x, y, size * 3.4, 0, Math.PI * 2); oc.fill();
+      }
+      projected.push({ L, sx: x, sy: y });
       if (L.seen) {
         let prev = null;
-        for (let s = 0; s <= 16; s++) {
-          const y = L.y * (1 - s / 16), q = project([L.x, y, L.z], B, asp);
-          if (q && prev) { const tt = Math.exp(-opticalDepth([L.x, y, L.z], L.k)) * 0.5 * L.on; thr.push(prev[0], prev[1], prev[2], q[0], q[1], tt); }
-          prev = q ? [q[0], q[1], Math.exp(-opticalDepth([L.x, y, L.z], L.k)) * 0.5 * L.on] : null;
+        for (let s = 0; s <= 24; s++) {
+          const yy = L.y * (1 - s / 24), q = project([L.x, yy, L.z], B, asp);
+          const tt = q ? Math.exp(-opticalDepth([L.x, yy, L.z], L.k)) * 0.5 * L.on : 0, sq = q ? scr(q) : null;
+          if (q && prev) { const aa = Math.min(tt, prev[2]); if (aa > 0.01) seg(prev, sq, `rgba(255,238,212,${aa})`, 1); }
+          prev = q ? [sq[0], sq[1], tt] : null;
         }
       }
     }
+    oc.globalCompositeOperation = 'source-over';
     for (const L of lenses) {
       const pr = project([L.px, L.py, L.pz], B, asp); if (!pr || Math.abs(pr[0]) > 1.1 || Math.abs(pr[1]) > 1.1) continue;
-      projected.push({ lens: L, sx: (pr[0] * 0.5 + 0.5) * css.width, sy: (0.5 - pr[1] * 0.5) * css.height, r: Math.min(40, (L.R / pr[2]) / FOV * css.height * 0.5 * 0.6) });
+      const [x, y] = scr(pr);
+      projected.push({ lens: L, sx: x, sy: y, r: Math.min(40, (L.R / pr[2]) / FOV * ch * 0.5 * 0.6) });
     }
-    for (const T of ties) {
-      if (T.lens) continue;
-      const pr = project([T.px, T.top * 0.5, T.pz], B, asp); if (!pr) continue;
-      projected.push({ tie: T, sx: (pr[0] * 0.5 + 0.5) * css.width, sy: (0.5 - pr[1] * 0.5) * css.height, r: 6 });
-    }
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-    if (thr.length) { gl.useProgram(PT); gl.bindVertexArray(vaoT); gl.bindBuffer(gl.ARRAY_BUFFER, tBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(thr), gl.DYNAMIC_DRAW); gl.drawArrays(gl.LINES, 0, thr.length / 3); }
-    if (pts.length) {
-      gl.useProgram(PL); gl.bindVertexArray(vaoL); gl.bindBuffer(gl.ARRAY_BUFFER, lBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.DYNAMIC_DRAW);
-      gl.uniform1f(gl.getUniformLocation(PL, 'uPx'), H / 400); gl.uniform3f(gl.getUniformLocation(PL, 'uCol'), 1.0, 0.86, 0.62);
-      gl.drawArrays(gl.POINTS, 0, pts.length / 4);
-    }
-    gl.bindVertexArray(null);
+    $('#placed').hidden = S.lineWant < 0.5;
+    if (S.lineWant > 0.5) $('#placed').textContent = 'Held, the line is made, not found: ' + placeWords(S.place) + '. Drag up or down to place it elsewhere in every range.';
 
     drawTape(); updateSound(dt);
     // keep the frame rate: fewer pixels when the sky is slow to draw
@@ -727,7 +813,7 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
   // ---------------- for the check ----------------
   window.__wr = {
     path: 'webgl2',
-    standing: (h, line) => EL.map((e) => ({ id: e.id, st: line ? (h >= e.central ? 'past' : 'below') : standing(e, h), below: triCdf(e, h) })),
+    standing: (h, line) => EL.map((e) => ({ id: e.id, st: line ? (h >= sheetH(e) ? 'past' : 'below') : standing(e, h), below: triCdf(e, h) })),
     readings: () => D.readings.map((r) => ({ id: r.id, value: r.value })),
     state: () => ({ mode: S.mode, h: S.h, reading: S.reading, line: S.line, runIdx: S.runIdx, lit: lights.filter((l) => l.on > 0).length, threads: lights.filter((l) => l.on > 0 && l.seen).length }),
     rest: (id) => { endRun(false); flyTo(id); S.h = S.hTarget; S.flyT = 1; $('#where').innerHTML = where(); },
@@ -741,6 +827,9 @@ precision mediump float; in float vA; out vec4 o; void main(){ o = vec4(vec3(1.,
     lenses: () => lenses.map((L) => ({ el: L.e.id, line: L.x.line, value: L.py, later: L.later, obs: L.obs, x: L.px, z: L.pz, az: Math.atan2(L.px, L.pz) })),
     ties: () => ties.map((T) => ({ el: T.t.el, line: T.t.line, top: T.t.top, x: T.px, z: T.pz })),
     sectors: () => EL.map((e) => ({ id: e.id, az: e.az })),
+    place: (u) => { S.place = u; }, sheets: () => EL.map((e) => ({ id: e.id, h: sheetH(e) })),
+    calls: () => lights.map((L) => ({ id: L.c.id, y: L.y, k: L.k, past: L.past, seen: L.seen })),
+    cols: () => ties.map((T) => ({ el: T.t.el, line: T.t.line, top: T.t.top, no: T.no, x: T.px, z: T.pz })),
     pickAt: (x, y) => { pick({ clientX: cv.getBoundingClientRect().left + x, clientY: cv.getBoundingClientRect().top + y }); return $('#call').hidden ? null : $('#call').textContent; },
     project: (x, y, z) => { const r = cv.getBoundingClientRect(), pr = project([x, y, z], basis(), cv.width / cv.height); return pr ? [(pr[0] * 0.5 + 0.5) * r.width, (0.5 - pr[1] * 0.5) * r.height] : null; },
   };
