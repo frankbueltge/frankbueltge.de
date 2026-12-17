@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-17",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-17T05:38:59Z",
+    "counts": {
+      "botwall": 16,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 281,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 3
+    },
+    "decided": 281,
+    "excluded_unverifiable": 19,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0135
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0135
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-15",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-16T01:50:06Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4924,
+      "replaced": 4609,
+      "trivial": 943,
+      "update": 386
+    },
+    "day": "2026-12-16",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "news"
+        ],
+        "after": "D4vd latest news: Why Celeste Rivas Hernandez's family dropped their lawsuit against D4vd: What it means for the murder case",
+        "before": "D4vd Celeste Rivas Hernandez murder latest update: Why Celeste Rivas Hernandez's family dropped their lawsuit against D4vd: What it means for the murder case",
+        "detected": "2026-12-16T19:03:23Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "update",
+          "Celeste",
+          "Rivas",
+          "Hernandez",
+          "murder"
+        ],
+        "similarity": 0.905,
+        "url": "https://economictimes.indiatimes.com/world/us/why-celeste-rivas-hernandezs-family-dropped-their-lawsuit-against-d4vd-what-it-means-for-the-murder-case/articleshow/136601502.cms",
+        "weight": 9,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "AGAIN",
+          "Recalls"
+        ],
+        "after": "AGAIN? Toyota Recalls 122,000 MORE V6 Tundras And Sequoias - This Time Over Main Bearing Failures",
+        "before": "Toyota Recall 122,000 MORE V6 Tundras And Sequoias - This Time Over Main Bearing Failures",
+        "detected": "2026-12-16T19:33:35Z",
+        "domain": "autospies.com",
+        "removed": [
+          "Recall"
+        ],
+        "similarity": 0.824,
+        "url": "https://www.autospies.com/news/index.aspx?submissionid=133117",
+        "weight": 6,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "UPDATE"
+        ],
+        "after": "UPDATE: A Knight Of The The Seven Kingdoms Leaked Season 2 Teaser Reveals First Look At The Red Widow",
+        "before": "A Knight Of The The Seven Kingdoms Leaked Season 2 Teaser Reveals Premiere Date; First Look At The Red Widow",
+        "detected": "2026-12-16T21:31:16Z",
+        "domain": "comicbookmovie.com",
+        "removed": [
+          "Premiere",
+          "Date"
+        ],
+        "similarity": 0.842,
+        "url": "https://comicbookmovie.com/tv/hbo/game-of-thrones/a-knight-of-the-the-seven-kingdoms-leaked-season-2-teaser-reveals-premiere-date-first-look-at-the-red-widow-a231427",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 14918,
+      "PAGE_TEXTCHANGE": 128526,
+      "PAGE_TITLECHANGE": 49494,
+      "UNCHANGED_CONTENT": 737216
+    },
+    "title_changes_en": 10862,
+    "trace": [
+      {
+        "bytes_billed": 25165824,
+        "created": "1797485698627",
+        "job_id": "world_gdg_counts_20261216",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 234881024,
+        "created": "1797485703349",
+        "job_id": "world_gdg_titles_20261216",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-17T05:38:59Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-16.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
