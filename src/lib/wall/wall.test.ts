@@ -94,8 +94,11 @@ describe('the snapshot of the projects that live elsewhere', () => {
       MEDIA.painPoint.poster,
       MEDIA.painPoint.webm,
       MEDIA.painPoint.mp4,
-      MEDIA.dataSnack.scroll,
-      MEDIA.dataSnack.front,
+      MEDIA.dataSnack.ride,
+      MEDIA.dataSnack.poster,
+      MEDIA.dataSnack.diner,
+      ...(['far', 'near', 'matte'] as const).flatMap((l) => [MEDIA.dataSnack.plaza(l, false), MEDIA.dataSnack.plaza(l, true)]),
+      ...MEDIA.dataSnack.shots.map((s) => s.src),
       MEDIA.datavism.front,
       ...screens.mrMore.episodes.map((e) => MEDIA.mrMore(e.short.id)),
     ]

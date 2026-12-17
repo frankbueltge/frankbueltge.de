@@ -133,12 +133,25 @@ export const MEDIA = {
   mrMore: (id: string) => `/projects/mr-more/${id}.webp`,
   mrMoreSize: { width: 404, height: 720 },
   dataSnack: {
-    /** the whole front page, top to bottom, for the screen to scroll through: since 2026-12-12 the
-     *  new front page under the 3D diner (data-snack.com/counter), its top and foot are the diner */
-    scroll: '/projects/data-snack/scroll.webp',
-    scrollSize: { width: 720, height: 1720 },
-    /** the project's own page: a frame from inside the 3D diner (Cookie Roulette), 16:10 */
-    front: '/projects/data-snack/front.webp',
+    /** the screen's film (2026-12-17): a camera ride across the rainy plaza, up to the diner's door
+     *  and through it, rendered from data-snack.com's own plaza (src/lib/wall/plaza.js) and the room
+     *  behind the door on its front page; 16:10, 12.6 s, H.264 so Safari plays it */
+    ride: '/projects/data-snack/ride.mp4',
+    poster: '/projects/data-snack/ride-poster.webp',
+    /** the project page's head: the plaza itself, leaning with the pointer, over this still */
+    diner: '/projects/data-snack/diner.webp',
+    dinerSize: { width: 1600, height: 900 },
+    plaza: (layer: 'far' | 'near' | 'matte', small: boolean) => `/projects/data-snack/plaza/plaza-${layer}${small ? '-s' : ''}.webp`,
+    /** screenshots for the page's gallery, 16:10, in the order the page shows them */
+    shots: [
+      { id: 'pain-point', src: '/projects/data-snack/shot-pain-point.webp', width: 1120, height: 700 },
+      { id: 'cookie-roulette', src: '/projects/data-snack/shot-cookie-roulette.webp', width: 1120, height: 700 },
+      { id: 'door', src: '/projects/data-snack/shot-door.webp', width: 1120, height: 700 },
+      { id: 'inside', src: '/projects/data-snack/shot-inside.webp', width: 1120, height: 700 },
+      { id: 'counter', src: '/projects/data-snack/front.webp', width: 960, height: 600 },
+      { id: 'crew', src: '/projects/data-snack/shot-crew.webp', width: 1120, height: 700 },
+      { id: 'menu', src: '/projects/data-snack/shot-menu.webp', width: 1120, height: 700 },
+    ],
   },
   datavism: { front: '/projects/datavism/front.webp' },
   /** a website's front page, 16:10 */

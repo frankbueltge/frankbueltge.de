@@ -1221,3 +1221,51 @@
     display: none;
   }
 }
+
+/* ——— data-snack.com's page: the diner's own plaza, then a walk through the diner ——— */
+.pr-plaza > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.pr-plaza.is-live > canvas {
+  opacity: 1;
+}
+.pr-shots {
+  margin-top: 16px !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-shots li:first-child {
+  grid-column: 1 / -1;
+}
+.pr-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tint) 28%, transparent),
+    0 30px 80px -40px color-mix(in oklab, var(--tint) 50%, transparent);
+}
+.pr-shots span {
+  display: block;
+  max-width: 46em;
+  padding-top: 10px;
+  font: 13px/1.5 var(--rm-sans);
+  color: var(--rm-mute);
+}
+@media (max-width: 760px) {
+  .pr-shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

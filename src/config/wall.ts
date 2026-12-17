@@ -49,7 +49,7 @@ export const WALL = {
     { id: 'pain-point', project: 'pain-point', short: 'an interactive drama for the browser', kind: 'Interactive drama' },
     { id: 'research', short: 'machine-run research: practices, a machine, a lab', kind: 'Research house' },
     { id: 'mr-more', project: 'mr-more', short: 'a satire of the attention economy', kind: 'Satire show' },
-    { id: 'data-snack', project: 'data-snack', short: 'five-minute games in a 3D diner', kind: 'Browser games' },
+    { id: 'data-snack', project: 'data-snack', short: 'short games in a 3D diner', kind: 'Browser games' },
     { id: 'datavism', project: 'datavism', short: 'a data-activism lab', kind: 'Data-activism lab' },
   ] as ChannelWords[],
 
@@ -133,5 +133,20 @@ export const WALL = {
     episodes: 'Episodes',
     short: 'Short',
     full: 'Full episode',
+    /** data-snack.com's page (2026-12-17): the diner in its own rain, then a walk through it in
+     *  screenshots; the captions keep to the diner's own words */
+    dataSnack: {
+      hero: 'The data-snack diner at night, in the rain; it leans as your pointer moves',
+      gallery: 'Inside the diner',
+      shots: {
+        'pain-point': 'PAIN POINT: one night shift as somebody else. Eight minutes, with Rook.',
+        'cookie-roulette': 'Cookie Roulette: ring the bell, take the call, feed the machine, read your bill. Four minutes, with Key.',
+        door: 'The way in, drawn live in the browser: the door under the OPEN sign.',
+        inside: 'Behind the door: the booths, the counter, the check-in.',
+        counter: 'At the counter, in the middle of a game.',
+        crew: 'The crew: Rook, Key, Bite and Vesper host the games.',
+        menu: 'Tonight’s menu: two snacks serving, two still cooking, and the price is what it takes of you.',
+      } as Record<string, string>,
+    },
   },
 }

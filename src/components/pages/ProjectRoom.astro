@@ -51,8 +51,17 @@ const F = WALL.page.facts
       </div>
     )}
     {slug === 'data-snack' && (
-      <div class="pr-hero">
-        <img src={MEDIA.dataSnack.front} alt={`Inside the 3D diner of ${p.name}: the counter of Cookie Roulette`} width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} />
+      <div class="pr-hero pr-plaza" data-pr-plaza>
+        <img src={MEDIA.dataSnack.diner} alt={WALL.page.dataSnack.hero} width={MEDIA.dataSnack.dinerSize.width} height={MEDIA.dataSnack.dinerSize.height} fetchpriority="high" />
+        <canvas
+          aria-hidden="true"
+          data-far={MEDIA.dataSnack.plaza('far', false)}
+          data-near={MEDIA.dataSnack.plaza('near', false)}
+          data-matte={MEDIA.dataSnack.plaza('matte', false)}
+          data-far-s={MEDIA.dataSnack.plaza('far', true)}
+          data-near-s={MEDIA.dataSnack.plaza('near', true)}
+          data-matte-s={MEDIA.dataSnack.plaza('matte', true)}
+        ></canvas>
       </div>
     )}
     {slug === 'datavism' && (
@@ -75,6 +84,20 @@ const F = WALL.page.facts
         )}
       </div>
     </header>
+
+    {slug === 'data-snack' && (
+      <section aria-labelledby="pr-shots-h">
+        <h2 class="pr-eps-h" id="pr-shots-h">{WALL.page.dataSnack.gallery}</h2>
+        <ul class="pr-shots">
+          {MEDIA.dataSnack.shots.map((shot) => (
+            <li data-shot={shot.id}>
+              <img src={shot.src} alt={WALL.page.dataSnack.shots[shot.id]} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+              <span>{WALL.page.dataSnack.shots[shot.id]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {episodes.length > 0 && (
       <section aria-labelledby="pr-eps-h">
@@ -153,6 +176,8 @@ const F = WALL.page.facts
 })} />
 
 <script>
+  import type { Plaza } from '@/lib/wall/plaza'
+
   // The trailer clip plays on its own page, muted and looping, unless the reader asked for less
   // motion; it stops before the page is swapped away.
   const start = () => {
@@ -161,6 +186,58 @@ const F = WALL.page.facts
     video.preload = 'auto'
     video.play().catch(() => {})
   }
-  document.addEventListener('astro:page-load', start)
-  document.addEventListener('astro:before-swap', () => document.querySelector<HTMLVideoElement>('video[data-pr-play]')?.pause())
+
+  // data-snack.com's page opens on the diner's own plaza: its rain falls, its neon flickers and the
+  // camera leans with a mouse pointer. It runs only while it is in view; without WebGL2, or for a
+  // reader who asked for less motion, the still underneath stays.
+  let plaza: Plaza | null = null
+  let quit: AbortController | null = null
+  let watch: IntersectionObserver | null = null
+  const startPlaza = async () => {
+    const box = document.querySelector<HTMLElement>('[data-pr-plaza]')
+    const canvas = box?.querySelector('canvas')
+    if (!box || !canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const small = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600
+    const d = canvas.dataset
+    const { o } = await import('@/lib/wall/plaza.js')
+    const p = await o(canvas, { far: (small ? d.farS : d.far) ?? '', near: (small ? d.nearS : d.near) ?? '', matte: (small ? d.matteS : d.matte) ?? '' }, { phone: small, upright: () => false })
+    if (!p || !canvas.isConnected) return
+    plaza = p
+    quit = new AbortController()
+    const { signal } = quit
+    box.classList.add('is-live')
+    let seen = true
+    const wake = () => p.run(seen && !document.hidden)
+    watch = new IntersectionObserver((e) => {
+      seen = e.some((x) => x.isIntersecting)
+      wake()
+    })
+    watch.observe(box)
+    document.addEventListener('visibilitychange', wake, { signal })
+    box.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return
+        const r = box.getBoundingClientRect()
+        p.look(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2)
+      },
+      { passive: true, signal },
+    )
+    box.addEventListener('pointerleave', () => p.look(0, 0), { signal })
+    wake()
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    start()
+    void startPlaza()
+  })
+  document.addEventListener('astro:before-swap', () => {
+    document.querySelector<HTMLVideoElement>('video[data-pr-play]')?.pause()
+    plaza?.run(false)
+    plaza = null
+    quit?.abort()
+    quit = null
+    watch?.disconnect()
+    watch = null
+  })
 </script>
