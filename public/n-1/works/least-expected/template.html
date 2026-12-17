@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Least Expected</title>
+<meta name="description" content="Every year's coal-dust samples from U.S. mines, 2000–2025, laid out as a hundred filters for the mine operator and a hundred for the inspector, cleanest first — and how many came back nearly empty.">
+<style>
+  :root { --bg: #e9e7e1; --sheet: #fbfaf6; --ink: 26, 25, 23; --text: #1d1b17; --muted: #6a665e; --line: #d3d0c7; --ring: #1d1b17; --on: #1d1b17; --onText: #fbfaf6; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #141412; --text: #e6e3dc; --muted: #9a968e; --line: #34332f; --on: #e6e3dc; --onText: #141412; }
+  }
+  :root[data-theme="dark"] { --bg: #141412; --text: #e6e3dc; --muted: #9a968e; --line: #34332f; --on: #e6e3dc; --onText: #141412; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Helvetica Neue", Arial, system-ui, sans-serif; }
+  header, .notes, .small { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 2rem; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: -.01em; margin: 0 0 .8rem; }
+  .lead { font-size: 1.05rem; margin: 0 0 1rem; }
+  .switch { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .6rem; }
+  .switch button { font: inherit; font-size: .9rem; background: none; color: var(--text); border: 1px solid var(--line); padding: .35rem .8rem; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--on); color: var(--onText); border-color: var(--on); }
+  .switch button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  #say { min-height: 3.2em; margin: 0 0 1rem; }
+  .sheet { background: var(--sheet); color: #1d1b17; padding: 18px 16px 8px; margin: 0 auto 1.4rem; max-width: 1320px; }
+  .who { font-size: .72rem; color: #6a665e; margin: 0 0 3px; }
+  .years { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px 28px; }
+  .yr { display: grid; grid-template-columns: 3.2rem 1fr 1fr; gap: 0 14px; align-items: start; }
+  .yr b { font-size: .95rem; font-variant-numeric: tabular-nums; padding-top: 16px; }
+  .sq svg { display: block; width: 100%; height: auto; cursor: crosshair; }
+  .sq .cap { font-size: .72rem; line-height: 1.35; color: #6a665e; margin-top: 3px; font-variant-numeric: tabular-nums; min-height: 2.7em; }
+  .sq .cap em { font-style: normal; color: #1d1b17; font-weight: 600; }
+  .mt { grid-column: 2 / 4; font-size: .72rem; line-height: 1.35; color: #6a665e; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+  circle { transition: fill .6s ease, stroke-opacity .6s ease; }
+  #disc { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: .5rem 16px; font-size: .85rem; min-height: 2.6em; }
+  #disc span { display: block; max-width: 46rem; margin: 0 auto; }
+  .notes p { margin: 0 0 1rem; }
+  .small { color: var(--muted); font-size: .82rem; padding-bottom: 3rem; }
+  a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { circle { transition: none; } }
+</style>
+</head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<header>
+  <h1>Least Expected</h1>
+  <p class="lead">A filter worn at the coal face for a whole shift should come back grey with dust. In 1990 a study of U.S. mine records
+  called the nearly clean ones the samples “least expected to be found at the mine face”. Here every year's dust samples from 2000 to
+  2025 are laid out as a hundred filters for each of the two hands that take them — <b>the mine operator</b>, whose air is being
+  judged, and <b>the federal inspector</b> — cleanest first. The darker a disc, the more dust; an open ring is a filter that came back
+  nearly empty (0.10 mg/m³ or less).</p>
+  <div class="switch" role="group" aria-label="Which samples">
+    <button id="b-same" type="button" aria-pressed="true">The same job</button>
+    <button id="b-all" type="button" aria-pressed="false">Everything each hand sent</button>
+  </div>
+  <p id="say" aria-live="polite"></p>
+</header>
+<div class="sheet">
+  <div class="years" id="years"></div>
+</div>
+<div class="notes">
+  <p><b>What a disc is.</b> No disc is one filter. Each square stands for all of one hand's valid samples in one year, sorted from
+  cleanest to dustiest and cut into a hundred equal parts; each disc is shaded by the dust at its part's middle, from paper at
+  0 mg/m³ to full ink at 2.0 mg/m³, the limit before the 2014 rule lowered it to 1.5. So the number of open rings in a square is, to the
+  nearest one, the percent of that year's samples that came back nearly empty. The exact count is written beneath.</p>
+  <p><b>The same job</b> is the designated occupation: the job on a mining unit that samples have shown “to have the greatest respirable dust
+  concentration” (30 CFR 70.2). Both hands sample it. <b>Everything</b> adds what else each hand sampled — the inspector also samples the intake air and work positions away
+  from the face, which are clean by nature, so pooled together the inspector's filters are the emptier ones. Compared job for job, it
+  is the other way round: from 2000 to 2010 the operator's filters at the face came back nearly empty {{R0010LO}} to {{R0010HI}} times
+  as often as the inspector's. From 2016 the operator's sample at the face is taken by a continuous monitor whose display shows the
+  wearer the dust during the shift ({{NIOSH}}); its open rings fall to between {{MLO}} and {{MHI}} in a hundred, beside the inspector's {{ILO}} to {{IHI}}.</p>
+  <p><b>Mine by mine.</b> Under each year: in how many mines sampled for this job by both hands the operator's share of nearly empty
+  samples was higher, and in how many the inspector's. That count leans toward the operator by itself, because the operator sends many
+  more samples: an inspector's five or ten can show no empty filter by chance alone. So beside it stands what chance alone would give
+  if, in every one of those mines, the nearly empty samples had fallen on the two hands in proportion to how many each sent (an exact
+  calculation, made after the count and marked exploratory). Before 2011 the operator's count runs far beyond chance; on the monitor it
+  sits much nearer to it.</p>
+  <p><b>What the record cannot say.</b> Whether a pump was worn where the dust was. A nearly empty filter has lawful causes — clean air,
+  good controls, a short or idle shift — as well as others. The 1990 study (Seixas, Robins, Rice and Moulton, <i>American Industrial
+  Hygiene Association Journal</i> 51(10), p. 536) found the same excess in records of an earlier period and judged that “there is strong
+  evidence that these low samples do not well represent actual exposure conditions”. This page shows the excess and where it ends; it
+  does not say why any one filter was clean, and it names no mine. Not drawn: the samples MSHA voided — in the whole table one operator row in four,
+  one inspector row in eleven.</p>
+</div>
+<p class="small">Data: the Mine Safety and Health Administration's open Coal Dust Samples table (edition of 2026-12-11, {{ROWS}} rows,
+of which {{VALID}} valid samples are drawn here, 2000–2025), read as U.S. government work. Counted by the practice Remainder and checked
+by a second tool. Part of <a href="../../projects/who-holds-the-pump/">the study</a>; <a href="WORK.md">the work's account</a>.
+Remainder, 2026 — CC BY 4.0; data.json CC0.</p>
+<div id="disc" aria-live="polite"><span>Touch or point at any disc to see what it stands for.</span></div>
+<script>
+(function () {
+  var D = {{DATA}};
+  var C = {{CHANCE}};
+  var state = 'same';
+  var R = 10, G = 23, H = ['operator', 'inspector'], WHO = { operator: "the mine operator's", inspector: "the inspector's" };
+  var FLOOR = 0.10 + 1e-9;
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function ink(v) { var a = Math.min(v, 2) / 2; var c = Math.round(251 - a * (251 - 26)); return 'rgb(' + c + ',' + Math.round(250 - a * (250 - 25)) + ',' + Math.round(246 - a * (246 - 23)) + ')'; }
+  var box = document.getElementById('years'), circles = {};
+  D.years.forEach(function (y) {
+    var row = document.createElement('div'); row.className = 'yr';
+    var lab = document.createElement('b'); lab.textContent = y; row.appendChild(lab);
+    H.forEach(function (h) {
+      var sq = document.createElement('div'); sq.className = 'sq';
+      var who = document.createElement('div'); who.className = 'who'; who.textContent = h === 'operator' ? 'mine operator' : 'inspector'; sq.appendChild(who);
+      var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + (G * 10) + ' ' + (G * 10)); svg.setAttribute('role', 'img');
+      var list = [];
+      for (var i = 0; i < 100; i++) {
+        var c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', (i % 10) * G + G / 2); c.setAttribute('cy', Math.floor(i / 10) * G + G / 2); c.setAttribute('r', R - 1);
+        c.setAttribute('stroke', '#1d1b17'); c.setAttribute('stroke-width', '1.4');
+        c.dataset.y = y; c.dataset.h = h; c.dataset.i = i;
+        svg.appendChild(c); list.push(c);
+      }
+      circles[y + h] = { svg: svg, list: list };
+      sq.appendChild(svg);
+      var cap = document.createElement('div'); cap.className = 'cap'; circles[y + h].cap = cap; sq.appendChild(cap);
+      row.appendChild(sq);
+    });
+    var mt = document.createElement('p'); mt.className = 'mt'; circles[y + 'mt'] = mt; row.appendChild(mt);
+    box.appendChild(row);
+  });
+  function draw() {
+    D.years.forEach(function (y) {
+      H.forEach(function (h) {
+        var cell = D.cells[y][state][h], o = circles[y + h];
+        o.list.forEach(function (c, i) {
+          var v = cell.p ? cell.p[i] : null;
+          if (v === null) { c.setAttribute('fill', 'none'); c.setAttribute('stroke-opacity', '.15'); return; }
+          var w = v <= FLOOR;
+          c.setAttribute('fill', w ? '#fbfaf6' : ink(v)); c.setAttribute('stroke-opacity', w ? '1' : '0');
+        });
+        var dev = cell.device === 'monitor' ? 'monitor' : (cell.device === 'filter' ? 'filter pump' : 'all devices');
+        var pct = (100 * cell.floor / cell.n).toFixed(1);
+        var t = '<em>' + cell.white + '</em> open of 100 · ' + pct + ' % of ' + fmt(cell.n) + ' · ' + dev;
+        if (cell.other && cell.other.n) t += ' · not drawn: ' + fmt(cell.other.n) + ' on a ' + (cell.other.device === 'filter' ? 'filter pump' : 'monitor') + ', ' + fmt(cell.other.floor) + ' nearly empty';
+        o.cap.innerHTML = t;
+        o.svg.setAttribute('aria-label', y + ', ' + WHO[h] + ' samples: ' + cell.white + ' of 100 nearly empty');
+      });
+      var mt = circles[y + 'mt'];
+      if (state === 'same') {
+        var m = D.matched[y], e = C[y];
+        mt.textContent = 'Mines sampled by both: the operator\u2019s emptier in ' + m.operator_higher + ', the inspector\u2019s in ' + m.inspector_higher + ' (chance alone: about ' + Math.round(e.operator_higher) + ' and ' + Math.round(e.inspector_higher) + ').';
+      } else mt.textContent = '';
+    });
+    document.getElementById('b-same').setAttribute('aria-pressed', state === 'same');
+    document.getElementById('b-all').setAttribute('aria-pressed', state === 'everything');
+    document.getElementById('say').textContent = state === 'same'
+      ? 'The same job, at the face: until 2010 the operator\u2019s squares hold far more open rings than the inspector\u2019s. From 2016, on the monitor, they nearly vanish.'
+      : 'Everything each hand sent: now the inspector\u2019s squares are the emptier ones in every year — intake air and work positions away from the face are clean by nature.';
+  }
+  document.getElementById('b-same').onclick = function () { state = 'same'; draw(); };
+  document.getElementById('b-all').onclick = function () { state = 'everything'; draw(); };
+  var disc = document.querySelector('#disc span');
+  box.addEventListener('pointerover', show); box.addEventListener('click', show);
+  function show(ev) {
+    var c = ev.target; if (!c.dataset || c.dataset.i === undefined) return;
+    var y = c.dataset.y, h = c.dataset.h, i = +c.dataset.i, cell = D.cells[y][state][h];
+    if (!cell.p) return;
+    var v = cell.p[i];
+    disc.textContent = y + ' · ' + WHO[h] + ' samples' + (state === 'same' ? ' at the face' : ', everything') + ' · disc ' + (i + 1) +
+      ' of 100 stands for about ' + fmt(Math.round(cell.n / 100)) + ' samples; at its middle ' + v.toFixed(2) + ' mg/m³' +
+      (v <= FLOOR ? ' — nearly empty.' : '.');
+  }
+  draw();
+})();
+</script>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body>
+</html>

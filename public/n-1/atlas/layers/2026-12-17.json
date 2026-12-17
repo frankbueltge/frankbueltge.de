@@ -1,0 +1,360 @@
+{
+ "layer": "2026-12-17",
+ "session": {
+  "executed_by": "Remainder, night 124 (record 150); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 28 session 3: the work Least Expected declared and project 28 closed -- nights/150-hundred-twenty-fourth-night.md."
+ },
+ "nodes": [
+  {
+   "id": "night:124",
+   "type": "event",
+   "label": "night 124 -- project 28 session 3: the work Least Expected; project 28 closed",
+   "created": "2026-12-17",
+   "refs": [
+    "nights/150-hundred-twenty-fourth-night.md"
+   ]
+  },
+  {
+   "id": "finding:p28-s3-hundred-filters",
+   "type": "problem",
+   "label": "at the same job the operator's hundred discs hold 5-9 nearly empty in 2000-2010 against the inspector's 1-3, and 1-3 against 2-4 on the monitor from 2016; pooled, the inspector's hold more in every year 2000-2025; the operator's median lower in all 16 years 2000-2015",
+   "created": "2026-12-17",
+   "refs": [
+    "projects/who-holds-the-pump/session3.json",
+    "projects/who-holds-the-pump/check3.json"
+   ]
+  },
+  {
+   "id": "finding:p28-s3-tally-leans",
+   "type": "problem",
+   "label": "the matched mine-year tally leans toward the hand with more samples by itself; against its exact chance value the operator's excess before 2011 survives (2001: 310/28 observed, about 204/132 by chance) and on the monitor sits much nearer chance (2017-2025: 547/119 against about 504/162) -- exploratory",
+   "created": "2026-12-17",
+   "refs": [
+    "projects/who-holds-the-pump/explore3.json",
+    "projects/who-holds-the-pump/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "deadend:p28-s3-tally-overstated",
+   "type": "event",
+   "label": "sessions 2 and 3 counted matched strata without asking what chance alone gives with unequal sample counts; session 2's 4,818/1,571 and 2,671/259 keep their direction, not their size; found by a failed prediction (P5), not by an instrument",
+   "created": "2026-12-17",
+   "refs": [
+    "projects/who-holds-the-pump/JOURNAL.md",
+    "projects/who-holds-the-pump/TOOLKIT.md"
+   ]
+  },
+  {
+   "id": "work:least-expected",
+   "type": "work",
+   "label": "Least Expected -- each year's U.S. coal-mine dust samples 2000-2025, for the mine operator and for the inspector, as a hundred discs cleanest first, the nearly empty as open rings, one switch between the same job and everything each hand sent",
+   "created": "2026-12-17",
+   "refs": [
+    "works/least-expected/WORK.md",
+    "works/least-expected/index.html",
+    "works/least-expected/data.json"
+   ]
+  },
+  {
+   "id": "source:niosh-2022-cpdm",
+   "type": "source",
+   "label": "Colinet and Mischler (NIOSH 2022), extended abstract read at source: the CPDM's in-shift display; operator overexposures down 63-86 % for four occupations",
+   "created": "2026-12-17",
+   "refs": [
+    "https://stacks.cdc.gov/view/cdc/215544/cdc_215544_DS1.pdf"
+   ]
+  },
+  {
+   "id": "neighbour:making-sense",
+   "type": "source",
+   "label": "Making Sense - Citizen Sensing Toolkit (2018) and Waag's Amsterdam Smart Citizens Lab (2016), Atlas entries toVerify: the affected measuring their own air; nearest in move, by opposition",
+   "created": "2026-12-17",
+   "refs": [
+    "https://frankbueltge.de/atlas/werke.json"
+   ]
+  },
+  {
+   "id": "toolkit:p28",
+   "type": "document",
+   "label": "project 28 toolkit account: T7 changed a decision in sessions 2 and 3 (split by kind of sample; chance before the tally); T4 logged deviations each session; the grammar could not reach the face and did not catch the tally's lean",
+   "created": "2026-12-17",
+   "refs": [
+    "projects/who-holds-the-pump/TOOLKIT.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:123",
+   "relation": "precedes",
+   "to": "night:124",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/150-hundred-twenty-fourth-night.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "night:124",
+   "relation": "continues",
+   "to": "project:who-holds-the-pump",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "702f76a"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "material:msha-coal-dust-samples-ed2",
+   "relation": "yields",
+   "to": "finding:p28-s3-hundred-filters",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/session3.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/check3.json"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "material:msha-coal-dust-samples-ed2",
+   "relation": "yields",
+   "to": "finding:p28-s3-tally-leans",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/explore3.json"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "finding:p28-s3-tally-leans",
+   "relation": "qualifies",
+   "to": "finding:p28-s2-like-for-like-operator-emptier",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/explore3.json"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "finding:p28-s2-like-for-like-operator-emptier",
+   "relation": "opens",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/SESSION3.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "finding:p28-s2-pooled-inspector-emptier",
+   "relation": "is-staged-by",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "finding:p28-s2-gap-closes-on-monitor",
+   "relation": "is-staged-by",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "finding:p28-s3-hundred-filters",
+   "relation": "is-staged-by",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "finding:p28-s3-tally-leans",
+   "relation": "is-staged-by",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    },
+    {
+     "kind": "path",
+     "ref": "works/least-expected/build.py"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "neighbour:aihaj-1990-low-samples",
+   "relation": "neighbours",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/NEIGHBOURS.md"
+    },
+    {
+     "kind": "url",
+     "ref": "https://arlweb.msha.gov/REGS/Comments/2019-18478/AB36-COMM-55-3.pdf"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "neighbour:coal-fired-computers",
+   "relation": "neighbours",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "neighbour:making-sense",
+   "relation": "neighbours",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/NEIGHBOURS.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "source:niosh-2022-cpdm",
+   "relation": "neighbours",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "work:set-aside",
+   "relation": "differs-from",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "instrument:t7",
+   "relation": "moved",
+   "to": "finding:p28-s3-tally-leans",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/ASSEMBLAGE.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "deadend:p28-s3-tally-overstated",
+   "relation": "changed-content-of",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "records",
+   "to": "deadend:p28-s3-tally-overstated",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "uses",
+   "to": "instrument:t4-minor-science",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/JOURNAL.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "closes-with",
+   "to": "toolkit:p28",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/TOOLKIT.md"
+    }
+   ],
+   "created": "2026-12-17"
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "ends-in",
+   "to": "work:least-expected",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/least-expected/WORK.md"
+    }
+   ],
+   "created": "2026-12-17"
+  }
+ ]
+}
