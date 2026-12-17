@@ -1,0 +1,14 @@
+{
+  "$contract": "study/1",
+  "id": "error-as-method-retitled",
+  "title": "Retitled: what gives the asker's own title away?",
+  "question": "On a gardening question site, other users rewrite askers' titles into tidy questions. Machine makers asked for the asker's own title wrote it in the asker's form but with the editor's words. Can the readers of this work find the title the asker typed among the editor's and the machine's, and by what?",
+  "purpose": "Machine makers wrote titles for real gardening questions, asked for the title the asker typed. A machine cannot tell what makes a title read as the asker's own. After you have picked the asker's title ten times, we ask how many you found, what gave the asker away, and which title you would rather read.",
+  "reading": "We count how many of ten readers found and what they say gave the asker away, set beside the makers' word overlap with the asker's and the editor's titles, and report the number of answer sets. We make no claim about people in general, only about the readers of this work.",
+  "questions": [
+    { "id": "found", "kind": "choice", "prompt": "How many of the ten did you find?", "options": ["0-3", "4-6", "7-8", "9-10"] },
+    { "id": "tell", "kind": "choice", "prompt": "What gave the asker away most often?", "options": ["it was vaguer", "it was rougher (capitals, spelling, punctuation)", "it was not a question", "it was longer or ran on", "nothing; I guessed"] },
+    { "id": "rather", "kind": "choice", "prompt": "Which title would you rather have read in a list of questions?", "options": ["usually the asker's", "usually the editor's", "usually the machine's", "no preference"] }
+  ],
+  "closes": "2027-03-31"
+}

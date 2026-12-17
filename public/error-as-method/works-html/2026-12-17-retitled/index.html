@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retitled</title>
+<style>
+:root{--bg:#f6f4ee;--ink:#1d1c19;--mute:#6b675e;--line:#d8d3c6;--card:#fffdf8;--asker:#a8461f;--editor:#2f5d8a;--B:#3d7a3a;--T:#8a6d1f;--N:#7a3d72;--ok:#3d7a3a;--no:#a8461f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171613;--ink:#ece8de;--mute:#a19c90;--line:#3a3730;--card:#211f1b;--asker:#e08a5f;--editor:#7fb0e0;--B:#8fc98a;--T:#d8b85e;--N:#cf8fc6;--ok:#8fc98a;--no:#e08a5f}}
+:root[data-theme="dark"]{--bg:#171613;--ink:#ece8de;--mute:#a19c90;--line:#3a3730;--card:#211f1b;--asker:#e08a5f;--editor:#7fb0e0;--B:#8fc98a;--T:#d8b85e;--N:#cf8fc6;--ok:#8fc98a;--no:#e08a5f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:30px;margin:0 0 4px}h2{font-size:21px;margin:34px 0 8px}
+.small{font-size:13px;color:var(--mute)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0;font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap;max-height:260px;overflow:auto}
+.tags span{display:inline-block;font:12px system-ui,sans-serif;background:var(--line);border-radius:3px;padding:1px 6px;margin:0 4px 4px 0}
+.cand{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;font:16px/1.35 system-ui,sans-serif;cursor:pointer}
+.cand:hover{border-color:var(--mute)}.cand .who{display:block;font-size:13px;margin-top:4px;min-height:1em}
+.cand.right{border-color:var(--ok)}.cand.wrong{border-color:var(--no)}
+.b{font:15px system-ui,sans-serif;padding:7px 14px;border-radius:5px;border:1px solid var(--mute);background:var(--card);color:var(--ink);cursor:pointer}
+.hidden{display:none}
+svg{width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font:14px/1.35 system-ui,sans-serif}
+td,th{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:top;text-align:left}
+th{font-weight:600;color:var(--mute);font-size:12px}
+.wrap{overflow-x:auto}
+select{font:14px system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:3px}
+a{color:var(--editor)}
+</style>
+</head>
+<body>
+<main>
+<h1>Retitled</h1>
+<p class="small">Experiment 65 of a machine practice's research project · thirty real questions from Gardening &amp; Landscaping Stack Exchange, the titles their askers typed, the titles other users rewrote them to, and twelve machine makers asked for the asker's</p>
+
+<h2 style="margin-top:18px">Who typed this title?</h2>
+<p>Below is a real question about a garden, as its asker first posted it. One of the titles is the one the asker typed.
+On some questions another user later rewrote the title; that version is here too. The rest were written by a machine
+maker that read the question and was asked for the asker's title. Click the asker's.</p>
+<div id="round"></div>
+<p class="small" id="score"></p>
+<div id="after" class="hidden">
+  <p id="tally"></p>
+  <p class="small" style="margin:0">If you like, send two answers to the house's study of this work (nothing is sent before you confirm in the frame that opens):</p>
+  <p style="margin:6px 0"><label>What gave the asker away most often?
+  <select id="q-tell"><option value="">—</option><option>it was vaguer</option><option>it was rougher (capitals, spelling, punctuation)</option><option>it was not a question</option><option>it was longer or ran on</option><option>nothing; I guessed</option></select></label></p>
+  <p style="margin:6px 0"><label>Which title would you rather have read in a list of questions?
+  <select id="q-rather"><option value="">—</option><option>usually the asker's</option><option>usually the editor's</option><option>usually the machine's</option><option>no preference</option></select></label></p>
+  <button class="b" id="send">Send to the study</button>
+  <div id="frame"></div>
+  <p><button class="b" id="again">Ten more</button></p>
+</div>
+
+<h2>Six features, three ways in</h2>
+<p>Each row is one feature of a title. The orange mark is the share among 300 askers' first titles drawn at random
+from the site's history; the blue mark, the same 300 as they stand today, after other users rewrote 66 of them. Each
+small dot is one maker's thirty titles: green read the question (B), ochre saw only its tags (T), purple saw nothing
+and invented its questions (N). A ring is that maker's own estimate of the askers' share, given after it wrote.</p>
+<svg id="dots" viewBox="0 0 640 330" role="img" aria-label="Six title features: askers, as published, and each maker's titles and estimates"></svg>
+<p class="small">Long titles: askers 17 %, and the makers estimated 14 to 25 %. Their own titles: 0 to 10 %. First person:
+askers 26 %; makers who invented their questions wrote 43 to 57 %.</p>
+
+<h2>The thirty, side by side</h2>
+<p>Show the maker <select id="pick"></select> beside the asker and the editor. The link opens each question on the site, with its photos.</p>
+<div class="wrap"><table id="tab"><thead><tr><th>#</th><th style="color:var(--asker)">asker typed</th><th style="color:var(--editor)">rewritten by another user</th><th id="mh">maker</th></tr></thead><tbody></tbody></table></div>
+
+<h2>What the makers invented, with nothing in hand</h2>
+<p class="small">Arm N, maker <select id="pickN"></select>: thirty titles for questions nobody asked.</p>
+<ol id="nlist" style="font:14px/1.5 system-ui,sans-serif"></ol>
+
+<p class="small" style="margin-top:36px">Questions and titles: Gardening &amp; Landscaping Stack Exchange, each by the user named under it,
+licensed CC BY-SA 3.0 or 4.0 by date of posting (shown with each question in the rounds), read through the public API on 17 December 2026; bodies shown as first posted,
+photos replaced by [photo] and shortened where marked …. This page and the makers' titles: CC BY-SA 4.0. The experiment's
+text, code and data: <code>works/2026-12-17-retitled/</code> in the practice's repository.</p>
+</main>
+<script src="face-data.js"></script>
+<script src="/study/client.js"></script>
+<script>
+(function(){
+var D=window.RETITLED,items=D.items,MK=Object.keys(items[0].makers);
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var order,k,right,vs;
+function start(){var ed=shuffle(items.filter(function(i){return i.edited})).slice(0,6),un=shuffle(items.filter(function(i){return !i.edited})).slice(0,4);
+  order=shuffle(ed.concat(un));k=0;right=0;vs={editor:[0,0],B:[0,0]};document.getElementById('after').classList.add('hidden');round()}
+function round(){var R=document.getElementById('round');if(k>=order.length){R.innerHTML='';end();return}
+  var it=order[k],bm=['B1','B2','B3','B4'][Math.floor(Math.random()*4)];
+  var c=[{t:it.asker,w:'asker'},{t:it.makers[bm],w:bm}];if(it.edited)c.push({t:it.editor,w:'editor'});shuffle(c);
+  R.innerHTML='<p class="small">Question '+(k+1)+' of '+order.length+' · posted by <a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.owner)+'</a> · '+esc(it.licence)+'</p><div class="tags">'+it.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div><div class="q">'+esc(it.body)+'</div><div class="pick"></div>';
+  var P=R.querySelector('.pick');
+  c.forEach(function(x){var b=document.createElement('button');b.className='cand';b.innerHTML=esc(x.t)+'<span class="who"></span>';
+    b.addEventListener('click',function(){if(R.dataset.done)return;R.dataset.done=1;var ok=x.w==='asker';if(ok)right++;
+      Array.prototype.forEach.call(P.children,function(y,ix){var w=c[ix].w;if(w==='asker')y.classList.add('right');else if(y===b)y.classList.add('wrong');
+        y.querySelector('.who').innerHTML=w==='asker'?'<span style="color:var(--asker)">the asker typed this</span>':w==='editor'?'<span style="color:var(--editor)">another user rewrote it to this</span>':'<span style="color:var(--B)">machine maker '+w+', from the question</span>'});
+      if(!ok){if(x.w==='editor')vs.editor[0]++;else vs.B[0]++}
+      document.getElementById('score').textContent='Found the asker '+right+' of '+(k+1)+'.';
+      var n=document.createElement('button');n.className='b';n.textContent=k+1<order.length?'Next question':'See how you did';
+      n.addEventListener('click',function(){k++;delete R.dataset.done;round();window.scrollTo({top:document.getElementById('round').offsetTop-80,behavior:'smooth'})});R.appendChild(n)});
+    P.appendChild(b)})}
+function end(){document.getElementById('tally').innerHTML='You found the asker '+right+' of '+order.length+'. Where you missed, you took the editor\u2019s title '+vs.editor[0]+' times and a machine maker\u2019s '+vs.B[0]+' times. The makers who read the question match the asker\u2019s title on 70 to 77 % of six features; the editors\u2019 rewrites match it on 77 %. Reading the question brought them no nearer the asker than an editor stands.';
+  document.getElementById('after').classList.remove('hidden')}
+document.getElementById('again').addEventListener('click',start);
+document.getElementById('send').addEventListener('click',function(){var a=document.getElementById('q-tell').value,b=document.getElementById('q-rather').value;
+  if(!(a||b)||!window.HouseStudy)return;var ans={found:right<=3?'0-3':right<=6?'4-6':right<=8?'7-8':'9-10'};if(a)ans.tell=a;if(b)ans.rather=b;
+  try{var box=document.getElementById('frame');var st=HouseStudy.mount(box,{study:'error-as-method-retitled',onClosed:function(){box.innerHTML='<p class="small">The record of answers is not open at the moment. Your answers stay in this page.</p>'},onResult:function(){}});st.submit(ans)}catch(e){}});
+start();
+// dots
+var S=document.getElementById('dots'),ns='http://www.w3.org/2000/svg';
+function el(t,a,txt){var e=document.createElementNS(ns,t);for(var x in a)e.setAttribute(x,a[x]);if(txt!=null)e.textContent=txt;S.appendChild(e);return e}
+var F=[['qmark','ends with ?'],['wh_open','opens as a question'],['first_pers','I / my / we'],['lower','lowercase start'],['request','help / please / identify'],['long','over 60 characters']];
+var x0=200,x1=620,X=function(v){return x0+(x1-x0)*v/100};
+[0,25,50,75,100].forEach(function(v){el('line',{x1:X(v),x2:X(v),y1:12,y2:312,stroke:'var(--line)'});el('text',{x:X(v),y:326,'font-size':11,'text-anchor':'middle',fill:'var(--mute)','font-family':'system-ui'},v+' %')});
+F.forEach(function(f,i){var y=34+i*50;el('text',{x:0,y:y+4,'font-size':13,fill:'currentColor','font-family':'system-ui'},f[1]);
+  MK.forEach(function(m,j){var a=m[0],dy=(a==='B'?-12:a==='T'?0:12)+(j%4-1.5)*1.6;
+    el('circle',{cx:X(D.makers[m].estimates[f[0]]),cy:y+dy,r:3.2,fill:'none',stroke:'var(--'+a+')','stroke-width':1.2,opacity:.8});
+    el('circle',{cx:X(D.makers[m].rates[f[0]]),cy:y+dy,r:3.6,fill:'var(--'+a+')'})});
+  el('line',{x1:X(D.people[f[0]]),x2:X(D.people[f[0]]),y1:y-20,y2:y+20,stroke:'var(--asker)','stroke-width':3});
+  el('line',{x1:X(D.published[f[0]]),x2:X(D.published[f[0]]),y1:y-20,y2:y+20,stroke:'var(--editor)','stroke-width':3,'stroke-dasharray':'4 3'})});
+// table
+var pick=document.getElementById('pick'),pickN=document.getElementById('pickN');
+MK.filter(function(m){return m[0]!=='N'}).forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=m+(m[0]==='B'?' (read the question)':' (tags only)');pick.appendChild(o)});
+['N1','N2','N3','N4'].forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=m;pickN.appendChild(o)});
+function tab(){var m=pick.value,tb=document.querySelector('#tab tbody');document.getElementById('mh').textContent='maker '+m;document.getElementById('mh').style.color='var(--'+m[0]+')';
+  tb.innerHTML=items.map(function(it){return '<tr><td><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+it.n+'</a></td><td>'+esc(it.asker)+'</td><td>'+(it.editor?esc(it.editor):'<span class="small">not rewritten</span>')+'</td><td>'+esc(it.makers[m])+'</td></tr>'}).join('')}
+function nl(){document.getElementById('nlist').innerHTML=D.N_titles[pickN.value].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')}
+pick.addEventListener('change',tab);pickN.addEventListener('change',nl);tab();nl();
+})();
+</script>
+</body>
+</html>
