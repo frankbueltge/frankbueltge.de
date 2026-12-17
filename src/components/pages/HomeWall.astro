@@ -175,7 +175,9 @@ const itemList = {
                   </div>
                 )}
                 {c.id === 'data-snack' && (
-                  <img class="wall-pan" src={MEDIA.dataSnack.scroll} alt="" width={MEDIA.dataSnack.scrollSize.width} height={MEDIA.dataSnack.scrollSize.height} loading="lazy" decoding="async" />
+                  <video muted loop playsinline preload="none" poster={MEDIA.dataSnack.poster} width={MEDIA.frontSize.width} height={MEDIA.frontSize.height}>
+                    <source src={MEDIA.dataSnack.ride} type="video/mp4" />
+                  </video>
                 )}
                 {c.id === 'datavism' && (
                   <img class="wall-zoom" src={MEDIA.datavism.front} alt="" width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} loading="lazy" decoding="async" />

@@ -48,16 +48,16 @@ export const projects: Project[] = [
     // diner that runs in the browser, and its new front page says what it is in its own words
     // (data-snack.com/counter, the front page to be). Everything below follows that page.
     tagline: {
-      de: 'Spiel die Systeme, die mit dir spielen: Fünf-Minuten-Spiele in einem 3D-Diner, der im Browser läuft.',
-      en: 'Play the systems that play you: five-minute games in a 3D diner that runs in the browser.',
+      de: 'Spiel die Systeme, die mit dir spielen: kurze Spiele in einem 3D-Diner, der im Browser läuft.',
+      en: 'Play the systems that play you: short games in a 3D diner that runs in the browser.',
     },
     description: {
-      de: 'data-snack.com ist ein Underground-Daten-Diner, gebaut als 3D-Welt, die im Browser läuft. Du trittst ein, und eine Figur aus dem festen Cast führt dich durch ein Fünf-Minuten-Spiel über Cookie-Banner, Feeds, Preise und die Firmen dahinter; am Ende gehst du mit einem Kassenbon. Gerade serviert: Cookie Roulette mit Key, vier Minuten über den Knopf, den du immer drückst. Weitere Snacks sind in Arbeit, fortgeführt über eigene Social-Kanäle.',
-      en: 'data-snack.com is an underground data diner, built as a 3D world that runs in the browser. You step inside, and a host from its recurring cast talks you through a five-minute game about cookie banners, feeds, prices and the companies behind them; you leave with a receipt. Now serving: Cookie Roulette with Key, four minutes about the button you always press. More snacks are cooking, carried on across its own social channels.',
+      de: 'data-snack.com ist ein Underground-Daten-Diner, gebaut als 3D-Welt, die im Browser läuft. Du trittst ein, und eine Figur aus dem festen Cast führt dich durch ein kurzes Spiel über Cookie-Banner, Feeds, Preise und die Firmen dahinter; am Ende gehst du mit einem Kassenbon. Gerade serviert: PAIN POINT mit Rook, acht Minuten, eine Nachtschicht als jemand anderes, und Cookie Roulette mit Key, vier Minuten über den Knopf, den du immer drückst. Weitere Snacks sind in Arbeit, fortgeführt über eigene Social-Kanäle.',
+      en: 'data-snack.com is an underground data diner, built as a 3D world that runs in the browser. You step inside, and a host from its recurring cast talks you through a short game about cookie banners, feeds, prices and the companies behind them; you leave with a receipt. Now serving: PAIN POINT with Rook, eight minutes, one night shift as somebody else, and Cookie Roulette with Key, four minutes about the button you always press. More snacks are cooking, carried on across its own social channels.',
     },
     highlights: {
-      de: ['Ein 3D-Diner im Browser, ohne Konto', 'Ein Host aus dem Cast führt durch jedes Spiel', 'Fünf Minuten über Cookie-Banner, Feeds und Preise', 'Am Ende gibt es einen Kassenbon'],
-      en: ['A 3D diner in the browser, no account', 'A host from the cast talks you through each game', 'Five minutes on cookie banners, feeds and prices', 'You leave with a receipt'],
+      de: ['Ein 3D-Diner im Browser, ohne Konto', 'Ein Host aus dem Cast führt durch jedes Spiel', 'Ein paar Minuten über Cookie-Banner, Feeds, Jobs und Preise', 'Am Ende gibt es einen Kassenbon'],
+      en: ['A 3D diner in the browser, no account', 'A host from the cast talks you through each game', 'A few minutes on cookie banners, feeds, jobs and prices', 'You leave with a receipt'],
     },
     tech: ['three.js', 'WebGL', 'Astro', 'Svelte', 'MDX', 'Firestore', 'Vercel AI SDK'],
     badge: 'live',
