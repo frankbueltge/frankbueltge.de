@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-18",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-18T05:40:31Z",
+    "counts": {
+      "botwall": 18,
+      "gone_404": 1,
+      "gone_410": 0,
+      "legal_451": 1,
+      "ok": 274,
+      "other": 1,
+      "server_error": 0,
+      "unreachable": 5
+    },
+    "decided": 277,
+    "excluded_unverifiable": 23,
+    "gone": 1,
+    "gone_ci95": [
+      0.0006,
+      0.0202
+    ],
+    "gone_rate": 0.0036,
+    "legal_451": 1,
+    "legal_451_ci95": [
+      0.0006,
+      0.0202
+    ],
+    "legal_451_rate": 0.0036,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-16",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "calgarysun.com",
+        "first_seen": "20261216180000",
+        "http_code": 404,
+        "title": "Today in Calgary: YYC celebrates 20 million passengers | Water testing planned for replacement feeder main - Calgary Herald",
+        "url": "https://calgarysun.com/calgary-news/today-in-calgary-yyc-celebrates-20-million-passengers-water-testing-planned-for-replacement-feeder-main"
+      },
+      {
+        "class": "legal_451",
+        "domain": "bangkokpost.com",
+        "first_seen": "20261216110000",
+        "http_code": 451,
+        "title_sha256": "0b32e0c71c6cc7caee5927d3ba7c59d503fe6dfeebd77d57ec31c940578010ff",
+        "url": "https://www.bangkokpost.com/business/general/3373545/the-internet-is-going-bananas-over-a-bucket"
+      }
+    ],
+    "sample_drawn_at": "2026-12-17T05:35:18Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4292,
+      "replaced": 5153,
+      "trivial": 656,
+      "update": 388
+    },
+    "day": "2026-12-17",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Mark",
+          "Carney"
+        ],
+        "after": "Mark Carney : Days after top official said that Canada does not need new alert on emergency; federal government tells Canadians to plan for banking, cellphone, electricity and other digital disruptions; comes after PM Mark Carney's 'warning' that ... |",
+        "before": "Canada Digital Disruption Preparedness: Days after top official said that Canada does not need new alert on emergency; federal government tells Canadians to plan for banking, cellphone, electricity and other digital disruptions; comes after PM Mark Carney's 'warning' that ...",
+        "detected": "2026-12-17T10:46:20Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Disruption",
+          "Preparedness",
+          "Canada",
+          "digital"
+        ],
+        "similarity": 0.944,
+        "url": "https://timesofindia.indiatimes.com/technology/tech-news/days-after-top-official-said-that-canada-does-not-need-new-alert-on-emergency-federal-government-tells-canadians-to-plan-for-banking-cellphone-electricity-and-other-digital-disruptions-comes-after-pm-mark-carneys-warning-that-/articleshow/136783981.cms",
+        "weight": 11,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Xbox",
+          "Play",
+          "Anywhere"
+        ],
+        "after": "Xbox leaks a surprise Star Wars: Knights of the Old Republic Remake trailer before The Game Awards, confirming Xbox Play Anywhere",
+        "before": "Xbox leaks a surprise Star Wars: Knights of the Old Republic Remake trailer before The Game Awards, confirming Game Pass",
+        "detected": "2026-12-17T12:46:10Z",
+        "domain": "windowscentral.com",
+        "removed": [
+          "Game",
+          "Pass"
+        ],
+        "similarity": 0.85,
+        "url": "https://www.windowscentral.com/gaming/xbox/xbox-leaks-star-wars-knights-of-the-old-republic-remake-trailer",
+        "weight": 10,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "TNF"
+        ],
+        "after": "BetMGM Bonus Code FOXNEWS Covers Your First Vikings vs Patriots Bet up to $1500 Ahead of TNF",
+        "before": "BetMGM Bonus Code FOXNEWS Covers Your First Vikings vs Patriots Bet up to $1500 Ahead of Thursday Night Footba",
+        "detected": "2026-12-17T21:04:25Z",
+        "domain": "foxnews.com",
+        "removed": [
+          "Thursday",
+          "Night",
+          "Footba"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.foxnews.com/outkick-betting/betmgm-bonus-code-foxnews-covers-your-first-vikings-vs-patriots-bet-up-1500-ahead-thursday-night-footba",
+        "weight": 8,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 14103,
+      "PAGE_TEXTCHANGE": 131563,
+      "PAGE_TITLECHANGE": 48899,
+      "UNCHANGED_CONTENT": 733747
+    },
+    "title_changes_en": 10489,
+    "trace": [
+      {
+        "bytes_billed": 25165824,
+        "created": "1797572152582",
+        "job_id": "world_gdg_counts_20261217",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 233832448,
+        "created": "1797572156777",
+        "job_id": "world_gdg_titles_20261217",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-18T05:40:31Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-17.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
