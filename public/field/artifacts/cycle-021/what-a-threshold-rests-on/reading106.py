@@ -36,6 +36,14 @@ SOURCES106 = {
 }
 
 
+RULINGS = [
+    {"id": "R106-1", "field": "period", "on": "A1, p. 8, 'Already at 1.4°C of global warming'", "first": "period none", "reader": "period current",
+     "final": "current", "why": "The sentence states the warming at which the reefs are crossing now; 'already' places it in the present. No count moves: the passage carries no citation either way."},
+    {"id": "R106-2", "field": "list_entry", "on": "A8, p. 263, the list entry behind 'Copernicus 2025'", "first": "the bulletin on January 2025 (section 4.3's list, p. 370)", "reader": "no list entry (the reader searched one list on pp. 299-300)",
+     "final": "the bulletin on January 2025", "why": "The report keeps one reference list per section; section 4.3's list on p. 370 holds the entry, found word for word by this script. The 'Copernicus Climate Change Service' of p. 46 has no entry in the Introduction's list, as both readings say."},
+]
+
+
 def norm(s):
     s = html.unescape(s)
     s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
@@ -158,18 +166,24 @@ def main():
         blind = json.loads(blind_path.read_text())
         out["checked"] += check_all(blind, "reader")
         out["reader"] = tally(blind)
-        ca = {(x["page"], x["period"], x["credited"]) for x in conductor["part_a"]}
-        ra = {(x["page"], x["period"], x["credited"]) for x in blind["part_a"]}
+        def lab(x):
+            return re.sub(r"[,.]", "", x).strip()
+        ca = {(x["page"], x["period"], lab(x["credited"])) for x in conductor["part_a"]}
+        ra = {(x["page"], x["period"], lab(x["credited"])) for x in blind["part_a"]}
         cp = {x["page"] for x in conductor["part_a"]}
         rp = {x["page"] for x in blind["part_a"]}
+        cw = {w["ref"]: (sorted(c for c in w["codes"] if c != "model"), w["model"]) for w in conductor["part_b"]["works"]}
+        rw = {w["ref"]: (sorted(c for c in w["codes"] if c != "model"), w["model"]) for w in blind["part_b"]["works"]}
         out["agreement"] = {
+            "part_a_passages_conductor": len(conductor["part_a"]), "part_a_passages_reader": len(blind["part_a"]),
             "part_a_pages_both": sorted(cp & rp), "part_a_pages_conductor_only": sorted(cp - rp),
             "part_a_pages_reader_only": sorted(rp - cp),
-            "part_a_same_code": len(ca & ra),
-            "part_b_same_codes": sum(1 for c, r in zip(sorted(conductor["part_b"]["works"], key=lambda w: w["ref"]),
-                                                      sorted(blind["part_b"]["works"], key=lambda w: w["ref"]))
-                                     if sorted(c["codes"]) == sorted(r["codes"]) and c["model"] == r["model"]),
+            "part_a_same_period_and_credit": len(ca & ra),
+            "part_a_differ": sorted([list(x) for x in ca ^ ra]),
+            "part_b_works_same_codes": sum(1 for k in cw if rw.get(k) == cw[k]),
+            "part_b_works": len(cw),
         }
+        out["rulings"] = RULINGS
     out["quotes"] = {"total": len(out["checked"]), "found": sum(1 for c in out["checked"] if c["found"])}
     c = out["conductor"]
     out["predictions"] = {

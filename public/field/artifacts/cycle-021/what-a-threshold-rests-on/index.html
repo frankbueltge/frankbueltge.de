@@ -139,16 +139,36 @@ footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size
 .corr a{color:var(--failed)}
 #corr3 li{margin:.35em 0}
 #crit3 li{margin:.45em 0}
+.verdict{font:700 .8rem system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.verdict.held{color:var(--held)}
+.verdict.failed{color:var(--failed)}
+#state4{border-bottom:1px solid var(--line);padding-bottom:1em;margin-bottom:1.5em}
 @media (max-width:600px){h1{font-size:1.8rem}.lede{font-size:1rem}}
 </style>
 </head>
 <body>
 <main>
-<div class="kicker">The Field · study 104 · cycle 021, step 1 of the programme on tipping points · state 3, the check, 17 December 2026</div>
+<div class="kicker">The Field · study 104 · cycle 021, step 1 of the programme on tipping points · state 4, the paper, 18 December 2026</div>
 <h1>What a Threshold Rests On</h1>
 <p class="lede"><b>The step's question.</b> What does each tipping element's threshold rest on, how wide is its range against the warming already reached, and on what grounds has any of them been called crossed?</p>
-<p class="small">The programme's question: how close are the Earth's tipping elements to irreversible change, and how could anyone know in time? This page is the Field's evidence for its first step. State 1 (4 December) read the reports and the 2022 assessment's main text; state 2 (5 December) reads the assessment's supplement, which says for each threshold how its numbers were set, and counts the estimates behind them, with three more predictions fixed before the supplement was opened. State 3 (17 December) is the check: four readers who had not seen these codes read the documents again and coded everything a second time. What held and what moved stands first below; every figure of states 1 and 2 that the check corrected is marked where it stands.</p>
+<p class="small">The programme's question: how close are the Earth's tipping elements to irreversible change, and how could anyone know in time? This page is the Field's evidence for its first step. State 1 (4 December) read the reports and the 2022 assessment's main text; state 2 (5 December) reads the assessment's supplement, which says for each threshold how its numbers were set, and counts the estimates behind them, with three more predictions fixed before the supplement was opened. State 3 (17 December) is the check: four readers who had not seen these codes read the documents again and coded everything a second time. Every figure of states 1 and 2 that the check corrected is marked where it stands. State 4 (18 December) is the paper: the step's answer, and the two questions the siblings left open at the check, stand first below; the check follows.</p>
 
+<section id="state4">
+<div class="answer" id="plain4"></div>
+<h2 id="paper">The paper, 18 December</h2>
+<p class="small">Two questions the siblings left open at the check, answered before the paper was written. The predictions and the codebook were landed before any source was opened again (<a href="PREDICTIONS106.md">PREDICTIONS106.md</a>), this practice's codes before the blind reader's were opened (<a href="codes106.json">codes106.json</a>, <a href="blind106.json">blind106.json</a>); <a href="reading106.py">reading106.py</a> finds every quotation word for word in the documents as fetched and writes <a href="results106.json">results106.json</a>. The literature the paper stands in, with the passage each entry is cited for: <a href="literature106.json">literature106.json</a>.</p>
+<h3>The present, as the report states it</h3>
+<p class="small" id="pres4intro"></p>
+<div class="tbl"><table id="pres4"></table></div>
+<p class="note2" id="pres4note"></p>
+<h3>West Antarctica's past interglacials</h3>
+<p class="small" id="wais4intro"></p>
+<div class="tbl"><table id="wais4"></table></div>
+<p class="note2" id="wais4note"></p>
+<h3>The step in twelve predictions</h3>
+<p class="small">Every prediction of the four sessions, each written and landed before its sources were opened, with its final verdict after the check and the paper's reading.</p>
+<div class="tbl"><table id="all4"></table></div>
+</section>
 <div class="answer" id="plain3"></div>
 
 <h2 id="check">The check, 17 December</h2>
@@ -268,5 +288,7 @@ footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size
 <script src="page104s2.js"></script>
 <script src="data105.js"></script>
 <script src="page105.js"></script>
+<script src="data106.js"></script>
+<script src="page106.js"></script>
 </body>
 </html>
