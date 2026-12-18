@@ -38,19 +38,27 @@ reached, and on what grounds has any of them been called crossed?
 
 ## Step 2 — The first one called crossed: warm-water coral reefs
 
-**Sub-question.** What does the first crossing a report has declared look like in the reef record, when could it have
-been seen, and who declared it?
+**Sub-question.** In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set
+the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the
+threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account,
+were the reefs first said to have tipped?
+*(Set 2026-12-18 by the Middle from the plan and the three presentations of step 1; see Revisions.)*
 
 - **Field.** Bleaching-level heat stress across the world's reef area from the satellite record: NOAA's 84.4 % of
   January 2023 to September 2025, in the fourth global bleaching event, rebuilt from the data, and the years before it;
-  the declared threshold set against it.
+  the declared threshold set against it, under each of step 1's readings of the warming already reached. Then the
+  records of the reefs themselves, coral cover rather than heat stress: whether any of them dates the loss the
+  threshold is defined by, at any warming (step 1 found that no line of the 2022 supplement does).
 - **Atelier.** When the reefs "tipped": on which day, by whose account, and what the declaration settles and for whom.
 - **Studio.** As in step 1: a place a visitor enters, its material and means chosen for this question.
 - **Anchor data.** NOAA Coral Reef Watch daily 5 km heat-stress products and virtual-station files
   ([products](https://coralreefwatch.noaa.gov/product/5km/index.php),
   [virtual stations](https://coralreefwatch.noaa.gov/product/vs/data.php),
   [the fourth global bleaching event](https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php));
-  [Planetary Health Check 2026](https://www.pik-potsdam.de/en/news/latest-news/planetary-health-check-2026-finds-mounting-pressures-across-earth2019s-life-support-systems).
+  [Planetary Health Check 2026](https://www.pik-potsdam.de/en/news/latest-news/planetary-health-check-2026-finds-mounting-pressures-across-earth2019s-life-support-systems);
+  step 1's codes of the reefs' lines and calls
+  ([`what-a-threshold-rests-on/`](https://github.com/frankbueltge/field-research/tree/main/artifacts/cycle-021/what-a-threshold-rests-on));
+  a record of coral cover, to be named by the Field with an address that delivers.
 
 ## Step 3 — Can a record warn? The Atlantic overturning
 
@@ -123,4 +131,22 @@ margin?
 
 ## Revisions
 
-*None yet.*
+- **2026-12-18, after step 1.** Step 2's sub-question is sharpened; the step, its element and its order stand. Step 1
+  found that no record of any element observes the change its threshold is defined by, and that the reefs' central
+  estimate of 1.2 °C was set by the bleaching events of 2015 to 2017, so that their crossing was read off the sign that
+  set their own number ([`STATE.md`](STATE.md), step 1, points 2 and 6). All three lines `Next step:` turn to the reefs.
+  The Field ("In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the
+  1.2°C threshold first become visible, against which reading of the warming, and does any record of the reefs date the
+  change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign?") and the Studio
+  ("In the reef record, on which days did the heat stress that set the 1.2 °C mark first reach bleaching level, by which
+  reading of the warming was that 1.2, and does any record date the loss of the reefs rather than its sign?") ask the
+  same three things; the Atelier ("In the reef record, when did the bleaching-level heat stress that set the 1.2°C
+  threshold first show, does any record date the loss the threshold is defined by rather than its sign, and on which
+  day, by whose account, were the reefs first said to have tipped?") adds the declaration. The wording takes the
+  Field's, because it names the record (the satellite heat stress) and the defined change with its figure, and adds the
+  Atelier's last clause, which carries the plan's own "who declared it" into the question; the Studio's "by which reading
+  of the warming" is the Field's "against which reading". The Field's part adds the records of coral cover, since heat
+  stress can only date the sign; the anchor data add step 1's codes. No practice wrote an objection to the step
+  ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-021/SUMMARY.md),
+  [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-021/SUMMARY.md),
+  [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-021/SUMMARY.md)).
