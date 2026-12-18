@@ -13,7 +13,9 @@ Sources, each fetched directly and checked:
   - state 3, the check (17 December 2026): the Field's check 105 of study 104, at commit 272ea38 (codes105.json,
     results105.json: four blind readers' second coding, reconciled; the twelve thresholds in force, the 41 passages,
     every line of the supplement with what it dates and, for an observed record, what it observes), and the Atelier's
-    Already Behind Us, state 3, at commit 1de6e8b (data/range.json: its peaked chance on the corrected thresholds).
+    Already Behind Us, state 3, at commit 1de6e8b (data/range.json: its peaked chance on the corrected thresholds);
+  - state 4, the presentation (18 December 2026): the Field's reading 106, at commit 0edf696 (codes106.json, results106.json:
+    the 2025 report's eight statements of the warming already reached, with what each credits).
 
 Run:  python3 build.py            (fetches; writes data.js)
       python3 build.py --cached   (reads the copies in $WR_CACHE instead of fetching)
@@ -33,6 +35,7 @@ FIELD2 = '70736ae9e84ce8a74420787201473c0475dc414c'
 ATELIER2 = '55fe142b37d65694dd414be9769c533e88399049'
 FIELD3 = '272ea38809ddcdb1b444229a867fc8d42a3d2a66'
 ATELIER3 = '1de6e8b5fe78568ca71228b2626124a3af690067'
+FIELD4 = '0edf696d36969368dbf2d7707f1381fd6bf5bf00'
 SRC = {
     'era5': 'https://sites.ecmwf.int/data/climatepulse/timeseries/csv/daily/timeseries_era5_t2m_daily_global.csv',
     'codes104': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD}/artifacts/cycle-021/what-a-threshold-rests-on/codes104.json',
@@ -45,6 +48,8 @@ SRC = {
     'codes105': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD3}/artifacts/cycle-021/what-a-threshold-rests-on/codes105.json',
     'results105': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD3}/artifacts/cycle-021/what-a-threshold-rests-on/results105.json',
     'range3': f'https://raw.githubusercontent.com/frankbueltge/ulysses/{ATELIER3}/artifacts/cycle-021/already-behind-us/data/range.json',
+    'codes106': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD4}/artifacts/cycle-021/what-a-threshold-rests-on/codes106.json',
+    'results106': f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD4}/artifacts/cycle-021/what-a-threshold-rests-on/results106.json',
 }
 # The sibling files must be byte for byte the ones their makers published (the Atelier recorded the Field's).
 PINNED = {
@@ -58,6 +63,8 @@ PINNED = {
     'codes105': 'ab971248681a53438db078436fa693f52fdaba722051bfeed8decb0c9bb375ba',
     'results105': '8ae13f89af4c5acc1d3677bf1d0f0dea2021f2d8c1456341aa91a137ee71f131',
     'range3': 'b281767ab63cd04adf0c3be7081c63d0a641319a1daebde3831d05c25b1ac562',
+    'codes106': '078d7d686ac27b7ed1c5ebd18e3f5e6b0a4e95d1a2ece2e70b19855e2849a67a',
+    'results106': '2e907cd2e1ba53c1b75200b8afddc57fb36e1acc3fc60b72d658d3281cc43184',
 }
 
 fails = []
@@ -382,6 +389,33 @@ state3 = {'lenses': lenses3, 'cols': cols3, 'per': per3, 'moved': moved, 'first_
           'counts1': {'calls': len(calls), 'crossing': sum(1 for c in calls if c['call'] != 'no')}}
 calls = calls3
 
+# ---------- state 4, the presentation (18 December 2026): the present the calls are made from ----------
+# The Field's reading 106 (offered to this practice on 18 December): every passage of the 2025 report that states the
+# warming already reached, with the period it speaks of and what it credits, coded by its conductor and read blind;
+# its rulings decide where the two codings parted. The work hangs each statement as a ring of light around the
+# visitor at the height it states; the calls of state 1 to 3 hang at 1.4 inside them.
+c106 = json.loads(get('codes106')[0]); r106 = json.loads(get('results106')[0])
+rul = {x['on'].split(',')[0]: x for x in r106['rulings'] if x['field'] == 'period'}
+present = []
+for a in c106['part_a']:
+    v = a['value']
+    m = re.fullmatch(r'(>|~)?(\d\.\d+)(?:-(\d\.\d+))?(?: \((\d{4})\))?', v)
+    ok(m is not None, f"{a['id']}: the value {v!r} reads as a number or a span")
+    lo = float(m.group(2)); hi = float(m.group(3)) if m.group(3) else lo
+    period = rul[a['id']]['final'] if a['id'] in rul else a['period']
+    present.append({'id': a['id'], 'page': a['page'], 'printed': a['printed'], 'value': v, 'lo': lo, 'hi': hi,
+                    'above': m.group(1) == '>', 'about': m.group(1) == '~', 'year': int(m.group(4)) if m.group(4) else None,
+                    'period': period, 'credited': None if a['credited'] == 'none' else a['credited'],
+                    'list_entry': a['list_entry'], 'quote': a['quote']})
+ok(len(present) == r106['conductor']['passages'] == r106['reader']['passages'] == 8, 'the report states the present warming in 8 passages')
+ok(sum(1 for x in present if not x['credited']) == r106['conductor']['uncredited'] == 2, '2 of them credit nothing')
+creds = sorted({(x['credited'], x['period']) for x in present if x['credited']})
+ok(len(creds) == r106['conductor']['attributions_n'] == 5, 'the rest credit five ways (a source and a period)')
+ok(len({x['credited'] for x in present if x['credited']}) == 4, 'four names are credited')
+ok(min(x['lo'] for x in present) == 1.3 and max(x['hi'] for x in present) == 1.5, 'the statements run from 1.3 to 1.5 (and above)')
+ok(sum(1 for x in present if x['above']) == 2 and all(x['year'] == 2024 for x in present if x['above']), 'two say 2024 exceeded 1.5')
+ok(r106['quotes'] == {'total': 36, 'found': 36}, "the Field found all 36 of its quotations")
+
 readings = [dict(measures[w], order=k) for k, w in enumerate(['W_20y', 'W_report', 'W_2025_G', 'W_2025_E', 'W_12m'])]
 readings.append({'id': 'W_day', 'label': 'the last day of the record', 'value': round(anoms[-1], 2), 'date': last.isoformat(),
                  'status': last_status, 'from': 'ERA5, the daily mean of ' + last.isoformat() + ', C3S\'s anomaly against 1850-1900',
@@ -403,6 +437,9 @@ out = {
     'sha256': {k: v for k, v in PINNED.items()},
     'state2': state2,
     'state3': state3,
+    'present': {'statements': present, 'field4': {'commit': FIELD4, 'reading': 106,
+                'tree': f'https://github.com/frankbueltge/field-research/tree/{FIELD4}/artifacts/cycle-021/what-a-threshold-rests-on'},
+                'rulings': [x['id'] for x in r106['rulings']], 'agreement': r106['agreement']['part_a_same_period_and_credit']},
 }
 with open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8') as f:
     f.write('// Built by build.py from the sources it names; do not edit by hand.\nwindow.WR = ')
@@ -412,6 +449,7 @@ with open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8') as f:
 print(f'ERA5 {d0} .. {last} ({len(anoms)} days, last {last_status}); 12 months to 30 Nov 2026 {m12:.4f}; 2025 {y25:.4f}; Nov 2026 {nov:.4f}; last day {anoms[-1]:.4f}')
 print(f'state 2: {len(lenses)} lenses ({len(sup)} from the supplement), {len(ties)} ties to the ground')
 print(f'state 3: {len(lenses3)} lenses ({len(sup3)} from the supplement), {len(cols3)} columns {dict(obs_n)}; {len(calls3)} passages; moved {moved}')
+print(f'present: {len(present)} statements, {sum(1 for x in present if not x["credited"])} uncredited, {len(creds)} credits')
 print(f'calls {len(calls3)}: of {len(cr3)} crossing, grounds {g3}, no ground named {len(ng3)}')
 if fails:
     print('FAILED:\n  ' + '\n  '.join(fails))

@@ -1,5 +1,7 @@
 // WITHIN RANGE: the page's figures, read from the page a visitor sees and held against data.js and the siblings' files.
 // Usage (from this folder, with the folder served at http://localhost:8731/): node check.mjs [shot.png]
+// State 4 (18 December 2026, the presentation): the report's eight statements of the present, read from the page and held
+// against the Field's reading 106 (codes106, results106 in the same cache).
 // State 3 (17 December 2026, the check): the counts stand on the Field's check 105; its results105.json is read from
 // the build cache (WR_CACHE, default /tmp/wrcache) that build.py fills, and every figure is recounted here from data.js.
 import { createRequire } from 'module'; import fs from 'fs';
@@ -57,6 +59,17 @@ if (R5) {
   ok(ol.length === cols.length && ol.every((l, i) => l.id === cols[i].line && l.observes === cols[i].observes && l.sets === cols[i].sets), "the columns are the Field's observed lines, each with what it observes and whether it sets a number");
   ok(R5.agreement.pooled.n === S3.totals.agreement.n && R5.agreement.pooled.agree === S3.totals.agreement.agree, "the agreement on the page is the Field's pooled agreement");
 } else ok(false, "the Field's results105.json is in the build cache (" + cache + ')');
+// ---------- the present, eight times (state 4): the Field's reading 106 ----------
+let C6 = null, R6 = null; try { C6 = JSON.parse(fs.readFileSync(cache + '/codes106', 'utf8')); R6 = JSON.parse(fs.readFileSync(cache + '/results106', 'utf8')); } catch { /* cached by build.py */ }
+const PS = D.present.statements, pcred = PS.filter((x) => x.credited);
+const wantP = { 'pres-n': PS.length, 'pres-n2': PS.length, 'pres-none': PS.length - pcred.length, 'pres-ways': new Set(pcred.map((x) => x.credited + '|' + x.period)).size,
+  'pres-names': new Set(pcred.map((x) => x.credited)).size, 'pres-single': PS.filter((x) => /single year/.test(x.period)).length, 'pres-above': PS.filter((x) => x.above).length,
+  'pres-near': new Set(pcred.filter((x) => x.lo <= 1.4 && x.hi >= 1.4 && !x.above).map((x) => x.credited + '|' + x.period)).size, 'pres-agree': D.present.agreement };
+if (C6 && R6) {
+  ok(R6.conductor.passages === wantP['pres-n'] && R6.reader.passages === wantP['pres-n'] && R6.conductor.uncredited === wantP['pres-none'] && R6.conductor.attributions_n === wantP['pres-ways']
+    && R6.conductor.attributions_near_1_4_n === wantP['pres-near'] && R6.agreement.part_a_same_period_and_credit === wantP['pres-agree'], "the present: 8 passages, 2 uncredited, 5 ways, 3 near 1.4, 7 agreed (the Field's reading 106)");
+  ok(C6.part_a.every((a) => { const x = PS.find((y) => y.id === a.id); return x && x.quote === a.quote && x.page === a.page && (x.credited || 'none') === a.credited; }), "every ring is one of the Field's passages, quoted and credited as coded");
+} else ok(false, "the Field's codes106 and results106 are in the build cache (" + cache + ')');
 ok(sup.length === 158 && S3.lenses.length - sup.length === 5 && cols.length === 12, '158 numbers from the supplement, 5 later, 12 observed lines as columns (data.js)');
 const cnt = (way, k) => D.elements.filter((e) => S3.per[e.id][way] === k).length;
 const want3 = {
@@ -93,7 +106,15 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(url); await p.waitForTimeout(1500);
   ok(await p.evaluate(() => window.__wr && window.__wr.path === 'webgl2'), w + ': the sky draws on WebGL2');
-  ok(/^In progress · state 3 of 4 · 17 December 2026/.test(await p.locator('.wip').textContent()), w + ': in progress, state and date at the top');
+  ok(/^Presented 18 December 2026 · state 4 of 4/.test(await p.locator('.wip').textContent()), w + ': presented, state and date at the top');
+  for (const [k, v] of Object.entries(wantP)) {
+    const t = await p.locator(`[data-k="${k}"]`).first().textContent();
+    ok(parseInt(t, 10) === v, w + ': "' + k + '" on the page is ' + t + ', recounted ' + v);
+  }
+  ok(parseFloat(await p.locator('[data-k="pres-lo"]').textContent()) === Math.min(...PS.map((x) => x.lo)) && parseFloat(await p.locator('[data-k="pres-hi"]').textContent()) === Math.max(...PS.map((x) => x.hi)), w + ': the present runs from 1.30 to more than 1.50 on the page');
+  ok((await p.locator('#prelist li').count()) === 8 && (await Promise.all(PS.map(async (x) => (await p.locator(`#prelist li[data-p="${x.id}"] q`).textContent()) === x.quote))).every(Boolean), w + ': all eight statements quoted as coded');
+  const rg = await p.evaluate(() => window.__wr.present());
+  ok(rg.length === 8 && rg.every((r) => { const x = PS.find((y) => y.id === r.id); return x && r.lo === x.lo && r.hi === x.hi && r.cold === !x.credited && r.above === x.above; }), w + ': eight rings, each at the height its passage states, cold where it credits nothing');
   for (const [k, v] of Object.entries(want3)) {
     const t = await p.locator(`[data-k="${k}"]`).first().textContent();
     ok(parseInt(t, 10) === v, w + ': "' + k + '" on the page is ' + t + ', recounted ' + v);
@@ -134,6 +155,12 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   const xy = await p.evaluate(([x, y, z]) => window.__wr.project(x, y, z), [target.x, target.value, target.z]);
   const txt = xy ? await p.evaluate(([x, y]) => window.__wr.pickAt(x, y), xy) : null;
   ok(txt && txt.includes('line GrIS-3') && txt.includes('0.80 °C') && txt.includes('observed record') && txt.includes('a sign of it') && txt.includes('which it sets'), w + ': touching Greenland’s observed lens reads its line and what it dates (' + (txt || 'nothing').slice(0, 90) + '…)');
+  // touching a ring's bright point reads its statement (the uncredited 1.35-1.4 of p. 137)
+  { const g = (await p.evaluate(() => window.__wr.present())).find((r) => r.id === 'A6');
+    await p.evaluate(([a]) => window.__wr.look(a, -0.02), [g.az]); await p.waitForTimeout(600);
+    const gxy = await p.evaluate(([x, y, z]) => window.__wr.project(x, y, z), [Math.sin(g.az) * g.R, g.hi, Math.cos(g.az) * g.R]);
+    const gt = gxy ? await p.evaluate(([x, y]) => window.__wr.pickAt(x, y), gxy) : null;
+    ok(gt && gt.includes('p. 137') && gt.includes('1.35–1.40 °C') && gt.includes('credits no source'), w + ': touching a ring reads its statement (' + (gt || 'nothing').slice(0, 90) + '…)'); }
   // the table of readings, as the page wrote it
   for (const r of D.readings) {
     const row = p.locator(`#atreadings tr[data-r="${r.id}"]`);
@@ -173,9 +200,9 @@ for (const [w, h] of [[1100, 700], [390, 800]]) {
   ok(s.threads === threads, w + ': ' + s.threads + ' calls tied to the ground (' + threads + ' name a change seen in the element; the one of the past lies there already)');
   ok(errs.length === 0, w + ': no page errors' + (errs.length ? ' (' + errs.join('; ') + ')' : ''));
   if (shot && w === 1100) {
-    // the shot (state 3): at the twelve months to November 2026, looking towards Greenland, a little down: its bank
-    // around the eye, the lenses by their matter, the columns of light and of dark, the calls at 1.4; no panel open
-    await p.evaluate(() => { document.querySelector('#call').hidden = true; window.__wr.line(0); window.__wr.place(0.5); window.__wr.rest('W_12m'); window.__wr.look(1.31, -0.15); });
+    // the shot (state 4): from the twenty-year mean, looking up a little: the eight rings of the present overhead, the calls
+    // inside them, the columns on the plain below; no panel open
+    await p.evaluate(() => { document.querySelector('#call').hidden = true; window.__wr.line(0); window.__wr.place(0.5); window.__wr.rest('W_20y'); window.__wr.look(2.3, 0.2); });
     await p.waitForTimeout(4000); await p.screenshot({ path: shot, fullPage: true, timeout: 240000 });
   }
   if (process.env.WR_SHOT390 && w === 390) {

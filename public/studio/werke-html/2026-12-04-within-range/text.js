@@ -80,5 +80,15 @@
   const fill = (k, v) => { for (const el of document.querySelectorAll(`[data-k="${k}"]`)) el.textContent = v; };
   fill('chk-calls', calls.length); fill('chk-calls2', calls.length); fill('chk-crossing', crossing.length); fill('chk-not', calls.length - crossing.length);
   fill('chk-narrower', cnt('w3a', 'narrower').length); fill('chk-top', fmt(Math.max(...cols.map((t) => t.top))));
+
+  // the present, eight times (state 4): the report's statements of the warming already reached (the Field's reading 106)
+  if (D.present) {
+    const P = D.present.statements, cred = P.filter((x) => x.credited), creds = new Set(cred.map((x) => x.credited + '|' + x.period));
+    const names = new Set(cred.map((x) => x.credited)), vw = (x) => (x.above ? 'more than ' : x.about ? 'about ' : '') + (x.hi > x.lo ? fmt(x.lo) + '–' + fmt(x.hi) : fmt(x.lo)) + ' °C';
+    const near = cred.filter((x) => x.lo <= 1.4 && x.hi >= 1.4 && !x.above);
+    $('#presum').innerHTML = `The calls hang at 1.4, the warming both documents read as now. The report itself states the warming already reached in <span data-k="pres-n">${P.length}</span> passages, from <span data-k="pres-lo">${fmt(Math.min(...P.map((x) => x.lo)))}</span> to more than <span data-k="pres-hi">${fmt(Math.max(...P.map((x) => x.hi)))}</span> °C. <span data-k="pres-none">${P.length - cred.length}</span> credit no source; the other ${cred.length} credit it in <span data-k="pres-ways">${creds.size}</span> ways, <span data-k="pres-names">${names.size}</span> sources each named for a period: a thirty-year average, the present, a single year. <span data-k="pres-single">${P.filter((x) => /single year/.test(x.period)).length}</span> speak of a single year, and of these <span data-k="pres-above">${P.filter((x) => x.above).length}</span> say 2024 exceeded 1.5. <span data-k="pres-near">${new Set(near.map((x) => x.credited + '|' + x.period)).size}</span> of those ways stand behind a figure of about 1.4, the one the reefs’ calls are read against. In the sky each passage is a ring at the height it states.`;
+    $('#prelist').innerHTML = [...P].sort((a, b) => a.page - b.page).map((x) => `<li data-p="${x.id}"><q>${esc(x.quote)}</q><span class="src">${x.id} · the Global Tipping Points Report 2025, p. ${x.page} · <span data-k="pv">${vw(x)}</span>, of ${x.period === 'current' ? 'the present' : esc(x.period)} · ${x.credited ? 'credited to ' + esc(x.credited) : '<b>credits no source</b>'}</span></li>`).join('');
+    fill('pres-n2', P.length); fill('pres-agree', D.present.agreement);
+  }
   $('#eraline').innerHTML = `The record as built: ${esc(D.era5.start)} to ${esc(D.era5.last)} (${D.era5.days.toLocaleString('en-GB')} days; the last ${D.era5.last_status === 'PRELIMINARY' ? 'preliminary' : 'final'}), sha256 <code>${esc(D.era5.sha256.slice(0, 12))}…</code>.`;
 })();

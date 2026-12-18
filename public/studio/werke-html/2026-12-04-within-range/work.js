@@ -202,6 +202,14 @@
       seen: c.grounds.state === 'yes' && !c.past, none: Object.values(c.grounds).every((v) => v === 'no'), on: 0 };
   });
 
+  // state 4, the presentation (18 December 2026): the present the calls are made from. The report states the warming
+  // already reached in eight passages (the Field's reading 106); each hangs as a ring of light around the visitor at the
+  // height it states, a span as a band; a ring that credits nothing is cold and dim; one that speaks of a single year
+  // is broken; one that says "exceeding" carries ticks upward. The calls of 1.4 hang inside them.
+  const PRES = (D.present ? D.present.statements : []).slice().sort((a, b) => a.lo - b.lo || a.hi - b.hi);
+  const rings = PRES.map((st, i) => ({ st, i, R: 1.05 + i * 0.2, az0: (i + 0.5) * (Math.PI / 4) + 0.2,
+    single: /single year/.test(st.period), cold: !st.credited }));
+
   // ---------------- WebGL2 ----------------
   const cv = $('#gl'), ov = $('#ov'), oc = ov.getContext('2d');
   const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
@@ -565,6 +573,12 @@ void main(){
   const tieHtml = (T) => `<q>${T.t.quote}</q><span class="src">${DOCNAME[T.t.doc] || T.t.doc}${T.t.page ? ', p. ' + T.t.page : ''}, line ${T.t.line} · ${ELI[T.t.el].name} · an observed record`
     + ` · it observes ${T.t.observes === 'no' ? 'that the change is not happening (a “no”), so its line is cold and its column dark' : 'a sign of the change or another change, not the change the supplement defines'}`
     + ` · ${T.t.valued ? 'it gives ' + fmt(T.t.top) + ' °C' : 'it gives no number and supports ' + tiesW(T.t.ties) + ', ' + fmt(T.t.top) + ' °C'}${T.t.sets === 'sets' ? ', a number it sets' : ''}</span>`;
+  const ringHtml = (G) => {
+    const st = G.st, v = (st.above ? 'more than ' : st.about ? 'about ' : '') + (st.hi > st.lo ? fmt(st.lo) + '–' + fmt(st.hi) : fmt(st.lo)) + ' °C';
+    return `<q>${st.quote}</q><span class="src">the Global Tipping Points Report 2025, p. ${st.page} · the warming already reached, as this passage states it: ${v}, of ${st.period === 'current' ? 'the present' : st.period}`
+      + ` · ${st.credited ? 'credited to ' + st.credited : 'it credits no source, so its ring is cold'}${st.single ? ' · a single year, so its ring is broken' : ''}`
+      + ` · one of the report’s 8 statements of the present (the Field’s reading 106)</span>`;
+  };
   const say = (html, ms) => {
     const box = $('#said'); const p = document.createElement('p'); p.innerHTML = html; box.prepend(p);
     while (box.children.length > 2) box.lastChild.remove();
@@ -680,7 +694,7 @@ void main(){
   const pick = (ev) => {
     const r = cv.getBoundingClientRect(); const x = ev.clientX - r.left, y = ev.clientY - r.top; let best = null, bd = 28;
     for (const q of projected) { const d = Math.hypot(q.sx - x, q.sy - y) - (q.r || 0); if (d < bd) { bd = d; best = q; } }
-    if (best) { $('#call').innerHTML = (best.lens ? lensHtml(best.lens) : best.tie ? tieHtml(best.tie) : callHtml(best.L.c)) + '<button type="button" class="x" aria-label="close">×</button>'; $('#call').hidden = false;
+    if (best) { $('#call').innerHTML = (best.ring ? ringHtml(best.ring) : best.lens ? lensHtml(best.lens) : best.tie ? tieHtml(best.tie) : callHtml(best.L.c)) + '<button type="button" class="x" aria-label="close">×</button>'; $('#call').hidden = false;
       $('#call .x').addEventListener('click', () => { $('#call').hidden = true; }); }
   };
 
@@ -794,6 +808,46 @@ void main(){
         }
       }
     }
+    oc.globalCompositeOperation = 'lighter';
+    // the present: eight rings, each at the warming one passage of the report states as already reached
+    const presOn = S.mode === 'rest' ? 1 : S.runIdx >= docIdx.R25 ? 1 : 0;
+    if (presOn) {
+      const secOf = (x, z) => { let a = Math.atan2(x, z); if (a < 0) a += Math.PI * 2; return Math.min(11, Math.floor(a / (Math.PI * 2) * 12)); };
+      const NS = 120;
+      for (const G of rings) {
+        const st = G.st, col = G.cold ? '140,160,200' : '255,226,184', base = G.cold ? 0.38 : 0.82;
+        const pt = (j, y) => { const a = (j / NS) * Math.PI * 2; return [Math.sin(a) * G.R, y, Math.cos(a) * G.R]; };
+        let pl = null, ph = null;
+        for (let j = 0; j <= NS; j++) {
+          const P0 = pt(j, st.lo), P1 = pt(j, st.hi), q0 = project(P0, B, asp), q1 = st.hi > st.lo ? project(P1, B, asp) : q0;
+          const tr = q0 ? Math.exp(-opticalDepth(P0, secOf(P0[0], P0[2]))) : 0;
+          const s0 = q0 ? scr(q0) : null, s1 = q1 ? scr(q1) : null;
+          const gap = G.single && (j % 6) >= 4;
+          if (q0 && pl && !gap) {
+            const a = base * Math.min(tr, pl[2]);
+            if (a > 0.01) {
+              if (st.hi > st.lo && s1 && ph) {   // a span: a band of faint light between its two edges
+                oc.fillStyle = `rgba(${col},${a * 0.09})`; oc.beginPath(); oc.moveTo(pl[0], pl[1]); oc.lineTo(s0[0], s0[1]); oc.lineTo(s1[0], s1[1]); oc.lineTo(ph[0], ph[1]); oc.closePath(); oc.fill();
+                seg(ph, s1, `rgba(${col},${a * 0.7})`, 1);
+              }
+              seg(pl, s0, `rgba(${col},${a})`, Math.max(1, Math.min(2.4, 2.6 / Math.sqrt(q0[2]))));
+              if (st.above && j % 4 === 0) { const qa = project(pt(j, st.lo + 0.05), B, asp); if (qa) seg(s0, scr(qa), `rgba(${col},${a * 0.8})`, 1); }
+            }
+          }
+          pl = q0 ? [s0[0], s0[1], tr] : null; ph = s1;
+        }
+        // where the ring is read: one point of it, in its own eighth of the sky
+        const PA = [Math.sin(G.az0) * G.R, st.hi, Math.cos(G.az0) * G.R], qa = project(PA, B, asp);
+        if (qa) {
+          const [x, y] = scr(qa), a = (G.cold ? 0.5 : 0.95) * Math.exp(-opticalDepth(PA, secOf(PA[0], PA[2])));
+          if (a > 0.03) {
+            oc.fillStyle = `rgba(${col},${a})`; oc.beginPath(); oc.arc(x, y, 2.6, 0, Math.PI * 2); oc.fill();
+            oc.font = '11px ui-monospace, Menlo, monospace'; oc.fillText((st.above ? '>' : st.about ? '~' : '') + (st.hi > st.lo ? fmt(st.lo) + '–' + fmt(st.hi) : fmt(st.lo)), x + 6, y - 5);
+          }
+          projected.push({ ring: G, sx: x, sy: y, r: 6 });
+        }
+      }
+    }
     oc.globalCompositeOperation = 'source-over';
     for (const L of lenses) {
       const pr = project([L.px, L.py, L.pz], B, asp); if (!pr || Math.abs(pr[0]) > 1.1 || Math.abs(pr[1]) > 1.1) continue;
@@ -828,6 +882,7 @@ void main(){
     ties: () => ties.map((T) => ({ el: T.t.el, line: T.t.line, top: T.t.top, x: T.px, z: T.pz })),
     sectors: () => EL.map((e) => ({ id: e.id, az: e.az })),
     place: (u) => { S.place = u; }, sheets: () => EL.map((e) => ({ id: e.id, h: sheetH(e) })),
+    present: () => rings.map((G) => ({ id: G.st.id, lo: G.st.lo, hi: G.st.hi, R: G.R, cold: G.cold, single: G.single, above: G.st.above, az: G.az0 })),
     calls: () => lights.map((L) => ({ id: L.c.id, y: L.y, k: L.k, past: L.past, seen: L.seen })),
     cols: () => ties.map((T) => ({ el: T.t.el, line: T.t.line, top: T.t.top, no: T.no, x: T.px, z: T.pz })),
     pickAt: (x, y) => { pick({ clientX: cv.getBoundingClientRect().left + x, clientY: cv.getBoundingClientRect().top + y }); return $('#call').hidden ? null : $('#call').textContent; },
