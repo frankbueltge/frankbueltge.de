@@ -433,12 +433,14 @@ const workLd = work ? workJsonLd(work, locale, canonical) : null
       startPage()
     </script>
 
-    {/* Web Analytics — Umami, first-party via a Cloudflare Pages Function proxy (functions/stats/).
-        The browser only ever requests /stats/* on this domain; the proxy forwards to our own
-        self-hosted Umami instance (stats.frankbueltge.de, EU/Frankfurt on Vercel + Neon). No
-        third-party request leaves the browser, so the Beifang „null Drittanbieter-Requests" claim
-        still holds and no external CSP source is needed. Cookieless, no personal data, no
-        third-country transfer. (Migrated from Umami Cloud to self-hosted 2026-07.) */}
-    {analytics && <script defer src="/stats/script.js" data-website-id="cea1def9-863b-44e8-9f79-84837cf9cc42" data-host-url="/stats"></script>}
+    {/* Web Analytics — self-hosted Umami at stats.frankbueltge.de (EU/Frankfurt on Vercel + Neon).
+        The tracker code still comes from this origin through the Pages Function in functions/stats/,
+        so script-src names no other host. Each visit is sent straight to stats.frankbueltge.de: a
+        subdomain of this site, so still no third-party request in the Beifang sense (same registrable
+        domain), and connect-src already allows it. Sending it straight is what lets Umami see where
+        a visit comes from — through the proxy, Cloudflare drops CF-IPCountry on the way to a host
+        outside Cloudflare, and Umami could only locate the Cloudflare data centre (2026-12-18).
+        Cookieless, no personal data. (Migrated from Umami Cloud to self-hosted 2026-07.) */}
+    {analytics && <script defer src="/stats/script.js" data-website-id="cea1def9-863b-44e8-9f79-84837cf9cc42" data-host-url="https://stats.frankbueltge.de"></script>}
   </body>
 </html>
