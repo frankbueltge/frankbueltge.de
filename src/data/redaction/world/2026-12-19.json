@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-19",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-19T05:40:00Z",
+    "counts": {
+      "botwall": 17,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 279,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 4
+    },
+    "decided": 279,
+    "excluded_unverifiable": 21,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0136
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0136
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-17",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-18T05:36:10Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4947,
+      "replaced": 4972,
+      "trivial": 724,
+      "update": 457
+    },
+    "day": "2026-12-18",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Nikal",
+          "Ke",
+          "Bhaga"
+        ],
+        "after": "Chor Nikal Ke Bhaga 2 Review: Yami Gautam And Sunny Kaushal Pull Out All Stops 'Mid-Sea' While Spearheading This Must-Watch Thriller!",
+        "before": "Chor Nikalke Bhaaga 2 Review: Yami Gautam And Sunny Kaushal Pull Out All Stops 'Mid-Sea' While Spearheading This Must-Watch Thriller!",
+        "detected": "2026-12-18T11:18:15Z",
+        "domain": "freepressjournal.in",
+        "removed": [
+          "Nikalke",
+          "Bhaaga"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.freepressjournal.in/entertainment/chor-nikalke-bhaaga-2-review-yami-gautam-and-sunny-kaushal-pull-out-all-stops-mid-sea-while-spearheading-this-must-watch-thriller",
+        "weight": 10,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Dark",
+          "Fantasy",
+          "FPS"
+        ],
+        "after": "Community Feedback Reshaped Dark Fantasy FPS Witchfire with Dedicated Melee and the Gnosis World-Tier System, as The Astronauts Set 1.0 for February 16, 2027",
+        "before": "Community Feedback Reshaped Million-Seller Witchfire with Dedicated Melee and the Gnosis World-Tier System, as The Astronauts Set 1.0 for February 16, 2027",
+        "detected": "2026-12-18T02:18:02Z",
+        "domain": "wccftech.com",
+        "removed": [
+          "Million",
+          "Seller"
+        ],
+        "similarity": 0.815,
+        "url": "https://wccftech.com/witchfire-million-seller-1-0-release-date-february-16-2027/",
+        "weight": 10,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "RS",
+          "e",
+          "tron",
+          "GT"
+        ],
+        "after": "Even William can't escape London traffic! Prince of Wales was left waiting to turn into Buckingham Palace as he drove himself and Kate to King's lunch in an Audi RS e-tron GT",
+        "before": "Even William can't escape London traffic! Prince of Wales was left waiting to turn into Buckingham Palace as he drove himself and Kate to King's lunch in an Audi RS3",
+        "detected": "2026-12-18T15:01:25Z",
+        "domain": "dailymail.com",
+        "removed": [
+          "RS3"
+        ],
+        "similarity": 0.857,
+        "url": "https://www.dailymail.com/news/royals/article-16376439/Even-William-escape-London-traffic-Prince-Wales-left-waiting-turn-Buckingham-Palace-drove-Kate-Kings-lunch-Audi-RS3.html",
+        "weight": 8,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 13472,
+      "PAGE_TEXTCHANGE": 124109,
+      "PAGE_TITLECHANGE": 47834,
+      "UNCHANGED_CONTENT": 716003
+    },
+    "title_changes_en": 11100,
+    "trace": [
+      {
+        "bytes_billed": 24117248,
+        "created": "1797658498352",
+        "job_id": "world_gdg_counts_20261218",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 227540992,
+        "created": "1797658502605",
+        "job_id": "world_gdg_titles_20261218",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-19T05:40:00Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-18.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
