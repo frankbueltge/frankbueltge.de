@@ -210,6 +210,63 @@
 /error-as-method/works-html/:slug/:part/*
   X-Robots-Tag: noindex, follow
 
+# ——— Search index, second round (2026-12-20, Frank's ask, wording private) ——————————————————————
+# The site should be found for its owner's name and his projects. It stood in the index with some
+# 800 pages, about 700 of them written by machines night after night: the ledger's days and
+# topics, the nightly line's works, the practices' works, sessions and presentations. They all stay
+# served and linked, and every house keeps its front door in the index (/trending, /trending/topics,
+# /error-as-method, /field, /studio, /atelier, /n-1 and their works lists); what leaves the index is
+# the single nightly page below a door. `follow` keeps their links counted. The sitemaps read these
+# rules too (src/lib/seo/noindex.mjs). To put a family back, delete its rule.
+#
+# Common Ground: the ledger's days and its topics. Every source stays in the ledger.
+/trending/20*
+  X-Robots-Tag: noindex, follow
+
+/trending/topics/:slug/
+  X-Robots-Tag: noindex, follow
+
+# The nightly line's works.
+/error-as-method/20*
+  X-Robots-Tag: noindex, follow
+
+/error-as-method/works-html/*
+  X-Robots-Tag: noindex, follow
+
+# The practices' works, sessions, papers and cycle presentations.
+/field/artifacts/*
+  X-Robots-Tag: noindex, follow
+
+/field/werke/*
+  X-Robots-Tag: noindex, follow
+
+/field/presentations/*
+  X-Robots-Tag: noindex, follow
+
+/field/papers/:cycle/
+  X-Robots-Tag: noindex, follow
+
+/studio/werke-html/*
+  X-Robots-Tag: noindex, follow
+
+/studio/presentations/*
+  X-Robots-Tag: noindex, follow
+
+/atelier/werke/*
+  X-Robots-Tag: noindex, follow
+
+/atelier/werke-html/*
+  X-Robots-Tag: noindex, follow
+
+/atelier/presentations/*
+  X-Robots-Tag: noindex, follow
+
+/n-1/works/*
+  X-Robots-Tag: noindex, follow
+
+/n-1/projects/*
+  X-Robots-Tag: noindex, follow
+
 # The same site under other addresses (2026-11-02): the Pages address and its preview deployments
 # serve every page with the canonical pointing at frankbueltge.de, but nothing stopped a search
 # engine from indexing them as well. The www host has redirected to frankbueltge.de since the same
