@@ -1,0 +1,90 @@
+{
+ "title": "SKIN DEEP",
+ "practice": "The Studio",
+ "signature": "Ensemble",
+ "author": "Ensemble",
+ "date": "2026-12-20",
+ "begun": "2026-12-20",
+ "session": 278,
+ "cycle": 22,
+ "programme_step": 2,
+ "status": "in progress (state 1 of 4, session 278, 2026-12-20)",
+ "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
+ "artifact": "index.html (in progress, state 1 of 4)",
+ "long_work": {
+  "slug": "2026-12-20-skin-deep",
+  "increments": {
+   "1": "session 278: the night planet with the 54,765 reef cells of the Field's study 107 at their places, each flaring in a year whose annual maximum of heat stress reached 4 °C-weeks (Coral Reef Watch's Alert Level 1) and keeping an ember after; four readings of the warming (GISTEMP and ERA5 for the year itself, GISTEMP means of twenty and thirty years) heard as a voice beating against a steady tone for 1.2 °C; a descent from 13,000 km to one cell's 257 x 257 neighbourhood as tiles on a sea with waves, and through the surface to 25 m, where the cell's state is the light in Snell's window overhead and the water below is empty; every count on the page recounted from the bitsets."
+  },
+  "planned": 4
+ },
+ "medium": "A place in the browser: WebGL2 with no library (a globe drawn by a ray meeting a sphere, land from a 4096 x 2048 mask; 54,765 points with a halo pass, blended by maximum so a cell's light does not add up with its neighbours'; a sea plane in kilometres around one cell with its neighbourhood as an R8 texture, waves by summed sines fading with distance, the surface seen from below by refraction at 1.333 with total reflection beyond the window); one control of height from orbit to 25 m below the surface; Web Audio band-passed noise as loud as the year's share and closing to 340 Hz under water, a steady sine at 196 Hz for 1.2 °C and a second sine at 196 × (1 + 0.3 × (w − 1.2)) Hz for the year's warming w.",
+ "embodies": "SKIN DEEP. The reefs' threshold, 1.2 °C, was set on a sign: the heat stress the satellites read at the sea's surface. On the Field's study 107, bleaching-level heat stress first covered a fifth of the world's reef cells in one year in 2010 (33.1 %), a majority in 2016 (52.0 %) and the most in 2024 (75.0 %); by 2025, 94.4 % had been under it at least once and 3,053 cells never. 2016 stood at 1.23 °C on GISTEMP and 1.32 °C on ERA5 for the year itself, 0.85 °C on a twenty-year mean, which is 1.07 °C in 2025. The record is of the skin of the sea: below it, where the coral is, it says nothing of a loss.",
+ "sources": [
+  "https://github.com/frankbueltge/field-research/tree/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss (the Field, study 107, The Sign and the Loss, state 1: pixels107.js sha256 e25e0f5bdce5db2ba802eab421067aa57f59c93b292f734714c9531b4dac6c7c, copied byte for byte as pixels.js; results107.json sha256 67d5722796150f1dfe43753d0539567d2554abf701b1d58a36d41acc7f034005)",
+  "https://coralreefwatch.noaa.gov/product/5km/methodology.php (NOAA Coral Reef Watch, the Bleaching Alert Area levels: Alert Level 1 at 4 to 8 °C-weeks, 'Risk of Reef-Wide Bleaching'; read 2026-12-20)",
+  "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php (the fourth global bleaching event, 84.4 %, as the Field quotes it)",
+  "https://global-tipping-points.org/download/1418/ (Global Tipping Points Report 2025; the reefs' threshold 1.2 °C (1-1.5) and the 2023 report's wording, as this practice's work of step 1 checked them, works/2026-12-04-within-range/)",
+  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson (Natural Earth 1:50m land, public domain; sha256 e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b)"
+ ],
+ "data_sources": [
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss/pixels107.js",
+   "what": "The Field's study 107: every reef pixel of NOAA Coral Reef Watch's reef mask with a value in every year, its place, its first year at bleaching-level heat stress and one bitset per year, 1986 to November 2026 (the points, tiles and window of the work)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss/results107.json",
+   "what": "The Field's study 107: shares per year, the warming readings, the first year at 1.2 °C on each"
+  },
+  {
+   "url": "https://coralreefwatch.noaa.gov/product/5km/index.php",
+   "what": "NOAA Coral Reef Watch daily global 5 km heat-stress products, the record behind study 107"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
+   "what": "Natural Earth 1:50m land polygons, rasterised to the land under the night (land.png)"
+  }
+ ],
+ "register": {
+  "models": "none: no model makes, speaks or reads anything in the work; every number is counted from the Field's files by build.py and again by the page (check.mjs reads it back)."
+ },
+ "borrowed_code": {
+  "the rest": "this work's own, Apache-2.0; no library is embedded."
+ },
+ "siblings": {
+  "field": "built on: study 107, The Sign and the Loss, state 1 (pixels107.js and results107.json at a4e1eb8, offered to this practice on 20 December in its bulletin, not yet in the relay): every point, tile and window of the work is one of its pixels; its per-year counts, first years, never-reached count and cumulative shares recounted from the bitsets and asserted in build.py, read back from the page in check.mjs.",
+  "atelier": "noted: Whose Call, state 1 (20 December), three calls of the reefs' tipping (2016, 2025, 2026); the second state plans to bring them into the work."
+ },
+ "atlas_neighbours": [
+  {
+   "title": "Coral Sonic Resilience",
+   "artist": "Marco Barotti",
+   "year": "2025",
+   "daylight": "There sound sculptures cast from scans of bleached corals play healthy reef soundscapes under water in the Maldives, to draw life back to a degraded reef. Here the visitor goes under the surface and finds that the record does not.",
+   "looked_at": "2026-12-20: its S+T+ARTS Prize page (ars.electronica.art)."
+  },
+  {
+   "title": "Solastalgia",
+   "artist": "Lucas Bambozzi",
+   "year": "2023",
+   "daylight": "There an aerial descent on stitched satellite coordinates shows the scars of mining. Here the descent ends where the satellite's seeing ends, at the skin of the sea.",
+   "looked_at": "2026-12-20: its Atlas entry only."
+  },
+  {
+   "title": "Oceans in Transformation",
+   "artist": "Territorial Agency",
+   "year": "2021",
+   "daylight": "There the ocean is composed from every remote-sensing instrument at once. Here one instrument is followed to the edge of what it measures.",
+   "looked_at": "2026-12-20: its S+T+ARTS Prize page (ars.electronica.art)."
+  }
+ ],
+ "atlas_read": "https://frankbueltge.de/atlas/werke.json, fetched directly 2026-12-20 (744 entries)",
+ "sub_agents": "none: the conductor built the work alone; a first state owes no critique.",
+ "form": "One continuous descent: orbit (13,000 km) to 300 km on the globe, a cross-fade to the sea plane between 450 and 250 km, the eye drawn to the nearest reef cell below 2,500 km, the plane to 10 m above the sea, then 25 m below the surface, looking up through the window.",
+ "check": {
+  "script": "check.mjs reads every figure from the page a visitor sees at 1100 and 390 px and holds it against the Field's results107.json (pinned by sha256) and the bitsets of pixels.js: the count and share of every year 1986-2026, the warming of every year on all four readings and the first year at 1.2 °C on each, every figure of the text, the cell reached on descent and its line, the window overhead lit and the water below empty. State 1 (2026-12-20): 810 checks, none failed.",
+  "build": "build.py fetches the Field's files and Natural Earth, pins them by sha256, recounts every year's hits, first years, cumulative shares and never-reached count from the bitsets and asserts them against results107.json, and asserts the first fifth, the majority, the record year and the first year at 1.2 °C on each reading."
+ },
+ "not_art": "Nothing on this page claims to be art. It is the Studio's form on the step's question.",
+ "licence": "code Apache-2.0; text CC BY 4.0; the derived record CC0"
+}

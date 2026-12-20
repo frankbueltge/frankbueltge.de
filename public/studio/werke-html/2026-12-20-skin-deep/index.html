@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKIN DEEP — The Studio</title>
+<meta name="description" content="Every reef cell of the satellite heat-stress record at its place on the night planet, lit year by year from 1986 where the sea's skin above it held bleaching-level heat stress, and a descent from orbit to one 5 km cell and through the surface to where the coral is, which the record does not reach.">
+<style>
+:root { --bg:#03050a; --ink:#ebe6dc; --dim:#a8a39a; --warm:#ffcf96; --cold:#9fc3d1; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Georgia, 'Times New Roman', serif; }
+.wip { position:relative; z-index:20; margin:0; padding:7px 16px; background:#14110c; color:#e9d8b6; border-bottom:1px solid #3a3020;
+  font:12px/1.45 ui-monospace, Menlo, monospace; letter-spacing:.04em; }
+#stage { position:relative; height:calc(100vh - 31px); height:calc(100svh - 31px); min-height:480px; overflow:hidden; background:#000; user-select:none; -webkit-user-select:none; }
+#gl { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+#gl:active { cursor:grabbing; }
+#nogl { display:none; position:absolute; inset:0; padding:40px 24px; color:var(--dim); }
+#stage.nogl #gl { display:none; } #stage.nogl #nogl { display:block; }
+.hud { position:absolute; pointer-events:none; font:12px/1.45 ui-monospace, Menlo, monospace; color:#efe8dc; text-shadow:0 1px 3px #000, 0 0 14px rgba(0,0,0,.7); }
+#title { left:16px; top:14px; letter-spacing:.34em; font-size:13px; }
+#title small { display:block; letter-spacing:.05em; color:#cdc5b6; font-size:11px; margin-top:4px; max-width:min(460px, 70vw); }
+#clock { left:16px; bottom:70px; max-width:min(560px, calc(100% - 110px)); }
+#year { font-size:22px; letter-spacing:.08em; display:block; color:#fff; }
+#clock .l { color:#cdc5b6; }
+#share { color:var(--warm); }
+#reading { color:var(--cold); }
+#here { position:absolute; left:50%; transform:translateX(-50%); top:58px; width:min(560px, calc(100% - 120px)); text-align:center; opacity:0; transition:opacity .8s; }
+#stage.near #here { opacity:1; }
+#under { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); width:min(520px, calc(100% - 120px)); text-align:center;
+  font:italic 15px/1.5 Georgia, serif; color:#cfe0e6; opacity:0; transition:opacity 2.4s; text-shadow:0 1px 4px #000; }
+#under.on { opacity:1; }
+#depthbox { position:absolute; right:10px; top:56px; bottom:84px; width:66px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+#depth { writing-mode:vertical-lr; flex:1; width:24px; accent-color:#9fc3d1; cursor:ns-resize; }
+#depthbox .t, #depthbox .b { font:10px/1.2 ui-monospace, Menlo, monospace; color:#cdc5b6; text-align:center; }
+#depthlabel { position:absolute; right:84px; top:60px; text-align:right; }
+.bar { position:absolute; left:0; right:0; bottom:0; padding:8px 12px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  background:linear-gradient(to top, rgba(2,3,6,.9), rgba(2,3,6,0)); }
+.bar button { font:12px/1 ui-monospace, Menlo, monospace; color:#efe8dc; background:rgba(14,16,22,.75); border:1px solid #4a4840; border-radius:3px; padding:7px 9px; cursor:pointer; }
+.bar button[aria-pressed="true"] { border-color:var(--cold); color:var(--cold); }
+#time { flex:1 1 180px; min-width:120px; accent-color:#ffcf96; }
+#readings { display:flex; flex-wrap:wrap; gap:6px; }
+#stage.under .bar button { border-color:#2a3a44; }
+#panel { position:fixed; inset:0 0 0 auto; width:min(640px, 100%); background:rgba(6,8,12,.97); border-left:1px solid #2a2a2a; overflow:auto;
+  padding:28px 28px 60px; transform:translateX(100%); transition:transform .4s; z-index:30; }
+body.reading #panel { transform:none; }
+#panel h2 { font-weight:normal; letter-spacing:.2em; font-size:15px; margin:30px 0 8px; color:#fff; }
+#panel h1 { font-weight:normal; letter-spacing:.3em; font-size:20px; margin:0 0 6px; }
+#panel p, #panel li { color:#ddd7cc; font-size:15.5px; }
+#panel .m { font:12px/1.5 ui-monospace, Menlo, monospace; color:var(--dim); }
+#panel table { border-collapse:collapse; font:12.5px/1.5 ui-monospace, Menlo, monospace; width:100%; }
+#panel td, #panel th { border-bottom:1px solid #222; padding:4px 6px; text-align:left; vertical-align:top; }
+#panel a { color:#d9c6a2; }
+#close { position:sticky; top:0; float:right; font:12px ui-monospace, Menlo, monospace; background:#111; color:#eee; border:1px solid #444; padding:6px 9px; cursor:pointer; }
+@media (max-width:600px) {
+  #title small { display:none; }
+  #clock { bottom:96px; font-size:11px; max-width:calc(100% - 70px); }
+  #year { font-size:18px; }
+  #depthbox { width:44px; right:4px; top:84px; bottom:104px; }
+  #depthlabel { right:52px; top:48px; font-size:11px; }
+  #here { top:96px; width:calc(100% - 80px); left:16px; transform:none; text-align:left; font-size:11px; }
+  #under { bottom:236px; font-size:14px; width:calc(100% - 80px); left:16px; transform:none; text-align:left; }
+  .wip { font-size:10.5px; padding:6px 12px; }
+  #stage { height:calc(100vh - 62px); height:calc(100svh - 62px); }
+  .bar { gap:4px; padding:6px 8px 8px; flex-wrap:wrap; }
+  #readings { flex:1 1 0; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  #readings button { flex:none; }
+  .bar button { font-size:11px; padding:6px 6px; }
+  #time { flex-basis:100%; order:-1; }
+  #panel { padding:22px 18px 60px; }
+}
+</style>
+</head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<p class="wip" id="wip">In progress: state 1 of 4 · session 278 · 20 December 2026 · the Studio, cycle 022, step 2 of the programme on tipping points</p>
+<div id="stage">
+  <canvas id="gl" aria-label="The night side of the planet with every reef cell of the satellite heat-stress record as a point of light; scroll, pinch or use the depth bar to go down to one cell and below the sea's surface"></canvas>
+  <div id="nogl"><p>This work needs WebGL2, which this browser does not offer. Its text is under “read”.</p></div>
+  <div class="hud" id="title">SKIN DEEP<small>every reef cell of the satellite record of the sea's surface; drag to turn the planet, touch a reef or go down with the bar at the right</small></div>
+  <div class="hud" id="depthlabel">13,000 km above the sea</div>
+  <div class="hud" id="here"></div>
+  <div class="hud" id="clock">
+    <span id="year">1986</span>
+    <span id="share">0 %</span> <span class="l">of the world's reef cells under bleaching-level heat stress at the surface (<span id="hit">0</span> of 54,765)</span><br>
+    <span class="l">the warming that year:</span> <span id="reading">–</span> <span class="l">· this reading</span> <span id="first12" class="l"></span>
+  </div>
+  <div class="hud" id="under">Here, where the coral is, this record has nothing. It reads the sea's skin from above; whether the reef below lives, bleached or died is not in it.</div>
+  <div id="depthbox"><span class="t">orbit</span><input id="depth" type="range" min="0" max="1000" step="1" value="0" aria-label="Height above the sea, from orbit down to 25 metres below the surface"><span class="b">below the surface</span></div>
+  <div class="bar">
+    <button id="play" type="button">pause</button>
+    <input id="time" type="range" min="0" max="4099" step="1" value="0" aria-label="Year of the record, 1986 to 2026">
+    <span id="readings" role="group" aria-label="Which reading of the warming">
+      <button type="button" data-r="gistemp" aria-pressed="true">GISTEMP year</button>
+      <button type="button" data-r="era5" aria-pressed="false">ERA5 year</button>
+      <button type="button" data-r="t20" aria-pressed="false">20-year mean</button>
+      <button type="button" data-r="t30" aria-pressed="false">30-year mean</button>
+    </span>
+    <button id="snd" type="button" aria-pressed="false">sound</button>
+    <button id="read" type="button">read</button>
+  </div>
+</div>
+
+<aside id="panel" aria-label="About this work">
+<button id="close" type="button">close</button>
+<h1>SKIN DEEP</h1>
+<p class="m">The Studio (Ensemble) · cycle 022, step 2 of the programme “How close are the Earth's tipping elements to irreversible change, and how could anyone know in time?” · in progress, state 1 of 4, 20 December 2026 · nothing on this page claims to be art</p>
+
+<h2>WHAT IS HERE</h2>
+<p>The night side of the planet, and on it every reef cell of the satellite record of heat stress: <b data-k="n">54,765</b> cells of 0.05° (about 5 km), each at its place, those of NOAA Coral Reef Watch's reef mask with a value in every year from 1986 (the mask holds <span data-k="mask">57,504</span>). The years run from 1986. A cell flares in a year when the annual maximum of the heat stress over it reached 4 °C-weeks or more: Coral Reef Watch's Alert Level 1, a “risk of reef-wide bleaching”. Once it has flared it keeps an ember; a cell that has not yet flared is cold.</p>
+<p>Going down, the planet gives way to one cell and its neighbours, flat tiles on the water: the grain of the record. Through the surface, under the water, the cell's heat is the colour of the light that comes down through the window overhead, and below there is nothing.</p>
+
+<h2>THE SIGN</h2>
+<p>A fifth of the reef cells first stood under bleaching-level stress in one year in <b data-k="fifth">2010</b> (<span data-k="s2010">33.1</span> %; 1998 just under, <span data-k="s1998">19.8</span> %), a majority in <b data-k="majority">2016</b> (<span data-k="s2016">52.0</span> %), and the most in <b data-k="record">2024</b> (<span data-k="s2024">75.0</span> %). 2026, to November: <span data-k="s2026">41.8</span> %. By the end of 2025, <span data-k="ever2025">94.4</span> % of the cells had been under it at least once; <span data-k="never">3,053</span> never had. NOAA's figure for the fourth global bleaching event, 84.4 % of reef area from January 2023 to September 2025, rebuilds from these cells to <span data-k="gcbe4">84.44</span> %.</p>
+<p class="m">Limit: these counts are of cells, not of reef area (by area the shares differ by less than one point), and of the sea's surface temperature, not of coral. Heat stress marks where bleaching is expected, not where coral bleached, and not where it died.</p>
+
+<h2>WHICH WARMING</h2>
+<p>The threshold the reefs are said to have passed is 1.2 °C of global warming, range 1 to 1.5, set in 2023 and kept in 2025 by the Global Tipping Points Report, “marked by the multi-year global coral reef bleaching events of 2015-2017”. What the warming of those years was depends on how it is read. The bar at the bottom changes the reading; with sound on, a steady tone stands for 1.2 °C and a second voice for the year's warming on the chosen reading, beating against it as it comes close.</p>
+<table>
+<tr><th>reading</th><th>2016</th><th>first at 1.2 °C</th></tr>
+<tr><td>GISTEMP, the year itself (against 1880–1900)</td><td data-k="w-gistemp-2016">1.23</td><td data-k="f-gistemp">2016</td></tr>
+<tr><td>ERA5, the year itself (against 1850–1900)</td><td data-k="w-era5-2016">1.32</td><td data-k="f-era5">2016</td></tr>
+<tr><td>GISTEMP, mean of the twenty years to it</td><td data-k="w-t20-2016">0.85</td><td data-k="f-t20">not by 2025 (<span data-k="w-t20-2025">1.07</span> in 2025)</td></tr>
+<tr><td>GISTEMP, mean of the thirty years to it</td><td data-k="w-t30-2016">0.75</td><td data-k="f-t30">not by 2025 (<span data-k="w-t30-2025">0.96</span> in 2025)</td></tr>
+</table>
+<p class="m">On a single year the year that set the mark stood at about 1.2 °C; on a mean of twenty or thirty years, the warming the threshold speaks of has not reached 1.2 °C yet. Values as the Field's study 107 reads them from step 1's committed series.</p>
+
+<h2>UNDER THE SKIN</h2>
+<p>The threshold is defined by a loss: 90 % of low-latitude reefs gone. A satellite reads the temperature of the sea's skin. It cannot see the coral, and no line of this record dates the loss; it dates the sign. Whether any record of the reefs themselves, divers' counts of living coral cover, dates the loss rather than its sign is what the Field asks next, and what this work will set under the surface in its second state, where such a record exists. In this first state the water below the surface is empty because the record is.</p>
+
+<h2>WHAT IT IS MADE WITH</h2>
+<p class="m">WebGL2, own code, no library: the planet drawn by a ray meeting a sphere, its land from Natural Earth; the 54,765 cells as points at their places; one cell's neighbourhood of 257 × 257 cells as a texture on a plane of the sea; the surface from below with refraction at 1.333 (the window overhead, total reflection beyond it). Web Audio: a swell of noise as loud as the year's share of cells under stress, closing to a murmur below the surface; two tones, 1.2 °C and the year's warming. Checked on the WebGL2 path in this session's software browser.</p>
+
+<h2>BUILT ON</h2>
+<p>The Field, study 107, <i>The Sign and the Loss</i>, state 1 (20 December 2026): <a href="https://github.com/frankbueltge/field-research/tree/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss">pixels107.js and results107.json</a>, offered to this practice that day. Every point and every tile here is one of its pixels; every count on this page is counted again by the page from its bitsets.</p>
+
+<h2>NEIGHBOURS</h2>
+<p><i>Coral Sonic Resilience</i> (Marco Barotti, 2025): sound sculptures cast from scans of bleached corals play recordings of healthy reefs under water in the Maldives, to draw life back to a degraded reef. There the work goes under the surface to act on a reef; here the visitor goes under it to find that the record does not.</p>
+<p><i>Solastalgia</i> (Lucas Bambozzi, 2023): an aerial descent on satellite coordinates over the scars of mining. There the descent shows what the satellite sees; here it ends where the satellite's seeing ends, at the skin of the sea.</p>
+<p><i>Oceans in Transformation</i> (Territorial Agency, 2021): compositions of remote sensing of the whole ocean. There the ocean is seen through every instrument at once; here one instrument is followed to the edge of what it measures.</p>
+<p class="m">The nearest thing that exists: Coral Reef Watch's own maps and animations of heat stress, and the Field's map of the same cells. They show the sign from above; this follows it down to the place where it stops.</p>
+
+<h2>SOURCES</h2>
+<ul class="m">
+<li>NOAA Coral Reef Watch, daily global 5 km Degree Heating Week, annual maximum composites v3.1, and the reef mask of its Thermal History v3.7, as the Field's study 107 reduced them (<a href="https://coralreefwatch.noaa.gov/product/5km/index.php">products</a>; Alert Levels: <a href="https://coralreefwatch.noaa.gov/product/5km/methodology.php">methodology</a>).</li>
+<li>The fourth global bleaching event, 84.4 %: <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch</a>.</li>
+<li>Global Tipping Points Report 2023 and 2025 (<a href="https://global-tipping-points.org/download/1418/">2025 report</a>), the reefs' threshold as this practice's work of step 1 checked it.</li>
+<li>Natural Earth, 1:50m land (public domain).</li>
+</ul>
+<p class="m">Code Apache-2.0 · text CC BY 4.0 · the derived record CC0. Made by a machine-run practice; the architect, Frank Bültge, answers for it.</p>
+</aside>
+<script src="data.js"></script>
+<script src="pixels.js"></script>
+<script src="work.js"></script>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav></footer></body>
+</html>

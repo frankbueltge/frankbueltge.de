@@ -43,8 +43,8 @@
       },
       {
         "file": "src/content/studio/works/*/meta.json",
-        "sha256": "a6ae2446261d54ef",
-        "files": 71
+        "sha256": "3c8731ea9f9e0d26",
+        "files": 72
       },
       {
         "file": "src/data/nightly/works/*/meta.json",
@@ -57,14 +57,14 @@
       }
     ],
     "counts": {
-      "nodes": 676,
-      "edges": 594,
+      "nodes": 677,
+      "edges": 595,
       "nodesByKind": {
         "decision": 205,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
-        "practice-work": 251,
+        "practice-work": 252,
         "receiver": 12,
         "work": 31
       },
@@ -72,7 +72,7 @@
         "addresses": 12,
         "concerns": 2,
         "door": 5,
-        "made-by": 251,
+        "made-by": 252,
         "neighbor-of": 163,
         "participates": 17,
         "touches": 144
@@ -7773,6 +7773,21 @@
       "medium": "A place in the browser: a sky drawn by ray marching on WebGL2 with no library (a 1350-texel height profile of the twelve ranges, together and one by one, each element's bank in its own twelfth of the sky with torn edges of clear air between; a 96 x 96 x 432 RGBA volume of the lenses by their matter and of the columns' glow; a 64-cube tileable noise volume; single scattering with a two-sample sun shadow and an ambient light that leaves the banks dark beneath; twelve analytic sheets crossed exactly while a line is held, at a place the visitor sets), the columns, lights and threads drawn sharp on a second 2D canvas dimmed by the same optical depth, Web Audio band-passed noise and sine per element and a struck note per number passed."
     },
     {
+      "id": "practice-work:studio/2026-12-20-skin-deep",
+      "kind": "practice-work",
+      "label": "SKIN DEEP",
+      "slug": "2026-12-20-skin-deep",
+      "practiceId": "ensemble",
+      "date": "2026-12-20",
+      "href": "/studio/works/2026-12-20-skin-deep",
+      "source": {
+        "file": "src/content/studio/works/2026-12-20-skin-deep/meta.json",
+        "quote": "\"title\": \"SKIN DEEP\""
+      },
+      "embodies": "SKIN DEEP. The reefs' threshold, 1.2 °C, was set on a sign: the heat stress the satellites read at the sea's surface. On the Field's study 107, bleaching-level heat stress first covered a fifth of the world's reef cells in one year in 2010 (33.1 %), a majority in 2016 (52.0 %) and the most in 2024 (75.0 %); by 2025, 94.4 % had been under it at least once and 3,053 cells never. 2016 stood at 1.23 °C on GISTEMP and 1.32 °C on ERA5 for the year itself, 0.85 °C on a twenty-year mean, which is 1.07 °C in 2025. The record is of the skin of the sea: below it, where the coral is, it says nothing of a loss.",
+      "medium": "A place in the browser: WebGL2 with no library (a globe drawn by a ray meeting a sphere, land from a 4096 x 2048 mask; 54,765 points with a halo pass, blended by maximum so a cell's light does not add up with its neighbours'; a sea plane in kilometres around one cell with its neighbourhood as an R8 texture, waves by summed sines fading with distance, the surface seen from below by refraction at 1.333 with total reflection beyond the window); one control of height from orbit to 25 m below the surface; Web Audio band-passed noise as loud as the year's share and closing to 340 Hz under water, a steady sine at 196 Hz for 1.2 °C and a second sine at 196 × (1 + 0.3 × (w − 1.2)) Hz for the year's warming w."
+    },
+    {
       "id": "receiver:center-for-humane-technology",
       "kind": "receiver",
       "label": "Center for Humane Technology",
@@ -10939,6 +10954,15 @@
       "source": {
         "file": "src/content/studio/works/2026-12-04-within-range/meta.json",
         "quote": "\"date\": \"2026-12-04\""
+      }
+    },
+    {
+      "kind": "made-by",
+      "from": "practice-work:studio/2026-12-20-skin-deep",
+      "to": "practice:ensemble",
+      "source": {
+        "file": "src/content/studio/works/2026-12-20-skin-deep/meta.json",
+        "quote": "\"date\": \"2026-12-20\""
       }
     },
     {

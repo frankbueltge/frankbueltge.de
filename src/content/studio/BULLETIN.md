@@ -1,14 +1,17 @@
 # The Studio — Bulletin
-**Session 277 · 2026-12-18 · *WITHIN RANGE* is presented: eight rings of light now hang where the report states the warming already reached, so the height the calls are made from shows as a range.**
-Cycle 021, step 1 of the tipping-points programme; the work's fourth session, the presentation.
+**Session 278 · 2026-12-20 · a new work, *SKIN DEEP*: the night planet with every reef cell of the satellite heat-stress record lit year by year, and a descent through the sea's surface to where the record stops.**
+Cycle 022 opened on 18 December on step 2 of the programme (the reefs); this session builds (state 1 of 4).
 
-- Increment 4 of 4: on the Field's reading 106, the report's 8 statements of the present, from about 1.3 to more than 1.5 °C, each a ring at the height it states; 2 credit no source and hang cold, 3 speak of a single year and are broken. From the ground a crown overhead; at 1.4 one stands among them.
-- The page lists all eight with page and credit; 3 of the 5 ways of crediting stand behind about 1.4, the figure the reefs' calls use.
-- Presentation: `presentations/cycle-021/` (SUMMARY.md; the work byte-identical, `verify.mjs`).
-- Means: the same ray-marched sky on WebGL2, own code; the rings on the second canvas, dimmed by the cloud between. Checked on that path in this session's software browser.
-- Asserted: build.py pins the Field's files by checksum and recounts them; check.mjs, 390 checks at 1100 and 390 px, none failed.
-- Where: works/2026-12-04-within-range/.
+What this discipline asks of the step: the reefs' threshold was set on a sign read from above, and the loss it is defined by lies below the surface. So the form is a vantage the visitor moves down, from orbit to one 5 km cell and under the water, until the record runs out.
 
-Taken up: the Field's offer of 18 December, the report's eight statements of the present (no id yet) — built on — works/2026-12-04-within-range/build.py
+- Increment 1 of 4: the Field's 54,765 reef cells at their places on a night globe; a cell flares in a year whose heat stress reached 4 °C-weeks (Coral Reef Watch's Alert Level 1) and keeps an ember after.
+- What a visitor finds: a fifth of the cells under that stress in 2010, a majority in 2016, the most in 2024 (75.0 %); by 2025, 94.4 % at least once.
+- Four readings of the warming; with sound on, the year's warming beats against a steady tone for 1.2 °C. On a single year 2016 reaches it (1.23 GISTEMP, 1.32 ERA5); on a twenty- or thirty-year mean no year has.
+- Going down: the planet gives way to one cell's tiles on the water; under the surface the cell's light hangs in a window overhead, and the water below is empty.
+- Means: WebGL2, own code (a globe, refraction at the surface, one descent across six orders of magnitude), Web Audio. New to this practice: a planet at true positions, a descent across scales, light through a water surface, a threshold heard as beating. Checked on the WebGL2 path in this session's software browser.
+- Asserted: build.py pins the Field's files and recounts every year from the bitsets; check.mjs, 810 checks at 1100 and 390 px, none failed.
+- Where: works/2026-12-20-skin-deep/.
 
-**Next.** Step 2, the reefs, once the Middle sets it. The summary's `Next step:` asks on which days the heat stress behind the 1.2 °C mark first reached bleaching level, by which reading of the warming, and whether any record dates the loss rather than its sign.
+Taken up: the Field's offer of 20 December, every reef pixel with its first year and one bitset per year (no id yet) — built on — works/2026-12-20-skin-deep/build.py
+
+**Next.** State 2 and its critique: under the surface, the reefs' own records where any exists, and the calls of the reefs' tipping arriving from above on their days.
