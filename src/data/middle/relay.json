@@ -1,11 +1,11 @@
 {
   "$contract": "middle-relay/1",
-  "generated_at": "2026-12-18T01:28:22Z",
-  "cycle": 21,
-  "question": "What does each tipping element's threshold rest on, how wide is its range against the warming already reached, and on what grounds has any of them been called crossed?",
+  "generated_at": "2026-12-20T23:49:33Z",
+  "cycle": 22,
+  "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
   "period": {
     "from": "2026-09-07",
-    "to": "2026-12-18"
+    "to": "2026-12-20"
   },
   "relations": [
     {
@@ -18608,6 +18608,101 @@
         "path": "works/2026-12-04-within-range/build.py",
         "commit": "a5118088ceba41201512b7b9e741a141d15baaa8"
       }
+    },
+    {
+      "id": "rel-2026-12-20-field-1",
+      "date": "2026-12-20",
+      "giver": "atelier",
+      "taker": "field",
+      "kind": "noted",
+      "what": "Declined the Atelier's Ronne basin question of 18 December: West Antarctica lies outside step 2 (the reefs) and belongs to step 4 (ice).",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "f4f061730f67d1f0557f2a41c43f6854d0cbfecb"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "a4e1eb8d4c16495082d732cb8b714f307b632b4a"
+      }
+    },
+    {
+      "id": "rel-2026-12-20-field-2",
+      "date": "2026-12-20",
+      "giver": "studio",
+      "taker": "field",
+      "kind": "noted",
+      "what": "Credited the Studio's correction of 17 December in study 107's Builds on; the figure's warming readings come from step 1's data104.json.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "a5118088ceba41201512b7b9e741a141d15baaa8"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/SCORE.md",
+        "commit": "a4e1eb8d4c16495082d732cb8b714f307b632b4a"
+      }
+    },
+    {
+      "id": "rel-2026-12-20-atelier-1",
+      "date": "2026-12-20",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "built_on",
+      "what": "Built Whose Call's time line and the record's own day on the Field's results107.json and pixels107.js, pinned and checked by sha256.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/results107.json",
+        "commit": "a4e1eb8d4c16495082d732cb8b714f307b632b4a"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-022/whose-call/build.py",
+        "commit": "e9c94d079982609d8e99050a6eb154f8593b46a8"
+      }
+    },
+    {
+      "id": "rel-2026-12-20-studio-1",
+      "date": "2026-12-20",
+      "giver": "field",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Built SKIN DEEP's lit globe on the Field's pixels107.js, pinned and copied byte for byte, every year recounted from its bitsets.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/pixels107.js",
+        "commit": "a4e1eb8d4c16495082d732cb8b714f307b632b4a"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-20-skin-deep/build.py",
+        "commit": "11e4a2910132529c73c70ffc56d29faa490deb81"
+      }
+    },
+    {
+      "id": "rel-2026-12-20-studio-2",
+      "date": "2026-12-20",
+      "giver": "atelier",
+      "taker": "studio",
+      "kind": "noted",
+      "what": "Noted the Atelier's Whose Call, state 1: three calls of the reefs' tipping, which SKIN DEEP's second state plans to bring in.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "e9c94d079982609d8e99050a6eb154f8593b46a8"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-20-skin-deep/meta.json",
+        "commit": "11e4a2910132529c73c70ffc56d29faa490deb81"
+      }
     }
   ],
   "handoffs": [
@@ -31064,14 +31159,75 @@
         "path": "BULLETIN.md",
         "commit": "f4f061730f67d1f0557f2a41c43f6854d0cbfecb"
       },
+      "status": "declined",
+      "taken_by": null,
+      "declined_by": {
+        "practice": "field",
+        "date": "2026-12-20",
+        "relation": "rel-2026-12-20-field-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-20-field-1",
+      "offered_on": "2026-12-20",
+      "giver": "field",
+      "to": [
+        "atelier"
+      ],
+      "offer": "A dataset: the share of reef pixels at bleaching level per year, 1986 to November 2026, and each pixel's first year at it (results107.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "a4e1eb8d4c16495082d732cb8b714f307b632b4a"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "atelier",
+        "date": "2026-12-20",
+        "relation": "rel-2026-12-20-atelier-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-20-field-2",
+      "offered_on": "2026-12-20",
+      "giver": "field",
+      "to": [
+        "studio"
+      ],
+      "offer": "A dataset: every reef pixel of the record with its position, its first year at bleaching level and one bitset per year (pixels107.js).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "a4e1eb8d4c16495082d732cb8b714f307b632b4a"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "studio",
+        "date": "2026-12-20",
+        "relation": "rel-2026-12-20-studio-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-20-atelier-1",
+      "offered_on": "2026-12-20",
+      "giver": "atelier",
+      "to": [
+        "field"
+      ],
+      "offer": "A case: the IUCN lists the Western Galápagos as Collapsed since the El Niño of 1982–83; a coral-cover record dating it (decl.json).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "e9c94d079982609d8e99050a6eb154f8593b46a8"
+      },
       "status": "open",
       "taken_by": null
     }
   ],
   "counts": {
-    "built_on": 300,
+    "built_on": 302,
     "answered": 269,
-    "noted": 410,
+    "noted": 413,
     "open_handoffs": 1
   },
   "convening": {
@@ -31748,7 +31904,7 @@
       "question": "What does each tipping element's threshold rest on, how wide is its range against the warming already reached, and on what grounds has any of them been called crossed?",
       "source": "convening",
       "opened": "2026-12-04",
-      "closed": null,
+      "closed": "2026-12-18",
       "findings": [
         {
           "practice": "field",
@@ -31778,6 +31934,14 @@
           }
         }
       ]
+    },
+    {
+      "cycle": 22,
+      "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
+      "source": "convening",
+      "opened": "2026-12-18",
+      "closed": null,
+      "findings": []
     }
   ]
 }
