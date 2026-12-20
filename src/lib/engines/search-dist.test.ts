@@ -32,17 +32,42 @@ describe('the noindex rules of public/_headers', () => {
     expect(matchesRule(NIGHTLY_PARTS, '/error-as-method/works-html/2026-10-19-handed-on')).toBe(false)
   })
 
-  it('reach none of the pages a visitor arrives at cold', () => {
+  // Until 2026-12-20 the practices' single works stood in the index too. Since then (Frank's ask,
+  // wording private) the single nightly page below a house's door leaves it, and every door stays.
+  it('keep every house’s front door and works list in the index', () => {
     for (const href of [
-      '/error-as-method/works-html/2026-10-19-handed-on/',
-      '/studio/werke-html/2026-10-16-filed-under/',
-      '/studio/werke-html/2026-10-16-filed-under/coda/',
-      '/atelier/presentations/cycle-008/exposition/',
-      '/field/presentations/cycle-007/',
-      '/studio/closing-report/reach/',
-      '/n-1/works/between-the-keys/',
+      '/trending/',
+      '/trending/topics/',
+      '/error-as-method/',
+      '/field/',
+      '/field/works/',
+      '/field/papers/',
+      '/field/closing-report/',
+      '/studio/',
+      '/studio/works/',
+      '/studio/closing-report/',
+      '/atelier/',
+      '/atelier/works/',
+      '/n-1/',
       '/attention/',
     ]) expect(rules.filter((r) => matchesRule(r, href)), href).toEqual([])
+  })
+
+  it('keep the single nightly pages below the doors out of the index (2026-12-20)', () => {
+    for (const href of [
+      '/trending/2026-09-02/',
+      '/trending/topics/some-topic/',
+      '/error-as-method/2026-08-11-the-governor/',
+      '/error-as-method/works-html/2026-10-19-handed-on/',
+      '/studio/werke-html/2026-10-16-filed-under/',
+      '/studio/presentations/cycle-008/',
+      '/atelier/presentations/cycle-008/exposition/',
+      '/atelier/werke/2026-10-01-x/',
+      '/field/presentations/cycle-007/',
+      '/field/artifacts/2026-09-14-a-refusal-announces-itself/',
+      '/field/papers/cycle-012/',
+      '/n-1/works/between-the-keys/',
+    ]) expect(rules.some((r) => matchesRule(r, href)), href).toBe(true)
   })
 
   it('read a splat as any run of characters and a placeholder as one segment', () => {
@@ -100,14 +125,14 @@ describe('the practices’ sitemap', () => {
       join(dist, 'sitemap-index.xml'),
       '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://frankbueltge.de/sitemap-0.xml</loc></sitemap></sitemapindex>',
     )
-    const pages = [{ href: '/studio/werke-html/2026-10-16-filed-under/' }, { href: '/error-as-method/works-html/2026-10-14-the-same-swing/makers/m07/' }]
+    const pages = [{ href: '/studio/closing-report/reach/' }, { href: '/error-as-method/works-html/2026-10-14-the-same-swing/makers/m07/' }]
 
     for (let run = 0; run < 2; run++) {
       const report = searchDist({ dist, publicDir: join(root, 'public'), pages })
       expect(report).toEqual({ listed: 1, held: ['/error-as-method/works-html/2026-10-14-the-same-swing/makers/m07/'], registered: true })
     }
     const sitemap = readFileSync(join(dist, PRACTICE_SITEMAP), 'utf8')
-    expect(sitemap).toContain('<loc>https://frankbueltge.de/studio/werke-html/2026-10-16-filed-under/</loc>')
+    expect(sitemap).toContain('<loc>https://frankbueltge.de/studio/closing-report/reach/</loc>')
     expect(sitemap).not.toContain('makers')
     expect(readFileSync(join(dist, 'sitemap-index.xml'), 'utf8').match(/sitemap-practices\.xml/g)).toHaveLength(1)
   })

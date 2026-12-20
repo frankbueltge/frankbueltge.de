@@ -18,6 +18,9 @@ export const SITE = {
     linkedin: 'https://www.linkedin.com/in/frankbueltge/',
     github: 'https://github.com/frankbueltge',
     instagram: 'https://www.instagram.com/frankbueltge/',
+    /** his about.me page (since 2026-12-12 it names this role and links frankbueltge.de); the
+     *  namesake's is about.me/frankbueltge, without the hyphen */
+    aboutMe: 'https://about.me/frank-bueltge',
   },
   projects: {
     dataSnack: 'https://data-snack.com',

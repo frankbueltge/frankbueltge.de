@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
@@ -8,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite'
 import rehypeRepoLinks from './src/lib/engines/rehype-repo-links.mjs'
 import publicationPrune from './src/lib/engines/publication-prune.mjs'
 import { buildDay, lastmodFor } from './src/lib/seo/lastmod.mjs'
+import { isNoindexed, noindexRules } from './src/lib/seo/noindex.mjs'
 
 // Other sessions' checkouts of this repository, which the dev server leaves alone (vite.server).
 const worktrees = fileURLToPath(new URL('./.claude/worktrees', import.meta.url))
@@ -19,6 +21,9 @@ const worktrees = fileURLToPath(new URL('./.claude/worktrees', import.meta.url))
 // call sites that already use them (src/i18n/ui.ts's t() dictionary keeps its unused `de` half
 // too, for the same reason: smaller diff, zero behavioural difference with one locale).
 // Astro ships the content layer as static HTML (top CWV, crawlable); WebGL lives in islands.
+
+// The pages public/_headers serves with `X-Robots-Tag: noindex` (src/lib/seo/noindex.mjs).
+const NOINDEX = noindexRules(readFileSync(new URL('./public/_headers', import.meta.url), 'utf8'))
 
 export default defineConfig({
   site: 'https://frankbueltge.de',
@@ -128,7 +133,11 @@ export default defineConfig({
         !/\/study\/frame(\/|$)/.test(page) &&
         // the analytics opt-out is a noindex tool, not a page to find (the /society/room conflict)
         !/\/analytics-opt-out(\/|$)/.test(page) &&
-        !/\/werke\/?$/.test(page),
+        !/\/werke\/?$/.test(page) &&
+        // and every page public/_headers keeps out of the index (2026-12-20): the same rules the
+        // practices' sitemap reads (src/lib/seo/noindex.mjs), so the two sitemaps cannot disagree
+        // with the headers the pages are served with
+        !isNoindexed(NOINDEX, new URL(page).pathname),
       // A date only where it is true (2026-12-12): the date in a dated page's own address, the day
       // of the build for a page that shows nightly data, nothing for the rest
       // (src/lib/seo/lastmod.mjs). The deploy's IndexNow step reads these dates back.

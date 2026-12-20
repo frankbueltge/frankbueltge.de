@@ -24,27 +24,10 @@ import { sharePages, type SharePage } from './share-pages'
 /** The practices' sitemap, beside Astro's `sitemap-0.xml`. */
 export const PRACTICE_SITEMAP = 'sitemap-practices.xml'
 
-/** The path patterns public/_headers keeps out of the index: every rule whose block sets an
- *  `X-Robots-Tag` with `noindex`. Host rules (`https://…`) govern whole hosts, not pages. */
-export function noindexRules(headers: string): string[] {
-  const out: string[] = []
-  let pattern: string | null = null
-  for (const line of headers.split('\n')) {
-    if (/^\S/.test(line)) pattern = line.startsWith('/') ? line.trim() : null
-    else if (pattern && /^\s+X-Robots-Tag:.*\bnoindex\b/i.test(line) && !out.includes(pattern)) out.push(pattern)
-  }
-  return out
-}
-
-/** Whether a `_headers` pattern matches a path, as Pages reads it: a splat matches any run of
- *  characters, slashes included, and may be empty; a `:placeholder` matches one path segment. */
-export function matchesRule(pattern: string, path: string): boolean {
-  const re = pattern
-    .split(/(\*|:[A-Za-z]\w*)/)
-    .map((part) => (part === '*' ? '.*' : part.startsWith(':') ? '[^/]+' : part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')))
-    .join('')
-  return new RegExp(`^${re}$`).test(path)
-}
+// The rules themselves (which patterns say noindex, how Pages matches a pattern) live in
+// src/lib/seo/noindex.mjs since 2026-12-20, where astro.config.mjs reads them too.
+export { matchesRule, noindexRules } from '../seo/noindex.mjs'
+import { isNoindexed, noindexRules } from '../seo/noindex.mjs'
 
 const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -89,7 +72,7 @@ export function searchDist({ dist, publicDir, pages }: SearchDistOptions): Searc
   const listed: string[] = []
   const held: string[] = []
   for (const { href } of pages ?? sharePages({ dist, publicDir })) {
-    if (rules.some((rule) => matchesRule(rule, href))) held.push(href)
+    if (isNoindexed(rules, href)) held.push(href)
     else listed.push(href)
   }
   writeFileSync(join(dist, PRACTICE_SITEMAP), sitemapXml(listed))
