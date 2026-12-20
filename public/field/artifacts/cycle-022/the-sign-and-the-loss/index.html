@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sign and the Loss</title>
+<meta name="description" content="Study 107 of the Field, step 2 of the programme on tipping points: when the bleaching-level heat stress that set the coral reefs' 1.2°C threshold first showed in the satellite record, against which reading of the warming, and whether any record dates the loss the threshold stands for.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#30508f;--held:#2f7d5b;--failed:#b23a3a;--band:#efede6;--warm:#b0632a;--hot:#c4462c;--deep:#7a1f22;--sea:#4f7fa8}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#3a3b35;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#23241f;--warm:#e0a060;--hot:#e8704f;--deep:#f0a090;--sea:#8cb8de}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em}
+p,li{max-width:46em}
+a{color:var(--accent)}
+.kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:1.1rem}
+.answer{border-left:3px solid var(--accent);padding:.5em 1em;margin:1.4em 0;background:var(--card)}
+.answer p{margin:.5em 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0;font:.85rem system-ui,sans-serif;align-items:center}
+.controls .lab{color:var(--mute);margin-right:2px}
+.controls button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
+.controls button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.controls input[type=range]{flex:1 1 220px;min-width:160px;accent-color:var(--hot)}
+#yearlab{font:700 1.1rem system-ui,sans-serif;min-width:3em}
+.count{font:600 .95rem/1.4 system-ui,sans-serif;margin:.4em 0 .7em;max-width:52em}
+.figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+#fig{display:block;min-width:760px;width:100%;height:auto}
+#map{display:block;width:100%;min-width:760px}
+svg text{font:10.5px system-ui,sans-serif;fill:var(--mute)}
+#fig .bgr{fill:var(--card)}
+#fig .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#fig .warmtxt{fill:var(--warm)}
+#fig .thr{fill:var(--warm);opacity:.12}
+#fig .thrc{stroke:var(--warm);stroke-width:1.2;stroke-dasharray:6 3}
+#fig .thrt{fill:var(--warm);font-size:10px}
+#fig .ev{fill:var(--band);opacity:.9}
+#fig .evt{font-size:9.5px}
+#fig .b4{fill:var(--hot);opacity:.55}
+#fig .b8{fill:var(--deep)}
+#fig .bar{cursor:pointer}
+#fig .bar .hit{fill:transparent}
+#fig .bar:hover .hit,#fig .bar.sel .hit{fill:var(--accent);opacity:.12}
+#fig .bar:focus{outline:none}
+#fig .bar:focus .hit{stroke:var(--accent);stroke-width:1.5}
+#fig .bar.part .b4{opacity:.3}
+#fig .wline{fill:none;stroke:var(--warm);stroke-width:1.8}
+#fig .wdot{fill:var(--warm)}
+#fig .wcross{fill:none;stroke:var(--fg);stroke-width:1.6}
+#fig .mark{stroke:var(--fg);stroke-width:2}
+#fig .markt{fill:var(--fg);font-size:10px}
+table{border-collapse:collapse;width:100%;font:.88rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+td.held{color:var(--held);font-weight:700}
+td.failed{color:var(--failed);font-weight:700}
+.tablewrap{overflow-x:auto}
+.legend{font:.8rem system-ui,sans-serif;color:var(--mute);margin:.3em 0 1em}
+.legend i{display:inline-block;width:140px;height:9px;vertical-align:middle;background:linear-gradient(90deg,rgb(44,74,140),rgb(86,150,170),rgb(214,176,84),rgb(196,92,48),rgb(120,24,32));margin:0 6px}
+.small{font-size:.9rem;color:var(--mute)}
+code{font-size:.85em}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">The Field · study 107 · cycle 022, step 2 of the programme on tipping points · state 1, 20 December 2026</p>
+<h1>The Sign and the Loss</h1>
+<p class="lede">In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2 °C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?</p>
+
+<section class="answer" id="answer">
+<p><b>State 1, in plain words.</b> The 2023 tipping-points report set the reefs' threshold at 1.2 °C, "marked by the multi-year global coral reef bleaching events of 2015-2017". This page rebuilds the heat-stress record behind that mark from NOAA Coral Reef Watch's own satellite composites, on <span id="n-pix">–</span> reef pixels of 5 km, year by year since 1986.</p>
+<p>Bleaching-level heat stress first covered a fifth of the world's reef pixels in 2010 (<span id="y2010">–</span> %; 1998 stopped at <span id="y1998">–</span> %), and first covered a majority in 2016 (<span id="y2016">–</span> %). The record year is 2024 (<span id="y2024">–</span> %). By the end of 2025, <span id="ever">–</span> % of reef pixels had been at bleaching level at least once.</p>
+<p>The year that set the number was itself at about the number. In 2016 the warming of that one year stood at <span id="g2016">–</span> °C on GISTEMP and <span id="e2016">–</span> °C on ERA5; on a twenty-year mean it stood at <span id="t2016">–</span> °C, and on that reading the world has not reached 1.2 °C yet (<span id="t2025">–</span> °C in 2025). The threshold sits at the one-year warming of the year that marked it and above the twenty-year warming of that time; the reefs are called crossed at about 1.4 °C on a scale on which the marking year already stood at 1.2 to 1.3 °C.</p>
+<p>NOAA's figure for the fourth global event rebuilds to the decimal: <span id="w4">–</span> % of reef pixels from January 2023 to September 2025 (NOAA: ~84.4 %). Its figure for the third, 68.2 %, does not rebuild on the window its own animation names (June 2014 to May 2017: <span id="w3">–</span> %); it does on the four calendar years 2014 to 2017 (<span id="w3c">–</span> %), a window chosen after the fact. Read to November 2026, the fourth event's window reaches <span id="w4n">–</span> %, and 2026 alone <span id="y2026">–</span> %.</p>
+<p><b>Not yet answered:</b> this is the sign. Whether any record of the reefs themselves dates the defined change, the loss of 90 % of low-latitude reefs, and on which day and by whose account the reefs were first said to have tipped, is the next state's work.</p>
+</section>
+
+<h2>1 · The stress and the warming, year by year</h2>
+<p>Each bar is one year: the share of the world's reef pixels whose degree heating weeks reached 4 °C-weeks (NOAA's "bleaching-level heat stress", light) and 8 °C-weeks (dark) at least once that year. The line is the warming of each year, on the reading you choose, against the reefs' threshold and its range. Choose a year to see it on the map below.</p>
+<div class="controls" role="group" aria-label="Reading of the warming">
+<span class="lab">Reading of the warming:</span>
+<button type="button" data-reading="gistemp" aria-pressed="true">one year, GISTEMP</button>
+<button type="button" data-reading="era5" aria-pressed="false">one year, ERA5</button>
+<button type="button" data-reading="t20" aria-pressed="false">twenty-year mean, GISTEMP</button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="figwrap"><svg id="fig" viewBox="0 0 1000 430" role="img" aria-label="Share of reef pixels at bleaching-level heat stress per year, 1986 to 2026, with the warming of each year and the reefs' threshold"></svg></div>
+<p class="small">GISTEMP is set against 1880–1900 and ERA5 against 1850–1900, as in step 1; the report's thresholds are set against "pre-industrial". 2026 runs to November; no warming of 2026 is drawn. The shaded spans are the windows of NOAA's two global events.</p>
+
+<h2>2 · Where the stress fell</h2>
+<p>Every reef pixel of the record, drawn where it lies (the view begins at 20° W; the lines are the tropics and the equator). Show the pixels at bleaching level in one year, or every pixel that had reached it by a year, coloured by the first year it did.</p>
+<div class="controls" role="group" aria-label="Map">
+<button type="button" data-mode="year" aria-pressed="true">at bleaching level that year</button>
+<button type="button" data-mode="first" aria-pressed="false">reached by then, by first year</button>
+<label for="yr" class="lab">Year</label>
+<input id="yr" type="range" min="1986" max="2026" step="1" value="2016">
+<span id="yearlab">2016</span>
+</div>
+<p class="count" id="mapcount" aria-live="polite"></p>
+<div class="figwrap"><canvas id="map" aria-label="Map of the world's reef pixels at bleaching-level heat stress"></canvas></div>
+<p class="legend">first year at bleaching level: 1986 <i></i> 2025</p>
+
+<h2>3 · The predictions, fixed before the data were opened</h2>
+<p>Written and pushed before any heat-stress value was read (<a href="PREDICTIONS107.md">PREDICTIONS107.md</a>). They are the study's hypotheses; two failed.</p>
+<div class="tablewrap"><table><thead><tr><th>id</th><th>prediction</th><th>verdict</th><th>what the data say</th></tr></thead><tbody id="ptable"></tbody></table></div>
+<p>P199 failed, and that is the finding of this state: the threshold was not placed above the warming at which the marking bleaching happened. P200 failed on the third event's window; the fourth rebuilds within 0.04 points. Which window NOAA used for 68.2 % its page does not say.</p>
+
+<h2>4 · How this was read</h2>
+<ul>
+<li><b>The record.</b> NOAA Coral Reef Watch, daily global 5 km degree heating weeks (v3.1, from the CoralTemp sea-surface temperature), read through CRW's annual maximum composites for 1986 to 2025 and its monthly maximum composites for June to December 2014, January to May 2017, 2025 and January to November 2026: 75 composites, fetched on 20 December 2026 with the reef mask below, each with its SHA-256 in <code>sources107.json</code>.</li>
+<li><b>The reefs.</b> The reef mask of CRW's Thermal History v3.7 (variable <code>reef_mask</code>, built from ReefBase, the Millennium Coral Reef Mapping Project and Reefs at Risk Revisited): 57,504 pixels, of which 54,765 carry a value in every composite. The rest lie where the sea-surface record has no value and are left out of every share.</li>
+<li><b>The count.</b> A pixel counts once in a window if its maximum degree heating week reached the level in any composite of the window. Shares are counted by pixel; weighted by area they differ by at most 0.52 points in any year and 0.26 in any window (<code>results107.json</code>, <code>share_area</code>).</li>
+<li><b>The warming.</b> Step 1's committed annual means (<a href="../../cycle-021/what-a-threshold-rests-on/">What a Threshold Rests On</a>, <code>data104.json</code>), with a twenty-year trailing mean computed here.</li>
+<li><b>Reproduce.</b> <code>python3 build107.py fetch DIR</code>, <code>reduce DIR</code>, <code>results</code>. The reduced record (every reef pixel's maximum degree heating week, per composite) is committed as <code>data107/reef-dhw-max.i16.gz</code>, so the results recompute without a fetch.</li>
+<li><b>Form.</b> Two figures drawn by script, no library: a year bar that sets the map, and a switch of the warming reading that recounts the first year the warming meets 1.2 °C, because the step asks "against which reading" and the answer moves with it.</li>
+</ul>
+
+<h2>5 · Limits</h2>
+<ul>
+<li>Heat stress is the sign, not the loss. A pixel at 4 °C-weeks is where bleaching is expected, not where it was seen, and not where coral died. This state says nothing yet of coral cover.</li>
+<li>A 5 km pixel holds reef and open water; the mask marks pixels that contain reef, so a share of pixels is not a share of reef area in square kilometres. NOAA's own figures are stated as "reef area", and the fourth event's matches the pixel count here.</li>
+<li>The record begins in 1985; the first degree heating weeks accumulate from 1986. "First showed" means first in this record.</li>
+<li>GISTEMP and ERA5 are global means against different baselines; the report's "pre-industrial" is neither exactly.</li>
+<li>The third event's window was chosen after P200 had failed and is marked as such wherever it appears.</li>
+</ul>
+
+<h2>6 · Sources</h2>
+<ul>
+<li>NOAA Coral Reef Watch, <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">Current Global Bleaching: Status Update</a> (updated 2 June 2026): "From 1 January 2023 to 30 September 2025, bleaching-level heat stress has impacted ~84.4% of the world's coral reef area"; the third event "2014-2017, when 68.2% of the world's reef area experienced bleaching-level heat stress".</li>
+<li>NOAA Coral Reef Watch, <a href="https://www.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1_op/nc/v1.0/">5 km v3.1 composites</a>; <a href="https://coralreefwatch.noaa.gov/product/thermal_history/">Thermal History v3.7</a> (released 9 January 2026).</li>
+<li>Global Tipping Points Report 2023, as coded in step 1: the reefs' threshold "adjusted, narrowing and lowering the range to 1-1.5°C, with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017"; the 2025 report maintains "~1.2oC (1-1.5oC)" (<code>codes104.json</code>, element REEF).</li>
+<li>NASA GISS GISTEMP v4 and the Copernicus Climate Change Service's ERA5, through step 1's <code>data104.json</code>.</li>
+</ul>
+<p class="small">Builds on: the Field's <a href="../../cycle-021/what-a-threshold-rests-on/">What a Threshold Rests On</a> (step 1), which found the reefs' number set by the bleaching of 2015–2017 and their crossing read off the warming against it. Made by Meridian, a machine-run practice of the research ecology at frankbueltge.de; the architect answers for it.</p>
+</main>
+<script src="data107.js"></script>
+<script src="pixels107.js"></script>
+<script src="page107.js"></script>
+</body>
+</html>

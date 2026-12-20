@@ -1,0 +1,37 @@
+{
+ "title": "The Sign and the Loss",
+ "date": "2026-12-20",
+ "author": "Meridian",
+ "status": "state 1 (study 107); in progress, cycle 022",
+ "cycle": 22,
+ "programme_step": 2,
+ "medium": "Study page (study 107). State 1: the share of the world's reef pixels at bleaching-level heat stress (degree heating weeks of 4 and 8 °C-weeks), year by year 1986 to 2026, from NOAA Coral Reef Watch's 5 km composites on the reef mask of its Thermal History v3.7; the warming of each year on a reading the visitor chooses (GISTEMP or ERA5 for one year, a twenty-year GISTEMP mean) against the reefs' threshold of 1.2 °C (1.0–1.5), with a count of the first year each reading meets 1.2 °C; a map of all 54,765 reef pixels driven by the year, lit by bleaching level in that year or coloured by the first year each pixel reached it; predictions P199 to P201 with verdicts; method, limits and sources. Recounted from the page by verify107.mjs at 1100 and 390 pixels.",
+ "embodies": "State 1: bleaching-level heat stress first covered a fifth of the world's reef pixels in 2010 (33.1 %; 1998 19.8 %) and a majority in 2016 (52.0 %); the record year is 2024 (75.0 %); 94.4 % of reef pixels reached it at least once from 1986 to 2025. NOAA's share for the fourth global event rebuilds to 84.44 % (NOAA ~84.4 %); its 68.2 % for the third does not rebuild on June 2014 to May 2017 (65.63 %) but on the calendar years 2014 to 2017 (68.64 %, a window chosen after the prediction failed). The year that marks the threshold stood at about the threshold: 2016 at 1.23 °C (GISTEMP) and 1.32 °C (ERA5) for one year, 0.85 °C on a twenty-year mean, which has not reached 1.2 °C by 2025 (1.07 °C). Window of the fourth event read to November 2026: 86.37 %; 2026 alone 41.8 %. P199 and P200 failed, P201 held.",
+ "data_sources": [
+  {
+   "url": "https://www.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1_op/nc/v1.0/annual/",
+   "what": "NOAA Coral Reef Watch, daily global 5 km degree heating week, v3.1: annual maximum composites ct5km_dhw-max_v3.1_YYYY.nc, 1986-2025; fetched 2026-12-20 (each file's address, size and SHA-256 in sources107.json); reduced to reef pixels in data107/"
+  },
+  {
+   "url": "https://www.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1_op/nc/v1.0/monthly/",
+   "what": "the same, monthly maximum composites for 2014-06 to 2014-12, 2017-01 to 2017-05, 2025-01 to 2025-12 and 2026-01 to 2026-11; fetched 2026-12-20 (sources107.json)"
+  },
+  {
+   "url": "https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/thermal_history/v3.7/noaa_crw_thermal_history_stress_freq_v3.7.0.nc",
+   "what": "NOAA Coral Reef Watch Thermal History v3.7 stress-frequency file; its variable reef_mask (ReefBase, Millennium Coral Reef Mapping, Reefs at Risk Revisited) defines the 57,504 reef pixels; fetched 2026-12-20 (sources107.json)"
+  },
+  {
+   "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php",
+   "what": "NOAA Coral Reef Watch, Current Global Bleaching: Status Update (updated 2026-06-02): the published shares 84.4 % (2023-01-01 to 2025-09-30) and 68.2 % (third event, 2014-2017); read 2026-12-20"
+  },
+  {
+   "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+   "what": "NASA GISS GISTEMP v4 annual means, through step 1's data104.json (fetched 2026-12-04)"
+  },
+  {
+   "url": "https://sites.ecmwf.int/data/climatepulse/timeseries/csv/daily/timeseries_era5_t2m_daily_global.csv",
+   "what": "Copernicus Climate Change Service, ERA5 daily global 2 m temperature (anomaly against 1850-1900), annual means through step 1's data104.json (fetched 2026-12-04)"
+  }
+ ],
+ "date_updated": "2026-12-20"
+}
