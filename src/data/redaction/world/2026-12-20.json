@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-20",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-20T05:38:17Z",
+    "counts": {
+      "botwall": 14,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 286,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 0
+    },
+    "decided": 286,
+    "excluded_unverifiable": 14,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0133
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0133
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-18",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-19T05:35:16Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3480,
+      "replaced": 4764,
+      "trivial": 555,
+      "update": 348
+    },
+    "day": "2026-12-19",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Madhumita"
+        ],
+        "after": "Madhumita: 'John Doe' director Madhumita clarifies writing credits row over Arjun Das starrer, says film's opening credits mention co-writer | Tamil Movie News",
+        "before": "John Doe Film: 'John Doe' director Madhumita clarifies writing credits row over Arjun Das starrer, says film's opening credits mention co-writer | Tamil Movie News",
+        "detected": "2026-12-19T10:04:04Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "John",
+          "Doe",
+          "film"
+        ],
+        "similarity": 1.0,
+        "url": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/john-doe-director-madhumita-clarifies-writing-credits-row-over-arjun-das-starrer-says-films-opening-credits-mention-co-writer/articleshow/136847366.cms",
+        "weight": 7,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Manage",
+          "My",
+          "health"
+        ],
+        "after": "Manage My Health cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
+        "before": "ManageMyHealth cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
+        "detected": "2026-12-19T00:01:11Z",
+        "domain": "nzherald.co.nz",
+        "removed": [
+          "ManageMyHealth"
+        ],
+        "similarity": 0.833,
+        "url": "https://www.nzherald.co.nz/nz/managemyhealth-cyber-attack-person-arrested-in-morocco-in-relation-to-theft-of-100000-kiwis-health-data/MEBAMJNBXNEMRNX7WPP6RDE5GE/",
+        "weight": 7,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "California"
+        ],
+        "after": "$200M Nvidia chip theft in California raises fears of wider trafficking operation, national security concerns",
+        "before": "$200M Nvidia chip theft in Inland Empire raises fears of wider trafficking operation, national security concerns",
+        "detected": "2026-12-19T12:49:25Z",
+        "domain": "abc13.com",
+        "removed": [
+          "Inland",
+          "Empire"
+        ],
+        "similarity": 0.824,
+        "url": "https://abc13.com/story/200m-nvidia-chip-theft-inland-empire-raises-fears-wider-trafficking-operation-national-security-concerns/20174700/",
+        "weight": 6,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 11102,
+      "PAGE_TEXTCHANGE": 97238,
+      "PAGE_TITLECHANGE": 38346,
+      "UNCHANGED_CONTENT": 603266
+    },
+    "title_changes_en": 9147,
+    "trace": [
+      {
+        "bytes_billed": 20971520,
+        "created": "1797744880845",
+        "job_id": "world_gdg_counts_20261219",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 187695104,
+        "created": "1797744887921",
+        "job_id": "world_gdg_titles_20261219",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-20T05:38:17Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-19.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
