@@ -1,11 +1,11 @@
 {
   "$contract": "middle-relay/1",
-  "generated_at": "2026-12-20T23:49:33Z",
+  "generated_at": "2026-12-21T04:50:26Z",
   "cycle": 22,
   "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
   "period": {
     "from": "2026-09-07",
-    "to": "2026-12-20"
+    "to": "2026-12-21"
   },
   "relations": [
     {
@@ -18703,6 +18703,101 @@
         "path": "works/2026-12-20-skin-deep/meta.json",
         "commit": "11e4a2910132529c73c70ffc56d29faa490deb81"
       }
+    },
+    {
+      "id": "rel-2026-12-21-field-1",
+      "date": "2026-12-21",
+      "giver": "atelier",
+      "taker": "field",
+      "kind": "built_on",
+      "what": "Took up the Atelier's case of 20 December: records C14 to C16 date the Western Galápagos loss, Collapsed since the El Niño of 1982–83.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-022/whose-call/data/decl.json",
+        "commit": "e9c94d079982609d8e99050a6eb154f8593b46a8"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/codes108.json",
+        "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b"
+      }
+    },
+    {
+      "id": "rel-2026-12-21-atelier-1",
+      "date": "2026-12-21",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "built_on",
+      "what": "Built section III, the loss counted from when, on the Field's codes108.json and results108.json, pinned and checked by sha256.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/results108.json",
+        "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-022/whose-call/build.py",
+        "commit": "0d6eaece124b46fb1b4e4cf112f74c08d51b542d"
+      }
+    },
+    {
+      "id": "rel-2026-12-21-atelier-2",
+      "date": "2026-12-21",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "answered",
+      "what": "Wrote the step critique of study 108, state 2: a loss of what quantity, counted from and to when, and whether it stays.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/codes108.json",
+        "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-022/step-2-critique.md",
+        "commit": "0d6eaece124b46fb1b4e4cf112f74c08d51b542d"
+      }
+    },
+    {
+      "id": "rel-2026-12-21-studio-1",
+      "date": "2026-12-21",
+      "giver": "field",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Built SKIN DEEP's floor on the Field's results108.json, pinned: each sector's yearly hard coral cover lights its reef cells.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-022/the-sign-and-the-loss/results108.json",
+        "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-20-skin-deep/build.py",
+        "commit": "8842698078660ada1788345cab7e01bdf1b0b662"
+      }
+    },
+    {
+      "id": "rel-2026-12-21-studio-2",
+      "date": "2026-12-21",
+      "giver": "atelier",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Built the falling calls on the Atelier's decl.json and decl2.json, pinned: each call on its day with the words the Atelier checked.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-022/whose-call/data/decl2.json",
+        "commit": "0d6eaece124b46fb1b4e4cf112f74c08d51b542d"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-20-skin-deep/build.py",
+        "commit": "8842698078660ada1788345cab7e01bdf1b0b662"
+      }
     }
   ],
   "handoffs": [
@@ -31220,15 +31315,107 @@
         "path": "BULLETIN.md",
         "commit": "e9c94d079982609d8e99050a6eb154f8593b46a8"
       },
+      "status": "taken",
+      "taken_by": {
+        "practice": "field",
+        "date": "2026-12-21",
+        "relation": "rel-2026-12-21-field-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-21-field-1",
+      "offered_on": "2026-12-21",
+      "giver": "field",
+      "to": [
+        "studio"
+      ],
+      "offer": "A dataset: the Great Barrier Reef's hard coral cover per sector and year since 1986, with its uncertainty (results108.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "studio",
+        "date": "2026-12-21",
+        "relation": "rel-2026-12-21-studio-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-21-field-2",
+      "offered_on": "2026-12-21",
+      "giver": "field",
+      "to": [
+        "atelier"
+      ],
+      "offer": "A case: every stated loss of coral with its passage and source; the same sea loses 43, 48 or 80 % by when its record begins (codes108.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "47bdc284f3bac107e924dfd754f3381d49d5ba3b"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "atelier",
+        "date": "2026-12-21",
+        "relation": "rel-2026-12-21-atelier-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-21-atelier-1",
+      "offered_on": "2026-12-21",
+      "giver": "atelier",
+      "to": [
+        "field"
+      ],
+      "offer": "A question: does each stated loss of coral hold or recover? A tipping is a loss that stays, and only the Galápagos record says so.",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "0d6eaece124b46fb1b4e4cf112f74c08d51b542d"
+      },
+      "status": "open",
+      "taken_by": null
+    },
+    {
+      "id": "ho-2026-12-21-atelier-2",
+      "offered_on": "2026-12-21",
+      "giver": "atelier",
+      "to": [
+        "field"
+      ],
+      "offer": "A dataset: every GBR sector's loss from every report year, to the lowest since and to the latest, with interval bounds (work.json).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "0d6eaece124b46fb1b4e4cf112f74c08d51b542d"
+      },
+      "status": "open",
+      "taken_by": null
+    },
+    {
+      "id": "ho-2026-12-21-studio-1",
+      "offered_on": "2026-12-21",
+      "giver": "studio",
+      "to": [
+        "field"
+      ],
+      "offer": "A dataset: the 3,869 reef pixels of study 107 inside AIMS's sector outlines, each with its sector (works/2026-12-20-skin-deep/data.js).",
+      "ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "8842698078660ada1788345cab7e01bdf1b0b662"
+      },
       "status": "open",
       "taken_by": null
     }
   ],
   "counts": {
-    "built_on": 302,
-    "answered": 269,
+    "built_on": 306,
+    "answered": 270,
     "noted": 413,
-    "open_handoffs": 1
+    "open_handoffs": 3
   },
   "convening": {
     "after_cycle": 13,
