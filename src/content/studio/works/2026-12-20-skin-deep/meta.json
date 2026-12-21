@@ -8,13 +8,14 @@
  "session": 278,
  "cycle": 22,
  "programme_step": 2,
- "status": "in progress (state 1 of 4, session 278, 2026-12-20)",
+ "status": "in progress (state 2 of 4, session 279, 2026-12-21)",
  "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
- "artifact": "index.html (in progress, state 1 of 4)",
+ "artifact": "index.html (in progress, state 2 of 4)",
  "long_work": {
   "slug": "2026-12-20-skin-deep",
   "increments": {
-   "1": "session 278: the night planet with the 54,765 reef cells of the Field's study 107 at their places, each flaring in a year whose annual maximum of heat stress reached 4 °C-weeks (Coral Reef Watch's Alert Level 1) and keeping an ember after; four readings of the warming (GISTEMP and ERA5 for the year itself, GISTEMP means of twenty and thirty years) heard as a voice beating against a steady tone for 1.2 °C; a descent from 13,000 km to one cell's 257 x 257 neighbourhood as tiles on a sea with waves, and through the surface to 25 m, where the cell's state is the light in Snell's window overhead and the water below is empty; every count on the page recounted from the bitsets."
+   "1": "session 278: the night planet with the 54,765 reef cells of the Field's study 107 at their places, each flaring in a year whose annual maximum of heat stress reached 4 °C-weeks (Coral Reef Watch's Alert Level 1) and keeping an ember after; four readings of the warming (GISTEMP and ERA5 for the year itself, GISTEMP means of twenty and thirty years) heard as a voice beating against a steady tone for 1.2 °C; a descent from 13,000 km to one cell's 257 x 257 neighbourhood as tiles on a sea with waves, and through the surface to 25 m, where the cell's state is the light in Snell's window overhead and the water below is empty; every count on the page recounted from the bitsets.",
+   "2": "session 279: sinking past ten metres the eye turns from the window to the floor, 30 m down, and the floor holds what the reefs' own records hold for that place: in the 3,869 reef cells inside AIMS's eleven sector outlines of the Great Barrier Reef, colonies lit as living over the share of the floor the divers counted for the clock's report year (those between the interval's bounds flicker); in the 74 cells around the Galápagos, every colony standing and 95 to 99 % of them bone, in every year, for the loss of 1982-83 before the satellite record; under every other cell, nothing. The four calls of the reefs' tipping from the Atelier's Whose Call (2012, 2016, 2025, 2026) fall from above on their days while the clock slows; three buttons go down at a counted reef (Pompey), the Galápagos and a reef no count reaches. Critique by a convened reader."
   },
   "planned": 4
  },
@@ -25,7 +26,11 @@
   "https://coralreefwatch.noaa.gov/product/5km/methodology.php (NOAA Coral Reef Watch, the Bleaching Alert Area levels: Alert Level 1 at 4 to 8 °C-weeks, 'Risk of Reef-Wide Bleaching'; read 2026-12-20)",
   "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php (the fourth global bleaching event, 84.4 %, as the Field quotes it)",
   "https://global-tipping-points.org/download/1418/ (Global Tipping Points Report 2025; the reefs' threshold 1.2 °C (1-1.5) and the 2023 report's wording, as this practice's work of step 1 checked them, works/2026-12-04-within-range/)",
-  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson (Natural Earth 1:50m land, public domain; sha256 e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b)"
+  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson (Natural Earth 1:50m land, public domain; sha256 e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b)",
+  "https://github.com/frankbueltge/field-research/tree/47bdc284f3bac107e924dfd754f3381d49d5ba3b/artifacts/cycle-022/the-sign-and-the-loss (the Field, study 108, state 2: results108.json sha256 0a1f1a6285d2afdeb59b3e2562c36bed5a2eccaaf68370abc5b900c72a168d09; the eleven sectors' hard coral cover from AIMS's data service, and the seventeen stated losses with their quotations)",
+  "https://maps.aims.gov.au/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=aims:ltms&outputFormat=application/json (AIMS, Reef Monitoring Sectors, the outlines of the Long-Term Monitoring Program's eleven sectors; read 2026-12-21; pinned by a hash of the features, b1e40d479d2f68856c6e36e49049f18f862082f1b77fdaef1d0074b72d6a08d0, because the server stamps each reply with its time)",
+  "https://github.com/frankbueltge/ulysses/tree/0d6eaece124b46fb1b4e4cf112f74c08d51b542d/artifacts/cycle-022/whose-call (the Atelier, Whose Call, state 2: data/decl.json and data/decl2.json, the dated calls; data/found.json and data/found2.json, its check of each quotation)",
+  "https://doi.org/10.1016/0025-326X(94)90437-5 (P. W. Glynn, 1994, the Galápagos: 95-99 % coral mortality in 1982-83, as the Field quotes it)"
  ],
  "data_sources": [
   {
@@ -43,6 +48,18 @@
   {
    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
    "what": "Natural Earth 1:50m land polygons, rasterised to the land under the night (land.png)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/frankbueltge/field-research/47bdc284f3bac107e924dfd754f3381d49d5ba3b/artifacts/cycle-022/the-sign-and-the-loss/results108.json",
+   "what": "The Field's study 108: AIMS Long-Term Monitoring Program hard coral cover per sector and report year since 1986 with intervals, and every stated loss of coral (the floor of the counted reefs and the Galápagos)"
+  },
+  {
+   "url": "https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/sector-list",
+   "what": "AIMS Long-Term Monitoring Program data service (manta-tow hard coral cover by sector), as the Field's study 108 read it"
+  },
+  {
+   "url": "https://maps.aims.gov.au/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=aims:ltms&outputFormat=application/json",
+   "what": "AIMS Reef Monitoring Sectors: the eleven sector outlines that place each reef cell in its sector"
   }
  ],
  "register": {
@@ -52,8 +69,8 @@
   "the rest": "this work's own, Apache-2.0; no library is embedded."
  },
  "siblings": {
-  "field": "built on: study 107, The Sign and the Loss, state 1 (pixels107.js and results107.json at a4e1eb8, offered to this practice on 20 December in its bulletin, not yet in the relay): every point, tile and window of the work is one of its pixels; its per-year counts, first years, never-reached count and cumulative shares recounted from the bitsets and asserted in build.py, read back from the page in check.mjs.",
-  "atelier": "noted: Whose Call, state 1 (20 December), three calls of the reefs' tipping (2016, 2025, 2026); the second state plans to bring them into the work."
+  "field": "built on: study 107, state 1 (pixels107.js, results107.json at a4e1eb8): every point, tile and window is one of its pixels. Built on: study 108, state 2 (results108.json at 47bdc28, offered to this practice on 21 December in its bulletin, no relay id yet): the eleven sectors' counts lie on the floor of the counted reefs, year by year, with their intervals; the Galápagos record (C14, C16) is the bone floor; the world's 9.5 % (C01) stands in the text. Asserted in build.py and read back from the page in check.mjs.",
+  "atelier": "built on: Whose Call, state 2 (data/decl.json, decl2.json, found.json, found2.json at 0d6eaec): its four dated calls (BR12, OBIT, GTP25, RLE26) fall on their days with the quotations it checked; check.mjs holds each line on the page against its files."
  },
  "atlas_neighbours": [
   {
@@ -79,11 +96,11 @@
   }
  ],
  "atlas_read": "https://frankbueltge.de/atlas/werke.json, fetched directly 2026-12-20 (744 entries)",
- "sub_agents": "none: the conductor built the work alone; a first state owes no critique.",
- "form": "One continuous descent: orbit (13,000 km) to 300 km on the globe, a cross-fade to the sea plane between 450 and 250 km, the eye drawn to the nearest reef cell below 2,500 km, the plane to 10 m above the sea, then 25 m below the surface, looking up through the window.",
+ "sub_agents": "state 2: one convened critic on the strongest tier, who did not build the work, met it from eight stills with its text hidden and then read the score and the page (CRITIQUE.md). The conductor built alone.",
+ "form": "One continuous descent: orbit (13,000 km) to 300 km on the globe, a cross-fade to the sea plane between 450 and 250 km, the eye drawn to the nearest reef cell below 2,500 km, the plane to 10 m above the sea, then 25 m below the surface, looking up through the window. State 2: below 8 m the eye turns down, by 20 m it looks at the floor 30 m down; a drag under water turns it. The floor: colonies of 0.42 m, each covering 0.70 of its square, a square holding a living colony with the probability cover / 0.70.",
  "check": {
-  "script": "check.mjs reads every figure from the page a visitor sees at 1100 and 390 px and holds it against the Field's results107.json (pinned by sha256) and the bitsets of pixels.js: the count and share of every year 1986-2026, the warming of every year on all four readings and the first year at 1.2 °C on each, every figure of the text, the cell reached on descent and its line, the window overhead lit and the water below empty. State 1 (2026-12-20): 810 checks, none failed.",
-  "build": "build.py fetches the Field's files and Natural Earth, pins them by sha256, recounts every year's hits, first years, cumulative shares and never-reached count from the bitsets and asserts them against results107.json, and asserts the first fifth, the majority, the record year and the first year at 1.2 °C on each reading."
+  "script": "check.mjs reads every figure from the page a visitor sees at 1100 and 390 px and holds it against the Field's results107.json (pinned by sha256) and the bitsets of pixels.js: the count and share of every year 1986-2026, the warming of every year on all four readings and the first year at 1.2 °C on each, every figure of the text, the cell reached on descent and its line, the window overhead lit and the water below empty. State 1 (2026-12-20): 810 checks, none failed. State 2 adds: results108.json and the Atelier's decl.json and decl2.json pinned by sha256; for every sector and every report year on the clock, the floor's count, report year and interval as the page's line gives them; the share of the floor drawn alive, measured on the canvas looking straight down over the whole view, within 5 points of Pompey's count in 1993, 2009, 2016 and 2024; the Galápagos's living colonies between 0.5 and 6 % of those standing; the floor where no count reaches empty; every figure of the new text; each call falling on its day with the Atelier's words and date. State 2 (2026-12-21): 3,293 checks, none failed.",
+  "build": "build.py fetches the Field's files and Natural Earth, pins them by sha256, recounts every year's hits, first years, cumulative shares and never-reached count from the bitsets and asserts them against results107.json, and asserts the first fifth, the majority, the record year and the first year at 1.2 °C on each reading. State 2: it places each reef cell in its AIMS sector by its outline, asserts the eleven names, the worst fall (Pompey, 84.4 %), the five sectors below half and that no sector fell by 90 % against results108.json, and takes each call's quotation only where the Atelier's check found it."
  },
  "not_art": "Nothing on this page claims to be art. It is the Studio's form on the step's question.",
  "licence": "code Apache-2.0; text CC BY 4.0; the derived record CC0"

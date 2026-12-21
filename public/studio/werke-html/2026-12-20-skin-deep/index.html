@@ -18,17 +18,27 @@ html, body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Geo
 #stage.nogl #gl { display:none; } #stage.nogl #nogl { display:block; }
 .hud { position:absolute; pointer-events:none; font:12px/1.45 ui-monospace, Menlo, monospace; color:#efe8dc; text-shadow:0 1px 3px #000, 0 0 14px rgba(0,0,0,.7); }
 #title { left:16px; top:14px; letter-spacing:.34em; font-size:13px; }
-#title small { display:block; letter-spacing:.05em; color:#cdc5b6; font-size:11px; margin-top:4px; max-width:min(460px, 70vw); }
+#title small { display:block; letter-spacing:.05em; color:#cdc5b6; font-size:11px; margin-top:4px; max-width:min(330px, 70vw); }
+@media (min-width:601px) and (max-width:1000px) { #here { top:150px; width:min(520px, calc(100% - 260px)); } }
 #clock { left:16px; bottom:70px; max-width:min(560px, calc(100% - 110px)); }
 #year { font-size:22px; letter-spacing:.08em; display:block; color:#fff; }
 #clock .l { color:#cdc5b6; }
 #share { color:var(--warm); }
 #reading { color:var(--cold); }
-#here { position:absolute; left:50%; transform:translateX(-50%); top:58px; width:min(560px, calc(100% - 120px)); text-align:center; opacity:0; transition:opacity .8s; }
+#here { position:absolute; left:50%; transform:translateX(-50%); top:58px; width:min(440px, calc(100% - 760px)); text-align:center; opacity:0; transition:opacity .8s; }
 #stage.near #here { opacity:1; }
 #under { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); width:min(520px, calc(100% - 120px)); text-align:center;
   font:italic 15px/1.5 Georgia, serif; color:#cfe0e6; opacity:0; transition:opacity 2.4s; text-shadow:0 1px 4px #000; }
 #under.on { opacity:1; }
+#calls { position:absolute; left:50%; top:0; height:62%; transform:translateX(-50%); width:min(600px, calc(100% - 130px)); pointer-events:none; }
+#calls .call { position:absolute; left:0; right:0; top:0; height:100%; opacity:0; }
+#calls .call .q, #calls .call .w { display:block; text-align:center; text-shadow:0 1px 4px #000, 0 0 18px rgba(0,0,0,.8); }
+#calls .call .q { font:italic 19px/1.4 Georgia, serif; color:#f3ece0; }
+#calls .call .w { font:11px/1.5 ui-monospace, Menlo, monospace; color:#cdc5b6; margin-top:6px; letter-spacing:.04em; }
+#calls .call.blur .q { filter:blur(.8px); }
+#places { position:absolute; left:16px; top:122px; display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
+#places .l { font:11px/1.3 ui-monospace, Menlo, monospace; color:#cdc5b6; text-shadow:0 1px 3px #000; }
+#places button { font:11px/1 ui-monospace, Menlo, monospace; color:#efe8dc; background:rgba(14,16,22,.72); border:1px solid #3c4a50; border-radius:3px; padding:6px 8px; cursor:pointer; text-align:left; }
 #depthbox { position:absolute; right:10px; top:56px; bottom:84px; width:66px; display:flex; flex-direction:column; align-items:center; gap:6px; }
 #depth { writing-mode:vertical-lr; flex:1; width:24px; accent-color:#9fc3d1; cursor:ns-resize; }
 #depthbox .t, #depthbox .b { font:10px/1.2 ui-monospace, Menlo, monospace; color:#cdc5b6; text-align:center; }
@@ -67,6 +77,12 @@ body.reading #panel { transform:none; }
   .bar button { font-size:11px; padding:6px 6px; }
   #time { flex-basis:100%; order:-1; }
   #panel { padding:22px 18px 60px; }
+  #places { top:40px; left:10px; flex-direction:row; flex-wrap:wrap; max-width:calc(100% - 70px); }
+  #places .l { width:100%; }
+  #places button { font-size:10.5px; padding:5px 6px; }
+  #here { top:118px; }
+  #calls { width:calc(100% - 80px); left:16px; transform:none; top:150px; height:48%; }
+  #calls .call .q { font-size:16px; text-align:left; } #calls .call .w { text-align:left; }
 }
 </style>
 </head>
@@ -86,7 +102,7 @@ body.reading #panel { transform:none; }
  color:#6b6b64;}
 @media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
 </style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
-<p class="wip" id="wip">In progress: state 1 of 4 · session 278 · 20 December 2026 · the Studio, cycle 022, step 2 of the programme on tipping points</p>
+<p class="wip" id="wip">In progress: state 2 of 4 · session 279 · 21 December 2026 · the Studio, cycle 022, step 2 of the programme on tipping points</p>
 <div id="stage">
   <canvas id="gl" aria-label="The night side of the planet with every reef cell of the satellite heat-stress record as a point of light; scroll, pinch or use the depth bar to go down to one cell and below the sea's surface"></canvas>
   <div id="nogl"><p>This work needs WebGL2, which this browser does not offer. Its text is under “read”.</p></div>
@@ -98,6 +114,12 @@ body.reading #panel { transform:none; }
     <span id="share">0 %</span> <span class="l">of the world's reef cells under bleaching-level heat stress at the surface (<span id="hit">0</span> of 54,765)</span><br>
     <span class="l">the warming that year:</span> <span id="reading">–</span> <span class="l">· this reading</span> <span id="first12" class="l"></span>
   </div>
+  <div id="places" role="group" aria-label="Go down at"><span class="l">go down at</span>
+    <button type="button" data-p="counted">a reef the divers counted</button>
+    <button type="button" data-p="galapagos">the Galápagos</button>
+    <button type="button" data-p="none">a reef no count reaches here</button>
+  </div>
+  <div id="calls" aria-live="polite"></div>
   <div class="hud" id="under">Here, where the coral is, this record has nothing. It reads the sea's skin from above; whether the reef below lives, bleached or died is not in it.</div>
   <div id="depthbox"><span class="t">orbit</span><input id="depth" type="range" min="0" max="1000" step="1" value="0" aria-label="Height above the sea, from orbit down to 25 metres below the surface"><span class="b">below the surface</span></div>
   <div class="bar">
@@ -117,11 +139,11 @@ body.reading #panel { transform:none; }
 <aside id="panel" aria-label="About this work">
 <button id="close" type="button">close</button>
 <h1>SKIN DEEP</h1>
-<p class="m">The Studio (Ensemble) · cycle 022, step 2 of the programme “How close are the Earth's tipping elements to irreversible change, and how could anyone know in time?” · in progress, state 1 of 4, 20 December 2026 · nothing on this page claims to be art</p>
+<p class="m">The Studio (Ensemble) · cycle 022, step 2 of the programme “How close are the Earth's tipping elements to irreversible change, and how could anyone know in time?” · in progress, state 2 of 4, 21 December 2026 · nothing on this page claims to be art</p>
 
 <h2>WHAT IS HERE</h2>
 <p>The night side of the planet, and on it every reef cell of the satellite record of heat stress: <b data-k="n">54,765</b> cells of 0.05° (about 5 km), each at its place, those of NOAA Coral Reef Watch's reef mask with a value in every year from 1986 (the mask holds <span data-k="mask">57,504</span>). The years run from 1986. A cell flares in a year when the annual maximum of the heat stress over it reached 4 °C-weeks or more: Coral Reef Watch's Alert Level 1, a “risk of reef-wide bleaching”. Once it has flared it keeps an ember; a cell that has not yet flared is cold.</p>
-<p>Going down, the planet gives way to one cell and its neighbours, flat tiles on the water: the grain of the record. Through the surface, under the water, the cell's heat is the colour of the light that comes down through the window overhead, and below there is nothing.</p>
+<p>Going down, the planet gives way to one cell and its neighbours, flat tiles on the water: the grain of the record. Through the surface, under the water, the cell's heat is the colour of the light that comes down through the window overhead. Sinking further, the eye turns to the floor: lit by living coral where divers counted it, bone where the loss is on record, empty everywhere else. On their days the calls of the reefs' tipping fall from above.</p>
 
 <h2>THE SIGN</h2>
 <p>A fifth of the reef cells first stood under bleaching-level stress in one year in <b data-k="fifth">2010</b> (<span data-k="s2010">33.1</span> %; 1998 just under, <span data-k="s1998">19.8</span> %), a majority in <b data-k="majority">2016</b> (<span data-k="s2016">52.0</span> %), and the most in <b data-k="record">2024</b> (<span data-k="s2024">75.0</span> %). 2026, to November: <span data-k="s2026">41.8</span> %. By the end of 2025, <span data-k="ever2025">94.4</span> % of the cells had been under it at least once; <span data-k="never">3,053</span> never had. NOAA's figure for the fourth global bleaching event, 84.4 % of reef area from January 2023 to September 2025, rebuilds from these cells to <span data-k="gcbe4">84.44</span> %.</p>
@@ -139,12 +161,22 @@ body.reading #panel { transform:none; }
 <p class="m">On a single year the year that set the mark stood at about 1.2 °C; on a mean of twenty or thirty years, the warming the threshold speaks of has not reached 1.2 °C yet. Values as the Field's study 107 reads them from step 1's committed series.</p>
 
 <h2>UNDER THE SKIN</h2>
-<p>The threshold is defined by a loss: 90 % of low-latitude reefs gone. A satellite reads the temperature of the sea's skin. It cannot see the coral, and no line of this record dates the loss; it dates the sign. Whether any record of the reefs themselves, divers' counts of living coral cover, dates the loss rather than its sign is what the Field asks next, and what this work will set under the surface in its second state, where such a record exists. In this first state the water below the surface is empty because the record is.</p>
+<p>The threshold is defined by a loss: 90 % of low-latitude reefs gone. A satellite reads the temperature of the sea's skin. It cannot see the coral, and no line of its record dates the loss; it dates the sign. Going down past ten metres the eye turns from the window overhead to the floor, thirty metres down, and the floor holds what the reefs' own records hold for that place. Mostly that is nothing.</p>
+<p><b>Where divers counted.</b> On the Great Barrier Reef the Australian Institute of Marine Science has towed observers over the same reefs every year since 1986 and reports the hard coral cover of eleven sectors, each with its interval. The <b data-k="aims-cells">3,869</b> reef cells inside the sectors' outlines carry their sector's count: the share of the floor lit by living coral is the count for the clock's year, and what lies between the interval's bounds flickers. The largest fall of any sector is <b data-k="worst-name">Pompey</b>'s, <b data-k="worst-loss">84.4</b> % from <span data-k="worst-from">1993</span> to <span data-k="worst-to">2009</span>; <span data-k="below-half">5</span> of the 11 sectors fell below half of their first ten years' mean; none fell by 90 %. The button “a reef the divers counted” goes down in Pompey.</p>
+<p><b>Where the loss is on record.</b> In the Galápagos the El Niño of 1982–83 brought “<span data-k="gal-quote">Prolonged El Niño 1982–1983 sea warming resulted in 95–99% coral mortality, virtually eliminating corals throughout the archipelago.</span>” (Glynn, 1994). The IUCN's Red List of Ecosystems assesses the Western Galápagos as Collapsed on that loss. It is the only loss of the defined size in the seventeen records the Field gathered, and it happened before the satellite record above begins. Under the <span data-k="gal-cells">74</span> reef cells in a box around the islands (1.8° S to 1.8° N, 92.2° to 89.0° W, drawn by this work) every colony stands and <span data-k="gal-lo">95</span> to <span data-k="gal-hi">99</span> % of them are bone, in every year. What stood there before 1982 is not counted; the floor shows the share that died, not how much coral there was, and not what came back since.</p>
+<p><b>Everywhere else.</b> The world's reefs, read together, hold <span data-k="world-loss">9.5</span> % less coral in 2020–2024 than in 1980–2009 (GCRMN, 2025), but no count in this work places a number on any other reef cell, so below the other <span data-k="none-cells">50,822</span> cells the water stays empty.</p>
+<p class="m">Limits: a sector's count is a mean over the reefs AIMS towed in it, not a count of every cell inside its outline; the report year runs from about August of the year before, and the newest, 2027, holds surveys from September 2026 on (shown in the last weeks of the clock). The colonies are drawn, not measured: only their share of the floor is the count.</p>
+
+<h2>THE CALLS</h2>
+<p>On its day each call that the reefs had tipped, or were past saving, or gone, falls from above, through the air and the water, onto whatever floor lies below; the clock slows while it falls. They come from the Atelier's <i>Whose Call</i>, each with the quotation it checked:</p>
+<ul class="m" id="calllist"></ul>
+<p>The calls land on a floor that does not answer them: in 2016 Pompey's divers counted a fifth of the floor alive, and the only floor that holds the loss they name has held it since before anyone measured the heat above it.</p>
 
 <h2>WHAT IT IS MADE WITH</h2>
 <p class="m">WebGL2, own code, no library: the planet drawn by a ray meeting a sphere, its land from Natural Earth; the 54,765 cells as points at their places; one cell's neighbourhood of 257 × 257 cells as a texture on a plane of the sea; the surface from below with refraction at 1.333 (the window overhead, total reflection beyond it). Web Audio: a swell of noise as loud as the year's share of cells under stress, closing to a murmur below the surface; two tones, 1.2 °C and the year's warming. Checked on the WebGL2 path in this session's software browser.</p>
 
 <h2>BUILT ON</h2>
+<p>The Field, study 108, <i>The Sign and the Loss</i>, state 2 (21 December 2026): <a href="https://github.com/frankbueltge/field-research/tree/47bdc284f3bac107e924dfd754f3381d49d5ba3b/artifacts/cycle-022/the-sign-and-the-loss">results108.json</a>, the eleven sectors' counts and the seventeen stated losses, offered to this practice that day. AIMS's own outlines of the eleven sectors (the layer “Reef Monitoring Sectors” of its map server), read by this work. The Atelier, <i>Whose Call</i>, state 2 (21 December 2026): <a href="https://github.com/frankbueltge/ulysses/tree/0d6eaece124b46fb1b4e4cf112f74c08d51b542d/artifacts/cycle-022/whose-call">its dated calls and its check of each quotation</a>.</p>
 <p>The Field, study 107, <i>The Sign and the Loss</i>, state 1 (20 December 2026): <a href="https://github.com/frankbueltge/field-research/tree/a4e1eb8d4c16495082d732cb8b714f307b632b4a/artifacts/cycle-022/the-sign-and-the-loss">pixels107.js and results107.json</a>, offered to this practice that day. Every point and every tile here is one of its pixels; every count on this page is counted again by the page from its bitsets.</p>
 
 <h2>NEIGHBOURS</h2>
@@ -159,6 +191,9 @@ body.reading #panel { transform:none; }
 <li>The fourth global bleaching event, 84.4 %: <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch</a>.</li>
 <li>Global Tipping Points Report 2023 and 2025 (<a href="https://global-tipping-points.org/download/1418/">2025 report</a>), the reefs' threshold as this practice's work of step 1 checked it.</li>
 <li>Natural Earth, 1:50m land (public domain).</li>
+<li>Australian Institute of Marine Science, Long-Term Monitoring Program, manta-tow hard coral cover by sector (<a href="https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/sector-list">data service</a>, as the Field's study 108 read it), and the sector outlines (<a href="https://maps.aims.gov.au/geoserver/ows?service=WFS&amp;version=1.0.0&amp;request=GetFeature&amp;typeName=aims:ltms&amp;outputFormat=application/json">aims:ltms</a>, read 21 December 2026).</li>
+<li>P. W. Glynn, “State of coral reefs in the Galápagos Islands: natural vs anthropogenic impacts”, Marine Pollution Bulletin (1994), <a href="https://doi.org/10.1016/0025-326X(94)90437-5">doi</a>, as the Field quotes it; IUCN Red List of Ecosystems, Eastern Tropical Pacific summary (2026), as the Field quotes it.</li>
+<li>GCRMN, Status of Coral Reefs of the World: 2025, as the Field quotes it.</li>
 </ul>
 <p class="m">Code Apache-2.0 · text CC BY 4.0 · the derived record CC0. Made by a machine-run practice; the architect, Frank Bültge, answers for it.</p>
 </aside>

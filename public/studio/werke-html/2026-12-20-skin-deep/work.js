@@ -29,6 +29,23 @@
   const EVER = {}; { const seen = new Uint8Array(N); let c = 0;
     for (let y = Y0; y <= 2025; y++) { const a = states[y - Y0]; for (let i = 0; i < N; i++) if (a[i] && !seen[i]) { seen[i] = 1; c++; } EVER[y] = c; } }
 
+  // ---------- what lies below (state 2) ----------
+  const BL = S.below, floorOf = new Map(); // cell index -> sector record, or 'gal'
+  for (const sec of BL.sectors) for (const i of sec.cells) floorOf.set(i, sec);
+  for (const i of BL.galapagos.cells) floorOf.set(i, 'gal');
+  // the count of a sector for the clock's year: AIMS's report year; the newest, 2027, holds the surveys since
+  // September 2026 and is shown in the last weeks of the clock
+  function countOf(sec, yf) {
+    let y = Math.floor(yf); if (yf >= 2026.85 && sec.years.includes(2027)) y = 2027;
+    const k = sec.years.indexOf(y);
+    if (k >= 0) return { y, c: sec.cover[k], lo: sec.ci[k][0], hi: sec.ci[k][1], stale: false };
+    let j = -1; for (let m = 0; m < sec.years.length; m++) if (sec.years[m] < y) j = m;
+    return j < 0 ? null : { y: sec.years[j], c: sec.cover[j], lo: sec.ci[j][0], hi: sec.ci[j][1], stale: true, asked: y };
+  }
+  const CALLS = BL.calls.map((c) => { const [Y, M, D] = c.said.split('-').map(Number);
+    const doy = (Date.UTC(Y, M - 1, D) - Date.UTC(Y, 0, 1)) / 864e5, len = (Date.UTC(Y + 1, 0, 1) - Date.UTC(Y, 0, 1)) / 864e5;
+    return { ...c, at: Y + doy / len }; });
+
   // ---------- GL ----------
   const gl = cv.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true });
   if (!gl) { stage.classList.add('nogl'); return; }
@@ -119,6 +136,38 @@
   uniform sampler2D uCells;     // 257 x 257 cells around the target: 0 sea, 1 reef not yet reached, 2 reached before, 3 this year
   uniform sampler2D uLand; uniform vec2 uLL0; uniform float uCos0; uniform float uCellKm;
   uniform float uUnder; uniform float uEnv; uniform vec3 uMoon; uniform float uWave;
+  // the floor, 30 m down: 0 no count of the coral here, 1 a sector the divers counted (cover and its interval, as
+  // shares), 2 the Galapagos, where 95 to 99 % of the corals died in 1982-83; uShim 0 freezes the interval for the check
+  uniform float uFloor; uniform float uCover; uniform float uLo; uniform float uHi; uniform float uShim;
+  const float FLOOR_M = -30.0, COLONY_M = 0.42, COLONY_AREA = 0.70;
+  // one colony per square of COLONY_M; its outline covers COLONY_AREA of the square, so a share c of the squares
+  // holding a living colony lights a share c * COLONY_AREA of the floor, and c = cover / COLONY_AREA
+  vec3 floorAt(vec3 p, out float lit){
+    vec2 g = p.xy/COLONY_M; vec2 id = floor(g); vec2 fr = fract(g) - 0.5;
+    float h = hash(vec3(id, 3.7)), h2 = hash(vec3(id, 9.1));
+    vec2 off = (vec2(h2, hash(vec3(id, 5.3))) - 0.5)*0.05;
+    vec2 q = fr - off; float r = length(q), a = atan(q.y, q.x);
+    float rr = 0.47*(1.0 + 0.15*sin(a*5.0 + h2*40.0));
+    float inside = 1.0 - smoothstep(rr - 0.015, rr + 0.015, r);
+    float dome = 0.6 + 0.4*sqrt(max(0.0, 1.0 - (r*r)/(rr*rr)));            // a colony is a low mound, lit from above
+    float ridge = 0.88 + 0.12*sin(r*70.0 - a*2.0 + h*30.0);                     // and grown in rings
+    vec3 sand = vec3(0.010, 0.013, 0.015)*(0.8 + 0.4*hash(vec3(floor(p.xy*40.0), 1.0)));
+    lit = 0.0;
+    if (uFloor < 1.5) {
+      float pa = uCover/COLONY_AREA, pl = uLo/COLONY_AREA, ph = uHi/COLONY_AREA;
+      float alive = h < pl ? 1.0 : (h < ph ? (uShim > 0.5 ? 0.5 + 0.5*sin(uTime*1.1 + h2*37.0) : (h < pa ? 1.0 : 0.0)) : 0.0);
+      float polyp = 0.85 + 0.15*sin(fr.x*90.0 + h*20.0)*sin(fr.y*90.0 + h2*20.0);
+      vec3 live = mix(vec3(0.05, 0.36, 0.27), vec3(0.24, 0.55, 0.36), h2)*polyp*dome*ridge;
+      lit = inside*alive;
+      return mix(sand, live, lit);
+    }
+    // the Galapagos: every colony stands, 95 % of them bone; the rest live, and those between 95 and 99 % flicker
+    float alive = h < (1.0 - uHi) ? 1.0 : (h < (1.0 - uLo) ? (uShim > 0.5 ? 0.5 + 0.5*sin(uTime*1.1 + h2*37.0) : 1.0) : 0.0);
+    vec3 bone = vec3(0.30, 0.29, 0.27)*(0.7 + 0.4*h2)*dome*ridge;
+    vec3 live = vec3(0.10, 0.48, 0.34)*dome*ridge;
+    lit = inside*alive;
+    return mix(sand, mix(bone, live, alive), inside);
+  }
   float cellAt(vec2 p, out vec2 f){
     vec2 c = vec2(p.x/(uCellKm*uCos0), -p.y/uCellKm);
     f = fract(c+0.5);
@@ -188,6 +237,12 @@
         col += water*(1.0-att.g) + light*0.06*pow(d.z,4.0);
       } else {
         col = water*0.8*(1.0 - pow(-d.z, 0.5));
+        if (uFloor > 0.5) {
+          float t = (FLOOR_M - cm.z)/d.z; vec3 p = cm + t*d; float lit;
+          vec3 fl = floorAt(p, lit);
+          float att = exp(-t*0.06);
+          col = mix(col, fl*(1.0 + light*0.6), att);
+        }
       }
       // what floats in the water column: drift only
       for (int k = 1; k <= 3; k++) {
@@ -237,6 +292,7 @@
   const st = {
     yearF: Y0, playing: true, z: 0, zT: 0, lat: -8, lon: 128, yaw: 0, pitchU: 90,
     target: -1, lastYear: -1, lastHud: -1, fly: null, lastTarget: -2, idle: 0, sound: false, reading: 'gistemp',
+    pitchOff: 0, pitchLock: null, shim: true, fall: null, lastCall: -1, slow: 0,
   };
   const SPY = 1.25; // seconds per year
   window.__skin = st;
@@ -354,6 +410,69 @@
   $('read').addEventListener('click', () => { document.body.classList.toggle('reading'); });
   $('close').addEventListener('click', () => { document.body.classList.remove('reading'); });
 
+  // ---------- the floor's line ----------
+  const NOTE_NONE = 'Here, where the coral is, the satellite record has nothing, and no count of the coral in this work reaches this reef. The water below is empty because the records are.';
+  { const ul = $('calllist'); for (const c of CALLS) { const li = document.createElement('li'); li.dataset.id = c.id;
+      li.textContent = `${c.said} · ${c.who}: “${c.text}” (${c.doc}; quotation checked by the Atelier ${c.checked})`; ul.appendChild(li); } }
+  const NOTE0 = underNote.textContent, gb = (x) => x.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function floorHud(fo, cnt, h) {
+    let txt = NOTE0, kind = 'none';
+    if (-h * 1000 < 14) { /* near the surface the eye is on the window */ }
+    else if (!fo) txt = NOTE_NONE;
+    else if (fo === 'gal') { kind = 'gal';
+      txt = `Here the loss the threshold is defined by is on record. In the El Niño of 1982–83, ${BL.galapagos.loss[0]} to ${BL.galapagos.loss[1]} % of the corals of the Galápagos died: before the satellite record above begins, in 1986. What stood here before is not counted; the floor shows the share that died.`; }
+    else if (cnt) { kind = 'count';
+      txt = (cnt.stale ? `Not surveyed in report year ${cnt.asked}; the last count, ${cnt.y}: ` : `The divers' count for the ${fo.name} sector, report year ${cnt.y}: `) +
+        `${gb(cnt.c)} % of the floor under living hard coral (between ${gb(cnt.lo)} and ${gb(cnt.hi)}; what flickers lies between). Its first ten years averaged ${gb(fo.base)} %.`; }
+    if (underNote.textContent !== txt) underNote.textContent = txt;
+    underNote.dataset.kind = kind; underNote.dataset.c = cnt ? String(cnt.c) : ''; underNote.dataset.y = cnt ? String(cnt.y) : '';
+    underNote.dataset.sector = fo && fo !== 'gal' ? fo.code : '';
+  }
+
+  // ---------- the calls: on their days they fall from above ----------
+  const fallBox = $('calls');
+  function callAt(yf) { let k = -1; for (let i = 0; i < CALLS.length; i++) if (CALLS[i].at <= yf) k = i; return k; }
+  function dropCall(k) {
+    const c = CALLS[k]; fallBox.innerHTML = '';
+    const el = document.createElement('div'); el.className = 'call'; el.dataset.id = c.id;
+    const d = new Date(c.said + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    el.innerHTML = '<span class="q"></span><span class="w"></span>';
+    el.querySelector('.q').textContent = '“' + c.text + '”'; el.querySelector('.w').textContent = c.who + ', ' + d;
+    fallBox.appendChild(el); st.fall = { el, t: 0, k }; st.slow = 7.5;
+    if (A) bell();
+  }
+  function fallTick(dt, under) {
+    const k = callAt(st.yearF);
+    if (k !== st.lastCall) { if (k > st.lastCall && k >= 0) dropCall(k); else { fallBox.innerHTML = ''; st.fall = null; } st.lastCall = k; }
+    const f = st.fall; if (!f) return; f.t += dt;
+    const p = Math.min(1, f.t / 7.5), ease = 1 - Math.pow(1 - p, 2);
+    const wob = under ? Math.sin(f.t * 1.7) * 10 * (1 - p) : 0;
+    f.el.style.transform = `translate(${wob.toFixed(1)}px, ${(ease * 100).toFixed(2)}%)`;
+    f.el.style.opacity = p < 0.08 ? String(p / 0.08) : p < 1 ? '1' : '0.42';
+    f.el.classList.toggle('blur', under && p < 0.6);
+    f.el.dataset.p = p.toFixed(2);
+  }
+  function bell() {
+    const t = A.ctx.currentTime;
+    for (const [fq, g0] of [[98, 0.09], [196 * 1.5, 0.03], [392 * 1.19, 0.015]]) {
+      const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.frequency.value = fq; g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(g0, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 6);
+      o.connect(g); g.connect(A.lp); o.start(t); o.stop(t + 6.2); }
+  }
+
+  // ---------- places to go down ----------
+  function cellNear(lat, lon, set) { let best = -1, bd = 1e9;
+    for (const i of set) { const d = (latOf(P.row[i]) - lat) ** 2 + (lonOf(P.col[i]) - lon) ** 2; if (d < bd) { bd = d; best = i; } } return best; }
+  const worst = BL.sectors.find((x) => x.code === BL.worst.code);
+  const PLACES = {
+    counted: () => cellNear(-20.5, 150.6, worst.cells),
+    galapagos: () => cellNear(-0.4, -91.4, BL.galapagos.cells),
+    none: () => nearestReef(-0.55, 130.65),
+  };
+  for (const b of document.querySelectorAll('#places button')) b.addEventListener('click', () => {
+    const i = PLACES[b.dataset.p](); st.target = i; st.fly = { lat: latOf(P.row[i]), lon: lonOf(P.col[i]) };
+    st.z = Math.min(st.z, 520); st.zT = 1000; st.idle = 0; st.lastTarget = -2; });
+
   // ---------- input ----------
   const ptrs = new Map(); let pinch0 = 0;
   cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() });
@@ -366,7 +485,7 @@
     if (h > 450) { const k = Math.min(0.25, 0.012 * (h / 6371 + 0.02) * 60 / (cv.clientHeight / 700));
       st.lon -= dx * k; st.lat = Math.max(-70, Math.min(70, st.lat + dy * k)); st.target = -1; }
     else if (h > 0) { st.yaw -= dx * 0.004; }
-    else { st.yaw -= dx * 0.004; st.pitchU = Math.max(10, Math.min(90, st.pitchU + dy * 0.15)); }
+    else { st.yaw -= dx * 0.004; st.pitchOff = Math.max(-170, Math.min(170, st.pitchOff + dy * 0.15)); }
     st.idle = 0; });
   const up = (e) => { const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
     if (p && Math.hypot(p.x - p.x0, p.y - p.y0) < 6 && performance.now() - p.t < 400 && hOf(st.z) > 450) pick(e); };
@@ -396,7 +515,8 @@
   function frame(now) {
     const dt = Math.min(0.1, (now - tPrev) / 1000); tPrev = now; st.idle += dt;
     resize(); const W = cv.width, H = cv.height, aspect = W / H;
-    if (st.playing) { st.yearF += dt / SPY; if (st.yearF >= Y1 + 0.999) { st.yearF = Y1 + 0.999; st.playing = false; $('play').textContent = 'play'; } }
+    st.slow = Math.max(0, st.slow - dt);
+    if (st.playing) { st.yearF += dt / SPY * (st.slow > 0 ? 0.12 : 1); if (st.yearF >= Y1 + 0.999) { st.yearF = Y1 + 0.999; st.playing = false; $('play').textContent = 'play'; } }
     st.z += (st.zT - st.z) * Math.min(1, dt * 2.2); if (Math.abs(st.zT - st.z) < 0.05) st.z = st.zT;
     depthIn.value = String(Math.round(st.z));
     const h = hOf(st.z);
@@ -411,6 +531,7 @@
     if (st.target !== st.lastTarget) { buildCells(yi); st.lastTarget = st.target; }
     if (Math.floor(now / 250) !== st.lastHud) { st.lastHud = Math.floor(now / 250); depthHud(h); timeIn.value = String(Math.round((st.yearF - Y0) * 100)); }
     soundTick(100 * HIT[Y0 + yi] / N, env, h < 0);
+    fallTick(dt, h < 0);
 
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     const time = (now - t0) / 1000, moon = norm([0.3, 0.55, 0.78]);
@@ -434,6 +555,10 @@
       gl.uniform1f(pts.u.uHalo, 0); gl.drawArrays(gl.POINTS, 0, N); gl.blendEquation(gl.FUNC_ADD);
       gl.uniform1f(pts.u.uHalo, 1); gl.drawArrays(gl.POINTS, 0, N);
     }
+    // under the surface the eye looks up at the window first, and turns down to the floor as it sinks
+    if (h >= 0) st.pitchOff = 0;
+    { const dm = -h * 1000, k = Math.max(0, Math.min(1, (dm - 8) / 12)), auto = 90 - 168 * k * k * (3 - 2 * k);
+      st.pitchU = st.pitchLock !== null ? st.pitchLock : Math.max(-88, Math.min(90, auto + st.pitchOff)); }
     if (fadeG < 1 && st.target >= 0) {
       const t = st.target, lat0 = latOf(P.row[t]), lon0 = lonOf(P.col[t]);
       let cam, B, tanUse = tanH;
@@ -446,7 +571,7 @@
         B = basis(norm(fwd), [Math.sin(st.yaw), Math.cos(st.yaw), 0.001]);
         if (pitch > 89.9 * DEG) B = basis([0, 0, -1], [Math.sin(st.yaw), Math.cos(st.yaw), 0]);
       } else {
-        const pu = st.pitchU * DEG; tanUse = Math.tan((30 + 28 * Math.max(0, (st.pitchU - 45) / 45)) * DEG);
+        const pu = st.pitchU * DEG; tanUse = Math.tan((30 + 28 * Math.max(0, (Math.abs(st.pitchU) - 45) / 45)) * DEG);
         cam = [0, 0, h];
         B = basis(norm([Math.sin(st.yaw) * Math.cos(pu), Math.cos(st.yaw) * Math.cos(pu), Math.sin(pu)]),
           [-Math.sin(st.yaw) * Math.sin(pu), -Math.cos(st.yaw) * Math.sin(pu), Math.cos(pu)]);
@@ -458,6 +583,13 @@
       gl.uniform2f(skin.u.uLL0, lat0, lon0); gl.uniform1f(skin.u.uCos0, Math.cos(lat0 * DEG)); gl.uniform1f(skin.u.uCellKm, CELL_KM);
       gl.uniform1f(skin.u.uUnder, h < 0 ? 1 : 0); gl.uniform1f(skin.u.uEnv, env); gl.uniform3fv(skin.u.uMoon, norm([0.12, 0.95, 0.26]));
       gl.uniform1f(skin.u.uWave, Math.max(0, Math.min(1, 1 - Math.log10(Math.max(h, 0.001) / 0.02) / 2)));
+      const fo = floorOf.get(t), cnt = fo && fo !== 'gal' ? countOf(fo, st.yearF) : null;
+      gl.uniform1f(skin.u.uFloor, fo === 'gal' ? 2 : cnt ? 1 : 0);
+      gl.uniform1f(skin.u.uCover, cnt ? cnt.c / 100 : 0);
+      gl.uniform1f(skin.u.uLo, fo === 'gal' ? BL.galapagos.loss[0] / 100 : cnt ? cnt.lo / 100 : 0);
+      gl.uniform1f(skin.u.uHi, fo === 'gal' ? BL.galapagos.loss[1] / 100 : cnt ? cnt.hi / 100 : 0);
+      gl.uniform1f(skin.u.uShim, st.shim ? 1 : 0);
+      floorHud(fo, cnt, h);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texCells); gl.uniform1i(skin.u.uCells, 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texLand); gl.uniform1i(skin.u.uLand, 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -465,11 +597,12 @@
       const here = $('here'); const s = stateOf(t, yi);
       here.dataset.lat = lat0.toFixed(3); here.dataset.lon = lon0.toFixed(3);
       here.textContent = `the cell at ${Math.abs(lat0).toFixed(2)}° ${lat0 < 0 ? 'S' : 'N'}, ${Math.abs(lon0).toFixed(2)}° ${lon0 < 0 ? 'W' : 'E'}: ` +
-        (s === 2 ? 'at bleaching level this year' : s === 1 ? `first at bleaching level in ${first[t]}` : (first[t] ? `not yet; first in ${first[t]}` : 'never at bleaching level, 1986 to 2025'));
+        (s === 2 ? 'at bleaching level this year' : s === 1 ? `first at bleaching level in ${first[t]}` : (first[t] ? `not yet; first in ${first[t]}` : 'never at bleaching level, 1986 to 2025')) +
+        (floorOf.get(t) === 'gal' ? ' · the Galápagos' : floorOf.get(t) ? ` · in the ${floorOf.get(t).name} sector of the Great Barrier Reef` : '');
     }
     if (!window.__skinStop) requestAnimationFrame(frame);
   }
   window.__skinFrame = (ms) => frame(ms);
-  window.__skinCounts = { HIT, EVER, N };
+  window.__skinCounts = { HIT, EVER, N, floorOf: (i) => { const f = floorOf.get(i); return f === 'gal' ? 'gal' : f ? f.code : null; }, CALLS, PLACES };
   requestAnimationFrame(frame);
 })();
