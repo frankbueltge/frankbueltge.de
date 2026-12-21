@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-21",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-21T05:40:00Z",
+    "counts": {
+      "botwall": 15,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 280,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 5
+    },
+    "decided": 280,
+    "excluded_unverifiable": 20,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0135
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0135
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-19",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-20T05:35:03Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2334,
+      "replaced": 3710,
+      "trivial": 406,
+      "update": 207
+    },
+    "day": "2026-12-20",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Congress",
+          "Sonia",
+          "Gandhi"
+        ],
+        "after": "Sonia Gandhi: 'Sheer political vendetta by PM-HM duo': Congress as court orders FIR against Sonia Gandhi",
+        "before": "'Sheer political vendetta by PM-HM duo': Cong as court orders FIR against Sonia Gandhi",
+        "detected": "2026-12-20T11:17:28Z",
+        "domain": "newindianexpress.com",
+        "removed": [
+          "Cong"
+        ],
+        "similarity": 0.875,
+        "url": "https://www.newindianexpress.com/india/2026/Dec/19/sheer-political-vendetta-by-pm-hm-duo-cong-as-court-orders-fir-against-sonia-gandhi",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Luxe",
+          "Royal",
+          "Cathay"
+        ],
+        "after": "Luxe tea brand Royal Cathay leaves NYC in 'solidarity with Jacky Liang' as it blasts 'state of public safety'",
+        "before": "Lux tea brand leaves NYC in 'solidarity with Jacky Liang' as it blasts 'state of public safety'",
+        "detected": "2026-12-20T22:47:53Z",
+        "domain": "nypost.com",
+        "removed": [
+          "Lux"
+        ],
+        "similarity": 0.8,
+        "url": "https://nypost.com/2026/12/13/us-news/lux-tea-brand-leaves-nyc-in-solidarity-with-jacky-liang-as-it-blasts-state-of-public-safety/",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "UAE",
+          "Condemn"
+        ],
+        "after": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "before": "Qatar Strongly Condemns Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "detected": "2026-12-20T19:02:44Z",
+        "domain": "aawsat.com",
+        "removed": [
+          "Condemns"
+        ],
+        "similarity": 0.8,
+        "url": "https://english.aawsat.com/gulf/5354573-qatar-strongly-condemns-houthi-attack-electrical-load-distribution-station-jazan",
+        "weight": 6,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 8550,
+      "PAGE_TEXTCHANGE": 74938,
+      "PAGE_TITLECHANGE": 30651,
+      "UNCHANGED_CONTENT": 484232
+    },
+    "title_changes_en": 6657,
+    "trace": [
+      {
+        "bytes_billed": 16777216,
+        "created": "1797831349151",
+        "job_id": "world_gdg_counts_20261220",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 148897792,
+        "created": "1797831353259",
+        "job_id": "world_gdg_titles_20261220",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-21T05:40:00Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-20.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}

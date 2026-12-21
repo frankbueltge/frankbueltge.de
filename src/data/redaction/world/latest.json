@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "deletion": {
     "available": true,
-    "checked_at": "2026-12-20T05:38:17Z",
+    "checked_at": "2026-12-21T05:40:00Z",
     "counts": {
-      "botwall": 14,
+      "botwall": 15,
       "gone_404": 0,
       "gone_410": 0,
       "legal_451": 0,
-      "ok": 286,
+      "ok": 280,
       "other": 0,
       "server_error": 0,
-      "unreachable": 0
+      "unreachable": 5
     },
-    "decided": 286,
-    "excluded_unverifiable": 14,
+    "decided": 280,
+    "excluded_unverifiable": 20,
     "gone": 0,
     "gone_ci95": [
       0.0,
-      0.0133
+      0.0135
     ],
     "gone_rate": 0.0,
     "legal_451": 0,
     "legal_451_ci95": [
       0.0,
-      0.0133
+      0.0135
     ],
     "legal_451_rate": 0.0,
     "notes": [
@@ -33,103 +33,103 @@
       "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
       "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
     ],
-    "pool_day": "2026-12-18",
+    "pool_day": "2026-12-19",
     "receipts": [],
-    "sample_drawn_at": "2026-12-19T05:35:16Z",
+    "sample_drawn_at": "2026-12-20T05:35:03Z",
     "sample_size": 300
   },
   "filter_version": "v1",
   "gdg": {
     "available": true,
     "classes": {
-      "reframing": 3480,
-      "replaced": 4764,
-      "trivial": 555,
-      "update": 348
+      "reframing": 2334,
+      "replaced": 3710,
+      "trivial": 406,
+      "update": 207
     },
-    "day": "2026-12-19",
+    "day": "2026-12-20",
     "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
     "register": [
       {
         "added": [
-          "Madhumita"
+          "Congress",
+          "Sonia",
+          "Gandhi"
         ],
-        "after": "Madhumita: 'John Doe' director Madhumita clarifies writing credits row over Arjun Das starrer, says film's opening credits mention co-writer | Tamil Movie News",
-        "before": "John Doe Film: 'John Doe' director Madhumita clarifies writing credits row over Arjun Das starrer, says film's opening credits mention co-writer | Tamil Movie News",
-        "detected": "2026-12-19T10:04:04Z",
-        "domain": "indiatimes.com",
+        "after": "Sonia Gandhi: 'Sheer political vendetta by PM-HM duo': Congress as court orders FIR against Sonia Gandhi",
+        "before": "'Sheer political vendetta by PM-HM duo': Cong as court orders FIR against Sonia Gandhi",
+        "detected": "2026-12-20T11:17:28Z",
+        "domain": "newindianexpress.com",
         "removed": [
-          "John",
-          "Doe",
-          "film"
+          "Cong"
         ],
-        "similarity": 1.0,
-        "url": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/john-doe-director-madhumita-clarifies-writing-credits-row-over-arjun-das-starrer-says-films-opening-credits-mention-co-writer/articleshow/136847366.cms",
-        "weight": 7,
+        "similarity": 0.875,
+        "url": "https://www.newindianexpress.com/india/2026/Dec/19/sheer-political-vendetta-by-pm-hm-duo-cong-as-court-orders-fir-against-sonia-gandhi",
+        "weight": 8,
         "window": "24h"
       },
       {
         "added": [
-          "Manage",
-          "My",
-          "health"
+          "Luxe",
+          "Royal",
+          "Cathay"
         ],
-        "after": "Manage My Health cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
-        "before": "ManageMyHealth cyber attack: Person arrested in Morocco in relation to theft of 100,000 Kiwis' health data",
-        "detected": "2026-12-19T00:01:11Z",
-        "domain": "nzherald.co.nz",
+        "after": "Luxe tea brand Royal Cathay leaves NYC in 'solidarity with Jacky Liang' as it blasts 'state of public safety'",
+        "before": "Lux tea brand leaves NYC in 'solidarity with Jacky Liang' as it blasts 'state of public safety'",
+        "detected": "2026-12-20T22:47:53Z",
+        "domain": "nypost.com",
         "removed": [
-          "ManageMyHealth"
+          "Lux"
         ],
-        "similarity": 0.833,
-        "url": "https://www.nzherald.co.nz/nz/managemyhealth-cyber-attack-person-arrested-in-morocco-in-relation-to-theft-of-100000-kiwis-health-data/MEBAMJNBXNEMRNX7WPP6RDE5GE/",
-        "weight": 7,
+        "similarity": 0.8,
+        "url": "https://nypost.com/2026/12/13/us-news/lux-tea-brand-leaves-nyc-in-solidarity-with-jacky-liang-as-it-blasts-state-of-public-safety/",
+        "weight": 8,
         "window": "1w"
       },
       {
         "added": [
-          "California"
+          "UAE",
+          "Condemn"
         ],
-        "after": "$200M Nvidia chip theft in California raises fears of wider trafficking operation, national security concerns",
-        "before": "$200M Nvidia chip theft in Inland Empire raises fears of wider trafficking operation, national security concerns",
-        "detected": "2026-12-19T12:49:25Z",
-        "domain": "abc13.com",
+        "after": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "before": "Qatar Strongly Condemns Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "detected": "2026-12-20T19:02:44Z",
+        "domain": "aawsat.com",
         "removed": [
-          "Inland",
-          "Empire"
+          "Condemns"
         ],
-        "similarity": 0.824,
-        "url": "https://abc13.com/story/200m-nvidia-chip-theft-inland-empire-raises-fears-wider-trafficking-operation-national-security-concerns/20174700/",
+        "similarity": 0.8,
+        "url": "https://english.aawsat.com/gulf/5354573-qatar-strongly-condemns-houthi-attack-electrical-load-distribution-station-jazan",
         "weight": 6,
         "window": "24h"
       }
     ],
     "status_counts": {
-      "HTTP_REDIRECT": 11102,
-      "PAGE_TEXTCHANGE": 97238,
-      "PAGE_TITLECHANGE": 38346,
-      "UNCHANGED_CONTENT": 603266
+      "HTTP_REDIRECT": 8550,
+      "PAGE_TEXTCHANGE": 74938,
+      "PAGE_TITLECHANGE": 30651,
+      "UNCHANGED_CONTENT": 484232
     },
-    "title_changes_en": 9147,
+    "title_changes_en": 6657,
     "trace": [
       {
-        "bytes_billed": 20971520,
-        "created": "1797744880845",
-        "job_id": "world_gdg_counts_20261219",
+        "bytes_billed": 16777216,
+        "created": "1797831349151",
+        "job_id": "world_gdg_counts_20261220",
         "project": "gen-lang-client-0843427097"
       },
       {
-        "bytes_billed": 187695104,
-        "created": "1797744887921",
-        "job_id": "world_gdg_titles_20261219",
+        "bytes_billed": 148897792,
+        "created": "1797831353259",
+        "job_id": "world_gdg_titles_20261220",
         "project": "gen-lang-client-0843427097"
       }
     ]
   },
-  "generated_at": "2026-12-20T05:38:17Z",
+  "generated_at": "2026-12-21T05:40:00Z",
   "pipeline_version": "0.1.0",
   "register_bound": 3,
-  "sample_committed": "src/data/redaction/world/samples/2026-12-19.json",
+  "sample_committed": "src/data/redaction/world/samples/2026-12-20.json",
   "schema_version": "1",
   "selection_version": "v1"
 }
