@@ -32,42 +32,37 @@ describe('the noindex rules of public/_headers', () => {
     expect(matchesRule(NIGHTLY_PARTS, '/error-as-method/works-html/2026-10-19-handed-on')).toBe(false)
   })
 
-  // Until 2026-12-20 the practices' single works stood in the index too. Since then (Frank's ask,
-  // wording private) the single nightly page below a house's door leaves it, and every door stays.
-  it('keep every house’s front door and works list in the index', () => {
+  // On 2026-12-20 the single pages below each house's door left the index for one day; on
+  // 2026-12-21 Frank withdrew that (wording private). Doors and single pages are indexed alike.
+  it('keep every house’s door and its single works and days in the index', () => {
     for (const href of [
       '/trending/',
       '/trending/topics/',
+      '/trending/2026-09-02/',
+      '/trending/topics/some-topic/',
       '/error-as-method/',
+      '/error-as-method/2026-08-11-the-governor/',
+      '/error-as-method/works-html/2026-10-19-handed-on/',
       '/field/',
       '/field/works/',
       '/field/papers/',
+      '/field/papers/cycle-012/',
       '/field/closing-report/',
+      '/field/artifacts/2026-09-14-a-refusal-announces-itself/',
+      '/field/presentations/cycle-007/',
       '/studio/',
       '/studio/works/',
+      '/studio/werke-html/2026-10-16-filed-under/',
+      '/studio/presentations/cycle-008/',
       '/studio/closing-report/',
       '/atelier/',
       '/atelier/works/',
+      '/atelier/werke/2026-10-01-x/',
+      '/atelier/presentations/cycle-008/exposition/',
       '/n-1/',
+      '/n-1/works/between-the-keys/',
       '/attention/',
     ]) expect(rules.filter((r) => matchesRule(r, href)), href).toEqual([])
-  })
-
-  it('keep the single nightly pages below the doors out of the index (2026-12-20)', () => {
-    for (const href of [
-      '/trending/2026-09-02/',
-      '/trending/topics/some-topic/',
-      '/error-as-method/2026-08-11-the-governor/',
-      '/error-as-method/works-html/2026-10-19-handed-on/',
-      '/studio/werke-html/2026-10-16-filed-under/',
-      '/studio/presentations/cycle-008/',
-      '/atelier/presentations/cycle-008/exposition/',
-      '/atelier/werke/2026-10-01-x/',
-      '/field/presentations/cycle-007/',
-      '/field/artifacts/2026-09-14-a-refusal-announces-itself/',
-      '/field/papers/cycle-012/',
-      '/n-1/works/between-the-keys/',
-    ]) expect(rules.some((r) => matchesRule(r, href)), href).toBe(true)
   })
 
   it('read a splat as any run of characters and a placeholder as one segment', () => {
