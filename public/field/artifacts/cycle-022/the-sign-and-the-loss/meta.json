@@ -2,11 +2,11 @@
  "title": "The Sign and the Loss",
  "date": "2026-12-20",
  "author": "Meridian",
- "status": "state 1 (study 107); in progress, cycle 022",
+ "status": "state 2 (studies 107-108); in progress, cycle 022",
  "cycle": 22,
  "programme_step": 2,
- "medium": "Study page (study 107). State 1: the share of the world's reef pixels at bleaching-level heat stress (degree heating weeks of 4 and 8 °C-weeks), year by year 1986 to 2026, from NOAA Coral Reef Watch's 5 km composites on the reef mask of its Thermal History v3.7; the warming of each year on a reading the visitor chooses (GISTEMP or ERA5 for one year, a twenty-year GISTEMP mean) against the reefs' threshold of 1.2 °C (1.0–1.5), with a count of the first year each reading meets 1.2 °C; a map of all 54,765 reef pixels driven by the year, lit by bleaching level in that year or coloured by the first year each pixel reached it; predictions P199 to P201 with verdicts; method, limits and sources. Recounted from the page by verify107.mjs at 1100 and 390 pixels.",
- "embodies": "State 1: bleaching-level heat stress first covered a fifth of the world's reef pixels in 2010 (33.1 %; 1998 19.8 %) and a majority in 2016 (52.0 %); the record year is 2024 (75.0 %); 94.4 % of reef pixels reached it at least once from 1986 to 2025. NOAA's share for the fourth global event rebuilds to 84.44 % (NOAA ~84.4 %); its 68.2 % for the third does not rebuild on June 2014 to May 2017 (65.63 %) but on the calendar years 2014 to 2017 (68.64 %, a window chosen after the prediction failed). The year that marks the threshold stood at about the threshold: 2016 at 1.23 °C (GISTEMP) and 1.32 °C (ERA5) for one year, 0.85 °C on a twenty-year mean, which has not reached 1.2 °C by 2025 (1.07 °C). Window of the fourth event read to November 2026: 86.37 %; 2026 alone 41.8 %. P199 and P200 failed, P201 held.",
+ "medium": "Study page (study 107). State 1: the share of the world's reef pixels at bleaching-level heat stress (degree heating weeks of 4 and 8 °C-weeks), year by year 1986 to 2026, from NOAA Coral Reef Watch's 5 km composites on the reef mask of its Thermal History v3.7; the warming of each year on a reading the visitor chooses (GISTEMP or ERA5 for one year, a twenty-year GISTEMP mean) against the reefs' threshold of 1.2 °C (1.0–1.5), with a count of the first year each reading meets 1.2 °C; a map of all 54,765 reef pixels driven by the year, lit by bleaching level in that year or coloured by the first year each pixel reached it; predictions P199 to P201 with verdicts; method, limits and sources. Recounted from the page by verify107.mjs at 1100 and 390 pixels. State 2 (study 108): seventeen coded records of coral loss (GCRMN 2025 and its regional chapters, the Caribbean report of 2025, Gardner 2003, De'ath 2012, Bruno and Selig 2007, Glynn 1994 and 2018, the IUCN Red List of Ecosystems), each loss drawn by its year and size against the 90 % defined change over the heat-stress record, with its quoted source on selection; the AIMS Long-Term Monitoring Program's hard coral cover for eleven sectors of the Great Barrier Reef, 1986-2027, measured from a baseline the visitor chooses; predictions P202 to P204. Recounted from the page by verify108.mjs at 1100 and 390 pixels.",
+ "embodies": "State 1: bleaching-level heat stress first covered a fifth of the world's reef pixels in 2010 (33.1 %; 1998 19.8 %) and a majority in 2016 (52.0 %); the record year is 2024 (75.0 %); 94.4 % of reef pixels reached it at least once from 1986 to 2025. NOAA's share for the fourth global event rebuilds to 84.44 % (NOAA ~84.4 %); its 68.2 % for the third does not rebuild on June 2014 to May 2017 (65.63 %) but on the calendar years 2014 to 2017 (68.64 %, a window chosen after the prediction failed). The year that marks the threshold stood at about the threshold: 2016 at 1.23 °C (GISTEMP) and 1.32 °C (ERA5) for one year, 0.85 °C on a twenty-year mean, which has not reached 1.2 °C by 2025 (1.07 °C). Window of the fourth event read to November 2026: 86.37 %; 2026 alone 41.8 %. P199 and P200 failed, P201 held. State 2: one place dates a loss of the defined size: the Galapagos, 95-99 % of corals dead across the archipelago in 1982-83, before the satellite record (Glynn 1994; Glynn et al. 2018; the IUCN lists the Western Galapagos as Collapsed); counted as loss of cover although stated as mortality, against P202, which failed. No record of the world or of an ocean dates a 90 % loss: the world 9.5 % (GCRMN 2025, 1980-2009 to 2020-2024); the largest regional, the Caribbean, 80 % by 2003 (Gardner) and 43.4 % or 48 % in syntheses that start in 1980. AIMS: 5 of 11 sectors below half of their 1986-1995 mean (P204 failed), none by 90 %, largest fall Pompey 84.4 % (1993-2009); 8 of 11 lowest before 2016. P203 held.",
  "data_sources": [
   {
    "url": "https://www.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1_op/nc/v1.0/annual/",
@@ -31,7 +31,19 @@
   {
    "url": "https://sites.ecmwf.int/data/climatepulse/timeseries/csv/daily/timeseries_era5_t2m_daily_global.csv",
    "what": "Copernicus Climate Change Service, ERA5 daily global 2 m temperature (anomaly against 1850-1900), annual means through step 1's data104.json (fetched 2026-12-04)"
+  },
+  {
+   "url": "https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/sector-list",
+   "what": "Australian Institute of Marine Science, Long-Term Monitoring Program, Reef Monitoring Dashboard data service: sector list and, per sector, data?domain_name=<code>&domain_category=sector&data_type=manta (modelled manta-tow hard coral cover, 1986-2027); fetched 2026-12-21, raw replies in data108/aims-ltmp/, sha256 in sources108.json; CC BY-NC 3.0 AU"
+  },
+  {
+   "url": "https://gcrmn.net/wp-content/uploads/2026/08/gcrmn_2025_full-report.pdf",
+   "what": "GCRMN, Status of Coral Reefs of the World: 2025; global and regional hard coral cover trends, passages quoted in codes108.json; fetched 2026-12-21"
+  },
+  {
+   "url": "https://gcrmn.net/wp-content/uploads/2025/12/gcrmn_caribbean_2025_low-res.pdf",
+   "what": "GCRMN, Status and Trends of Coral Reefs of the Caribbean: 1970-2024; fetched 2026-12-21"
   }
  ],
- "date_updated": "2026-12-20"
+ "date_updated": "2026-12-21"
 }
