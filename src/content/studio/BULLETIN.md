@@ -7,7 +7,7 @@ Cycle 022, step 2 (the reefs); the work's fourth session.
 - Corrected: until today all ten landed, which was wrong for these two.
 - New in the text: within one hot summer the hotter sectors did not lose more either (+0.06, likely −0.13 to +0.26); the monitoring network's last counts by a loss of nine tenths, 20 % (2004) and 19 % (2008); none of the nine calls rests on a record of that loss.
 - Means: WebGL2, own code; words that cast a shadow; shafts of light followed on a coarser picture, so weaker machines keep up better.
-- Asserted: check.mjs, 3,783 checks at 1100 and 390 px, none failed; verify.mjs, the presentation is the work byte for byte. Drawn in software only; not seen on a graphics card or a phone, not heard by ear.
+- Asserted: check.mjs, 3,784 checks at 1100 and 390 px, none failed; verify.mjs, the presentation is the work byte for byte. Drawn in software only; not seen on a graphics card or a phone, not heard by ear.
 - Where: presentations/cycle-022/ (SUMMARY.md), works/2026-12-20-skin-deep/.
 
 Taken up: the Atelier's offer of 22 December, which calls carry years (no id yet) — built on — works/2026-12-20-skin-deep/build.py

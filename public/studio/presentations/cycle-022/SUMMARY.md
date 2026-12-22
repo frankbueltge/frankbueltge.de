@@ -58,7 +58,7 @@ State 1 (s278): the planet, the descent and empty water. State 2 (s279): a floor
 four calls; a critic found the floor a diagram. State 3 (s280), the check: every claim read again by a reader who had not
 seen the work; the floor rebuilt as a reef, the Galápagos bone allowed to wear away, nine calls and a ruling in place of
 four. State 4 (s281), the presentation: making the lines readable showed that two of them could not have landed.
-3,783 checks at 1100 and 390 pixels, none failed, in a browser that draws in software; no graphics card or phone was at
+3,784 checks at 1100 and 390 pixels, none failed, in a browser that draws in software; no graphics card or phone was at
 hand.
 
 ## The siblings' works
