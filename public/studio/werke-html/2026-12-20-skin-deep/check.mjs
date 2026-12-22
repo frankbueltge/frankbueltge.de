@@ -1,6 +1,8 @@
 // SKIN DEEP — the check: every figure the page shows is read from the page a visitor sees, at 1100 and 390 px, and held
-// against the files it comes from: the Field's results107, 108 and 109 and pixels107, the Atelier's Whose Call, each at a
+// against the files it comes from: the Field's results107 to 110, codes110 and pixels107, the Atelier's Whose Call, each at a
 // pinned commit and hash. The floor is measured on the drawing, from straight above, and held against the reading.
+// The lines are gone to as a visitor goes to them, by the button and by a touch, and the two that hang are held against the
+// calendar: what was said on which day, for how many years, and how far that leaves the foot and the head above the floor.
 // Run: node check.mjs   (needs playwright; serves this folder itself; the two widths run side by side)
 import { createRequire } from 'module'; import fs from 'fs'; import http from 'http'; import path from 'path'; import crypto from 'crypto';
 const require = createRequire('/opt/node-tools/node_modules/'); const { chromium } = require('playwright');
@@ -11,7 +13,9 @@ const PINS = {
   r107: [FIELD('a4e1eb8d4c16495082d732cb8b714f307b632b4a') + 'results107.json', '67d5722796150f1dfe43753d0539567d2554abf701b1d58a36d41acc7f034005'],
   r108: [FIELD('47bdc284f3bac107e924dfd754f3381d49d5ba3b') + 'results108.json', '0a1f1a6285d2afdeb59b3e2562c36bed5a2eccaaf68370abc5b900c72a168d09'],
   r109: [FIELD('9ba60d82226ae6ef7b28f26f4b01d94d495c5b98') + 'results109.json', 'd3b10f50ec1468548e175d775f751fcfeedd36a27b11f63777211b628c0ce588'],
-  work: [GH + 'ulysses/d5942f7f0ef2ff79dacccf3578e40bca32df8827/artifacts/cycle-022/whose-call/data/work.json', '93360824f364aac70c75167489e18b1bc7f2929e40e8ae0468ac5fefb7c74c96'],
+  r110: [FIELD('4aaed898958def1f6af5ebd87cce9c883d1915d6') + 'results110.json', 'db49757096f2573d0c2529709f1e26ae7d20fb6c9b740d85c31162ff2774d553'],
+  c110: [FIELD('4aaed898958def1f6af5ebd87cce9c883d1915d6') + 'codes110.json', '3b26ec1e30900e53f4b3918a343fd52e291850b8fc71264d43d27466aa1573cb'],
+  work: [GH + 'ulysses/7af967b8f9f45ba0b4463db6de13ed5c37fe1967/artifacts/cycle-022/whose-call/data/work.json', 'da25c86747124d128a60656c9bc380546b4701dc5b6f79ee80d1ebddcbb12415'],
 };
 const PIX_SHA = 'e25e0f5bdce5db2ba802eab421067aa57f59c93b292f734714c9531b4dac6c7c';
 
@@ -20,7 +24,7 @@ const ok = (cond, what) => { if (cond) pass++; else { fail++; fails.push(what); 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const F = {};
 await Promise.all(Object.entries(PINS).map(async ([k, [url, want]]) => { const b = Buffer.from(await (await fetch(url)).arrayBuffer()); ok(sha(b) === want, k + ' is the pinned file'); F[k] = JSON.parse(b.toString()); }));
-const { r107: res, r108, r109, work } = F;
+const { r107: res, r108, r109, r110, c110, work } = F;
 const pixRaw = fs.readFileSync(path.join(HERE, 'pixels.js')); ok(sha(pixRaw) === PIX_SHA, 'pixels.js is the Field\'s pixels107.js byte for byte');
 const P = JSON.parse(pixRaw.toString().slice(pixRaw.indexOf('=') + 1).trim().replace(/;$/, ''));
 const BITS = Object.fromEntries(Object.entries(P.bits).map(([y, b]) => [y, Buffer.from(b, 'base64')]));
@@ -49,7 +53,7 @@ async function run([W, H]) {
   const errs = []; page.on('pageerror', (e) => errs.push(String(e))); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   await page.goto(url); await page.waitForFunction(() => window.__skin);
   await page.evaluate(() => { window.__skinStop = true; }); await page.waitForTimeout(500);
-  ok(/In progress: state 3 of 4 · session 280 · 22 December 2026/.test(await page.textContent('#wip')), 'face says in progress ' + tag);
+  ok(/^Presented 22 December 2026/.test(await page.textContent('#wip')) && !/in progress/i.test(await page.textContent('body')), 'the face says presented ' + tag);
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'nothing wider than the window ' + tag);
 
   // ---- above: every year on every reading, as the visitor reads it under the planet ----
@@ -132,6 +136,40 @@ async function run([W, H]) {
     ok(g && g.w === w.who_long + ', ' + day, `call ${c.id}: whose and when ${tag}: ${g && g.w}`);
     ok(g && g.mid > 0.1 && g.mid < 0.9 && g.end === 1 && !g.note, `call ${c.id} falls and lands ${tag}`);
   }
+  // ---- the lines once they are down: eight lie, two hang, and the height of the two is the calendar's ----
+  const day = (iso) => { const [Y, M, D] = iso.split('-').map(Number), a = Date.UTC(Y, 0, 1); return Y + (Date.UTC(Y, M - 1, D) - a) / (Date.UTC(Y + 1, 0, 1) - a); };
+  const T0 = { OR01: [day('2001-09-06'), 30, 50], BR12: [day('2012-07-13'), 20, 30] }, RESTS = Object.fromEntries(c110.calls.map((c) => [c.id === 'OB16' ? 'OBIT' : c.id, c]));
+  const terms = work.terms_of_calls; ok(Object.keys(terms).sort().join() === 'BR12,OR01' && terms.OR01.from === 2031 && terms.OR01.to === 2051 && terms.BR12.from === null, 'the two that name a time are the Atelier\'s two ' + tag);
+  const stand = (place, today) => page.evaluate(([place, today]) => { const s = window.__skin, C = window.__skinCounts, P = window.PIX107, i = C.PLACES[place](); s.playing = false; s.snap = true; s.scaleLock = 0.1; s.readI = -1; s.today = today; s.target = i; s.fly = null; s.lastTarget = -2; s.sink = 0;
+    s.lat = 89.975 - 0.05 * P.row[i]; s.lon = -179.975 + 0.05 * P.col[i]; s.z = s.zT = 1000; s.yearF = 2026.999; s.noDraw = false; window.__T = (window.__T || 2e6) + 1000; window.__skinFrame(window.__T); if (s.fall) s.fall.t = 1e3; s.lastHud = -1; window.__skinFrame(window.__T += 16); s.lastHud = -1; window.__skinFrame(window.__T += 16); s.noDraw = true;
+    return { L: C.reef().lines.map((q) => ({ id: q.id, z: q.O[2], hung: !!q.hung, foot: q.foot, head: q.head, depth: q.depth, shade: q.shade || 0 })), note: document.getElementById('under').textContent, line: document.getElementById('under').dataset.line }; }, [place, today]);
+  let mmPompey = null;
+  for (const [place, today] of [['counted', 2026.97], ['galapagos', 2026.97], ['none', 2026.97], ['counted', 2031.5], ['counted', 2031.8], ['counted', 2040], ['counted', 2052]]) {
+    const g = await stand(place, today), hung = g.L.filter((q) => q.hung), lie = g.L.filter((q) => !q.hung);
+    ok(hung.map((q) => q.id).sort().join() === 'BR12,OR01' && lie.length === (place === 'none' ? 0 : 8), `two hang and ${place === 'none' ? 'the others fell past' : 'eight lie'} ${place} ${today} ${tag}: ${lie.length}`);
+    ok(lie.every((q) => q.z < -8.5), `the eight lie on the floor ${place} ${today} ${tag}: ${lie.map((q) => q.z.toFixed(1))}`);
+    for (const q of hung) { const [at, lo, hi] = T0[q.id], f = q.depth * Math.max(0, 1 - (today - at) / lo), h = q.depth * Math.max(0, 1 - (today - at) / hi); ok(Math.abs(q.foot - f) < 0.01 && Math.abs(q.head - h) < 0.01, `${q.id} hangs by the calendar ${place} ${today} ${tag}: foot ${q.foot.toFixed(2)} (${f.toFixed(2)}), head ${q.head.toFixed(2)} (${h.toFixed(2)})`); }
+    const o = hung.find((q) => q.id === 'OR01'), mm = 1000 * o.depth / (30 * 365.25); if (place === 'counted') mmPompey = mm;
+    if (place === 'none' || today > T0.OR01[0] + 30) ok(g.line === '', `the note leaves the floor to speak ${place} ${today} ${tag}`); else ok(g.line === 'end' && g.note.includes(`comes ${mm.toFixed(1)} mm lower every day and stands on this floor in 2031.`), `the note at the clock's end ${place} ${tag}: ${g.note}`);
+    if (today === 2026.97) measured[`lines above the floor ${place} ${tag}`] = hung.map((q) => `${q.id} foot ${q.foot.toFixed(2)} m, head ${q.head.toFixed(2)} m`); }
+  // the way of a visitor: the button through all ten by their days, back, and a touch on the line itself; the calendar is today's
+  await stand('counted', null); const go = () => page.evaluate(() => { const s = window.__skin; s.lastHud = -1; for (let i = 0; i < 3; i++) { s.lastHud = -1; window.__skinFrame(window.__T += 16); } const u = document.getElementById('under'), n = document.getElementById('nextline'); return { read: s.readI, line: u.dataset.line, txt: u.textContent, next: n.textContent, leave: !document.getElementById('leave').hidden }; });
+  { const g0 = await go(); ok(g0.next === 'read the 10 lines' && !g0.leave, `the button offers ten lines ${tag}: ${g0.next}`); const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    for (const [n, c] of B.calls.entries()) { await page.click('#nextline'); const g = await go(), R = RESTS[c.id];
+      ok(g.line === c.id && g.next === (n < 9 ? `next line (${n + 1} of 10)` : 'back to the reef') && g.leave === (n < 9), `line ${n + 1} is ${c.id} ${tag}: ${g.line}, ${g.next}`);
+      if (c.kind === 'ruling') ok(/holds one Collapsed, the western Galápagos/.test(g.txt) && /127/.test(g.txt), 'the ruling is named as one ' + tag);
+      else ok(g.txt.includes(R.of) && g.txt.startsWith(`It rests on ${{ line: 'a line that was passed', cause: 'a cause still at work', coral: 'coral' }[R.rests]}`), `what ${c.id} rests on ${tag}: ${g.txt.slice(0, 80)}`);
+      if (T0[c.id]) ok(g.txt.includes(`On ${today} its foot is `) && g.txt.includes(`The foot comes down in ${Math.floor(T0[c.id][0] + T0[c.id][1])}, the head by ${Math.floor(T0[c.id][0] + T0[c.id][2])}.`), `${c.id} hangs by today's calendar ${tag}: ${g.txt}`); }
+    await page.click('#nextline'); ok((await go()).read === -1, 'the last button leads back to the reef ' + tag); await page.click('#nextline'); await go(); await page.click('#leave'); ok((await go()).read === -1, 'back to the reef ' + tag);
+    const at = await page.evaluate(() => { const V = window.__skin.view, c = document.getElementById('gl').getBoundingClientRect(), D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; return Object.fromEntries(window.__skinCounts.reef().lines.map((q) => { const d = [0, 1, 2].map((i) => q.O[i] - V.cam[i]), f = D(d, V.B.f); return [q.id, [c.left + c.width * (0.5 + 0.5 * D(d, V.B.r) / f / V.tanX), c.top + c.height * (0.5 - 0.5 * D(d, V.B.u) / f / V.tanY)]]; })); });
+    await page.mouse.click(...at.OR01); ok((await go()).line === 'OR01', 'a touch on the line that hangs goes to it ' + tag); await page.keyboard.press('Escape'); ok((await go()).read === -1, 'Escape leads back ' + tag); }
+  { const box = await page.evaluate(() => { const r = (id) => { const b = document.getElementById(id).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; }; return { places: r('places'), under: r('under'), depth: r('depthlabel'), clock: r('clock'), title: r('title') }; }); const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    ok(!hit(box.places, box.under) && !hit(box.places, box.depth) && !hit(box.under, box.clock) && !hit(box.title, box.places), `nothing covers the note or the buttons ${tag}: ${JSON.stringify(box)}`); }
+  { const sh = await page.evaluate(() => { const s = window.__skin, c = document.getElementById('gl'), g = c.getContext('webgl2'), shot = (bare) => { s.bare = bare; s.noDraw = false; s.pitchLock = -60; window.__skinFrame(window.__T); s.noDraw = true; const a = new Uint8Array(c.width * c.height * 4); g.readPixels(0, 0, c.width, c.height, g.RGBA, g.UNSIGNED_BYTE, a); return a; };
+      s.scaleLock = 0.4; const A = shot(false), Z = shot(true); s.bare = false; s.pitchLock = null; let dark = 0, light = 0; for (let i = 0; i < A.length; i += 4) { const d = A[i] + A[i + 1] + A[i + 2] - Z[i] - Z[i + 1] - Z[i + 2]; if (d < -6) dark++; if (d > 6) light++; } return { dark: dark / (A.length / 4), light: light / (A.length / 4) }; });
+    measured['picture darkened by the words\' shadow ' + tag] = r1(100 * sh.dark) + ' %'; ok(sh.dark > 0.005 && sh.light < sh.dark / 10, `the words that hang throw a shadow ${tag}: ${JSON.stringify(sh)}`); }
+
+  lap('lines down');
   const list = await page.$$eval('#calllist li', (x) => x.map((e) => [e.dataset.id, e.textContent]));
   ok(list.length === 10 && list.every(([id, t]) => { const c = B.calls.find((x) => x.id === id); return t.includes(c.text) && t.includes(c.checked); }), 'the calls are listed in the text ' + tag);
 
@@ -149,6 +187,11 @@ async function run([W, H]) {
   T('below-clear', r109.below_half.clearly.map((c) => secs[c].name).join(' and ')); T('below-est', ['none', 'one', 'two', 'three', 'four'][r109.below_half['on the estimate'].length]); ok(r108.aims.sectors.every((x) => x.worst_fall.loss < 90), 'no sector fell by 90 %');
   T('po-heat-2009', r1(stress.PO[2009])); T('po-heat-2024', r1(stress.PO[2024])); T('po-cover-2009', cov('PO', 2009)); T('po-cover-2024', cov('PO', 2024)); T('po-cover-2025', cov('PO', 2025));
   T('rho', Number(sl.rho4.toFixed(2))); T('rho-lo', Number(sl.ci4[0].toFixed(2))); T('rho-hi', Number((sl.ci4[1] + 1e-9).toFixed(2))); T('rho-n', sl.n); { const h = sl.years_hot.find((x) => x.y === 2024); T('fell-2024', h.fell); ok(h.sectors_hot === 11, 'all eleven sectors hot in 2024'); }
+  T('ws-summers', r110.within.summers); T('ws-n', r110.within.n); T('ws-rho', Number(r110.within.rho_within.toFixed(2))); T('ws-lo', Number(r110.within.ci_within[0].toFixed(2))); T('ws-hi', Number(r110.within.ci_within[1].toFixed(2)));
+  { const c = Object.fromEntries(r110.counted_at_90), q = c110.counted_at_90.map((x) => x.quotes.map((y) => y.quote).join(' ')); T('c-2004', c[2004]); T('c-2008', c[2008]); seen.add('q90'); ok([1, 2].every((i) => q[i].includes(k.q90)) && q[2].includes('indicative'), 'the network\'s own rule, quoted ' + tag); }
+  const W_ = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven']; for (const x of ['line', 'coral', 'cause']) { seen.add('rest-' + x); ok(k['rest-' + x].toLowerCase() === W_[r110.rests[x]], `text rest-${x} ${tag}`); } seen.add('n-lie'); ok(k['n-lie'] === 'Seven' && 9 - Object.keys(terms).length === 7, 'seven calls lie ' + tag);
+  ok(c110.calls.filter((c) => c.rests === 'cause').map((c) => c.id).sort().join() === Object.keys(terms).sort().join(), 'the two that rest on a cause are the two that hang ' + tag);
+  T('or-lo', terms.OR01.from); T('or-hi', terms.OR01.to); T('or-back', terms.OR01.from); T('br-lo', 2012 + 20); T('br-hi', 2012 + 30); T('or-mm', r1(mmPompey)); for (const [x, id] of [['or-words', 'OR01'], ['br-words', 'BR12']]) { seen.add(x); ok(terms[id].text.includes(k[x]), `the time as said, ${id} ${tag}`); }
   T('n-records', r109.records.length); ok(r109.events_ge90.length === 1 && r109.events_ge90[0] === 'GAL', 'one event of the defined size');
   T('gal-quote', C14.quote); T('gal-lo', 95); T('gal-hi', 99); ok(/95[–-]99%/.test(C14.quote), '95 to 99 is in the quotation'); T('gal-cells', B.galapagos.cells.length - B.galapagos.darwin.length); T('dar-cells', B.galapagos.darwin.length);
   T('dar-cover', B.galapagos.after.darwin.cover); ok(B.galapagos.after.darwin.text.includes('21.1 % in 2007'), 'Darwin 21.1 % is in the quotation'); T('gone-by', B.galapagos.after.gone_by);

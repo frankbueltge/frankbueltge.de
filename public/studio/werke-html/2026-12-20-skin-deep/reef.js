@@ -1,4 +1,4 @@
-// SKIN DEEP — what lies under the skin (state 3). Own code, WebGL2, no library. Apache-2.0.
+// SKIN DEEP — what lies under the skin (states 3 and 4). Own code, WebGL2, no library. Apache-2.0.
 // A piece of sea floor 36 m square that repeats, colonies grown by rule in five forms, and one light: the window overhead.
 // The colonies are drawn; the share of the floor they cover is not. Before the first frame the floor is seen once from
 // straight above, colony by colony in the order in which they may live, and the texels each one adds are counted. From
@@ -105,6 +105,13 @@
   uniform vec3 uCam; uniform float uTime; uniform sampler2D uCau;
   const vec3 L = vec3(0.1757, 0.0976, 0.9796); const float CS = ${CAU.toFixed(1)};
   float focus(vec3 p, float lod){ vec2 q = p.xy - L.xy/L.z*p.z; return textureLod(uCau, q/${CAU.toFixed(1)}, lod).r*6.0; }
+  // two sentences name a time that has not come. They hang, and what they say lies on the reef already as their shadow
+  uniform sampler2D uS0, uS1; uniform vec3 uSO[2], uSX[2], uSY[2]; uniform vec2 uSA;
+  float casts(vec3 p, int i, float lod){ if (uSA[i] < 0.01) return 0.0; vec3 X = uSX[i], Y = uSY[i], n = cross(X, Y);
+    float t = dot(uSO[i]-p, n)/dot(L, n); if (t < 0.02) return 0.0; vec3 q = p + t*L - uSO[i];
+    vec2 uv = vec2(dot(q, X)/dot(X, X) + 0.5, 0.5 - dot(q, Y)/dot(Y, Y)); if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 0.0;
+    return uSA[i]*min(1.0, 1.5*(i == 0 ? textureLod(uS0, uv, lod).a : textureLod(uS1, uv, lod).a)); }
+  float clear(vec3 p, float lod){ return (1.0 - casts(p, 0, lod))*(1.0 - casts(p, 1, lod)); }
   vec3 scatter(vec3 d){ // the water itself, seen along d
     float up = d.z*0.5+0.5; vec3 deep = vec3(0.0010,0.0055,0.0095);
     return deep*(0.6+1.6*up) + uLight*(0.010 + 0.085*pow(up, 5.0)); }`;
@@ -134,8 +141,9 @@
     vec3 v = P - uCam; float dist = length(v); vec3 d = v/dist;
     float nl = max(dot(N, L), 0.0); float foc = focus(P, clamp(dist*0.12, 0.0, 3.0));
     float down = exp(P.z*0.035);
-    vec3 key = uLight*(0.18 + 0.92*nl)*(0.30 + 0.75*foc)*down*mix(0.10, 1.0, open);
-    vec3 fill = (vec3(0.010,0.024,0.032) + uLight*0.075)*(0.45+0.55*N.z)*mix(0.25,1.0,open);
+    float cl = clear(P, 1.6);
+    vec3 key = uLight*(0.18 + 0.92*nl)*(0.30 + 0.75*foc)*down*mix(0.10, 1.0, open)*mix(0.06, 1.0, cl);
+    vec3 fill = (vec3(0.010,0.024,0.032) + uLight*0.075)*(0.45+0.55*N.z)*mix(0.25,1.0,open)*mix(0.45, 1.0, cl);
     float rim = pow(1.0 - abs(dot(N, d)), 3.0)*open;
     vec3 c = albedo*(key + fill) + glow + (uLight*0.10 + vec3(0.004,0.012,0.016))*rim*0.55*albedo;
     return mix(scatter(d), c, exp(-dist*0.072));
@@ -194,9 +202,9 @@
   uniform mat4 uVP; uniform vec3 uO, uX, uY; out vec2 vUv; out vec3 vP;
   void main(){ vec2 c = vec2(gl_VertexID&1, gl_VertexID>>1); vUv = vec2(c.x, 1.0-c.y); vP = uO + (c.x-0.5)*uX + (c.y-0.5)*uY; gl_Position = uVP*vec4(vP,1.0); }`;
   const TXT_FS = `${HEAD} ${LIGHT}
-  in vec2 vUv; in vec3 vP; out vec4 o; uniform sampler2D uTex; uniform float uA;
+  in vec2 vUv; in vec3 vP; out vec4 o; uniform sampler2D uTex; uniform float uA, uGlow;
   void main(){ float a = texture(uTex, vUv).a*uA*exp(-length(vP-uCam)*0.035); float f = focus(vP, 2.0);
-    vec3 c = (vec3(0.80,0.78,0.72) + uLight*0.35*f); o = vec4(c*a, a); }`;
+    vec3 c = (vec3(0.80,0.78,0.72)*(1.0 + 0.9*uGlow) + uLight*0.35*f); o = vec4(c*a, a); }`;
   const DOT_VS = `${HEAD}
   uniform mat4 uVP; uniform vec3 uCam; uniform float uTime, uPx, uMany; out float vA;
   float h1(float n){ return fract(sin(n)*43758.5453); }
@@ -210,21 +218,32 @@
   in float vA; out vec4 o; uniform vec3 uLight;
   void main(){ vec2 q = gl_PointCoord*2.-1.; float r = dot(q,q); if (r>1.) discard; float a = vA*(1.-r)*0.5; o = vec4((vec3(0.10,0.14,0.16)+uLight*0.55)*a, 0.0); }`;
   // the last pass: the light standing in the water between the eye and what it meets
-  const END_FS = `${HEAD} ${LIGHT}
-  in vec2 vNdc; out vec4 o; uniform sampler2D uCol, uDep; uniform vec3 uR, uU, uF; uniform vec2 uTan; uniform vec2 uNF, uClear; uniform float uShaft;
+  // the shafts are soft, so they are followed on a coarser picture, a quarter of the points or fewer; it keeps how far each
+  // ray went, and the last pass takes from its sixteen neighbours the ones that went as far
+  const RAY = `
+  uniform vec3 uR, uU, uF; uniform vec2 uTan, uNF; uniform sampler2D uDep; uniform float uSK;
   float h2(vec2 p){ return fract(52.9829189*fract(dot(p, vec2(0.06711056,0.00583715)))); }
-  void main(){ vec2 uv = vNdc*0.5+0.5; vec3 c = texture(uCol, uv).rgb; float z = texture(uDep, uv).r*2.0-1.0;
-    float lin = 2.0*uNF.x*uNF.y/(uNF.y+uNF.x - z*(uNF.y-uNF.x));
-    vec3 v = uF + vNdc.x*uTan.x*uR + vNdc.y*uTan.y*uU; float len = length(v); vec3 d = v/len; float tmax = min(lin*len, 34.0);
-    if (d.z > 0.0) tmax = min(tmax, -uCam.z/d.z);
+  float ray(vec2 ndc, float depth, out vec3 d){ float z = depth*2.0-1.0, lin = 2.0*uNF.x*uNF.y/(uNF.y+uNF.x - z*(uNF.y-uNF.x));
+    vec3 v = uF + ndc.x*uTan.x*uR + ndc.y*uTan.y*uU; float len = length(v); d = v/len; float tmax = min(lin*len, 34.0);
+    return d.z > 0.0 ? min(tmax, -uCam.z/d.z) : tmax; }`;
+  const SHAFT_FS = `${HEAD} ${LIGHT} ${RAY}
+  in vec2 vNdc; out vec4 o; uniform vec2 uClear; uniform float uShaft;
+  void main(){ vec3 d; float tmax = ray(vNdc, texture(uDep, vNdc*0.5+0.5).r, d);
     // along the eye's ray the light's pattern moves in a straight line, so each step can be read as a streak, not a point
     float j = h2(gl_FragCoord.xy); vec3 acc = vec3(0.0); const int N = 26; vec2 st = (d.xy - L.xy/L.z*d.z)*tmax/float(N);
     vec2 gx = st/CS, gy = vec2(-st.y, st.x)/max(length(st),1e-4)*0.012;
     for (int i=0;i<N;i++){ float t = (float(i)+0.3+0.4*j)/float(N)*tmax; vec3 p = uCam + d*t; vec2 q = p.xy - L.xy/L.z*p.z;
       float f = textureGrad(uCau, q/CS, gx, gy).r*6.0;
-      acc += uLight*pow(max(f-0.55,0.0), 1.6)*exp(-t*uClear.x + p.z*uClear.y); }
+      acc += uLight*pow(max(f-0.55,0.0), 1.6)*exp(-t*uClear.x + p.z*uClear.y)*clear(p, 2.6); }
     float ph = 0.16 + 0.84*pow(max(dot(d, L)*0.5+0.5, 0.0), 3.0);
-    c += acc*tmax/float(N)*0.052*ph*uShaft;
+    o = vec4(acc*tmax/float(N)*0.052*ph*uShaft*uSK, tmax/34.0); }`;
+  const END_FS = `${HEAD} ${LIGHT} ${RAY}
+  in vec2 vNdc; out vec4 o; uniform sampler2D uCol, uSha;
+  void main(){ vec2 uv = vNdc*0.5+0.5; vec3 c = texture(uCol, uv).rgb, d; float far = ray(vNdc, texture(uDep, uv).r, d)/34.0;
+    ivec2 n = textureSize(uSha, 0); vec2 g = uv*vec2(n) - 0.5, b = floor(g), f = g - b; vec4 a = vec4(0.0);
+    for (int i=0;i<16;i++){ ivec2 k = ivec2(i&3, i>>2) - 1; vec4 s = texelFetch(uSha, clamp(ivec2(b)+k, ivec2(0), n-1), 0); vec2 m = max(2.0 - abs(vec2(k) - f), 0.0);
+      a += vec4(s.rgb, 1.0)*(m.x*m.y + 1e-4)/(0.02 + abs(s.a - far)); }
+    c += a.rgb/a.a/uSK; float j = h2(gl_FragCoord.xy);
     c = c/(1.0+c*0.42); vec2 e = vNdc; c *= 1.0 - 0.22*dot(e,e)*0.5;
     c = pow(max(c, 0.0), vec3(0.80));
     o = vec4(c + (j-0.5)/255.0*1.6, 1.0); }`;
@@ -236,7 +255,7 @@
       gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
       const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name.replace('[0]', '')] = gl.getUniformLocation(p, a.name); }
       return { p, u }; }
-    const P = { cau: prog(FULL_VS, CAU_FS), back: prog(FULL_VS, BACK_FS), col: prog(COL_VS, COL_FS), gnd: prog(GND_VS, GND_FS), txt: prog(TXT_VS, TXT_FS), dot: prog(DOT_VS, DOT_FS), end: prog(FULL_VS, END_FS) };
+    const P = { cau: prog(FULL_VS, CAU_FS), back: prog(FULL_VS, BACK_FS), col: prog(COL_VS, COL_FS), gnd: prog(GND_VS, GND_FS), txt: prog(TXT_VS, TXT_FS), dot: prog(DOT_VS, DOT_FS), sha: prog(FULL_VS, SHAFT_FS), end: prog(FULL_VS, END_FS) };
     const vao0 = gl.createVertexArray();
 
     // ---- colonies of the tile, in the order in which they may live: patches first, their edges last ----
@@ -298,6 +317,10 @@
     gl.bindFramebuffer(gl.FRAMEBUFFER, cauF); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, cauT, 0);
     { const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) { gl.bindTexture(gl.TEXTURE_2D, cauT); gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); } }
     const maxS = Math.min(4, Math.max(...(gl.getInternalformatParameter(gl.RENDERBUFFER, CF, gl.SAMPLES) || [0]), 0));
+    let G = null; // where the shafts are followed
+    function coarse(w_, h_) { if (G && G.w === w_ && G.h === h_) return G; if (G) { gl.deleteTexture(G.t); gl.deleteFramebuffer(G.f); }
+      G = { w: w_, h: h_, t: tex(w_, h_, CF, gl.RGBA, hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, gl.NEAREST, gl.CLAMP_TO_EDGE), f: gl.createFramebuffer() };
+      gl.bindFramebuffer(gl.FRAMEBUFFER, G.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, G.t, 0); return G; }
     let T = null;
     function targets(w_, h_, ms) {
       if (T && T.w === w_ && T.h === h_ && T.ms === ms) return T;
@@ -353,19 +376,89 @@
 
     // ---- the calls: lines of type that fall through the water ----
     const texts = new Map();
-    function textOf(c) {
-      if (texts.has(c.id)) return texts.get(c.id); const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const x = cv.getContext('2d');
-      x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; let size = 58, lines;
-      const wrap = () => { x.font = `italic ${size}px Georgia, 'Times New Roman', serif`; lines = []; let l = ''; for (const wd of ('“' + c.text + '”').split(' ')) { const t = l ? l + ' ' + wd : wd; if (x.measureText(t).width > 980 && l) { lines.push(l); l = wd; } else l = t; } lines.push(l); };
-      wrap(); while (lines.length > 4) { size -= 4; wrap(); }
-      const lh = size * 1.22, y0 = 250 - (lines.length * lh) / 2 + size * 0.8; lines.forEach((l, i) => x.fillText(l, 512, y0 + i * lh));
-      x.font = '27px ui-monospace, Menlo, monospace'; let who = c.line; const parts = []; let l = ''; for (const wd of who.split(' ')) { const t = l ? l + ' ' + wd : wd; if (x.measureText(t).width > 980 && l) { parts.push(l); l = wd; } else l = t; } parts.push(l);
-      x.globalAlpha = 0.8; parts.slice(0, 3).forEach((p, i) => x.fillText(p, 512, y0 + lines.length * lh + 14 + i * 34));
+    function textOf(c, tall) { // the sentence, whose it is and when; on a narrow window the sheet is taller. The words that name a time are the brightest
+      const key = c.id + (tall ? 't' : ''); if (texts.has(key)) return texts.get(key);
+      const TW = 1024, TH = tall ? 896 : 512, cv = document.createElement('canvas'); cv.width = TW; cv.height = TH; const x = cv.getContext('2d');
+      x.fillStyle = '#fff'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; const whole = '“' + c.text + '”', from = c.term ? whole.indexOf(c.term.words) : -1, to = from < 0 ? -1 : from + c.term.words.length;
+      let size = tall ? 92 : 62, lines; const face = (z) => `italic ${z}px Georgia, 'Times New Roman', serif`;
+      const wrap = () => { x.font = face(size); lines = []; let l = [], n = 0; for (const wd of whole.split(' ')) { const t = l.concat([[wd, n]]); if (x.measureText(t.map((q) => q[0]).join(' ')).width > 980 && l.length) { lines.push(l); l = [[wd, n]]; } else l = t; n += wd.length + 1; } lines.push(l); };
+      wrap(); while (lines.length > (tall ? 6 : 4) || Math.max(...lines.map((l) => x.measureText(l.map((q) => q[0]).join(' ')).width)) > 1000) { size -= 3; wrap(); }
+      const sm = tall ? 38 : 28; x.font = `${sm}px ui-monospace, Menlo, monospace`; const parts = []; { let l = ''; for (const wd of c.line.split(' ')) { const t = l ? l + ' ' + wd : wd; if (x.measureText(t).width > 980 && l) { parts.push(l); l = wd; } else l = t; } parts.push(l); }
+      const lh = size * 1.2, sh_ = sm * 1.25, foot = Math.min(parts.length, 3) * sh_ + sm * 0.7, y0 = (TH - lines.length * lh - foot) / 2 + size * 0.86;
+      x.font = face(size); const sp = x.measureText(' ').width;
+      lines.forEach((l, i) => { let u = (TW - x.measureText(l.map((q) => q[0]).join(' ')).width) / 2; for (const [wd, n] of l) { x.globalAlpha = from < 0 || (n + wd.length > from && n < to) ? 1 : 0.74; x.fillText(wd, u, y0 + i * lh); u += x.measureText(wd).width + sp; } });
+      x.font = `${sm}px ui-monospace, Menlo, monospace`; x.textAlign = 'center'; x.globalAlpha = 0.78; parts.slice(0, 3).forEach((p, i) => x.fillText(p, TW / 2, y0 + (lines.length - 1) * lh + sm * 1.9 + i * sh_));
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      texts.set(c.id, t); return t;
+      { const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); }
+      // what it throws on the reef: the same words, heavier and without a name
+      let sh_t = null; if (c.term) { x.clearRect(0, 0, TW, TH); x.globalAlpha = 1; x.textAlign = 'left'; x.font = face(size); x.strokeStyle = '#fff'; x.lineWidth = size * 0.13; x.lineJoin = 'round';
+        lines.forEach((l, i) => { const w_ = l.map((q) => q[0]).join(' '), u = (TW - x.measureText(w_).width) / 2; x.strokeText(w_, u, y0 + i * lh); x.fillText(w_, u, y0 + i * lh); });
+        sh_t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sh_t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
+      const r = { t, sh: sh_t, ratio: TH / TW }; texts.set(key, r); return r;
     }
-    const lie = new Map(); // where each landed call lies, and which way it can be read from
+
+    // ---- where the lines are. Eight have come down and lie in a ring around the mound, each to be read from outside; a
+    // line that falls takes the free place nearest to the eye. Two name a time, and hang as high as that time is far ----
+    const RING = 4.35, SLOTS = 8, LEAN = 30 * Math.PI / 180, slot = new Map(); let base = null;
+    const spin = (a) => a - TAU * Math.round(a / TAU);
+    function landing(c, yaw) {
+      if (base === null) base = yaw;
+      if (!slot.has(c.id)) { const free = []; for (let j = 0; j < SLOTS; j++) if (![...slot.values()].includes(j)) free.push(j);
+        const want = c.last && c.p < 1 ? yaw + 0.12 : base + (slot.size * 3 % SLOTS) / SLOTS * TAU;
+        free.sort((a, b) => Math.abs(spin(base + a / SLOTS * TAU - want)) - Math.abs(spin(base + b / SLOTS * TAU - want))); slot.set(c.id, free[0]); }
+      const a = base + slot.get(c.id) / SLOTS * TAU, x = -Math.sin(a) * RING, y = -Math.cos(a) * RING; // the eye looks along a, from outside in
+      return { at: [x, y, FLOOR + height(x, y) + 0.8], yaw: a };
+    }
+    // a line that names a time: its foot comes down at the pace of the earliest year it names, its head at that of the latest
+    function hanging(c, floor, yaw) {
+      if (base === null) base = yaw;
+      let x, y; if (floor) [x, y] = c.term.n ? [Math.sin(base + 1.3) * 7, Math.cos(base + 1.3) * 7] : [-1.3 * Math.cos(base), 1.3 * Math.sin(base)];
+      else { const a = base + (c.term.n ? 1.0 : -0.1); [x, y] = [Math.sin(a) * 7.5, Math.cos(a) * 7.5]; }
+      const zf = floor ? FLOOR + height(x, y) + 0.3 : FLOOR, foot = Math.min(1, c.el / c.term.lo), head = Math.min(1, c.el / c.term.hi);
+      const full = -zf * (1 - c.term.lo / c.term.hi) / Math.cos(LEAN), h = -zf * (foot - head), len = c.el < c.term.lo ? h / Math.cos(LEAN) : full;
+      const lean = c.el < c.term.lo ? LEAN : Math.min(1.13, Math.acos(Math.max(0, Math.min(1, h / full)))); // once the foot stands, the sheet lies down over it
+      return { at: [x, y, zf * (foot + head) / 2], len: Math.max(len, 0.25), lean, foot: -zf * (1 - foot), head: -zf * (1 - head), depth: -zf };
+    }
+    const lines = []; // as last drawn: for the hand that touches one and for the eye that goes to read it
+
+    // ---- the sheets of type for this frame, far to near ----
+    function place(p) {
+      const { W, H, B, cam, time } = p, hasFloor = p.kind !== 'none', tall = W < H, tx = p.tanX0, vis = 2 * tx, out = []; lines.length = 0;
+      const eye = p.eye0, F = p.B0; // the eye that goes round the mound; the one that stoops to read moves nothing
+      for (const c of p.calls) {
+        let O, X, Y, A, hung = false, size; const { t: tex_, sh: cast, ratio } = textOf(c, tall), q = c.p; // q: 0 at the surface, 1 come to its place
+        const wide = Math.min(tall ? 6.4 : 8.6, (tall ? 0.74 : 0.92) * vis * 5.6), aside = tall ? -0.06 * vis * 5.6 : 0; // on a phone the depth bar takes the right edge
+        const from = [eye[0] + F.f[0] * 5.6 * Math.max(0.6, Math.hypot(F.f[0], F.f[1])) + aside * F.r[0], eye[1] + F.f[1] * 5.6 + aside * F.r[1], -0.3], read = c.read || 0;
+        if (c.term) { // it does not come down with the others
+          const S = hanging(c, hasFloor, p.yaw), m = smooth(0.42, 1, q), sway = 1 - m, a = p.yaw + 0.05 * Math.sin(time * 0.23 + c.k), fy = [Math.sin(a), Math.cos(a)], lean = S.lean * m;
+          const w0 = S.len / ratio, w1 = tall ? Math.min(w0, 6.6) : w0; size = wide + (w1 - wide) * m; hung = true;
+          const z0 = -0.3 - 5.2 * Math.min(1, q / 0.5); // first it falls like any other, then the water holds it
+          O = [from[0] + (S.at[0] - from[0]) * m, from[1] + (S.at[1] - from[1]) * m, z0 + (S.at[2] + 0.05 * Math.sin(time * 0.4 + c.k) - z0) * m];
+          X = [fy[1] * size, -fy[0] * size, 0.03 * size * Math.sin(time * 0.5 + c.k)]; const l = size * ratio * (tall && w1 < w0 ? 1 + (w0 / w1 - 1) * m : 1); Y = [Math.sin(lean) * fy[0] * l, Math.sin(lean) * fy[1] * l, Math.cos(lean) * l];
+          A = Math.min(1, q * 8) * 0.96; out.push({ id: c.id, k: c.k, O, X, Y, A, tex: tex_, cast, hung, size, read, shade: 0.92 * smooth(0.55, 1, q), foot: S.foot, head: S.head, depth: S.depth, yaw: p.yaw }); void sway; continue;
+        }
+        if (hasFloor) {
+          const S1 = landing(c, p.yaw), go = Math.min(1, q / 0.86), lay = smooth(0.80, 1, q), sway = (1 - go);
+          const m = smooth(tall ? 0.62 : 0.4, 1, go), z = from[2] + (S1.at[2] + 0.9 * (1 - lay) - from[2]) * go;
+          O = [from[0] + (S1.at[0] - from[0]) * m + 0.04 * wide * Math.sin(time * 0.9) * sway, from[1] + (S1.at[1] - from[1]) * m, z];
+          size = wide + ((tall ? 2.7 : 3.5) - wide) * lay; const fy = [Math.sin(S1.yaw), Math.cos(S1.yaw)], til = lay * 1.12;
+          const bx = [F.r[0], F.r[1], 0.05 * Math.sin(time * 0.8) * sway], lx = [fy[1], -fy[0], 0];
+          const mx = nrm([bx[0] + (lx[0] - bx[0]) * lay, bx[1] + (lx[1] - bx[1]) * lay, bx[2] * (1 - lay)]);
+          const my = nrm([Math.sin(til) * (F.f[0] + (fy[0] - F.f[0]) * lay), Math.sin(til) * (F.f[1] + (fy[1] - F.f[1]) * lay), Math.cos(til)]), l = size * ratio;
+          X = [mx[0] * size, mx[1] * size, mx[2] * size]; Y = [my[0] * l, my[1] * l, my[2] * l];
+          A = Math.min(1, q * 8) * (1 - 0.22 * lay * (1 - read)) * (c.last || read ? 1 : 0.8);
+          out.push({ id: c.id, k: c.k, O, X, Y, A, tex: tex_, hung, size, read, yaw: S1.yaw }); continue;
+        }
+        // no floor: it goes on falling, past the eye and out of sight
+        if (!c.last || c.t > 26) continue; const z = -0.3 - c.t * Math.max(1.2, -eye[2] / 7.5); size = wide;
+        O = [from[0] + 0.035 * wide * Math.sin(time * 0.9), from[1], z]; X = [F.r[0] * wide, F.r[1] * wide, F.r[2] * wide]; Y = [F.u[0] * wide * ratio, F.u[1] * wide * ratio, F.u[2] * wide * ratio];
+        A = Math.min(1, c.t) * smooth(26, 17, c.t); out.push({ id: c.id, k: c.k, O, X, Y, A, tex: tex_, hung, size, read, passing: true });
+      }
+      const m = Math.max(0, ...out.map((q) => q.read)); for (const q of out) q.A *= 1 - 0.8 * (m - q.read); // the others stand back while one is read
+      const d = (q) => Math.hypot(q.O[0] - cam[0], q.O[1] - cam[1], q.O[2] - cam[2]); out.sort((a, b) => d(b) - d(a)); lines.push(...out); return out;
+    }
 
     // ---- one frame ----
     function draw(p) {
@@ -374,8 +467,12 @@
       gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.blendEquation(gl.FUNC_ADD);
       gl.bindFramebuffer(gl.FRAMEBUFFER, cauF); gl.viewport(0, 0, 512, 512); gl.useProgram(P.cau.p); gl.uniform1f(P.cau.u.uTime, time); gl.bindVertexArray(vao0); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cauT); gl.generateMipmap(gl.TEXTURE_2D);
-      const near = 0.12, far = 70, vp = p.viewProj(cam, B, tanY, tanX / tanY, near, far);
+      const near = 0.12, far = 70, vp = p.viewProj(cam, B, tanY, tanX / tanY, near, far), sheets = place(p), hung = sheets.filter((q) => q.hung).slice(0, 2);
+      hung.forEach((q, i) => { gl.activeTexture(gl.TEXTURE3 + i); gl.bindTexture(gl.TEXTURE_2D, q.cast); }); for (let i = hung.length; i < 2; i++) { gl.activeTexture(gl.TEXTURE3 + i); gl.bindTexture(gl.TEXTURE_2D, cauT); } gl.activeTexture(gl.TEXTURE0);
+      const v2 = (k) => new Float32Array([0, 1].flatMap((i) => (hung[i] ? hung[i][k] : [1, 1, 1]))), sO = v2('O'), sX = v2('X'), sY = v2('Y'), sA = [0, 1].map((i) => (hung[i] && !p.bare ? hung[i].shade : 0)); // bare: without the shadows, for the check
+     
       const common = (g) => { gl.useProgram(g.p); if (g.u.uVP) gl.uniformMatrix4fv(g.u.uVP, false, vp); if (g.u.uLight) gl.uniform3fv(g.u.uLight, light); if (g.u.uCam) gl.uniform3fv(g.u.uCam, cam); if (g.u.uTime) gl.uniform1f(g.u.uTime, time); if (g.u.uCau) gl.uniform1i(g.u.uCau, 0);
+        if (g.u.uSA) { gl.uniform1i(g.u.uS0, 3); gl.uniform1i(g.u.uS1, 4); gl.uniform3fv(g.u.uSO, sO); gl.uniform3fv(g.u.uSX, sX); gl.uniform3fv(g.u.uSY, sY); gl.uniform2f(g.u.uSA, sA[0], sA[1]); }
         if (g.u.uR) { gl.uniform3fv(g.u.uR, B.r); gl.uniform3fv(g.u.uU, B.u); gl.uniform3fv(g.u.uF, B.f); gl.uniform2f(g.u.uTan, tanX, tanY); } };
       gl.bindFramebuffer(gl.FRAMEBUFFER, t.mf || t.f); gl.viewport(0, 0, tw, th); gl.clearColor(0, 0, 0, 1); gl.clearDepth(1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       common(P.back); gl.bindVertexArray(vao0); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -398,40 +495,21 @@
       // particles, then the calls
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       common(P.dot); gl.uniform1f(P.dot.u.uPx, th / tanY); gl.uniform1f(P.dot.u.uMany, hasFloor ? 0 : 1); gl.bindVertexArray(vao0); gl.drawArrays(gl.POINTS, 0, hasFloor ? 1500 : 3600);
-      const yaw = Math.atan2(B.f[0], B.f[1]), vis = 2 * tanX;
-      for (const c of p.calls) {
-        let O, X, Y, A;
-        const site = (k) => { const az = k * 2.39996 + 0.6, r = 1.5 + 0.55 * k, x = r * Math.sin(az), y = r * Math.cos(az); return [x, y, FLOOR + height(x, y) + 0.62]; };
-        if (hasFloor && !lie.has(c.id)) lie.set(c.id, { at: site(c.k), yaw: yaw + ((c.k * 0.618) % 1 - 0.5) * 0.7 });
-        const S1 = lie.get(c.id), q = c.p; // 0 at the surface, 1 landed
-        const wide = Math.min(8.6, (W < H ? 0.74 : 0.92) * vis * 5.6), aside = W < H ? -0.06 * vis * 5.6 : 0; // on a phone the depth bar takes the right edge
-        if (hasFloor) {
-          const go = Math.min(1, q / 0.86), lay = smooth(0.80, 1, q), sway = (1 - go);
-          const from = [cam[0] + B.f[0] * 5.6 * Math.max(0.6, Math.hypot(B.f[0], B.f[1])), cam[1] + B.f[1] * 5.6, -0.3];
-          const m = smooth(W < H ? 0.62 : 0.4, 1, go), z = from[2] + (S1.at[2] + 0.9 * (1 - lay) - from[2]) * go;
-          O = [from[0] + (S1.at[0] - from[0]) * m + (0.04 * wide * Math.sin(time * 0.9) + aside * B.r[0]) * sway, from[1] + (S1.at[1] - from[1]) * m + aside * B.r[1] * sway, z];
-          const size = wide * (1 - 0.66 * lay); const fy = [Math.sin(S1.yaw), Math.cos(S1.yaw)], til = lay * 1.12;
-          const bx = [B.r[0], B.r[1], 0.05 * Math.sin(time * 0.8) * sway], lx = [fy[1], -fy[0], 0];
-          const mx = nrm([bx[0] + (lx[0] - bx[0]) * lay, bx[1] + (lx[1] - bx[1]) * lay, bx[2] * (1 - lay)]);
-          const back = [Math.sin(til) * (B.f[0] + (fy[0] - B.f[0]) * lay), Math.sin(til) * (B.f[1] + (fy[1] - B.f[1]) * lay), Math.cos(til)], my = nrm(back);
-          X = [mx[0] * size, mx[1] * size, mx[2] * size]; Y = [my[0] * size / 2, my[1] * size / 2, my[2] * size / 2];
-          A = Math.min(1, q * 8) * (1 - 0.25 * lay) * (c.last ? 1 : 0.55);
-        } else { // no floor: it goes on falling, past the eye and out of sight
-          if (!c.last || c.t > 26) continue; const z = -0.3 - c.t * Math.max(1.2, -cam[2] / 7.5);
-          O = [cam[0] + B.f[0] * 5.6 + 0.035 * wide * Math.sin(time * 0.9) + aside * B.r[0], cam[1] + B.f[1] * 5.6 + aside * B.r[1], z]; X = [B.r[0] * wide, B.r[1] * wide, B.r[2] * wide]; Y = [B.u[0] * wide / 2, B.u[1] * wide / 2, B.u[2] * wide / 2];
-          A = Math.min(1, c.t) * smooth(26, 17, c.t);
-        }
-        common(P.txt); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textOf(c)); gl.uniform1i(P.txt.u.uTex, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cauT);
-        gl.uniform3fv(P.txt.u.uO, O); gl.uniform3fv(P.txt.u.uX, X); gl.uniform3fv(P.txt.u.uY, Y); gl.uniform1f(P.txt.u.uA, A); gl.bindVertexArray(vao0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
+      common(P.txt); gl.uniform1i(P.txt.u.uTex, 1); gl.bindVertexArray(vao0);
+      for (const q of sheets) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.uniform3fv(P.txt.u.uO, q.O); gl.uniform3fv(P.txt.u.uX, q.X); gl.uniform3fv(P.txt.u.uY, q.Y); gl.uniform1f(P.txt.u.uGlow, q.hung ? 0.45 + 0.55 * q.read : q.read);
+        gl.uniform1f(P.txt.u.uA, q.A); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        const through = q.hung ? 0 : 0.22 + 0.7 * q.read; if (through) { gl.disable(gl.DEPTH_TEST); gl.uniform1f(P.txt.u.uA, q.A * through); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.DEPTH_TEST); } }
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cauT);
       gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
       if (t.mf) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, t.mf); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, t.f); gl.blitFramebuffer(0, 0, tw, th, 0, 0, tw, th, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST); }
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
-      common(P.end); gl.uniform2f(P.end.u.uNF, near, far); gl.uniform1f(P.end.u.uShaft, hasFloor ? 1 : 3.4); gl.uniform2f(P.end.u.uClear, hasFloor ? 0.075 : 0.045, hasFloor ? 0.05 : 0.034); // where nothing is met the light is followed further
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.c); gl.uniform1i(P.end.u.uCol, 1); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t.d); gl.uniform1i(P.end.u.uDep, 2);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cauT); gl.bindVertexArray(vao0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(null);
+      const cs = Math.min(0.5, rs), sm = coarse(Math.max(16, Math.round(W * cs)), Math.max(16, Math.round(H * cs)));
+      const pass = (g, to, w_, h_, unit, name, map) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to); gl.viewport(0, 0, w_, h_); common(g); gl.uniform2f(g.u.uNF, near, far); gl.uniform1f(g.u.uSK, hdr ? 1 : 0.25); gl.uniform1i(g.u.uDep, 2);
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t.d); if (name) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, map); gl.uniform1i(g.u[name], unit); } gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, cauT); };
+      gl.bindVertexArray(vao0);
+      pass(P.sha, sm.f, sm.w, sm.h); gl.uniform1f(P.sha.u.uShaft, hasFloor ? 1 : 3.4); gl.uniform2f(P.sha.u.uClear, hasFloor ? 0.075 : 0.045, hasFloor ? 0.05 : 0.034); gl.drawArrays(gl.TRIANGLES, 0, 3); // where nothing is met the light is followed further
+      pass(P.end, null, W, H, 1, 'uCol', t.c); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, sm.t); gl.uniform1i(P.end.u.uSha, 5); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      for (const k of [5, 2, 1]) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, null); } gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(null);
     }
-    return { draw, survey, n: N, curve, TILE, FLOOR, samples: maxS, hdr };
+    return { draw, place, lines, survey, n: N, curve, TILE, FLOOR, samples: maxS, hdr };
   };
 })();
