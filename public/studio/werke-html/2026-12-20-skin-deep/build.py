@@ -15,6 +15,13 @@ State 2 (session 279) adds, each pinned the same way:
   - the Atelier's Whose Call, state 2, at commit 0d6eaec (data/decl.json, data/decl2.json: the dated calls of the
     reefs' tipping; data/found.json, data/found2.json: its check of each quotation against the copy it read).
 
+State 3 (session 280, the check) adds and corrects, each pinned the same way:
+  - the Field's study 109, at commit 9ba60d8 (results109.json: the share of each sector's cells at bleaching level for
+    every summer, held here against a recount from the bitsets; which sectors clearly fell below half);
+  - the Atelier's Whose Call, state 3, at commit d5942f7 (data/work.json: nine calls and one ruling, each with its day and
+    its checked words). It corrects state 2's set of four, so decl.json and its siblings are no longer read;
+  - the Galapagos after the loss, read by this work from Glynn et al. 2018 and 2009 (GALAPAGOS_AFTER below).
+
 Writes:
   pixels.js   the Field's pixels107.js, byte for byte (the page reads it as window.PIX107)
   data.js     window.SKIN: the counts this page prints, recounted here from the bitsets and held against results107.json
@@ -22,6 +29,7 @@ Writes:
 
 Run:  python3 build.py            (fetches)
       python3 build.py --cached   (reads the copies in $SD_CACHE)
+      python3 build.py --outlines (places the cells from AIMS's own outlines again, when its server answers)
 Standard library, and Pillow for the land mask. Nothing a model wrote enters data.js.
 """
 import base64, hashlib, json, os, sys, tempfile, urllib.request
@@ -35,7 +43,9 @@ FIELD = 'a4e1eb8d4c16495082d732cb8b714f307b632b4a'
 BASE = f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD}/artifacts/cycle-022/the-sign-and-the-loss/'
 FIELD2 = '47bdc284f3bac107e924dfd754f3381d49d5ba3b'
 BASE2 = f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD2}/artifacts/cycle-022/the-sign-and-the-loss/'
-ATELIER_COMMIT = '0d6eaece124b46fb1b4e4cf112f74c08d51b542d'
+FIELD3 = '9ba60d82226ae6ef7b28f26f4b01d94d495c5b98'
+BASE3 = f'https://raw.githubusercontent.com/frankbueltge/field-research/{FIELD3}/artifacts/cycle-022/the-sign-and-the-loss/'
+ATELIER_COMMIT = 'd5942f7f0ef2ff79dacccf3578e40bca32df8827'
 ATELIER = f'https://raw.githubusercontent.com/frankbueltge/ulysses/{ATELIER_COMMIT}/artifacts/cycle-022/whose-call/data/'
 SRC = {
     'pixels107': BASE + 'pixels107.js',
@@ -43,25 +53,44 @@ SRC = {
     'land': 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson',
     'results108': BASE2 + 'results108.json',
     'sectors': 'https://maps.aims.gov.au/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=aims:ltms&outputFormat=application/json',
-    'decl': ATELIER + 'decl.json', 'decl2': ATELIER + 'decl2.json', 'found': ATELIER + 'found.json', 'found2': ATELIER + 'found2.json',
+    # state 2's own data.js, built on 21 December from AIMS's outlines: the placement of the cells, for as long as AIMS's
+    # server is closed to addresses outside Australia (its notice of 22 December 2026: until 5 January 2027)
+    'state2': 'https://raw.githubusercontent.com/frankbueltge/studio/8842698078660ada1788345cab7e01bdf1b0b662/works/2026-12-20-skin-deep/data.js',
+    'results109': BASE3 + 'results109.json', 'whosecall': ATELIER + 'work.json',
 }
 PINNED = {
     'pixels107': 'e25e0f5bdce5db2ba802eab421067aa57f59c93b292f734714c9531b4dac6c7c',
     'results107': '67d5722796150f1dfe43753d0539567d2554abf701b1d58a36d41acc7f034005',
     'land': 'e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b',
     'results108': '0a1f1a6285d2afdeb59b3e2562c36bed5a2eccaaf68370abc5b900c72a168d09',
-    'decl': 'cc041d69975f5dc7e004758c3484d1b296a807a090a0368f6a2022a4e17d0b95',
-    'decl2': '365f9ff08712aa89449f8ed869d8ece0ef8a7c6d01b94ba07fbb56b41f9ffb98',
-    'found': 'bbd9ac8b851c78b641e938f135d02c02b94381b58404c50c9e815888ab204570',
-    'found2': '086eae7adf899188a082a50c4af3539d99b16585843f248df242ae249b25c141',
+    'state2': '5ded422f2c4f3a87e50de87faeb8ed97ef692331989233ac54e8970a8fedcf55',
+    'results109': 'd3b10f50ec1468548e175d775f751fcfeedd36a27b11f63777211b628c0ce588',
+    'whosecall': '93360824f364aac70c75167489e18b1bc7f2929e40e8ae0468ac5fefb7c74c96',
 }
 # the sector outlines: a hash of their properties and geometry, sorted by sector (the reply's bytes carry a time stamp)
 SECTORS_FEATURES = 'b1e40d479d2f68856c6e36e49049f18f862082f1b77fdaef1d0074b72d6a08d0'
 # a box around the Galapagos Islands, drawn by this work: the reef cells inside it carry the archipelago's record
 GALAPAGOS_BOX = {'lat': (-1.8, 1.8), 'lon': (-92.2, -89.0)}
-# the calls of the reefs' tipping this work lets fall, from the Atelier's records, with the quotation each carries
-CALLS = [('BR12', 'decl2', 'zombie ecosystems'), ('OBIT', 'decl', 'passed away in 2016'),
-         ('GTP25', 'decl', 'crossed the estimated'), ('RLE26', 'decl', 'already classified')]
+# the calls this work lets fall: every call of Whose Call, state 3, by its words for the call itself, and the one ruling
+CALLS = ['OR01', 'GH05', 'VE09', 'BR12', 'OBIT', 'GC18', 'EA20', 'PK25', 'GTP25']
+# what the literature says became of the Galapagos reefs, read on 2026-12-22 through a web extraction service (not hashed);
+# the abstract of Glynn et al. 2018 also directly, from PubMed (PMID 30041369)
+GALAPAGOS_AFTER = {
+    'eroded': {'text': 'Of the 17 known structural coral reefs present in the Archipelago in 1976 (Fig. 1), all but one, the Wellington '
+                       'Reef at Darwin Island, have disappeared (bioeroded to sediments) or been severely degraded after 1983.',
+               'doc': 'Glynn et al. 2018', 'url': 'https://doi.org/10.1016/j.marpolbul.2018.06.002'},
+    'rubble': {'text': 'Reef frameworks were converted to rubble and sand by internal and external bio-eroders.',
+               'doc': 'Glynn et al. 2009', 'url': 'https://nsuworks.nova.edu/occ_facarticles/388'},
+    'decade': {'text': 'reef-framework structures more than 1,000 years old were completely bioeroded in less than a decade',
+               'doc': 'Journal of the Ocean Science Foundation 42 (citing Glynn 1994, 2001)',
+               'url': 'https://www.oceansciencefoundation.org/josf/josf42b.pdf'},
+    'darwin': {'text': 'Total reef-wide coral cover amounted to 21.1 % in 2007', 'cover': 21.1, 'year': 2007,
+               'doc': 'Glynn et al. 2009', 'url': 'https://nsuworks.nova.edu/occ_facarticles/388'},
+    'recovery': {'text': 'Notable recovery has occurred at the central (Marchena) and northern islands (Darwin and Wolf).',
+                 'doc': 'Glynn et al. 2018', 'url': 'https://doi.org/10.1016/j.marpolbul.2018.06.002'},
+    'died': 1983, 'gone_by': 1993,          # "in less than a decade": the bone stands no longer than this on the floor
+    'darwin_above': 1.5, 'north_above': 0.2,  # latitudes, degrees north: Darwin's three cells; Darwin, Wolf, Pinta, Marchena, Genovesa
+}
 
 
 def get(key):
@@ -98,11 +127,19 @@ def below(pix):
     """What lies under the surface in this work: the divers' counts of the eleven sectors, at the reef cells inside each
     sector's outline; the Galapagos record, at the cells in the box around the islands; and the calls, on their days."""
     res = json.loads(get('results108')[0])
-    sraw = json.loads(get('sectors')[0])
-    feats = sorted(sraw['features'], key=lambda f: f['properties']['SECTOR'])
-    h = hashlib.sha256(json.dumps([[f['properties'], f['geometry']] for f in feats], sort_keys=True).encode()).hexdigest()
-    if h != SECTORS_FEATURES:
-        sys.exit(f'sectors: features hash {h} is not the pinned {SECTORS_FEATURES}')
+    if '--outlines' in sys.argv:   # place the cells from AIMS's outlines themselves
+        sraw = json.loads(get('sectors')[0])
+        feats = sorted(sraw['features'], key=lambda f: f['properties']['SECTOR'])
+        h = hashlib.sha256(json.dumps([[f['properties'], f['geometry']] for f in feats], sort_keys=True).encode()).hexdigest()
+        if h != SECTORS_FEATURES:
+            sys.exit(f'sectors: features hash {h} is not the pinned {SECTORS_FEATURES}')
+        placed = None
+    else:                          # or take state 2's placement, built from those outlines and pinned
+        t = get('state2')[0].decode()
+        old = json.loads(t[t.index('=') + 1:].strip().rstrip(';'))['below']
+        assert old['pins']['sectors_features'] == SECTORS_FEATURES
+        placed = {x['name']: x['cells'] for x in old['sectors']}
+        feats = [{'properties': {'SECTOR_NAM': x['name']}} for x in old['sectors']]
     assert len(feats) == 11, len(feats)
     by_name = {s['name']: s for s in res['aims']['sectors']}
     assert sorted(by_name) == sorted(f['properties']['SECTOR_NAM'] for f in feats), 'sector names disagree'
@@ -115,13 +152,15 @@ def below(pix):
         la, lo = lat(pix['row'][i]), lon(pix['col'][i])
         if GALAPAGOS_BOX['lat'][0] < la < GALAPAGOS_BOX['lat'][1] and GALAPAGOS_BOX['lon'][0] < lo < GALAPAGOS_BOX['lon'][1]:
             gal.append(i)
-        if not (-25.1 < la < -10.3 and 142.3 < lo < 153.7):
+        if placed or not (-25.1 < la < -10.3 and 142.3 < lo < 153.7):
             continue
         for f in feats:
             mp = f['geometry']['coordinates'] if f['geometry']['type'] == 'MultiPolygon' else [f['geometry']['coordinates']]
             if any(inring(lo, la, poly[0]) and not any(inring(lo, la, hole) for hole in poly[1:]) for poly in mp):
                 cells[f['properties']['SECTOR_NAM']].append(i)
                 break
+    if placed:
+        cells = placed
     sectors = []
     for f in feats:
         s = by_name[f['properties']['SECTOR_NAM']]
@@ -140,28 +179,51 @@ def below(pix):
     assert rec['C14']['quote'].startswith('Prolonged El Ni') and '95–99% coral mortality' in rec['C14']['quote']
     assert '>95% mortality' in rec['C16']['quote'] and rec['C01']['loss'] == 9.5
     assert res['counts']['ge90_any'] == ['C14', 'C15', 'C16']
-    # the calls, each with the quotation the Atelier checked
-    decl = {k: json.loads(get(k)[0]) for k in ('decl', 'decl2')}
-    found = json.loads(get('found')[0])['quotes'] + json.loads(get('found2')[0])['quotes']
+    # the calls and the ruling, each with the words the Atelier checked
+    wc = json.loads(get('whosecall')[0])
+    assert wc['state'] == 3 and [c['id'] for c in wc['calls'] if not c.get('context')] == CALLS, [c['id'] for c in wc['calls']]
+    found = wc['quotes_found'] + wc['quotes_more'] + wc['quotes_check']
     calls = []
-    for cid, src, key in CALLS:
-        c = next(x for x in decl[src]['calls'] if x['id'] == cid)
-        q = next(x for x in c['quotes'] if key in x['text'])
+    for c in [c for c in wc['calls'] if not c.get('context')] + [wc['ruling']]:
+        q = next(q for q in c['quotes'] if q['role'].startswith(('the call', 'the ruling')))
         chk = next(x for x in found if x['text'] == q['text'] and x['doc'] == q['doc'])
-        assert chk['found'] in (True, 'extraction'), (cid, chk)
-        doc = decl[src]['docs'][q['doc']]
-        calls.append({'id': cid, 'said': c['said'], 'who': c['who_long'], 'text': q['text'], 'doc': doc['cite'],
-                      'url': doc['url'], 'checked': 'against a hashed copy' if chk['found'] is True else 'read through an extraction service, not hashed'})
+        assert chk['found'] in (True, 'extraction'), (c['id'], chk)
+        doc = wc['docs'][q['doc']]
+        calls.append({'id': c['id'], 'said': c['said'], 'precision': c['precision'], 'who': c['who_long'], 'text': q['text'],
+                      'kind': 'ruling' if c is wc['ruling'] else 'call', 'says': c.get('says', []), 'doc': doc['cite'], 'url': doc['url'],
+                      'checked': 'against a hashed copy' if chk['found'] is True else 'read through an extraction service, not hashed'})
+    assert len(calls) == 10 and calls[0]['said'] == '2001-09-06'
+    # the heat over each sector: the share of its cells at bleaching level, recounted here and held against study 109
+    r109 = json.loads(get('results109')[0])
+    s109 = {s['code']: s for s in r109['sectors']}
+    bits = {y: bitset(pix['bits'][str(y)], n) for y in range(1986, 2027)}
+    checked = 0
+    for s in sectors:
+        s['heat'] = [round(100 * sum(bits[y][i] for i in s['cells']) / s['n_cells'], 1) for y in range(1986, 2027)]
+        want = {a[0]: a[1] for a in s109[s['code']]['stress']}
+        for k, y in enumerate(range(1986, 2027)):
+            assert abs(s['heat'][k] - want[y]) < 0.051, (s['code'], y, s['heat'][k], want[y])
+            checked += 1
+    assert checked == 11 * 41
+    assert sorted(r109['below_half']['clearly'] + r109['below_half']['on the estimate']) == sorted(s['code'] for s in sectors if s['below_half'])
     return {
         'sectors': sectors, 'aims_cells': sum(s['n_cells'] for s in sectors),
         'galapagos': {'cells': gal, 'box': GALAPAGOS_BOX, 'loss': [95, 99], 'quote': rec['C14']['quote'], 'quote_doc': 'GL94',
-                      'rle': rec['C16']['quote']},
+                      'rle': rec['C16']['quote'], 'after': GALAPAGOS_AFTER,
+                      'darwin': [i for i in gal if lat(pix['row'][i]) > GALAPAGOS_AFTER['darwin_above']],
+                      'north': [i for i in gal if lat(pix['row'][i]) > GALAPAGOS_AFTER['north_above']]},
         'world': {'loss': rec['C01']['loss'], 'quote': rec['C01']['quote']},
         'worst': {'code': worst['code'], 'name': worst['name'], **worst['worst_fall']},
         'below_half': sorted(s['code'] for s in sectors if s['below_half']),
+        'below_half_clearly': r109['below_half']['clearly'],
+        'sign_loss': {'rho': r109['sign_loss']['rho4'], 'ci': r109['sign_loss']['ci4'], 'n': r109['sign_loss']['n'],
+                      'years_hot': r109['sign_loss']['years_hot'], 'best_regained_least': r109['least_best_regained']},
+        'red_list': {'low': r109['reef_area']['assessed']['low'], 'high': r109['reef_area']['assessed']['high'], 'n': r109['reef_area']['n']},
+        'world_2024': r109['world']['to_2024'],
         'calls': calls,
         'pins': {'field_commit_108': FIELD2, 'results108': PINNED['results108'], 'sectors_features': SECTORS_FEATURES,
-                 'atelier_commit': ATELIER_COMMIT},
+                 'field_commit_109': FIELD3, 'results109': PINNED['results109'],
+                 'atelier_commit': ATELIER_COMMIT, 'whosecall': PINNED['whosecall']},
     }
 
 
