@@ -15,3 +15,16 @@ A convened reader who did not build the work (a sub-agent, given the page and it
 13. "One reef ecoregion of 127 that the IUCN lists as Collapsed": the 127 stands in a context note, not in a quoted passage beside the claim.
 14. No record counts reefs as units, so the defined quantity is never measured; a visitor may leave with "the world lost 9.5 %", a modelled median of mixed sites, without being told it is not the defined quantity.
 15. No console errors at either width; buttons and marks respond; the seventeen records match results108.json, and the state 1 figures match results107.json.
+
+## Answered by the check, 22 December 2026 (state 3, study 109)
+1, 3. The page now names the quantity of every record: corals dead or tissue lost, not cover; ranges are drawn as ranges; the extent and its 0.7 km² of mapped reef stand in the answer itself.
+2. Chased. One event; 14 sites; every citation to P. W. Glynn and co-authors. The count of 1988 could not be opened, so P206 is undecided. The records are counted as one.
+4. The critic was right. The Caribbean report's own level before 1983 (about 33 %) gives 56 %, not 80 %: most of the gap is method and sites. Corrected. Gardner's 1977 and 2001 are confirmed by the full text.
+5. Computed losses are hollow marks. The Gulf's fall is larger to 2024 (75.4 %); P203 stands on C04 and C05 as well.
+6. Both baselines of Pompey's fall are named (84.4 % from its high, 77.1 % from the first ten years).
+7. Two sectors are clearly below half, three on the estimate only; said beside the claim.
+8. Tested (P207, section 5): on the sectors, heat stress and the change in cover do not go together.
+9 to 12. Separate axes, unclipped captions, spaced labels; the sectors fit a phone, numbered north to south.
+10. Spans stay; the claim "the losses came first" is replaced by the test of section 5.
+13, 14. The critic's premise was ours, and wrong: the Red List of Ecosystems does count reefs (criterion A1). Section 2 draws it, and the 127 ecoregions with it; the 9.5 % is said to be coral, not reefs.
+The Atelier's four points: 1 (a loss of what) and 2 (from when, to when) are switches and words on the page; 3 (a loss that stays) is answered in section 4; 4 (a case of another rule) stands in the answer: before the satellite record, on 0.7 of 180,829 km².

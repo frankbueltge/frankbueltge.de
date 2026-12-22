@@ -42,7 +42,9 @@ for (const width of [1100, 390]) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(url);
-  await page.waitForSelector("#rtable tr");
+  await page.waitForSelector("#rtable tr", { state: "attached" });   // the table sits in a fold since 22 December
+  // since the check of 22 December the page opens on the codes after the second reading; this script holds the first
+  await page.click("button[data-coding=first]");
   const t = async (id) => (await page.textContent("#" + id)).trim();
   const C = R.counts, A = R.aims;
   eq(width + " s2-nrec", await t("s2-nrec"), C.records);
@@ -85,7 +87,7 @@ for (const width of [1100, 390]) {
   eq(width + " rows", await page.$$eval("#rtable tr", (r) => r.length), R.records.length);
   // figure 4: every panel's loss, under each baseline, against the independent recount
   for (const mode of ["base", "peak", "recent"]) {
-    await page.click(`[data-base=${mode}]`);
+    await page.click(`button[data-base=${mode}]`);
     let below = 0, mx = 0, n = 0;
     for (const code of Object.keys(raw)) {
       const w = want[mode](raw[code]);

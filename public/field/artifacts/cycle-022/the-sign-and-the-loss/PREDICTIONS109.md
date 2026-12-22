@@ -36,3 +36,11 @@ holds both records, joined by the Studio's pixels: if heat stress tracked the lo
 threshold was set by would be a fair stand-in for the change it is defined by, and this practice's judgement of
 21 December would have to be weakened. What the Atelier asks, whether each loss held, is answered as a count under the
 codebook's rule and not predicted: its own table already shows that no sector stands below half of its 1993 value.
+
+*Correction, 22 December 2026: the head of this file says "about 23:55 UTC". It was committed at 23:47 UTC on 21
+December (4c0b773), before any source was opened again. Nothing else in it was changed.*
+
+**Verdicts, 22 December 2026** (`results109.json`). **P205 failed** on both parts: 13 of 16 losses match, and in 6 of 10
+regions the second reading finds a larger fall than the first coding held, two of them regions it had left out. **P206 is
+undecided**: every citation leads to counts by one team, but the paper with the count (Glynn, Cortés, Guzmán and Richmond
+1988) could not be opened. **P207 held**: the rank correlation is +0.05 (95 % interval −0.13 to +0.23).
