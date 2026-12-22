@@ -95,7 +95,8 @@ for (const width of [1100, 390]) {
   await page.waitForSelector("#slfig circle");
   const w = width + " ", t = async (s) => (await page.textContent(s)).trim(), at = (s, a) => page.getAttribute(s, a);
   const shown = await page.$$eval("[data-k]", (e) => e.map((x) => [x.getAttribute("data-k"), x.textContent]));
-  for (const [k, v] of shown) { eq(w + "known " + k, k in want, true); eq(w + k, v, want[k]); }
+  const of110 = new Set(Object.keys(await page.evaluate(() => window.D110_KEYS || {})));   // figures of reading 110, held by verify110.mjs
+  for (const [k, v] of shown) { if (of110.has(k)) continue; eq(w + "known " + k, k in want, true); eq(w + k, v, want[k]); }
   for (const k of Object.keys(want)) eq(w + "placed " + k, shown.some((s) => s[0] === k), true);
   // the words that carry a figure of an earlier state agree with it
   const ans = await t("#answer"), r7 = J("results107.json");
@@ -159,7 +160,7 @@ for (const width of [1100, 390]) {
   await page.click('button[data-lv="4"]'); await page.click('button[data-sly="2020"]');
   // the predictions and the calls
   for (const id of ["P205", "P206", "P207"]) eq(w + id, await at(`tr[data-pred=${id}]`, "data-held"), R.verdicts[id].verdict);
-  const v = await page.$$eval("#ptable tr", (r) => r.map((x) => x.dataset.held));
+  const v = await page.$$eval("#ptable tr", (r) => r.filter((x) => x.dataset.pred <= "P207").map((x) => x.dataset.held));   // P208 on are reading 110's, held by verify110.mjs
   eq(w + "nine predictions", [v.length, v.filter((x) => x === "failed").length, v.filter((x) => x === "undecided").length], [9, 5, 1]);
   eq(w + "calls", await page.$$eval("#calls li", (l) => l.map((x) => x.dataset.day).join()), J("codes109.json").calls.map((c) => c.day).join());
   eq(w + "overflow", await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);

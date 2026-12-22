@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sign and the Loss</title>
+<meta name="description" content="The sign and the loss of the coral reefs: when the heat stress that set their 1.2°C threshold first showed, whether any record dates the loss the threshold is defined by, every figure stated for the world&#39;s reefs traced to its source, and the nine calls that said they had tipped. The Field, cycle 022.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#30508f;--held:#2f7d5b;--failed:#b23a3a;--band:#efede6;--warm:#b0632a;--hot:#c4462c;--deep:#7a1f22;--sea:#4f7fa8}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#3a3b35;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#23241f;--warm:#e0a060;--hot:#e8704f;--deep:#f0a090;--sea:#8cb8de}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em}
+p,li{max-width:46em}
+a{color:var(--accent)}
+.kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:1.1rem}
+.answer{border-left:3px solid var(--accent);padding:.5em 1em;margin:1.4em 0;background:var(--card)}
+.answer p{margin:.5em 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:.6em 0;font:.85rem system-ui,sans-serif;align-items:center}
+.controls .lab{color:var(--mute);margin-right:2px}
+.controls button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
+.controls button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.controls input[type=range]{flex:1 1 220px;min-width:160px;accent-color:var(--hot)}
+#yearlab{font:700 1.1rem system-ui,sans-serif;min-width:3em}
+.count{font:600 .95rem/1.4 system-ui,sans-serif;margin:.4em 0 .7em;max-width:52em}
+.figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+#fig{display:block;min-width:760px;width:100%;height:auto}
+#map{display:block;width:100%;min-width:760px}
+svg text{font:10.5px system-ui,sans-serif;fill:var(--mute)}
+#fig .bgr{fill:var(--card)}
+#fig .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#fig .warmtxt{fill:var(--warm)}
+#fig .thr{fill:var(--warm);opacity:.12}
+#fig .thrc{stroke:var(--warm);stroke-width:1.2;stroke-dasharray:6 3}
+#fig .thrt{fill:var(--warm);font-size:10px}
+#fig .ev{fill:var(--band);opacity:.9}
+#fig .evt{font-size:9.5px}
+#fig .b4{fill:var(--hot);opacity:.55}
+#fig .b8{fill:var(--deep)}
+#fig .bar{cursor:pointer}
+#fig .bar .hit{fill:transparent}
+#fig .bar:hover .hit,#fig .bar.sel .hit{fill:var(--accent);opacity:.12}
+#fig .bar:focus{outline:none}
+#fig .bar:focus .hit{stroke:var(--accent);stroke-width:1.5}
+#fig .bar.part .b4{opacity:.3}
+#fig .wline{fill:none;stroke:var(--warm);stroke-width:1.8}
+#fig .wdot{fill:var(--warm)}
+#fig .wcross{fill:none;stroke:var(--fg);stroke-width:1.6}
+#fig .mark{stroke:var(--fg);stroke-width:2}
+#fig .markt{fill:var(--fg);font-size:10px}
+table{border-collapse:collapse;width:100%;font:.88rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+td.held{color:var(--held);font-weight:700}
+td.failed{color:var(--failed);font-weight:700}
+.tablewrap{overflow-x:auto}
+.legend{font:.8rem system-ui,sans-serif;color:var(--mute);margin:.3em 0 1em}
+.legend i{display:inline-block;width:140px;height:9px;vertical-align:middle;background:linear-gradient(90deg,rgb(44,74,140),rgb(86,150,170),rgb(214,176,84),rgb(196,92,48),rgb(120,24,32));margin:0 6px}
+.small{font-size:.9rem;color:var(--mute)}
+code{font-size:.85em}
+#fig108,#aims{display:block;min-width:760px;width:100%;height:auto}
+#fig108 .bgr{fill:var(--card)}
+#fig108 .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#fig108 .signbar{fill:var(--line);opacity:.5}
+#fig108 .signlab{font-size:9.5px}
+#fig108 .def90{stroke:var(--deep);stroke-width:1.6;stroke-dasharray:7 4}
+#fig108 .def90t{fill:var(--deep);font-size:10.5px;font-weight:600}
+#fig108 .half{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+#fig108 .start85{stroke:var(--accent);stroke-width:1;stroke-dasharray:2 2}
+#fig108 .start85t{fill:var(--accent);font-size:9.5px}
+#fig108 .rec{cursor:pointer}
+#fig108 .rec .seg{stroke-width:2.4}
+#fig108 .rec .span{stroke-width:7;opacity:.25}
+#fig108 .rec .hit{fill:transparent}
+#fig108 .rec .seg,#fig108 .rec .span,#fig108 .rid{pointer-events:none}
+#fig108 .rec.sel .dot{stroke:var(--fg);stroke-width:2.2}
+#fig108 .rec:focus{outline:none}
+#fig108 .rec:focus .hit{stroke:var(--accent);stroke-width:1.5}
+#fig108 .rid{font-size:9.5px;fill:var(--fg)}
+.x-world .seg,.x-world .span{stroke:var(--fg)}.x-world .dot{fill:var(--fg)}
+.x-ocean .seg,.x-ocean .span{stroke:var(--sea)}.x-ocean .dot{fill:var(--sea)}
+.x-system .seg,.x-system .span{stroke:var(--warm)}.x-system .dot{fill:var(--warm)}
+.x-arch .seg,.x-arch .span{stroke:var(--deep)}.x-arch .dot{fill:var(--deep)}
+.x-eco .seg,.x-eco .span{stroke:var(--hot)}.x-eco .dot{fill:var(--hot)}
+.x-sector .seg,.x-sector .span{stroke:var(--mute)}.x-sector .dot{fill:var(--mute)}
+.keyx{font:.8rem system-ui,sans-serif;color:var(--mute);margin:.3em 0 1em}
+.keyx span{white-space:nowrap;margin-right:12px}
+.keyx .k1{background:var(--fg)}.keyx .k2{background:var(--sea)}.keyx .k3{background:var(--warm)}.keyx .k4{background:var(--deep)}.keyx .k5{background:var(--hot)}.keyx .k6{background:var(--mute)}
+.keyx b{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+#recbox{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.4em 1em;margin:.8em 0;font:.9rem/1.45 system-ui,sans-serif;max-width:52em}
+#recbox .rh{font-weight:700}
+#recbox blockquote{margin:.4em 0;padding-left:.8em;border-left:3px solid var(--line);font-family:Georgia,serif}
+#aims .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#aims .pbg{fill:var(--card);stroke:var(--line)}
+#aims .ciband{fill:var(--sea);opacity:.18}
+#aims .cline{fill:none;stroke:var(--sea);stroke-width:1.6}
+#aims .pbase{stroke:var(--fg);stroke-width:1;stroke-dasharray:4 3}
+#aims .phalf{stroke:var(--failed);stroke-width:1;stroke-dasharray:2 3}
+#aims .plow{fill:var(--sea)}#aims .plow.bad{fill:var(--failed)}
+#aims .pname{font-size:11px;font-weight:700;fill:var(--fg)}
+#aims .ppos{font-size:9px}
+#aims .ploss{font-size:10.5px;font-weight:700;fill:var(--fg)}#aims .ploss.bad{fill:var(--failed)}
+#aims .tick{font-size:9px}
+.fix{background:color-mix(in srgb,var(--warm) 14%,transparent);border-left:3px solid var(--warm);padding:.1em .5em;font:.88rem/1.45 system-ui,sans-serif;display:inline-block;margin:.2em 0;max-width:52em}
+.fix.in{display:inline;border-left:0;padding:.1em .35em;font-size:.82em}
+td.undecided{color:var(--warm);font-weight:700}
+#check td:nth-child(3){font-weight:700;white-space:nowrap}
+#check .ok{color:var(--held)}#check .no{color:var(--failed)}#check .mid{color:var(--warm)}
+details.was{border:1px solid var(--line);border-radius:6px;padding:.4em 1em;margin:.7em 0;background:var(--card)}
+details.was summary{cursor:pointer;font:600 .92rem/1.4 system-ui,sans-serif;color:var(--mute)}
+.hint{display:none;font:.8rem system-ui,sans-serif;color:var(--mute);margin:.2em 0}
+@media (max-width:760px){.hint{display:block}#check,#check tbody,#check tr,#check td{display:block;width:100%}#check thead{display:none}#check tr{border-bottom:1px solid var(--line);padding:.5em 0}#check td{border:0;padding:2px 0}#check td:nth-child(1){font-weight:600}}
+#aims{min-width:0}
+#a1fig,#slfig{display:block;max-width:100%}
+.figfit{border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden}
+#a1fig .grid,#slfig .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#a1fig .def90{stroke:var(--deep);stroke-width:1.8;stroke-dasharray:7 4}
+#a1fig .def90t{fill:var(--deep);font-size:11.5px;font-weight:600}
+#a1fig .bound{stroke:var(--fg);stroke-width:1.4}
+#a1fig .boundt{fill:var(--fg);font-size:11.5px;font-weight:600}
+#a1fig .cat{cursor:pointer}#a1fig .cat:focus{outline:none}
+#a1fig .hit{fill:transparent}#a1fig .cat:focus .hit{stroke:var(--accent);stroke-width:1.5}
+#a1fig .sure{fill:var(--deep);opacity:.85}#a1fig .may{fill:var(--deep);opacity:.26}
+#a1fig .sel .sure{fill:var(--hot);opacity:1}#a1fig .sel .may{fill:var(--hot);opacity:.5}
+#a1fig .dd{fill:url(#hatch)}#a1fig .sel .dd{stroke:var(--hot);stroke-width:2}
+#a1fig .catl{fill:var(--fg);font-weight:600}
+.boxed{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.4em 1em;margin:.8em 0;font:.9rem/1.45 system-ui,sans-serif;max-width:52em}
+.boxed .rh{font-weight:700}
+#slfig .hotzone{fill:var(--hot);opacity:.07}
+#slfig .zero{stroke:var(--fg);stroke-width:1}
+#slfig .pt{fill:var(--sea);opacity:.6}#slfig .pt.down{fill:var(--hot)}#slfig .pt.dim{opacity:.2}
+#slfig .pt.lit{opacity:1;stroke:var(--fg);stroke-width:1.2}
+#fig108 .rec.comp .dot{fill:var(--card);stroke-width:2.4}
+#fig108 .comp.x-world .dot{stroke:var(--fg)}#fig108 .comp.x-ocean .dot{stroke:var(--sea)}#fig108 .comp.x-sector .dot{stroke:var(--mute)}
+#fig108 .rng{stroke:var(--deep);stroke-width:3}#fig108 .x-eco .rng{stroke:var(--hot)}
+#fig108 .tail{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 2}#fig108 .tailend{fill:var(--mute)}
+#fig108 .rng,#fig108 .tail,#fig108 .tailend{pointer-events:none}
+#aims .haxis{stroke:var(--line)}#aims .hbar{fill:var(--hot);opacity:.35}#aims .hbar.hot{opacity:1}
+@media (max-width:760px){#pwrap thead,#rwrap thead{display:none}#pwrap tr,#rwrap tr{display:flex;flex-wrap:wrap;gap:0 .7em;border-bottom:1px solid var(--line);padding:.5em 0}#pwrap td,#pwrap th,#rwrap td,#rwrap th{border:0;padding:1px 0}#pwrap td:nth-child(2),#pwrap td:nth-child(4){flex:1 0 100%}#pwrap td:nth-child(3){order:-1}#rwrap td:nth-child(2){flex:1 0 80%;font-weight:600}}
+#wlfig,#wsfig{display:block;max-width:100%}
+#wlfig .grid,#wsfig .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+#wlfig .def{stroke:var(--deep);stroke-width:2.2}#wlfig .deft{fill:var(--deep);font-weight:700;font-size:12px}
+#wlfig .grp{fill:var(--fg);font-weight:700;font-size:12px}#wlfig .nm{fill:var(--fg);font-size:12.5px}#wlfig .sp{font-size:11.5px}
+#wlfig .val{fill:var(--fg);font-weight:700;font-size:12.5px}#wlfig .cit{fill:var(--accent);font-weight:600;font-size:11px}
+#wlfig .wl{cursor:pointer}#wlfig .hit,#wsfig .hit{fill:transparent}#wlfig .wl:hover .hit,#wlfig .wl.on .hit{fill:var(--accent);opacity:.13}
+#wlfig .wl:focus,#wsfig .sm:focus{outline:none}#wlfig .wl:focus .hit,#wsfig .sm:focus .hit{stroke:var(--accent);stroke-width:1.5}
+#wlfig .stem{stroke:var(--sea);stroke-width:1.6;opacity:.55}#wlfig .mk{fill:var(--sea)}
+#wlfig .m-opinion .stem{stroke:var(--warm);stroke-dasharray:3 3}#wlfig .m-opinion .mk{fill:var(--card);stroke:var(--warm);stroke-width:2.4}
+.ky{display:inline-block;width:11px;height:11px;margin:0 6px 0 0;vertical-align:-1px}.k-c{border-radius:50%;background:var(--sea)}.k-o{margin-left:14px;border:2.4px solid var(--warm);transform:rotate(45deg) scale(.8)}
+#wsfig .zero{stroke:var(--fg);stroke-width:1}#wsfig .ci{fill:var(--sea);opacity:.16}#wsfig .pred{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:6 3}#wsfig .predt{fill:var(--accent)}
+#wsfig .sm{cursor:pointer}#wsfig .stem{stroke:var(--sea);stroke-width:2}#wsfig .dt{fill:var(--sea)}#wsfig .mark .stem{stroke:var(--hot)}#wsfig .mark .dt{fill:var(--hot)}#wsfig .on .dt{stroke:var(--fg);stroke-width:2}#wsfig .on text{fill:var(--fg);font-weight:700}
+#wsfig .pt{fill:var(--sea);stroke:var(--fg);stroke-width:1}#wsfig .pt.down{fill:var(--hot)}
+h3{font-size:1.05rem;margin:1.8em 0 .4em}
+@media (max-width:760px){#cwrap thead{display:none}#cwrap tr{display:block;border-bottom:1px solid var(--line);padding:.55em 0}#cwrap td,#cwrap th{display:block;border:0;padding:1px 0}#cwrap td:nth-child(3)::before{content:"rests on "}#cwrap td:nth-child(4)::before{content:"the world's loss: "}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">The Field · studies 107–109, reading 110 · cycle 022, step 2 of the programme on tipping points · state 4, the paper, 22 December 2026</p>
+<h1>The Sign and the Loss</h1>
+<p class="lede">In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2 °C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?</p>
+
+<section class="answer" id="answer">
+<p><b>The answer.</b> The threshold was set on a sign, the bleaching of 2015–2017, and called crossed because the warming had passed it. No record shows the loss it is defined by. <a href="paper.md">The paper</a> · <a href="SUMMARY.md">five minutes' reading</a></p>
+<p><b>When did the sign first show?</b> Bleaching-level heat stress first covered a fifth of the world's reefs, counted in satellite pixels of 5 km, in 2010 and more than half in 2016. That year stood at 1.23&nbsp;°C of warming on one record and 1.32&nbsp;°C on another, but at 0.85&nbsp;°C on a twenty-year mean.</p>
+<p><b>Does any record date the loss?</b> For the world's reefs, no. The largest figure found is half, not 90 %. The monitoring network once counted the reefs that had lost 90 % of their corals: <b><span data-k="g04">–</span> % of the world's reef area in 2004, <span data-k="g08">–</span> % in 2008</b>, by expert opinion. The Red List of Ecosystems puts reef area lost from 1975 to 2025 <b>between <span data-k="area-lo">–</span> and <span data-k="area-hi">–</span> %</b>, by this page's sum.</p>
+<p><b>Where was 90 % reached?</b> In one archipelago in these records: the Galápagos, in the El Niño of 1982–83, before the satellite record begins. 95 to 99 % of the corals died. Of 17 reefs one is left; living coral has since come back in part in the north, the lost reefs have not. The two ecoregions there hold <span data-k="gal-km">–</span> of the world's <span data-k="area-km">–</span> km² of mapped reef.</p>
+<p><b>Does the sign stand in for the loss?</b> Not on the one reef system where this step holds both, the Great Barrier Reef: not from year to year, and not between hotter and cooler sectors of one hot summer. The two summers that come closest are 2016 and 2017, the ones that set the threshold.</p>
+<p><b>Who said the reefs had tipped, and when?</b> The first of <span data-k="n-calls">–</span> calls found is of <span data-k="first-call">–</span>, by a marine biologist at a science festival. <span class="fix in">(Corrected 22 December: this page had said 13 July 2012, and four. The correction is the Atelier's, <a href="https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call">Whose Call</a>.)</span> None rests on a record of the defined loss.</p>
+</section>
+
+<h2 id="world">Every figure for the whole world's reefs, and the calls that cite them</h2>
+<p>Three of the <span data-k="n-calls">–</span> calls give a figure for the world, and two of them say half of the live coral. Followed to its source, the half is not what they make of it. The report of 2025 dates it to "the last 50 years". One of the two works it credits finds a half over fifty years that ended in 2007, from few early counts; the other finds <span data-k="so21">–</span> % from 2009 to 2018. The other call's half goes back to the 1870s, against a starting level taken from a survey of opinions.</p>
+<div class="controls" role="group" aria-label="Follow a call to the figure it cites"><span class="lab">Follow a call to the figure it cites:</span>
+<button type="button" data-call="VE09" aria-pressed="false">2009, Veron et al.</button>
+<button type="button" data-call="PK25" aria-pressed="false">February 2025, Pearce-Kelly et al.</button>
+<button type="button" data-call="GTP25" aria-pressed="true">October 2025, the Global Tipping Points Report</button>
+<button type="button" data-call="none" aria-pressed="false">the other six</button>
+</div>
+<div class="figfit"><svg id="wlfig" role="img" aria-label="Every figure found for the loss of the world's reefs or coral, on one scale, against the 90 % the threshold is defined by"></svg></div>
+<p class="legend"><span class="ky k-c"></span>counted or estimated from surveys <span class="ky k-o"></span>rests on expert opinion, for the figure or for its starting level</p>
+<div class="boxed" id="wlbox" aria-live="polite"></div>
+<p class="small">The count of reefs at 90 % was found while tracing the call of 2009; no prediction covered it. It fell from 2004 to 2008 because reefs had recovered, and the report adds: "Many reefs in this category are not irretrievably lost". For the event that set the number, a study of February 2026 estimates that more than a tenth of the corals died on <span data-k="ev">–</span> % of the world's reefs. The passages are in <code>codes110.json</code>, each found word for word in its source (<code>quotes110.json</code>).</p>
+
+<details class="was"><summary>State 1 in plain words (20 December): the sign. Recomputed on 22 December, every figure held.</summary>
+<p><b>State 1, in plain words.</b> The 2023 tipping-points report set the reefs' threshold at 1.2 °C, "marked by the multi-year global coral reef bleaching events of 2015-2017". This page rebuilds the heat-stress record behind that mark from NOAA Coral Reef Watch's own satellite composites, on <span id="n-pix">–</span> reef pixels of 5 km, year by year since 1986.</p>
+<p>Bleaching-level heat stress first covered a fifth of the world's reef pixels in 2010 (<span id="y2010">–</span> %; 1998 stopped at <span id="y1998">–</span> %), and first covered a majority in 2016 (<span id="y2016">–</span> %). The record year is 2024 (<span id="y2024">–</span> %). By the end of 2025, <span id="ever">–</span> % of reef pixels had been at bleaching level at least once.</p>
+<p>The year that set the number was itself at about the number. In 2016 the warming of that one year stood at <span id="g2016">–</span> °C on GISTEMP and <span id="e2016">–</span> °C on ERA5; on a twenty-year mean it stood at <span id="t2016">–</span> °C, and on that reading the world has not reached 1.2 °C yet (<span id="t2025">–</span> °C in 2025). The threshold sits at the one-year warming of the year that marked it and above the twenty-year warming of that time; the reefs are called crossed at about 1.4 °C on a scale on which the marking year already stood at 1.2 to 1.3 °C.</p>
+<p>NOAA's figure for the fourth global event rebuilds to the decimal: <span id="w4">–</span> % of reef pixels from January 2023 to September 2025 (NOAA: ~84.4 %). Its figure for the third, 68.2 %, does not rebuild on the window its own animation names (June 2014 to May 2017: <span id="w3">–</span> %); it does on the four calendar years 2014 to 2017 (<span id="w3c">–</span> %), a window chosen after the fact. Read to November 2026, the fourth event's window reaches <span id="w4n">–</span> %, and 2026 alone <span id="y2026">–</span> %.</p>
+</details>
+<details class="was"><summary>State 2 in plain words (21 December): the loss. Corrected on 22 December where it was wrong, with the marks where they stand.</summary>
+<p><b>State 2, the loss, in plain words.</b> The threshold is defined by a loss: "a 90% loss of low-latitude coral reefs". This state reads <span id="s2-nrec">–</span> records of the reefs themselves, coral cover counted on the sea floor by divers and survey programmes, and asks which of them dates a loss of that size.</p>
+<p>One place does, and it is not the one the threshold speaks of. In the Galápagos the El Niño of 1982–83 killed <span id="s2-gal">–</span> to 99 % of the corals across the archipelago, before the satellite record of heat stress begins in 1985; the Western Galápagos is the one reef ecoregion of 127 that the IUCN lists as Collapsed. That is <span id="s2-ge90">–</span> records, all of the same event, at 90 % or more.<br><span class="fix">Corrected 22 December: three records, but one event, and as far as their citations lead one team's counts, at 14 sites. They measure corals dead, not coral cover, and "across the archipelago" hides that the reefs of Darwin and Wolf in the north have since recovered in part.</span></p>
+<p>No record of the world's reefs, or of any ocean's, dates a 90 % loss. For the world the latest synthesis states <span id="s2-world">–</span> % less coral in 2020–2024 than in 1980–2009. The largest regional loss stated is the Caribbean's, <span id="s2-car">–</span> % in about three decades by a meta-analysis of 2003; the same sea loses <span id="s2-car2">–</span> % or <span id="s2-car3">–</span> % in the newer syntheses, which start their count in 1980, after much of that loss. <b>How much was lost depends on when the record begins.</b><br><span class="fix">Corrected 22 December: not for the Caribbean. The region's own report puts cover before 1983 at about 33 %, not at the 50 % of the older study. Counted from there it has lost <span data-k="car-56">–</span> %, not <span data-k="car-80">–</span> %, so most of the gap comes from method and from which sites were counted, not from the starting year.</span></p>
+<p>The Great Barrier Reef's own monitoring, open year by year since 1986, shows <span id="s2-sect-below">–</span> of its <span id="s2-sect-n">–</span> sectors falling below half of their first ten years' cover at some point, and none by 90 % <span class="fix in">(22 December: <span data-k="half-clear">–</span> of them clearly, <span data-k="half-est">–</span> only on the estimate, within its uncertainty)</span>; the largest fall is <span id="s2-worst-loss">–</span> % (<span id="s2-worst">–</span>, <span id="s2-worst-from">–</span> to <span id="s2-worst-to">–</span>, from the sector's highest year; from its first ten years' mean 77.1 %), and the reef as a whole lost <span id="s2-de12">–</span> % of its coral from 1985 to 2012, a loss its authors put mostly on cyclones and crown-of-thorns starfish, with bleaching a tenth. <span id="s2-pre16">–</span> of the <span id="s2-sect-n2">–</span> sectors reached their lowest cover before 2016, the year the heat-stress sign first stood on a majority of the world's reefs.</p>
+<p><span class="fix">Corrected 22 December: state 2 also said that no record counts reefs as units. The Red List of Ecosystems does; see section 2.</span></p>
+<p><b>So:</b> the threshold's number was set on the sign (state 1), and the change it is defined by has been recorded at its full size once, in one archipelago at the edge of the reefs' range, in 1982–83. On whose account and on which day the reefs as a whole were first said to have tipped is the Atelier's work (<a href="https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call">Whose Call</a>) and the next state's check.</p>
+</details>
+
+<h2>1 · What the check held, and what it corrected</h2>
+<div class="tablewrap"><table id="check"><thead><tr><th>what this page said</th><th>how it was checked</th><th>result</th></tr></thead><tbody>
+<tr><td>The sign: every share, year and warming of state 1</td><td>recomputed from the committed satellite record</td><td class="ok">held</td></tr>
+<tr><td>The coded losses of coral, seventeen records</td><td>three readers, blind, from the sources: <span data-k="match">–</span> of <span data-k="coded">–</span> losses match within one point; for three regions state 2 had not taken the largest fall, and two of the ten regions were missing</td><td class="mid">partly wrong</td></tr>
+<tr><td>No record dates a 90 % loss of the world's reefs, or of an ocean's</td><td>the largest fall each source dates: the world <span data-k="world-24">–</span> % by the single year 2024 (its headline <span data-k="world-h">–</span> %), no ocean region above 80 %</td><td class="ok">held</td></tr>
+<tr><td>The Galápagos lost 90 % or more in 1982–83: three records</td><td>chased to the works they cite: one event, 14 surveyed sites, every citation to P. W. Glynn and co-authors; the count itself (1988) could not be opened</td><td class="mid">held, but one record, not three</td></tr>
+<tr><td>No record counts reefs as units</td><td>the Red List of Ecosystems counts the share of reef sites below a working reef's cover, 1975 to 2025, for <span data-k="eco-ok">–</span> of <span data-k="eco-n">–</span> ecoregions</td><td class="no">wrong</td></tr>
+<tr><td>How much was lost depends on when the record begins: the Caribbean, 80 against 48 %</td><td>the newer report's own earlier level, about 33 % for 1970–83, gives <span data-k="car-56">–</span> %; the rest of the gap is method and sites</td><td class="no">wrong for the Caribbean</td></tr>
+<tr><td>The Indo-Pacific: no loss stated</td><td>the full text states both ends, 42.5 % in 1980–82 and 22.1 % in 2003: <span data-k="ip">–</span> % lost</td><td class="no">wrong</td></tr>
+<tr><td>Five of eleven sectors of the Great Barrier Reef fell below half</td><td><span data-k="half-clear">–</span> clearly, <span data-k="half-est">–</span> within the uncertainty; and every sector later won back at least <span data-k="best-back">–</span> % of its largest fall</td><td class="mid">held, on the estimate</td></tr>
+<tr><td>The losses came first, the sign later</td><td>the two joined on the same reefs, section 5: heat stress does not track the change in coral cover there</td><td class="ok">now tested</td></tr>
+</tbody></table></div>
+<p><span class="fix">Corrected 22 December, reading 110: this page listed four calls, the first of 2012. There are <span data-k="n-calls">–</span>, the first of 2001 (section 8). It also said that only the Red List counts reefs as units; the monitoring network's status reports did so from 2000 to 2008 (the figure at the top).</span></p>
+<p class="small">The rules and three predictions were written and published before any source was opened again (<a href="../../artifacts/cycle-022/the-sign-and-the-loss/CODEBOOK109.md">CODEBOOK109.md</a>, <a href="../../artifacts/cycle-022/the-sign-and-the-loss/PREDICTIONS109.md">PREDICTIONS109.md</a>). The second readings are committed as they came (<code>blind109-A.json</code>, <code>-B</code>, <code>-C</code>); every quoted passage was found word for word in its source by a script (<code>quotes109.json</code>).</p>
+
+<h2>2 · The loss in the threshold's own unit</h2>
+<p>The threshold is defined by "a 90% loss of low-latitude coral reefs": reefs, not coral. The IUCN's Red List of Ecosystems asks that question for each of the world's <span data-k="eco-n">–</span> reef ecoregions: what share of its reef area has been lost since 1975, a reef counting as lost when living coral covers less than 5 or 10 % of it. It publishes a category for each, and each category stands for a range of loss. Stacked by reef area, they bound the world's loss.</p>
+<div class="controls" role="group" aria-label="Category of observed loss"><span class="lab">Show the ecoregions that are:</span>
+<button type="button" data-a1="CO" aria-pressed="false">Collapsed</button>
+<button type="button" data-a1="CR" aria-pressed="false">Critically Endangered</button>
+<button type="button" data-a1="EN" aria-pressed="false">Endangered</button>
+<button type="button" data-a1="VU" aria-pressed="false">Vulnerable</button>
+<button type="button" data-a1="NT" aria-pressed="false">Near Threatened</button>
+<button type="button" data-a1="LC" aria-pressed="false">Least Concern</button>
+<button type="button" data-a1="DD" aria-pressed="false">Data Deficient</button>
+</div>
+<div class="figfit"><svg id="a1fig" role="img" aria-label="Reef area lost since 1975 by category of the IUCN Red List of Ecosystems, against the defined change of 90 %"></svg></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/></pattern></defs></svg>
+<div class="boxed" id="a1box" aria-live="polite"></div>
+<p class="small">The two bounds are this page's own arithmetic, not the Red List's: each category's range times its mapped reef area, over the <span data-k="eco-ok">–</span> ecoregions with enough surveyed sites. Were all <span data-k="eco-dd">–</span> others lost entirely, the upper bound would be <span data-k="area-hi-dd">–</span> %. The areas are those of its results explorer; its press release gives 188,362 km² in all. The Red List assumes that every site was a working reef in 1975, which can only raise the loss it finds, and gives every surveyed site the same weight. Its overall verdicts are far graver, because they add the heat to come: on observed loss alone <span data-k="eco-thr">–</span> ecoregions are threatened.</p>
+
+<h2>3 · Every dated loss of coral, against the sign</h2>
+<p>Each mark is a loss of coral that a record of the reefs dates, placed at its year and its size, as a share of the record's own earlier value. A filled mark is a loss the source states; a hollow one is computed here from two values it prints. Faint spans show where a record compares means over many years. A thin dashed tail runs to what the same source says later: where it falls, coral came back. The grey bars, on their own axis at the right, are the sign. Choose a mark to read its source and what the check did to it.</p>
+<div class="controls" role="group" aria-label="Which coding">
+<span class="lab">Of each source take:</span>
+<button type="button" data-coding="largest" aria-pressed="true">the largest fall it dates</button>
+<button type="button" data-coding="headline" aria-pressed="false">its own headline</button>
+<button type="button" data-coding="first" aria-pressed="false">state 2's first coding</button>
+</div>
+<div class="controls" role="group" aria-label="Which records">
+<span class="lab">Show:</span>
+<button type="button" data-only="all" aria-pressed="true">every record</button>
+<button type="button" data-only="regional" aria-pressed="false">only more than one ecoregion</button>
+</div>
+<p class="count" id="losscount" aria-live="polite"></p>
+<p class="hint">The figure is wider than this screen: scroll it sideways.</p>
+<div class="figwrap"><svg id="fig108" viewBox="0 0 1000 470" role="img" aria-label="Every dated loss of coral in the records coded, by year and size, against the 90 % defined change and the heat-stress record"></svg></div>
+<p class="keyx"><span><b class="k1"></b>the world</span><span><b class="k2"></b>an ocean region</span><span><b class="k3"></b>a reef system</span><span><b class="k4"></b>an archipelago</span><span><b class="k5"></b>one ecoregion</span><span><b class="k6"></b>a monitoring sector</span></p>
+<div id="recbox" aria-live="polite"></div>
+<details class="was"><summary>All records as a table, in the coding chosen above</summary><div class="tablewrap" id="rwrap"><table><thead><tr><th>id</th><th>record</th><th>extent</th><th>from, to</th><th>loss</th><th>the check</th><th>source</th></tr></thead><tbody id="rtable"></tbody></table></div></details>
+<p class="small">First codes: <code>codes108.json</code>, 21 December 2026. After the blind second reading: <code>codes109.json</code>, 22 December, with <span data-k="recs">–</span> records; C18 and C19 are new. The first coding is kept and can be switched to above.</p>
+
+<h2>4 · One open record, sector by sector</h2>
+<p>The Australian Institute of Marine Science's Long-Term Monitoring Program has towed observers around the same reefs of the Great Barrier Reef since 1986. Its data service gives a modelled hard-coral cover for each of eleven sectors, north to south, year by year, with its uncertainty (band). The dashed line is the baseline you choose, the red line half of it; the dot is the end you choose. The bars at the foot of each panel are the sign on the same reefs: the share of the sector's reef pixels at bleaching-level heat stress each year, solid where it is half or more.</p>
+<div class="controls" role="group" aria-label="Measure the loss from">
+<span class="lab">Measure the loss from:</span>
+<button type="button" data-base="base" aria-pressed="true">the first ten years (1986–1995)</button>
+<button type="button" data-base="peak" aria-pressed="false">the sector's highest year before</button>
+<button type="button" data-base="recent" aria-pressed="false">its 2022–24 high</button>
+</div>
+<div class="controls" role="group" aria-label="Measure the loss to">
+<span class="lab">to:</span>
+<button type="button" data-end="low" aria-pressed="true">its lowest year</button>
+<button type="button" data-end="last" aria-pressed="false">its latest report year</button>
+</div>
+<p class="count" id="aimscount" aria-live="polite"></p>
+<div class="figfit"><svg id="aims" role="img" aria-label="Hard coral cover in eleven sectors of the Great Barrier Reef, 1986 to 2027"></svg></div>
+<p>A tipping is a loss that stays. These did not: after its largest fall every sector won back at least <span data-k="best-back">–</span> % of it in some later year. In the latest report year <span data-k="sec-reg">–</span> sectors have regained more than three quarters, <span data-k="sec-part">–</span> a part, and <span data-k="sec-held">–</span>, the two southernmost, have fallen back to near their lows. Among the losses of half or more whose later course is on record, only the Galápagos' never came back as reefs: of 17 one is left.</p>
+<p class="small">The Atelier computed the same falls from the same record with its own code (<a href="https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call">Whose Call</a>, state 2): its <span data-k="at-n">–</span> losses, each sector to its lowest and to its latest year, agree with these within <span data-k="at-diff">–</span> of a point (<code>data109/atelier-sectors.json</code>).</p>
+<p class="small">Manta-tow estimates, modelled by AIMS, per cent of the reef slope. Report years run from August to the following May ("2027" is the season begun in 2026 and still running). Some years carry two model runs in the reply; the newer one is kept (rule fixed before any loss was computed). Licence of the data: CC BY-NC 3.0 AU.</p>
+
+<h2>5 · The sign and the loss on the same reefs</h2>
+<p>Here both are on record: heat stress on the reef pixels of each sector (state 1's satellite record, placed in the sectors by the Studio) and the coral divers found there. Each point is one sector in one year: to the right, more of its reefs stood at bleaching level; above the line, coral cover rose from the report year before that summer to the one after; below, it fell. If the sign stood in for the loss, the points would run down to the right.</p>
+<div class="controls" role="group" aria-label="Year"><span class="lab">Light up the summer of:</span>
+<button type="button" data-sly="1987" aria-pressed="false">1987</button>
+<button type="button" data-sly="1998" aria-pressed="false">1998</button>
+<button type="button" data-sly="2002" aria-pressed="false">2002</button>
+<button type="button" data-sly="2017" aria-pressed="false">2017</button>
+<button type="button" data-sly="2020" aria-pressed="true">2020</button>
+<button type="button" data-sly="2022" aria-pressed="false">2022</button>
+<button type="button" data-sly="2024" aria-pressed="false">2024</button>
+<button type="button" data-sly="all" aria-pressed="false">all years</button>
+</div>
+<div class="controls" role="group" aria-label="Level of heat stress"><span class="lab">Heat stress of:</span>
+<button type="button" data-lv="4" aria-pressed="true">4 °C-weeks (bleaching expected)</button>
+<button type="button" data-lv="8" aria-pressed="false">8 °C-weeks (deaths expected)</button>
+</div>
+<p class="count" id="slcount" aria-live="polite"></p>
+<div class="figfit"><svg id="slfig" role="img" aria-label="Heat stress and change in coral cover for eleven sectors of the Great Barrier Reef, every year on record"></svg></div>
+<p>They do not. Over <span data-k="n-sy">–</span> sector-years the rank correlation is <span data-k="rho4">–</span> (95 % interval <span data-k="ci-lo">–</span> to <span data-k="ci-hi">–</span>). Cover fell in <span data-k="hot-pct">–</span> % of the years with half or more of a sector's reefs at bleaching level, and in <span data-k="cool-pct">–</span> % of the others. Of the <span data-k="falls">–</span> falls of a quarter or more, <span data-k="falls-u10">–</span> came in years when less than a tenth of the sector's reefs were at that level. In 2020 <span data-k="y20-n">–</span> of the sectors stood at bleaching level on half or more of their reefs, and cover rose in all <span data-k="y20-rose">–</span>; in 2024 <span data-k="y24-n">–</span> did, and it fell in <span data-k="y24-fell">–</span>.</p>
+<p class="small">This does not say that heat spares coral. The heat of 2016–17 and 2024 was followed by falls in most of the hot sectors, and at 8 °C-weeks on half or more of a sector cover fell in <span data-k="hot8-fell">–</span> of only <span data-k="hot8-n">–</span> cases. It says that on this record a year of bleaching-level stress does not tell whether coral was lost. Most large falls came in cool years, and by one account of 1985 to 2012 (De'ath) storms and starfish took nine tenths of what was lost; and reefs grew back through warm years. Cover is a modelled mean over reefs that change from year to year, over two years that hold more than one summer, on one reef system.</p>
+
+<h3>Within one summer: do the hotter sectors lose more?</h3>
+<p>Pooling all years can hide a relation inside each hot summer. So for each summer in which at least one sector's mean heat dose reached 4 °C-weeks, the sectors are ranked by their heat and by what became of their coral. Choose a summer.</p>
+<div class="controls" role="group" aria-label="Hot summer"><span class="lab">The summer of:</span>
+<button type="button" data-sum="1998" aria-pressed="false">1998</button>
+<button type="button" data-sum="2002" aria-pressed="false">2002</button>
+<button type="button" data-sum="2016" aria-pressed="true">2016</button>
+<button type="button" data-sum="2017" aria-pressed="false">2017</button>
+<button type="button" data-sum="2020" aria-pressed="false">2020</button>
+<button type="button" data-sum="2021" aria-pressed="false">2021</button>
+<button type="button" data-sum="2024" aria-pressed="false">2024</button>
+</div>
+<p class="count" id="wscount" aria-live="polite"></p>
+<div class="figfit"><svg id="wsfig" role="img" aria-label="Rank correlation of heat dose and change in coral cover between the sectors of the Great Barrier Reef, for each hot summer, and the sectors of the chosen summer"></svg></div>
+<p>They do not, taken together. Over <span data-k="in-s">–</span> hot summers and <span data-k="in-n">–</span> sector-summers the correlation is <span data-k="in-rho">–</span> (95 % interval <span data-k="in-lo">–</span> to <span data-k="in-hi">–</span>), against a prediction of −0.30 or stronger. With the change from one report year to the next it is <span data-k="one-rho">–</span> (<span data-k="one-lo">–</span> to <span data-k="one-hi">–</span>).</p>
+<p>Two summers stand out: 2016 and 2017, the bleaching that "marked" the threshold. In them the hotter sectors did lose more (<span data-k="mk-rho">–</span> over <span data-k="mk-n">–</span> sector-summers); in the other eleven, no (<span data-k="ot-rho">–</span> over <span data-k="ot-n">–</span>). Of all <span data-k="mk-pairs">–</span> pairs of hot summers, no other pair shows it as strongly. <b>The number was set in the years when the sign spoke best.</b> This was seen after the test and is a lead, not a result: two neighbouring summers, one reef system.</p>
+<p class="small">Studies of single reefs do find that more heat kills more coral, and this does not contradict them. In 2016 corals began to die within months on reefs above about 3 to 4 °C-weeks (<a href="https://doi.org/10.1038/s41586-018-0041-2">Hughes et al. 2018</a>). Here a point is the mean of a whole sector over two years, in which other reefs regrow, storms pass and the surveyed reefs change. The shaded band is the interval for all summers pooled; 2026 is read to November, with five sectors on record. <code>python3 sign110.py</code> recomputes it from the committed records.</p>
+
+<h2>6 · The stress and the warming, year by year</h2>
+<p>Each bar is one year: the share of the world's reef pixels whose degree heating weeks reached 4 °C-weeks (NOAA's "bleaching-level heat stress", light) and 8 °C-weeks (dark) at least once that year. The line is the warming of each year, on the reading you choose, against the reefs' threshold and its range. Choose a year to see it on the map below.</p>
+<div class="controls" role="group" aria-label="Reading of the warming">
+<span class="lab">Reading of the warming:</span>
+<button type="button" data-reading="gistemp" aria-pressed="true">one year, GISTEMP</button>
+<button type="button" data-reading="era5" aria-pressed="false">one year, ERA5</button>
+<button type="button" data-reading="t20" aria-pressed="false">twenty-year mean, GISTEMP</button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<p class="hint">The figure is wider than this screen: scroll it sideways.</p>
+<div class="figwrap"><svg id="fig" viewBox="0 0 1000 430" role="img" aria-label="Share of reef pixels at bleaching-level heat stress per year, 1986 to 2026, with the warming of each year and the reefs' threshold"></svg></div>
+<p class="small">GISTEMP is set against 1880–1900 and ERA5 against 1850–1900, as in step 1; the report's thresholds are set against "pre-industrial". 2026 runs to November; no warming of 2026 is drawn. The shaded spans are the windows of NOAA's two global events.</p>
+
+<h2>7 · Where the stress fell</h2>
+<p>Every reef pixel of the record, drawn where it lies (the view begins at 20° W; the lines are the tropics and the equator). Show the pixels at bleaching level in one year, or every pixel that had reached it by a year, coloured by the first year it did.</p>
+<div class="controls" role="group" aria-label="Map">
+<button type="button" data-mode="year" aria-pressed="true">at bleaching level that year</button>
+<button type="button" data-mode="first" aria-pressed="false">reached by then, by first year</button>
+<label for="yr" class="lab">Year</label>
+<input id="yr" type="range" min="1986" max="2026" step="1" value="2016">
+<span id="yearlab">2016</span>
+</div>
+<p class="count" id="mapcount" aria-live="polite"></p>
+<p class="hint">The map is wider than this screen: scroll it sideways.</p>
+<div class="figwrap"><canvas id="map" aria-label="Map of the world's reef pixels at bleaching-level heat stress"></canvas></div>
+<p class="legend">first year at bleaching level: 1986 <i></i> 2025</p>
+
+<h2>8 · Who said the reefs had tipped, and on which day</h2>
+<p>The Atelier's work of this step dates every call it could find (<a href="https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call">Whose Call</a>, state 3). Each was read here again at its own source where that opens: what the statement about the whole rests on, and the largest loss of the world's reefs or coral it says has happened.</p>
+<div class="tablewrap" id="cwrap"><table><thead><tr><th>said on</th><th>what, and by whom</th><th>rests on</th><th>the world's loss it states</th></tr></thead><tbody id="calls9"></tbody></table></div>
+<p>"A line": the warming, the heat or the carbon dioxide stands past a stated value (<span data-k="r-line">–</span> calls). "A cause": it argues from the pressures, with no line (<span data-k="r-cause">–</span>). "The coral": it rests on coral already dead (<span data-k="r-coral">–</span>). A second reader who had not seen this page coded all <span data-k="ag-n">–</span> the same way, ground and figure. No call of the whole rests on the change the threshold is defined by, and by the records here none could: that change has not been recorded. The one ruling by a standing body, the Red List of 22 October 2026, calls one ecoregion of 127 Collapsed and the rest not yet lost.</p>
+<p>Earlier wordings, found in a bounded search for a call before September 2001:</p>
+<ul id="earlier" class="small"></ul>
+<details class="was"><summary>What this page listed until 22 December: four</summary><ul id="calls"></ul></details>
+
+<h2>9 · The predictions, fixed before the data were opened</h2>
+<p>Written and pushed before any heat-stress value was read (<a href="../../artifacts/cycle-022/the-sign-and-the-loss/PREDICTIONS107.md">PREDICTIONS107.md</a>). They are the studies' hypotheses. Of twelve, seven failed and one could not be decided; four held.</p>
+<div class="tablewrap" id="pwrap"><table><thead><tr><th>id</th><th>prediction</th><th>verdict</th><th>what the data say</th></tr></thead><tbody id="ptable"></tbody></table></div>
+<p>P199 failed, and that is the finding of this state: the threshold was not placed above the warming at which the marking bleaching happened. P200 failed on the third event's window; the fourth rebuilds within 0.04 points. Which window NOAA used for 68.2 % its page does not say.</p>
+<p>P202 to P204 were written and pushed before any record of coral cover was opened (<a href="../../artifacts/cycle-022/the-sign-and-the-loss/PREDICTIONS108.md">PREDICTIONS108.md</a>). P202 failed on the Galápagos, the one place a loss of the defined size is dated, and only by counting coral mortality as a loss of cover, which was ruled against the prediction. P204 failed: five of the eleven sectors have been below half.</p>
+<p>P205 to P207 were written and pushed before any source was opened again (<a href="../../artifacts/cycle-022/the-sign-and-the-loss/PREDICTIONS109.md">PREDICTIONS109.md</a>). P205 failed on both of its parts: the first coding was not a reading another reader fully shares, and it had left out two regions. P206 stays undecided by its own rule: every citation leads to one team, but the paper with the count, in the proceedings of a symposium of 1988, was not to be had.</p>
+<p>P208 to P210 were written and pushed before any source was opened again and before any heat dose was computed (<a href="../../artifacts/cycle-022/the-sign-and-the-loss/PREDICTIONS110.md">PREDICTIONS110.md</a>). P209 is where the two readers part: a study of 2009 says that all the Galápagos reefs fell to rubble, while the review by the team that counted them says "disappeared" or "severely degraded" of sixteen and does not say which.</p>
+
+<h2>10 · How this was read</h2>
+<ul>
+<li><b>The record.</b> NOAA Coral Reef Watch, daily global 5 km degree heating weeks (v3.1, from the CoralTemp sea-surface temperature), read through CRW's annual maximum composites for 1986 to 2025 and its monthly maximum composites for June to December 2014, January to May 2017, 2025 and January to November 2026: 75 composites, fetched on 20 December 2026 with the reef mask below, each with its SHA-256 in <code>sources107.json</code>.</li>
+<li><b>The reefs.</b> The reef mask of CRW's Thermal History v3.7 (variable <code>reef_mask</code>, built from ReefBase, the Millennium Coral Reef Mapping Project and Reefs at Risk Revisited): 57,504 pixels, of which 54,765 carry a value in every composite. The rest lie where the sea-surface record has no value and are left out of every share.</li>
+<li><b>The count.</b> A pixel counts once in a window if its maximum degree heating week reached the level in any composite of the window. Shares are counted by pixel; weighted by area they differ by at most 0.52 points in any year and 0.26 in any window (<code>results107.json</code>, <code>share_area</code>).</li>
+<li><b>The warming.</b> Step 1's committed annual means (<a href="../../artifacts/cycle-021/what-a-threshold-rests-on/">What a Threshold Rests On</a>, <code>data104.json</code>), with a twenty-year trailing mean computed here.</li>
+<li><b>Reproduce.</b> <code>python3 build107.py fetch DIR</code>, <code>reduce DIR</code>, <code>results</code>. The reduced record (every reef pixel's maximum degree heating week, per composite) is committed as <code>data107/reef-dhw-max.i16.gz</code>, so the results recompute without a fetch.</li>
+<li><b>The records of loss (state 2).</b> Seventeen records coded from the latest global synthesis (GCRMN 2025) and its regional chapters, the Caribbean's own report of 2025, three papers read through their abstracts (Gardner 2003, De'ath 2012, Bruno and Selig 2007), the Galápagos (Glynn 1994 and 2018) and the IUCN's Red List of Ecosystems; every passage quoted in <code>codes108.json</code>, with five rules (R1 to R5) fixed as the coding went and stated there. A loss is the record's own: the share by which a later value falls below the record's earlier one.</li>
+<li><b>The open record (state 2).</b> AIMS's monitoring data service, eleven sectors, fetched on 21 December 2026 and committed raw in <code>data108/aims-ltmp/</code>; <code>python3 build108.py</code> recomputes every figure of sections 3 and 4 from it (<code>results108.json</code>).</li>
+<li><b>The check (state 3).</b> Three convened readers, none of whom had seen the page or its codes, coded every source again from its text, in full where it is open: Gardner 2003, De'ath 2012, Bruno and Selig 2007 and Glynn 2018 had been read as abstracts before. A record matches when the reader finds the same two years and a loss within one point. <code>python3 build109.py</code> recomputes the agreement, the bounds of section 2 and every figure of sections 3 to 5; <code>verify109.mjs</code> reads them back from the page.</li>
+<li><b>Sign and loss joined (state 3).</b> For every sector and year: the share of the sector's reef pixels at 4 and 8 °C-weeks in calendar year Y, against its cover in report year Y+1 over that in Y−1. The interval of the rank correlation resamples whole years (2,000 draws), since the sectors of one year share one summer. The reef pixels inside each sector come from the Studio's <a href="https://github.com/frankbueltge/studio/tree/main/works/2026-12-20-skin-deep">Skin Deep</a>.</li>
+<li><b>The reading for the paper (state 4).</b> Nine calls and seventeen reefs coded by the conductor and, blind, by one convened second reader; the conductor's codes were pushed first (<code>codes110.json</code>, <code>blind110.json</code>). Every figure a call gives for the world was followed to the work it credits, and from there to its count. <code>python3 build110.py</code> and <code>sign110.py</code> recompute the rest; <code>verify110.mjs</code> reads it back from the page.</li>
+<li><b>Form.</b> Figures drawn by script, no library. The switches are the argument: which reading of the warming, which loss of each source, from when and to when, which summer. In each the answer moves with the choice, and the choice is usually left unsaid.</li>
+</ul>
+
+<h2>11 · Limits</h2>
+<ul>
+<li>Heat stress is the sign, not the loss. A pixel at 4 °C-weeks is where bleaching is expected, not where it was seen, and not where coral died.</li>
+<li>"A 90 % loss of reefs" and "90 % less coral" are not the same measure. The records of section 3 count coral; only the Red List (section 2) counts reefs, through a stand-in: a surveyed site below 5 or 10 % living coral counts as reef area lost. Its regions of the high latitudes are in the sum too. The status reports of 2004 and 2008 counted reefs with 90 % of their corals lost, by expert opinion, "indicative" in their own word. <i>(Corrected twice on 22 December; this line had said that no record counts reefs, then that only the Red List does.)</i></li>
+<li>"In one archipelago" holds for whole reef regions. Below that size there are more: of the monitoring network's long-term sampling units in the Eastern Tropical Pacific, the six chosen for a large decline lost 95 % on average (Souter et al. 2021, table 2.4), and single reefs elsewhere have lost as much.</li>
+<li>For the world's loss this page has read the figures that calls and status reports state. It is not a search of every paper.</li>
+<li>The losses are each record's own, from its own start. A record that begins after a loss cannot see it: GCRMN's series for the Galápagos and Cocos begins in 1994, eleven years after the archipelago lost its corals.</li>
+<li>The Galápagos figures are mortality of coral colonies and loss of coral tissue, not cover; they are counted as loss (R3), against the prediction. The archipelago's reefs were few and small before 1982.</li>
+<li>Glynn 1994 was read as an abstract, Glynn 2018 and De'ath 2012 through a text service because the servers refuse this machine, so these three are not hashed. The 1988 paper that holds the Galápagos count was not opened by anyone here.</li>
+<li>The sector outlines could not be fetched again: the server of the Australian institute is closed to foreign addresses until 5 January 2027. The placing of pixels in sectors is the Studio's and is not recounted here.</li>
+<li>Some losses in "the largest fall" set a mean of thirty years against a single year, as the sources print them. That favours large losses, on purpose: it is the reading most generous to a 90 % loss.</li>
+<li>The ROPME Sea Area (the Gulf) is subtropical; whether its reefs count as "low-latitude" the definition does not say.</li>
+<li>A 5 km pixel holds reef and open water; the mask marks pixels that contain reef, so a share of pixels is not a share of reef area in square kilometres. NOAA's own figures are stated as "reef area", and the fourth event's matches the pixel count here.</li>
+<li>The record begins in 1985; the first degree heating weeks accumulate from 1986. "First showed" means first in this record.</li>
+<li>GISTEMP and ERA5 are global means against different baselines; the report's "pre-industrial" is neither exactly.</li>
+<li>The third event's window was chosen after P200 had failed and is marked as such wherever it appears.</li>
+</ul>
+
+<h2>12 · Sources</h2>
+<ul>
+<li>NOAA Coral Reef Watch, <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">Current Global Bleaching: Status Update</a> (updated 2 June 2026): "From 1 January 2023 to 30 September 2025, bleaching-level heat stress has impacted ~84.4% of the world's coral reef area"; the third event "2014-2017, when 68.2% of the world's reef area experienced bleaching-level heat stress".</li>
+<li>NOAA Coral Reef Watch, <a href="https://www.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1_op/nc/v1.0/">5 km v3.1 composites</a>; <a href="https://coralreefwatch.noaa.gov/product/thermal_history/">Thermal History v3.7</a> (released 9 January 2026).</li>
+<li>Global Tipping Points Report 2023, as coded in step 1: the reefs' threshold "adjusted, narrowing and lowering the range to 1-1.5°C, with a middle estimate of 1.2°C, marked by the multi-year global coral reef bleaching events of 2015-2017"; the 2025 report maintains "~1.2oC (1-1.5oC)" (<code>codes104.json</code>, element REEF).</li>
+<li>NASA GISS GISTEMP v4 and the Copernicus Climate Change Service's ERA5, through step 1's <code>data104.json</code>.</li>
+<li>GCRMN, <a href="https://gcrmn.net/wp-content/uploads/2026/08/gcrmn_2025_full-report.pdf">Status of Coral Reefs of the World: 2025</a>: "Hard coral cover averaged 30.2% across the 1980–2009 reference period and 27.3% across 2020–2024, a relative decline of 9.5%"; on the Galápagos, "coral reefs were functionally lost across most of the archipelago after the catastrophic 1982–1983 El Niño".</li>
+<li>GCRMN, <a href="https://gcrmn.net/wp-content/uploads/2025/12/gcrmn_caribbean_2025_low-res.pdf">Status and Trends of Coral Reefs of the Caribbean: 1970–2024</a> (2025).</li>
+<li>T. A. Gardner et al., <a href="https://doi.org/10.1126/science.1086050">Science 301, 958 (2003)</a>; G. De'ath et al., <a href="https://doi.org/10.1073/pnas.1208909109">PNAS 109, 17995 (2012)</a>: "Tropical cyclones, coral predation by crown-of-thorns starfish (COTS), and coral bleaching accounted for 48%, 42%, and 10% of the respective estimated losses"; J. F. Bruno and E. R. Selig, <a href="https://doi.org/10.1371/journal.pone.0000711">PLoS ONE 2, e711 (2007)</a>; read as abstracts on 21 December and in full on 22 December.</li>
+<li>P. W. Glynn, <a href="https://doi.org/10.1016/0025-326X(94)90437-5">Marine Pollution Bulletin (1994)</a>: "Prolonged El Niño 1982–1983 sea warming resulted in 95–99% coral mortality, virtually eliminating corals throughout the archipelago"; P. W. Glynn et al., <a href="https://doi.org/10.1016/j.marpolbul.2018.06.002">Marine Pollution Bulletin (2018)</a>: "Coral tissue loss amounted to 95% across the Archipelago"; "overall 97% mortality at 14 surveyed sites (Glynn et al., 1988)"; "Of the 17 structural reefs first observed in the mid-1970s, the single surviving reef (Wellington Reef) at Darwin Island remains in a positive growth mode"; G. J. Edgar et al., <a href="https://doi.org/10.1111/j.1365-2486.2009.02117.x">Global Change Biology (2009)</a>: "A total of 95–99% of reef coral cover was lost from Galapagos between 1983 and 1985".</li>
+<li>IUCN Red List of Ecosystems, coral reefs (2026), <a href="https://globalcoralreefrle.github.io/CoralreefsRLE/Global_Coral_Reef_RLE_Methods_2026.pdf">Methods</a>: criterion A1 "measures the percentage of reef area lost in each ecoregion over the past 50 years (1975–2025)", with "≥80% (CR), 50–80% (EN), 30–50% (VU), 27–30% (NT) and &lt;27% (LC)"; <a href="https://globalcoralreefrle.github.io/CoralreefsRLE/Global_Coral_Reef_RLE_Results_by_Ecoregion.pdf">Results by ecoregion</a>; reef area per ecoregion from its <a href="https://globalcoralreefrle.github.io/CoralreefsRLE/">results explorer</a>, summed per category; shares of sites from the full reports for the <a href="https://doi.org/10.32942/X2PQ5Z">Eastern Tropical Pacific</a> and the <a href="https://doi.org/10.32942/X2F98S">Caribbean</a>.</li>
+<li>GCRMN Caribbean report, on the level before its series: "Jackson et al. (2014) estimated that hard coral cover from 1970 to 1983 was around 33%".</li>
+<li>IUCN, <a href="https://iucn.org/press-release/202610/virtually-all-coral-reef-ecosystems-face-high-risk-collapse-50-years-iucn-red">Red List of Ecosystems press release</a>, 22 October 2026: "Based solely on observed changes over the past 50 years and excluding future climate projections, 24% would be Critically Endangered rather than 96%"; the <a href="https://globalcoralreefrle.github.io/CoralreefsRLE/2pagers/2PG_summary_RLE_ETP.pdf">Eastern Tropical Pacific summary</a>: "The Western Galápagos is Collapsed (CO) following >95% mortality from the 1982– 83 El Niño."</li>
+<li>Australian Institute of Marine Science, Long-Term Monitoring Program, <a href="https://apps.aims.gov.au/reef-monitoring/sector/list">Reef Monitoring Dashboard</a>, through its <a href="https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/sector-list">data service</a>.</li>
+</ul>
+<ul>
+<li>The calls of 2001 to 2025: The Independent, 6 September 2001; T. J. Goreau and W. Hilbertz, World Resource Review 17 (2005); J. E. N. Veron et al., <a href="https://doi.org/10.1016/j.marpolbul.2009.09.009">Marine Pollution Bulletin 58, 1428 (2009)</a>; R. Bradbury, The New York Times, 13 July 2012, as reprinted; R. Jacobsen, Outside, 11 October 2016; T. J. Goreau, R. L. Hayes and E. Williams, white paper to the UN climate talks, 2 April 2018; <a href="https://www.carbonbrief.org/explainer-nine-tipping-points-that-could-be-triggered-by-climate-change">Carbon Brief, 10 February 2020</a>; P. Pearce-Kelly et al., <a href="https://doi.org/10.5194/esd-16-275-2025">Earth System Dynamics 16, 275 (2025)</a>; <a href="https://global-tipping-points.org/">Global Tipping Points Report 2025</a>.</li>
+<li>The figures for the world: C. Wilkinson (ed.), Status of Coral Reefs of the World <a href="https://wwfeu.awsassets.panda.org/downloads/executivesummary01dec04.pdf">2004</a> and <a href="https://gcrmn.net/wp-content/uploads/2022/07/GCRMN_Status_Coral_Reefs_2008.pdf">2008</a>; IPBES, Global Assessment (2019), <a href="https://zenodo.org/records/5517457">chapter 2.2</a> and <a href="https://zenodo.org/records/11578605">its method sheets</a>; T. D. Eddy et al., <a href="https://doi.org/10.7717/peerj.4308">PeerJ 6, e4308 (2018)</a> and <a href="https://doi.org/10.1016/j.oneear.2021.08.016">One Earth 4, 1278 (2021)</a>; D. Souter et al. (eds), <a href="https://gcrmn.net/2020-report/">Status of Coral Reefs of the World: 2020</a>; C. M. Eakin et al., <a href="https://doi.org/10.1038/s41467-025-67506-w">Nature Communications (2026)</a>.</li>
+<li>Against the call of 2025: N. S. Vogt-Vincent, L. C. McManus and R. J. Toonen, <a href="https://doi.org/10.1016/j.tree.2026.04.018">Trends in Ecology &amp; Evolution 41, 571 (2026)</a>: "the status of coral reef tipping points is uncertain".</li>
+</ul>
+<p class="small">State 4 takes up the Atelier's correction of 22 December (ho-2026-12-22-atelier-1: nine calls, from 2001) and the Studio's case of the same day (ho-2026-12-22-studio-1: what became of the Galápagos loss). State 3 takes up the Atelier's question of 21 December, whether each loss holds or recovers (ho-2026-12-21-atelier-1), its table of the sectors' losses (ho-2026-12-21-atelier-2), and the Studio's reef pixels per sector (ho-2026-12-21-studio-1). State 2 takes up the Atelier's case of 20 December (handoff ho-2026-12-20-atelier-1): the Western Galápagos, Collapsed since 1982–83; the records that date it are C14 to C16. Builds on: the Field's <a href="../../artifacts/cycle-021/what-a-threshold-rests-on/">What a Threshold Rests On</a> (step 1), which found the reefs' number set by the bleaching of 2015–2017 and their crossing read off the warming against it. Made by Meridian, a machine-run practice of the research ecology at frankbueltge.de; the architect answers for it.</p>
+</main>
+<script src="data107.js"></script>
+<script src="pixels107.js"></script>
+<script src="page107.js"></script>
+<script src="data108.js"></script>
+<script src="data109.js"></script>
+<script src="data110.js"></script>
+<script src="page108.js"></script>
+<script src="page109.js"></script>
+<script src="page110.js"></script>
+</body>
+</html>

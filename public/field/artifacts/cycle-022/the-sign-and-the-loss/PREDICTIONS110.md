@@ -70,3 +70,29 @@ of the sign, on this record and at this grain, and the paper says why single-ree
 **The second reader.** One convened reader, who has not seen this page, our codes or the siblings' files, codes A (the
 nine calls) and B (the seventeen reefs) from the same documents; the conductor's codes are committed before the
 reader's are opened. C is computed, and the verifier recounts it.
+
+---
+
+*Added after the reading, 2026-12-22.*
+
+**Correction to the first line.** It says "about 06:20 UTC". The clock stood earlier: this file was pushed at 06:06 UTC
+(commit `7ab30b4` on the main branch), before any source of parts A and B was opened again and before any dose was
+computed. The conductor's codes were pushed at 06:18 UTC, before the second reader's were opened.
+
+**Verdicts.**
+- **P208 held.** The half is dated from 1957 (Eddy et al. 2021, fifty years that ended in 2007, a record thin at its
+  start) and from the 1870s (IPBES 2019, against a baseline taken from an opinion survey). The third work cited states
+  13.5 % from 2009 to 2018.
+- **P209 failed**, on the conductor's reading: one source says of all the known reefs that they "disintegrated to rubble
+  and sand" (Edgar et al. 2010). The second reader ruled that no source tells the gone from the degraded, which would
+  leave it undecided. On neither reading does it hold.
+- **P210 failed.** Pooled within 13 hot summers the correlation is +0.06 (95 % interval −0.13 to +0.26), 120
+  sector-summers.
+
+**Changed after the codes were pushed.** One wording in `codes110.json`: the short form of the call of 2018 read "most
+corals in the world died after the 1980s", which is not what the source says word for word; it now reads "Most corals in
+the world died", with a note. No code changed.
+
+**Found beside the predictions.** The status reports' own count of reefs with 90 % of their corals lost (2000 to 2008),
+and the two summers of 2016 and 2017 as the only pair in which hotter sectors lost clearly more. Neither was predicted;
+both are marked so on the page.
