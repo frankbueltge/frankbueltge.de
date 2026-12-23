@@ -1,0 +1,926 @@
+{
+ "files": 5772,
+ "forces": 44,
+ "rows": 5244433,
+ "types": {
+  "Person search": 4107111,
+  "Person and Vehicle search": 998361,
+  "Vehicle search": 138961
+ },
+ "searches_of_a_person": 5105472,
+ "own_none": 925753,
+ "own_none_share": 0.1813256443282815,
+ "own_phrases": {
+  "White - English/Welsh/Scottish/Northern Irish/British": 1962206,
+  "Other ethnic group - Not stated": 715199,
+  "White - White British (W1)": 367061,
+  "White - Any other White background": 304845,
+  "Black/African/Caribbean/Black British - Any other Black/African/Caribbean background": 254409,
+  "Black/African/Caribbean/Black British - African": 194050,
+  "Asian/Asian British - Any other Asian background": 153523,
+  "(empty)": 149654,
+  "Black/African/Caribbean/Black British - Caribbean": 139060,
+  "Asian/Asian British - Pakistani": 125564,
+  "Other ethnic group - Any other ethnic group": 70280,
+  "Mixed/Multiple ethnic groups - Any other Mixed/Multiple ethnic background": 66382,
+  "Asian/Asian British - Bangladeshi": 65093,
+  "Not Stated (NS)": 60900,
+  "White - Any other White ethnic background (W9)": 60229,
+  "Asian/Asian British - Indian": 54284,
+  "Mixed/Multiple ethnic groups - White and Black Caribbean": 48736,
+  "Black or Black British - Any other Black ethnic background (B9)": 39510,
+  "Black or Black British - African (B2)": 38657,
+  "Black or Black British - Caribbean (B1)": 36293,
+  "White - Irish": 32356,
+  "Asian or Asian British - Pakistani (A2)": 22318,
+  "Asian or Asian British - Any other Asian ethnic background (A9)": 22172,
+  "Mixed/Multiple ethnic groups - White and Asian": 15949,
+  "Mixed/Multiple ethnic groups - White and Black African": 15830,
+  "Asian or Asian British - Bangladeshi (A3)": 12659,
+  "Other ethnic group - Arab": 11062,
+  "White - Gypsy or Irish Traveller": 10967,
+  "Mixed - White and Black Caribbean (M1)": 10704,
+  "Asian or Asian British - Indian (A1)": 10585,
+  "Chinese or other ethnic group - Any other ethnic group (O9)": 9803,
+  "Mixed - Any other Mixed ethnic background (M9)": 8574,
+  "White - White Irish (W2)": 6071,
+  "Asian/Asian British - Chinese": 4496,
+  "Mixed - White and Black African (M2)": 2594,
+  "Mixed - White and Asian (M3)": 2212,
+  "Chinese or other ethnic group - Chinese (O1)": 1185
+ },
+ "officer_words": {
+  "White": 3038091,
+  "Black": 1021954,
+  "Asian": 596116,
+  "none": 284851,
+  "Other": 150725,
+  "Mixed": 13735
+ },
+ "matrix_own_by_officer": {
+  "White": {
+   "Asian": 9583,
+   "Black": 12295,
+   "Mixed": 1285,
+   "Other": 17601,
+   "White": 2611522,
+   "none": 91449
+  },
+  "Mixed": {
+   "Asian": 19359,
+   "Black": 73215,
+   "Mixed": 5738,
+   "Other": 15676,
+   "White": 32445,
+   "none": 24548
+  },
+  "Asian": {
+   "Asian": 415062,
+   "Black": 7199,
+   "Mixed": 288,
+   "Other": 22307,
+   "White": 8364,
+   "none": 17474
+  },
+  "Black": {
+   "Asian": 5753,
+   "Black": 659047,
+   "Mixed": 933,
+   "Other": 6480,
+   "White": 8897,
+   "none": 20869
+  },
+  "Other": {
+   "Asian": 10747,
+   "Black": 8062,
+   "Mixed": 655,
+   "Other": 29271,
+   "White": 26239,
+   "none": 6368
+  },
+  "none": {
+   "Asian": 133462,
+   "Black": 260863,
+   "Mixed": 4830,
+   "Other": 56478,
+   "White": 346389,
+   "none": 123731
+  },
+  "unknown": {
+   "Asian": 2150,
+   "Black": 1273,
+   "Mixed": "<10",
+   "Other": 2912,
+   "White": 4235,
+   "none": 412
+  }
+ },
+ "officer_present_where_own_given": 0.9614491796184499,
+ "chinese_apart": {
+  "Asian": 4812,
+  "none": 558,
+  "Other": 3740,
+  "Black": 1752,
+  "White": 4612,
+  "Mixed": 10
+ },
+ "comparable": 3854083,
+ "differ": 141843,
+ "D": 0.03680330703827603,
+ "written_as_something_else": {
+  "White": 0.014892110565028038,
+  "Black": 0.031065443259622127,
+  "Other": 0.6061437855730029
+ },
+ "by_phrase": {
+  "(empty)": {
+   "none": 59168,
+   "White": 48679,
+   "Asian": 22443,
+   "Black": 14360,
+   "Other": 4223,
+   "Mixed": 781
+  },
+  "Asian or Asian British - Any other Asian ethnic background (A9)": {
+   "Asian": 17711,
+   "Other": 2268,
+   "none": 1015,
+   "White": 637,
+   "Black": 538,
+   "Mixed": "<10"
+  },
+  "Asian or Asian British - Bangladeshi (A3)": {
+   "Asian": 11993,
+   "none": 291,
+   "Black": 166,
+   "Other": 110,
+   "White": 99
+  },
+  "Asian or Asian British - Indian (A1)": {
+   "Asian": 8706,
+   "none": 1374,
+   "White": 230,
+   "Black": 180,
+   "Other": 94,
+   "Mixed": "<10"
+  },
+  "Asian or Asian British - Pakistani (A2)": {
+   "Asian": 17414,
+   "none": 4064,
+   "White": 414,
+   "Black": 218,
+   "Other": 207,
+   "Mixed": "<10"
+  },
+  "Asian/Asian British - Any other Asian background": {
+   "Asian": 126150,
+   "Other": 15751,
+   "none": 4545,
+   "White": 3695,
+   "Black": 3214,
+   "Mixed": 168
+  },
+  "Asian/Asian British - Bangladeshi": {
+   "Asian": 62837,
+   "Black": 744,
+   "none": 547,
+   "Other": 524,
+   "White": 418,
+   "Mixed": 23
+  },
+  "Asian/Asian British - Chinese": {
+   "Asian": 2662,
+   "Other": 828,
+   "Black": 479,
+   "White": 377,
+   "none": 146,
+   "Mixed": "<10"
+  },
+  "Asian/Asian British - Indian": {
+   "Asian": 50374,
+   "none": 1426,
+   "White": 936,
+   "Black": 835,
+   "Other": 685,
+   "Mixed": 28
+  },
+  "Asian/Asian British - Pakistani": {
+   "Asian": 117215,
+   "none": 4066,
+   "Other": 1840,
+   "White": 1558,
+   "Black": 825,
+   "Mixed": 60
+  },
+  "Black or Black British - African (B2)": {
+   "Black": 35894,
+   "none": 1483,
+   "Asian": 456,
+   "Other": 438,
+   "White": 374,
+   "Mixed": 12
+  },
+  "Black or Black British - Any other Black ethnic background (B9)": {
+   "Black": 37405,
+   "none": 828,
+   "White": 521,
+   "Other": 403,
+   "Asian": 342,
+   "Mixed": 11
+  },
+  "Black or Black British - Caribbean (B1)": {
+   "Black": 33151,
+   "none": 2444,
+   "White": 453,
+   "Asian": 123,
+   "Other": 117,
+   "Mixed": "<10"
+  },
+  "Black/African/Caribbean/Black British - African": {
+   "Black": 180996,
+   "none": 5396,
+   "Other": 3155,
+   "White": 2414,
+   "Asian": 1979,
+   "Mixed": 110
+  },
+  "Black/African/Caribbean/Black British - Any other Black/African/Caribbean background": {
+   "Black": 242262,
+   "none": 3976,
+   "White": 3436,
+   "Asian": 2214,
+   "Other": 1956,
+   "Mixed": 565
+  },
+  "Black/African/Caribbean/Black British - Caribbean": {
+   "Black": 129339,
+   "none": 6742,
+   "White": 1699,
+   "Asian": 639,
+   "Other": 411,
+   "Mixed": 230
+  },
+  "Chinese or other ethnic group - Any other ethnic group (O9)": {
+   "White": 3978,
+   "Other": 2744,
+   "Asian": 1618,
+   "Black": 1119,
+   "none": 338,
+   "Mixed": "<10"
+  },
+  "Chinese or other ethnic group - Chinese (O1)": {
+   "Asian": 532,
+   "White": 257,
+   "Other": 168,
+   "Black": 154,
+   "none": 74
+  },
+  "Mixed - Any other Mixed ethnic background (M9)": {
+   "Black": 2962,
+   "White": 2754,
+   "Other": 1243,
+   "Asian": 927,
+   "none": 638,
+   "Mixed": 50
+  },
+  "Mixed - White and Asian (M3)": {
+   "Asian": 1143,
+   "White": 420,
+   "none": 263,
+   "Other": 198,
+   "Black": 185,
+   "Mixed": "<10"
+  },
+  "Mixed - White and Black African (M2)": {
+   "Black": 1808,
+   "Other": 249,
+   "White": 236,
+   "none": 198,
+   "Asian": 98,
+   "Mixed": "<10"
+  },
+  "Mixed - White and Black Caribbean (M1)": {
+   "Black": 7593,
+   "none": 1262,
+   "White": 1110,
+   "Other": 490,
+   "Asian": 165,
+   "Mixed": 84
+  },
+  "Mixed/Multiple ethnic groups - Any other Mixed/Multiple ethnic background": {
+   "Black": 18949,
+   "White": 18402,
+   "Other": 9436,
+   "none": 8901,
+   "Asian": 7651,
+   "Mixed": 3043
+  },
+  "Mixed/Multiple ethnic groups - White and Asian": {
+   "Asian": 8446,
+   "White": 3111,
+   "none": 2229,
+   "Other": 1245,
+   "Black": 564,
+   "Mixed": 354
+  },
+  "Mixed/Multiple ethnic groups - White and Black African": {
+   "Black": 10917,
+   "White": 1546,
+   "Other": 1239,
+   "none": 1161,
+   "Mixed": 574,
+   "Asian": 393
+  },
+  "Mixed/Multiple ethnic groups - White and Black Caribbean": {
+   "Black": 30237,
+   "none": 9896,
+   "White": 4866,
+   "Mixed": 1625,
+   "Other": 1576,
+   "Asian": 536
+  },
+  "Not Stated (NS)": {
+   "White": 21623,
+   "Black": 18658,
+   "none": 8545,
+   "Asian": 7722,
+   "Other": 4299,
+   "Mixed": 53
+  },
+  "Other ethnic group - Any other ethnic group": {
+   "White": 25667,
+   "Other": 22213,
+   "Asian": 9519,
+   "Black": 7782,
+   "none": 4569,
+   "Mixed": 530
+  },
+  "Other ethnic group - Arab": {
+   "Other": 7058,
+   "none": 1799,
+   "Asian": 1228,
+   "White": 572,
+   "Black": 280,
+   "Mixed": 125
+  },
+  "Other ethnic group - Not stated": {
+   "White": 276087,
+   "Black": 227845,
+   "Asian": 103297,
+   "none": 56018,
+   "Other": 47956,
+   "Mixed": 3996
+  },
+  "White - Any other White background": {
+   "White": 284345,
+   "none": 8728,
+   "Other": 7232,
+   "Asian": 2384,
+   "Black": 1716,
+   "Mixed": 440
+  },
+  "White - Any other White ethnic background (W9)": {
+   "White": 55452,
+   "none": 2458,
+   "Other": 1362,
+   "Asian": 495,
+   "Black": 444,
+   "Mixed": 18
+  },
+  "White - English/Welsh/Scottish/Northern Irish/British": {
+   "White": 1883640,
+   "none": 56994,
+   "Black": 8432,
+   "Other": 6907,
+   "Asian": 5527,
+   "Mixed": 706
+  },
+  "White - Gypsy or Irish Traveller": {
+   "White": 9367,
+   "none": 809,
+   "Other": 422,
+   "Asian": 169,
+   "Black": 126,
+   "Mixed": 74
+  },
+  "White - Irish": {
+   "White": 30989,
+   "none": 828,
+   "Black": 265,
+   "Other": 141,
+   "Asian": 127,
+   "Mixed": "<10"
+  },
+  "White - White British (W1)": {
+   "White": 342035,
+   "none": 21411,
+   "Other": 1504,
+   "Black": 1234,
+   "Asian": 852,
+   "Mixed": 25
+  },
+  "White - White Irish (W2)": {
+   "White": 5694,
+   "none": 221,
+   "Black": 78,
+   "Other": 33,
+   "Asian": 29,
+   "Mixed": 16
+  }
+ },
+ "officer_black_share_where_own_none": 0.325257,
+ "officer_black_share_where_own_given": 0.189574,
+ "by_year": {
+  "2014": {
+   "persons": 9155,
+   "own_none": 422,
+   "comparable_incl_chinese": 7612,
+   "differ_incl_chinese": 105,
+   "mixed": {
+    "Asian": 16,
+    "Black": 99,
+    "Other": 33,
+    "White": 28,
+    "none": 57
+   }
+  },
+  "2015": {
+   "persons": 317780,
+   "own_none": 26410,
+   "comparable_incl_chinese": 255876,
+   "differ_incl_chinese": 6758,
+   "mixed": {
+    "Asian": 1047,
+    "Black": 5202,
+    "Mixed": 31,
+    "Other": 863,
+    "White": 2011,
+    "none": 1222
+   }
+  },
+  "2016": {
+   "persons": 318020,
+   "own_none": 31514,
+   "comparable_incl_chinese": 258981,
+   "differ_incl_chinese": 6204,
+   "mixed": {
+    "Asian": 1037,
+    "Black": 5942,
+    "Mixed": 94,
+    "Other": 1028,
+    "White": 2048,
+    "none": 876
+   }
+  },
+  "2017": {
+   "persons": 243222,
+   "own_none": 30070,
+   "comparable_incl_chinese": 193542,
+   "differ_incl_chinese": 6573,
+   "mixed": {
+    "Asian": 780,
+    "Black": 4738,
+    "Mixed": 77,
+    "Other": 886,
+    "White": 1495,
+    "none": 782
+   }
+  },
+  "2018": {
+   "persons": 315768,
+   "own_none": 46375,
+   "comparable_incl_chinese": 246258,
+   "differ_incl_chinese": 9217,
+   "mixed": {
+    "Asian": 1146,
+    "Black": 5423,
+    "Mixed": 261,
+    "Other": 1174,
+    "White": 2041,
+    "none": 1241
+   }
+  },
+  "2019": {
+   "persons": 526674,
+   "own_none": 88847,
+   "comparable_incl_chinese": 399637,
+   "differ_incl_chinese": 16682,
+   "mixed": {
+    "Asian": 1777,
+    "Black": 7302,
+    "Mixed": 610,
+    "Other": 1945,
+    "White": 3225,
+    "none": 2274
+   }
+  },
+  "2020": {
+   "persons": 668458,
+   "own_none": 129217,
+   "comparable_incl_chinese": 493627,
+   "differ_incl_chinese": 19911,
+   "mixed": {
+    "Asian": 2554,
+    "Black": 8620,
+    "Mixed": 811,
+    "Other": 2511,
+    "White": 3883,
+    "none": 2434
+   }
+  },
+  "2021": {
+   "persons": 521726,
+   "own_none": 105345,
+   "comparable_incl_chinese": 387332,
+   "differ_incl_chinese": 14862,
+   "mixed": {
+    "Asian": 1987,
+    "Black": 6450,
+    "Mixed": 666,
+    "Other": 1507,
+    "White": 3302,
+    "none": 2437
+   }
+  },
+  "2022": {
+   "persons": 467036,
+   "own_none": 110499,
+   "comparable_incl_chinese": 339365,
+   "differ_incl_chinese": 12366,
+   "mixed": {
+    "Asian": 1793,
+    "Black": 5567,
+    "Mixed": 448,
+    "Other": 1290,
+    "White": 2853,
+    "none": 2742
+   }
+  },
+  "2023": {
+   "persons": 436764,
+   "own_none": 94854,
+   "comparable_incl_chinese": 322656,
+   "differ_incl_chinese": 11998,
+   "mixed": {
+    "Asian": 1740,
+    "Black": 5159,
+    "Mixed": 523,
+    "Other": 1291,
+    "White": 2856,
+    "none": 2840
+   }
+  },
+  "2024": {
+   "persons": 456307,
+   "own_none": 92264,
+   "comparable_incl_chinese": 343063,
+   "differ_incl_chinese": 12298,
+   "mixed": {
+    "Asian": 2070,
+    "Black": 6305,
+    "Mixed": 834,
+    "Other": 1103,
+    "White": 3087,
+    "none": 2685
+   }
+  },
+  "2025": {
+   "persons": 488479,
+   "own_none": 101006,
+   "comparable_incl_chinese": 364256,
+   "differ_incl_chinese": 16521,
+   "mixed": {
+    "Asian": 1945,
+    "Black": 7249,
+    "Mixed": 734,
+    "Other": 1279,
+    "White": 3334,
+    "none": 2966
+   }
+  },
+  "2026": {
+   "persons": 336083,
+   "own_none": 68930,
+   "comparable_incl_chinese": 246224,
+   "differ_incl_chinese": 10032,
+   "mixed": {
+    "Asian": 1467,
+    "Black": 5159,
+    "Mixed": 649,
+    "Other": 766,
+    "White": 2282,
+    "none": 1992
+   }
+  }
+ },
+ "by_force": {
+  "avon-and-somerset": {
+   "persons": 77269,
+   "own_none": 22363,
+   "officer_none": 8147,
+   "comparable_incl_chinese": 51411,
+   "differ_incl_chinese": 860
+  },
+  "bedfordshire": {
+   "persons": 34320,
+   "own_none": 6302,
+   "officer_none": 809,
+   "comparable_incl_chinese": 26061,
+   "differ_incl_chinese": 860
+  },
+  "btp": {
+   "persons": 107861,
+   "own_none": 22240,
+   "officer_none": 2307,
+   "comparable_incl_chinese": 78774,
+   "differ_incl_chinese": 4167
+  },
+  "cambridgeshire": {
+   "persons": 26603,
+   "own_none": 4401,
+   "officer_none": 6485,
+   "comparable_incl_chinese": 16163,
+   "differ_incl_chinese": 605
+  },
+  "cheshire": {
+   "persons": 80037,
+   "own_none": 11459,
+   "officer_none": 3123,
+   "comparable_incl_chinese": 66915,
+   "differ_incl_chinese": 1453
+  },
+  "city-of-london": {
+   "persons": 22651,
+   "own_none": 8664,
+   "officer_none": 1021,
+   "comparable_incl_chinese": 13090,
+   "differ_incl_chinese": 804
+  },
+  "cleveland": {
+   "persons": 48559,
+   "own_none": 8061,
+   "officer_none": 6959,
+   "comparable_incl_chinese": 37940,
+   "differ_incl_chinese": 508
+  },
+  "cumbria": {
+   "persons": 46105,
+   "own_none": 4542,
+   "officer_none": 2177,
+   "comparable_incl_chinese": 40704,
+   "differ_incl_chinese": 500
+  },
+  "derbyshire": {
+   "persons": 31063,
+   "own_none": 4162,
+   "officer_none": 1594,
+   "comparable_incl_chinese": 25441,
+   "differ_incl_chinese": 420
+  },
+  "devon-and-cornwall": {
+   "persons": 57921,
+   "own_none": 8377,
+   "officer_none": 3011,
+   "comparable_incl_chinese": 46745,
+   "differ_incl_chinese": 628
+  },
+  "dorset": {
+   "persons": 30127,
+   "own_none": 8212,
+   "officer_none": 3154,
+   "comparable_incl_chinese": 20722,
+   "differ_incl_chinese": 377
+  },
+  "durham": {
+   "persons": 29078,
+   "own_none": 939,
+   "officer_none": 259,
+   "comparable_incl_chinese": 27681,
+   "differ_incl_chinese": 156
+  },
+  "dyfed-powys": {
+   "persons": 36730,
+   "own_none": 2701,
+   "officer_none": 2803,
+   "comparable_incl_chinese": 31042,
+   "differ_incl_chinese": 289
+  },
+  "essex": {
+   "persons": 135380,
+   "own_none": 25574,
+   "officer_none": 8901,
+   "comparable_incl_chinese": 99738,
+   "differ_incl_chinese": 1922
+  },
+  "gloucestershire": {
+   "persons": 20878,
+   "own_none": 1557,
+   "officer_none": 394,
+   "comparable_incl_chinese": 18309,
+   "differ_incl_chinese": 132
+  },
+  "greater-manchester": {
+   "persons": 20177,
+   "own_none": 1290,
+   "officer_none": 6859,
+   "comparable_incl_chinese": 11747,
+   "differ_incl_chinese": 262
+  },
+  "gwent": {
+   "persons": 12672,
+   "own_none": 1732,
+   "officer_none": 7382,
+   "comparable_incl_chinese": 5053,
+   "differ_incl_chinese": 163
+  },
+  "hampshire": {
+   "persons": 131851,
+   "own_none": 17986,
+   "officer_none": 0,
+   "comparable_incl_chinese": 109511,
+   "differ_incl_chinese": 3063
+  },
+  "hertfordshire": {
+   "persons": 82856,
+   "own_none": 13193,
+   "officer_none": 2649,
+   "comparable_incl_chinese": 64722,
+   "differ_incl_chinese": 2674
+  },
+  "humberside": {
+   "persons": 35856,
+   "own_none": 6578,
+   "officer_none": 351,
+   "comparable_incl_chinese": 28568,
+   "differ_incl_chinese": 540
+  },
+  "kent": {
+   "persons": 130385,
+   "own_none": 23739,
+   "officer_none": 2328,
+   "comparable_incl_chinese": 99666,
+   "differ_incl_chinese": 4303
+  },
+  "lancashire": {
+   "persons": 137459,
+   "own_none": 22799,
+   "officer_none": 2387,
+   "comparable_incl_chinese": 112234,
+   "differ_incl_chinese": 1528
+  },
+  "leicestershire": {
+   "persons": 44781,
+   "own_none": 8821,
+   "officer_none": 945,
+   "comparable_incl_chinese": 34490,
+   "differ_incl_chinese": 844
+  },
+  "lincolnshire": {
+   "persons": 31754,
+   "own_none": 2804,
+   "officer_none": 1574,
+   "comparable_incl_chinese": 28111,
+   "differ_incl_chinese": 303
+  },
+  "merseyside": {
+   "persons": 437815,
+   "own_none": 47229,
+   "officer_none": 25080,
+   "comparable_incl_chinese": 381002,
+   "differ_incl_chinese": 6813
+  },
+  "metropolitan": {
+   "persons": 1924873,
+   "own_none": 425033,
+   "officer_none": 28790,
+   "comparable_incl_chinese": 1406129,
+   "differ_incl_chinese": 79823
+  },
+  "norfolk": {
+   "persons": 37295,
+   "own_none": 6796,
+   "officer_none": 401,
+   "comparable_incl_chinese": 29576,
+   "differ_incl_chinese": 417
+  },
+  "north-wales": {
+   "persons": 39000,
+   "own_none": 4867,
+   "officer_none": 118,
+   "comparable_incl_chinese": 33821,
+   "differ_incl_chinese": 3668
+  },
+  "north-yorkshire": {
+   "persons": 17992,
+   "own_none": 3858,
+   "officer_none": 1483,
+   "comparable_incl_chinese": 13285,
+   "differ_incl_chinese": 90
+  },
+  "northamptonshire": {
+   "persons": 32229,
+   "own_none": 4142,
+   "officer_none": 1352,
+   "comparable_incl_chinese": 26428,
+   "differ_incl_chinese": 1207
+  },
+  "northumbria": {
+   "persons": 70578,
+   "own_none": 4436,
+   "officer_none": 3041,
+   "comparable_incl_chinese": 64918,
+   "differ_incl_chinese": 1885
+  },
+  "nottinghamshire": {
+   "persons": 35325,
+   "own_none": 8691,
+   "officer_none": 138,
+   "comparable_incl_chinese": 24641,
+   "differ_incl_chinese": 442
+  },
+  "south-wales": {
+   "persons": 85314,
+   "own_none": 12664,
+   "officer_none": 7381,
+   "comparable_incl_chinese": 68942,
+   "differ_incl_chinese": 1070
+  },
+  "south-yorkshire": {
+   "persons": 103608,
+   "own_none": 27235,
+   "officer_none": 6377,
+   "comparable_incl_chinese": 70137,
+   "differ_incl_chinese": 3618
+  },
+  "staffordshire": {
+   "persons": 56759,
+   "own_none": 16824,
+   "officer_none": 15555,
+   "comparable_incl_chinese": 36283,
+   "differ_incl_chinese": 598
+  },
+  "suffolk": {
+   "persons": 29176,
+   "own_none": 6257,
+   "officer_none": 431,
+   "comparable_incl_chinese": 21716,
+   "differ_incl_chinese": 509
+  },
+  "surrey": {
+   "persons": 68697,
+   "own_none": 8950,
+   "officer_none": 638,
+   "comparable_incl_chinese": 56541,
+   "differ_incl_chinese": 1530
+  },
+  "sussex": {
+   "persons": 72265,
+   "own_none": 7907,
+   "officer_none": 898,
+   "comparable_incl_chinese": 61768,
+   "differ_incl_chinese": 2023
+  },
+  "thames-valley": {
+   "persons": 160377,
+   "own_none": 36237,
+   "officer_none": 1761,
+   "comparable_incl_chinese": 116177,
+   "differ_incl_chinese": 4909
+  },
+  "warwickshire": {
+   "persons": 20834,
+   "own_none": 1815,
+   "officer_none": 173,
+   "comparable_incl_chinese": 18133,
+   "differ_incl_chinese": 553
+  },
+  "west-mercia": {
+   "persons": 55009,
+   "own_none": 4568,
+   "officer_none": 75,
+   "comparable_incl_chinese": 49186,
+   "differ_incl_chinese": 814
+  },
+  "west-midlands": {
+   "persons": 243902,
+   "own_none": 24497,
+   "officer_none": 101480,
+   "comparable_incl_chinese": 130581,
+   "differ_incl_chinese": 2030
+  },
+  "west-yorkshire": {
+   "persons": 182328,
+   "own_none": 31714,
+   "officer_none": 12498,
+   "comparable_incl_chinese": 138922,
+   "differ_incl_chinese": 3746
+  },
+  "wiltshire": {
+   "persons": 19723,
+   "own_none": 3537,
+   "officer_none": 1562,
+   "comparable_incl_chinese": 15405,
+   "differ_incl_chinese": 421
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "layer": "2026-12-23",
+ "session": {
+  "executed_by": "Remainder, night 125 (record 151); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 29 session 1: stop and search in England and Wales, the word a person gives for who they are and the word the officer writes beside it -- nights/151-hundred-twenty-fifth-night.md"
+ },
+ "nodes": [
+  {
+   "id": "night:125",
+   "type": "event",
+   "label": "night 125 -- project 29 session 1: as perceived",
+   "created": "2026-12-23",
+   "refs": [
+    "nights/151-hundred-twenty-fifth-night.md"
+   ]
+  },
+  {
+   "id": "project:as-perceived",
+   "type": "project",
+   "label": "Project 29 -- As Perceived: stop and search in England and Wales, the person's own word and the officer's word for the same person",
+   "created": "2026-12-23",
+   "refs": [
+    "projects/as-perceived/PROJECT.md",
+    "projects/as-perceived/SELECTION.md"
+   ]
+  },
+  {
+   "id": "material:police-uk-stop-search",
+   "type": "material",
+   "label": "data.police.uk stop-and-search files, December 2014 - October 2026, four archives: 5,244,433 rows, 5,105,472 searches of a person",
+   "created": "2026-12-23",
+   "refs": [
+    "https://data.police.uk/data/archive/",
+    "projects/as-perceived/fetch_log.json"
+   ]
+  },
+  {
+   "id": "stake:p29-the-searched",
+   "type": "problem",
+   "label": "everyone the police of England and Wales stop and search, and among them those whose own word for who they are is not the word the officer writes down",
+   "created": "2026-12-23",
+   "refs": [
+    "projects/as-perceived/SELECTION.md"
+   ]
+  },
+  {
+   "id": "finding:p29-s1-agree-but-mixed",
+   "type": "problem",
+   "label": "where both lists share the words, own and officer's agree in 96 of 100; beside mixed, absent from the officers' list, the officer wrote Black in half (73,215 of 146,433), 10 to 70 % by force",
+   "created": "2026-12-23",
+   "refs": [
+    "projects/as-perceived/session1.json",
+    "projects/as-perceived/check1.json",
+    "projects/as-perceived/explore1.json"
+   ]
+  },
+  {
+   "id": "finding:p29-s1-own-word-missing",
+   "type": "problem",
+   "label": "the person's own word is missing in 11.4 % of searches written White and 25.5 % written Black; in the same force and year more often for Black in 378 of 391, by explicit 'Not stated' alone in 350 of 391 (exploratory)",
+   "created": "2026-12-23",
+   "refs": [
+    "projects/as-perceived/explore1.json",
+    "projects/as-perceived/explore1b.json",
+    "projects/as-perceived/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "deadend:p29-s1-own-list",
+   "type": "event",
+   "label": "the registered script's own list had no place for one census phrase and wrote unknown beside 9,803 searches; registered and corrected figures both published",
+   "created": "2026-12-23",
+   "refs": [
+    "projects/as-perceived/JOURNAL.md",
+    "projects/as-perceived/LINES.md"
+   ]
+  },
+  {
+   "id": "source:pace-code-a-2023",
+   "type": "source",
+   "label": "PACE Code A (2023), paragraph 4.3(a) and Note 18: self defined ethnicity and, if different, ethnicity as perceived by the officer",
+   "created": "2026-12-23",
+   "refs": [
+    "https://www.gov.uk/government/publications/pace-code-a-2023/pace-code-a-2023-accessible",
+    "projects/as-perceived/AUDIT.md"
+   ]
+  },
+  {
+   "id": "neighbour:you-fit-the-description",
+   "type": "source",
+   "label": "Adama Jalloh, You Fit the Description (2015): young men photographed beside the places where they were stopped; nearest in subject",
+   "created": "2026-12-23",
+   "refs": [
+    "https://www.dazeddigital.com/photography/article/25516/1/these-photos-highlight-racial-prejudice-in-stop-and-search",
+    "projects/as-perceived/NEIGHBOURS.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:124",
+   "relation": "precedes",
+   "to": "night:125",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/151-hundred-twenty-fifth-night.md"
+    }
+   ]
+  },
+  {
+   "from": "night:125",
+   "relation": "opens",
+   "to": "project:as-perceived",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "38d594f",
+     "note": "selection, predictions and count script before any download"
+    }
+   ]
+  },
+  {
+   "from": "project:who-holds-the-pump",
+   "relation": "precedes",
+   "to": "project:as-perceived",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/who-holds-the-pump/TOOLKIT.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SELECTION.md"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "takes",
+   "to": "material:police-uk-stop-search",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/fetch_log.json"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "answers",
+   "to": "stake:p29-the-searched",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/index.html"
+    }
+   ]
+  },
+  {
+   "from": "source:pace-code-a-2023",
+   "relation": "grounds",
+   "to": "project:as-perceived",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ]
+  },
+  {
+   "from": "material:police-uk-stop-search",
+   "relation": "yields",
+   "to": "finding:p29-s1-agree-but-mixed",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/session1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/check1.json"
+    }
+   ]
+  },
+  {
+   "from": "material:police-uk-stop-search",
+   "relation": "yields",
+   "to": "finding:p29-s1-own-word-missing",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/explore1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/explore1b.json"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "uses",
+   "to": "instrument:t3-pragmatics",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "uses",
+   "to": "instrument:t6-lines",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/LINES.md"
+    }
+   ]
+  },
+  {
+   "from": "instrument:t6-lines",
+   "relation": "logged",
+   "to": "deadend:p29-s1-own-list",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/LINES.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "neighbours",
+   "to": "neighbour:you-fit-the-description",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    }
+   ]
+  }
+ ]
+}
