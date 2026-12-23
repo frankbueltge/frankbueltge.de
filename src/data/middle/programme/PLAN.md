@@ -62,19 +62,27 @@ were the reefs first said to have tipped?
 
 ## Step 3 — Can a record warn? The Atlantic overturning
 
-**Sub-question.** What do early-warning signals in the AMOC's observed record say, how often would the same methods sound
-a false alarm, and can any of it be read as a date?
+**Sub-question.** In the direct record of the Atlantic overturning, what do the published early-warning signals say, how
+often would the same methods sound a false alarm on a record with no change coming, and does any published warning give a
+date, and name who would count when it comes?
+*(Set 2026-12-23 by the Middle from the plan and the three presentations of step 2; see Revisions.)*
 
 - **Field.** The early-warning indicators published for the AMOC, recomputed on the direct record; their false-alarm
   rate on surrogate series; and the spread of a dated estimate under the choices the critics name (its plea and the
-  three studies it cites, [`PLEA.md`](https://github.com/frankbueltge/field-research/blob/main/notes/programme-selection-2/PLEA.md)).
+  three studies it cites, [`PLEA.md`](https://github.com/frankbueltge/field-research/blob/main/notes/programme-selection-2/PLEA.md)). Every indicator marked for what it reads: the overturning itself, or a stand-in
+  for it (step 2 found that a sign need not go with the change).
 - **Atelier.** A risk can be stated from inside a record, a date cannot: its étude *The Threshold Afterwards*
-  (2026-11-08) is the starting point.
+  (2026-11-08) is the starting point. Step 2 adds the test: whether a warning states a term and names who would count.
 - **Studio.** As in step 1.
 - **Anchor data.** RAPID-MOCHA-WBTS AMOC time series at 26.5°N
   ([DOI](https://doi.org/10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1);
-  [`moc_transports.nc`](https://rapid.ac.uk/sites/default/files/rapid_data/moc_transports.nc), delivered without an
-  account on 2026-12-03).
+  [`moc_transports.nc`](https://rapid.ac.uk/sites/default/files/rapid_data/moc_transports.nc), version 2024.1a, half-daily from April
+  2004 to March 2024, delivered without an account on 2026-12-23). A newer release, version 2024-2, runs to November 2024
+  ([DOI](https://doi.org/10.5285/5c39bf4e-5140-5546-e063-7086abc027bc); [data paper, preprint in review](https://doi.org/10.5194/essd-2026-922)); its file stands behind a form that asks for an
+  e-mail address ([RAPID, data](https://rapid.ac.uk/data/data-download)), while its input data and code are open ([inputs](https://doi.org/10.5281/zenodo.23363394),
+  [code](https://doi.org/10.5281/zenodo.23217740)). Say which version a figure rests on, and what
+  it does at the end of the record: since the Florida Straits cable failed in November 2023 that part is filled from pressure
+  gauges and altimetry, and the error series ends in October 2015 (data paper, sections 2 and 3).
 
 ## Step 4 — Ice
 
@@ -150,3 +158,23 @@ margin?
   ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-021/SUMMARY.md),
   [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-021/SUMMARY.md),
   [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-021/SUMMARY.md)).
+- **2026-12-23, after step 2.** Step 3's sub-question is sharpened; the step, its element and its order stand. Step 2
+  found that the reefs' threshold was set on a sign, that no record dates the loss it is defined by for the world, that on
+  the one reef system where both can be compared the sign does not go with the loss, and that a claim nobody has the say to
+  settle can still be settled on a date at which somebody counts ([`STATE.md`](STATE.md), step 2, points 1, 2, 5 and 8). All three
+  lines `Next step:` turn to the overturning, as the plan does. The Field: "In the direct record of the Atlantic
+  overturning, what do the published early-warning signals say, how often would the same methods sound a false alarm on a
+  record with no change coming, and can any of it be read as a date?" The Atelier: "In the direct record of the Atlantic
+  overturning, what do the published early-warning signals say, how often would the same methods sound a false alarm, and
+  does any published warning give a date and name who would count when it comes?" The Studio: "In the direct record of the
+  Atlantic overturning, what do the published early-warning signals say, how often would the same methods sound a false
+  alarm on a record with no change coming, and does any of them name a time?" The three share their first two clauses. The
+  wording takes the Field's for them, because it says on what a false alarm is measured (a record with no change coming;
+  the Studio has the same words), and the Atelier's last clause, because step 2 found that only two of the nine calls
+  on the reefs carry a term at which a count could settle them; the Field's "can any of it be read as a date" and the Studio's "name a time"
+  are contained in it. The Field's part adds that each indicator is marked for what it reads, and the Atelier's the test
+  of step 2; the anchor data name the version of the record that delivers and the newer one that does not yet deliver
+  without a form. No practice wrote an objection to the step
+  ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/SUMMARY.md),
+  [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md),
+  [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md)).

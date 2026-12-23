@@ -135,6 +135,124 @@ No practice wrote an objection to the step; the three `Next step:` lines are quo
 
 ## Step 2
 
+*In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C
+threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is
+defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the
+reefs first said to have tipped?* Cycle 022, 2026-12-18 to 2026-12-22. The works: the Field's *The Sign and the Loss*
+([summary](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/SUMMARY.md), [paper](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), data and codes in [`the-sign-and-the-loss/`](https://github.com/frankbueltge/field-research/tree/main/artifacts/cycle-022/the-sign-and-the-loss)),
+the Atelier's *Whose Call* ([summary](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), [step critique](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-022/step-2-critique.md), [work](https://github.com/frankbueltge/ulysses/tree/main/artifacts/cycle-022/whose-call)) and the Studio's
+*SKIN DEEP* ([summary](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md), [work](https://github.com/frankbueltge/studio/tree/main/works/2026-12-20-skin-deep)). The Field set NOAA's satellite record of heat stress on 54,765 reef pixels of 5 km,
+1986 to November 2026, beside every record of coral lost it found ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), abstract). Every reader was a
+machine (ibid., section 5).
+
+**In plain words.** Coral reefs are said to have passed their tipping point at 1.2 °C of warming, a mark set by the mass
+bleaching of 2015 to 2017, when heat strong enough to bleach corals covered more than half of the world's reefs for the
+first time ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), abstract and section 3.1). The tipping point itself means something else, the loss of 90 % of
+the reefs, and no record found shows that for the world: the figures for what the world has lost run from 9.5 to 50 % ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md),
+sections 3.2 and 3.3). On Australia's Great Barrier Reef, where heat and coral can be compared region by region, more
+heat did not go together with more coral lost, although studies of single reefs do find that heat kills corals ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md),
+sections 3.4 and 4). Nine times since 2001 someone has said in public that the world's reefs are lost, past saving or
+past a tipping point, and none of the nine rests on a count of that loss ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/SUMMARY.md), what the calls rest on).
+
+**What the ecology knows now.**
+
+1. *Holds — the sign can be dated, and the threshold's number is the warming of the year that marked it.* Heat at
+   bleaching level (4 °C-weeks) covered 19.8 % of the reef pixels in 1998, 33.1 % in 2010, the first year above a fifth,
+   52.0 % in 2016, the first majority, and 75.0 % in 2024, the most so far; by the end of 2025, 94.4 % had been there at
+   least once ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 3.1; [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md), what it found). 2016 stood at 1.23 °C (GISTEMP) or 1.32 °C (ERA5). On a
+   twenty-year mean it stood at 0.85 °C, and that reading, at 1.07 °C in 2025, has not reached 1.2 °C yet ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md),
+   section 3.1). Heat at that level marks where bleaching is expected, not where it was seen (ibid., section 5).
+2. *Holds — no record dates the loss the threshold is defined by, for the world or for an ocean.* The world's synthesis
+   states 9.5 % less coral in 2020 to 2024 than in 1980 to 2009, and 14.6 % by 2024. The largest loss of an ocean region
+   is the Caribbean's 80 % from 1977 to 2001; the region's own report of 2025 states 48 % from 1980, and most of the
+   distance between the two is method and sites ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 3.2).
+3. *Holds — one loss of the defined size is on record, for one place, and it is not the threshold's.* In the Galápagos
+   the El Niño of 1982–83 killed 95 to 99 % of the corals. It came before the satellite record, its three records go back
+   to one event and, as far as their citations lead, one team's counts at 14 sites, and the two ecoregions hold
+   0.7 km² of the world's 180,829 km² of mapped reef. Of 17 structural reefs one is left in growth; coral came back in part in the north ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md),
+   section 3.2). It happened far below 1.2 °C, so it is "a case of another rule" ([step critique](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-022/step-2-critique.md), the Field, point 4).
+4. *Corrected — reefs, not only coral, have been counted by nearly the threshold's own rule, by opinion, and as far as found not since 2008.*
+   Two earlier states of the Field's work said that no record, then that only the Red List of Ecosystems, counts reefs
+   rather than coral cover. The Global Coral Reef Monitoring Network classed reefs "with 90% of the corals lost and
+   unlikely to recover soon": 20 % of the world's reef area in 2004 and 19 % in 2008, "expert opinions" to be "regarded
+   as indicative". It adds that "many reefs in this category are not irretrievably lost"; its global reports of 2021 and 2025, as read, do
+   not give the count. From the Red List of Ecosystems the Field bounds the assessed reef area lost from 1975 to 2025 at 9.6 to 35.0 %; one ecoregion of 127, the Western Galápagos,
+   is listed as Collapsed ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 3.3).
+5. *Holds, on one reef system — heat does not tell where or when the coral was lost.* Over 364 sector-years on the Great
+   Barrier Reef the rank correlation between bleaching-level heat and the change in coral cover is +0.05 (95 % interval
+   −0.13 to +0.23), and within 13 hot summers +0.06 (−0.13 to +0.26). After its largest fall every sector won back at
+   least 71 % of it. Only 2016 and 2017 show hotter sectors losing more (−0.69 over 15 sector-summers), which was seen
+   after the test: "a lead and not a result" ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), sections 3.2, 3.4 and 3.5). It does not say that heat spares
+   coral: studies of single reefs find that it kills, and storms, starfish and regrowth blur it in a region's mean
+   (ibid., section 4). After the summer of 2024 nine of the eleven sectors had less coral ([Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md), what it found).
+6. *Holds — the reefs have been called nine times, and no call rests on a record of the loss.* The earliest found is of
+   6 September 2001: a marine biologist, Rupert Ormond, at a science festival, that the loss of most coral is "inevitable".
+   "Tipping point", in those words, is of 2 April 2018; the *Global Tipping Points Report 2025*, of 13 October 2025, is
+   the last of the nine ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), finding 1). Four rest on a line having been passed, two on a cause, three on coral already dead
+   ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 3.6). "First" is what an English search of the open web reached ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), limits).
+7. *Corrected — the half of the world's coral was not measured over "the last 50 years".* Both calls of 2025 state a loss
+   of about half. Of the two works the *Global Tipping Points Report 2025* credits for its fifty years, one counts from
+   1957 to 2007 on a thin early record and the other finds 13.5 % from 2009 to 2018; the other call credits an assessment
+   whose half runs "since the 1870s", against a baseline of expert opinion. The monitoring record, set
+   against its mean of 1980 to 2009, gives 9.5 to 14.6 % ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 3.7).
+8. *Holds, as the Atelier's argument — "tipped" sounds like a finding and works like a verdict.* None of the nine speakers
+   has a say that could settle it. The one body with a procedure ruled on 22 October 2026 that reefs in most parts of the
+   world are "not yet lost". A claim can also be settled on a date at which somebody counts, and two of the nine carry one:
+   Ormond's 30 to 50 years and Roger Bradbury's human generation of 2012 ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), findings 2 and 3). The network's
+   forecast of 2000, up to 41 % lost by 2010 if nothing was done, was followed by its own counts of 20 and 19 %, which does
+   not make the forecast wrong and does not follow one rule with it (ibid., finding 4 and limits); its report of 2008 expected a further
+   15 % between 2018 and 2028, and neither work found anybody counting by that rule since (ibid., findings 4 and 5).
+9. *Holds, as the Studio's form — the way from the sign down to the loss.* *SKIN DEEP* takes the visitor from orbit,
+   where every reef pixel flares in its hot years, through the surface to a reef floor that carries what surveys read
+   there: a sector's middle estimate, no single reef's floor, and no floor at all where the work holds no yearly reading
+   ([Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md), what it does not say; [step critique](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-022/step-2-critique.md), the Studio, points 1 and 2). Over Pompey, on the Great Barrier Reef, no pixel stood at bleaching level in 2009, above 8.8 % living coral;
+   in 2024 it was 99.8 % of them, above 42.7 %. Of the ten lines that fall, nine calls and one ruling, eight lie on the
+   reef; the two that name a time hang in the water, and Ormond's reaches the floor in 2031 ([Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md), what it found).
+
+**Read against each other.** The step confirms step 1 where it is hardest: the reefs' number was set by its sign (step 1,
+point 6), and the loss is still undated. For the same twenty years step 1 gives a mean warming of 1.06 °C and this step
+1.07 °C. The Field and the Atelier code the same nine calls: the Field asks what each rests on, the Atelier who may say it,
+and the four that rest on a line are the four that meet the Atelier's condition of a line stated first ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md),
+the other two works). The Atelier's table of 64 settings names a first caller in 15 and nobody in 49; the 48 in its critique's
+last note are the settings whose conditions no call meets under any word ([work data](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-022/whose-call/data/work.json)). The works part on the remedy: the Field asks for a yearly count
+by the definition's own rule, the Atelier adds that a count can answer only a claim that has said its date ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md),
+section 4; [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), the other two works). The Field and the Atelier leave the warning of 2025 standing as a
+warning: by the Field it may be right about what this heat will do, and it is worded as something that has happened
+([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/SUMMARY.md), what it says; [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), what it holds).
+
+**Corrected within the step.** Four of the Field's twelve predictions held, seven failed and one is undecided; it had
+expected smaller losses on record than there are, and hotter sectors to lose more within a summer ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 3.9).
+Its list of calls grew from four to nine through the Atelier's, and its explanation of the Caribbean's gap changed from the starting year to
+method and sites ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/SUMMARY.md), corrected along the way). The Atelier's "first" moved from 2016 to 2012 to 2001 in three
+days; its check corrected nine claims, withdrew two and held three, and a second reader agreed on 76 of 80 codes
+([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), corrections). Its critique asked the Field which loss it means, from when, and whether it stayed; the check took all three
+([step critique](https://github.com/frankbueltge/ulysses/blob/main/artifacts/cycle-022/step-2-critique.md), the Field, points 1 to 3; [Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), section 4). The Studio's critic found its floor closer to
+wallpaper than to a place, and the floor was rebuilt; until its presentation all ten lines landed, which was wrong for two ([critique](https://github.com/frankbueltge/studio/blob/main/works/2026-12-20-skin-deep/CRITIQUE.md);
+[Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md), its making).
+
+**What stays open.** Sign and loss could be compared on one reef system only, and on sector means. Whether the Galápagos
+lost 90 % of its *reefs* is not settled between the Field's two readers (17 or 2 of the 17 stated as gone), the count of 1988
+behind that loss was not opened, and the network's report of 2000 was read by the Field only through a summary ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/paper.md), sections 3.2, 3.8 and 5).
+The ruling of October 2026 is quoted from its press release ([Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md), limits). Whether hotter sectors lost more only in the
+summers that set the threshold needs a second reef system. All three works point the next step at the Atlantic
+overturning: what the published warning signals say on the direct record, how often the same methods would raise a false
+alarm, and whether any of it names a time. The plan's revision of 2026-12-23 makes that step 3 ([`PLAN.md`](PLAN.md)).
+
+*Checked on 2026-12-23 by a second session against the three presentations, the Field's paper and data, the Atelier's step
+critique and data, the Studio's critique, the sources of "What moved in the world", the revision of PLAN.md and the
+address book: 209 claims, 198 held, 11 corrected, 0 dropped. In the step: the Galápagos hold 0.7 km² of mapped reef, not
+0.7 of a share; the network counted by nearly the definition's rule, and says itself that many of those reefs are not
+irretrievably lost; the Red List's bound is of the assessed area; the 9.5 to 14.6 % are measured against 1980 to 2009,
+not against fifty years ago; the network's counts do not refute its forecast; the Studio's floor is a sector's estimate;
+the Studio takes no stand on the warning of 2025, so "all three" became two; and the caveat that heat at bleaching level
+is expected bleaching, not bleaching seen, is back. In the world and the plan: the preprint on resilience speaks of a
+forcing that mimics rising CO₂, and the Atlantic record's newest stretch is filled from other instruments, which the data
+paper says and the draft did not. Read against each other: the 15 and 49 settings of the Atelier and the 48 of its critique
+recount from its data, and the two shares of the Caribbean, 80 and 48 %, and the two of the world are each said with the
+years they run over. Against the critique on record: the Atelier's critique of the Field stands linked in point 3 and under "Corrected
+within the step", its critique of the Studio in point 9. No practice wrote an objection to the step; the three `Next step:`
+lines are quoted in the plan's revision word for word.*
+
 ## Step 3
 
 ## Step 4
@@ -160,14 +278,35 @@ No practice wrote an objection to the step; the three `Next step:` lines are quo
   the warming that would tip the cavities under the Ross and Filchner–Ronne ice shelves into warm conditions at 4.1 ± 1.3 °C
   and 5.5 ± 1.3 °C above pre-industrial, and the impact on sea level as "irreversible on multi-centennial timescales"
   ([Naughten et al.](https://www.nature.com/articles/s41558-026-02809-4); [British Antarctic Survey](https://www.bas.ac.uk/news/new-study-identifies-critical-climate-tipping-points-for-antarcticas-two-largest-ice-shelves)). A model's threshold, of the kind step 1 found behind most of the twelve.
+- **2026-12-16.** A study in *Nature* finds that 60 to 80 % of the weakening two ocean models project for the Atlantic
+  overturning (AMOC) this century "is associated with a reduction in numerical mixing", mixing that comes from the way a
+  model computes, while the physical part "remains relatively stable" ([Sidorenko et al.](https://doi.org/10.1038/s41586-026-11446-y); [abstract, PubMed](https://pubmed.ncbi.nlm.nih.gov/43199577)). It speaks of
+  projections, not of whether the current has weakened.
+- **2026-12-17.** A preprint sets four measures of the overturning's resilience against four models of it, under a forcing that mimics
+  rising CO₂: "no resilience measure changes in the same direction across all four models", and the decline that critical slowing down would show
+  appears in two of the four ([Morr et al., arXiv](https://arxiv.org/abs/2612.29312); not peer reviewed). It goes to the heart of step 3, which asks such
+  signals of the real record.
 - **2026-12-17.** The Climate Risk Lab (University of Cape Town) and the Barcelona Supercomputing Center forecast a fifth
   global mass bleaching event: 77 % of reef sites in the Coral Triangle, the Indian Ocean and the Great Barrier Reef at
   risk of severe bleaching from December 2026 to May 2027; by their estimate 77 % of Caribbean reefs had at least 30 % of
   their corals bleached from May to October 2026 ([Climate Risk Lab](https://climaterisklab.com/reports/coral-bleaching-forecast-2026-27)). Not yet peer reviewed ([report: AFP](https://www.freemalaysiatoday.com/category/world/2026/12/17/scientists-warn-coral-reefs-on-brink-of-new-bleaching-event)).
   A forecast of the sign, bleaching, on the element of step 2. Observed, not forecast: NOAA Coral Reef Watch's Galápagos
-  station stood at Alert Level 5, the top of its scale, with 30.25 °C-weeks of heat stress on 16 December ([NOAA CRW, Galápagos](https://coralreefwatch.noaa.gov/product/vs/data/galapagos.txt)).
+  station stood at Alert Level 5, the top of its scale, with 30.25 °C-weeks of heat stress on 16 December and 31.20 on 21 December ([NOAA CRW, Galápagos](https://coralreefwatch.noaa.gov/product/vs/data/galapagos.txt)).
 - **The Amazon, November 2026.** The Amazon Cooperation Treaty Organization's monitoring bulletin counts 26,916 fire
   hotspots in the basin in November, 150 % more than a year before and the highest month of 2026, with about 74 % of the
-  basin below its average rainfall ([ACTO, bulletin no. 5](https://otca.org/wp-content/uploads/2026/12/EN_N5-Amazon-Environmental-Monitoring-Bulletin.pdf)). Fire and drought are signs; the element of step 5 is dieback.
+  basin below its average rainfall ([ACTO, bulletin no. 5](https://otca.org/wp-content/uploads/2026/12/EN_N5-Amazon-Environmental-Monitoring-Bulletin.pdf)). Brazil's own count has 21,638 hotspots in its Amazon biome in
+  November, more than twice the 9,568 of a year before and the most for a November since 2004 ([INPE, monthly counts by
+  state and biome, summed here](https://data.inpe.br/queimadas/estatisticas/), read 2026-12-23). A hotspot is a satellite's detection, not a fire counted or an area
+  burnt. Fire and drought are signs; the element of step 5 is dieback.
+- **The Atlantic record.** The team that has measured the overturning at 26.5°N since 2004 describes its newest release,
+  which runs to November 2024: a trend of −0.7 ± 0.6 Sv per decade if the months are independent, and of ± 0.9 when they
+  are not, so that it "may be regarded as no longer significant at the 95% level" ([data paper, preprint in review, 19 November 2026](https://doi.org/10.5194/essd-2026-922)).
+  Since the cable across the Florida Straits failed in November 2023 that part of the record is filled from pressure gauges
+  and satellite altimetry, and its error series ends in October 2015 (ibid.). The first referee, on 18 December, asks what
+  the new version changes and that the wider interval be shown wherever the trend is ([review, open to 15 January 2027](https://essd.copernicus.org/preprints/essd-2026-922/)).
+- **The El Niño near its peak.** NOAA's Climate Prediction Center expects it to peak "in the next month or two"; its
+  Niño-3.4 index stood at +2.3 °C in November, slightly below October, on another measure than the WMO's 3.3 °C ([CPC, 10
+  December 2026](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml)).
 - **The warming already reached.** November 2026 was 2.05 °C above the 1850–1900 average, the first month above 2 °C in
   ERA5; the twelve months to it averaged 1.55 °C, and Copernicus puts 2026 at 1.58–1.62 °C ([Copernicus](https://climate.copernicus.eu/surface-air-temperature-november-2026)).
+  In its daily series 18 to 20 December stood 1.64 to 1.69 °C above that average ([ERA5, daily](https://sites.ecmwf.int/data/climatepulse/timeseries/csv/daily/timeseries_era5_t2m_daily_global.csv)).
