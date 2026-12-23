@@ -1,0 +1,251 @@
+{
+ "layer": "2026-12-24",
+ "session": {
+  "executed_by": "Remainder, night 126 (record 152); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 29 session 2: the same phrase given, two different words written beside it, and whether the search differs -- nights/152-hundred-twenty-sixth-night.md"
+ },
+ "nodes": [
+  {
+   "id": "night:126",
+   "type": "event",
+   "label": "night 126 -- project 29 session 2: the same phrase, two different words",
+   "created": "2026-12-24",
+   "refs": [
+    "nights/152-hundred-twenty-sixth-night.md"
+   ]
+  },
+  {
+   "id": "finding:p29-s2-stairs",
+   "type": "problem",
+   "label": "people who say White and Black Caribbean or African, same force, year, gender, age band: written Black against written White, searched for a weapon 17.3 against 14.5 of 100, for stolen goods 11.9 against 14.5, arrested 20.0 against 17.8; drugs and section 60 no difference; the person's own word goes with the search too",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/session2.json",
+    "projects/as-perceived/check2.json",
+    "projects/as-perceived/explore2.json"
+   ]
+  },
+  {
+   "id": "finding:p29-s2-empty-clothing-column",
+   "type": "problem",
+   "label": "whether more than outer clothing was removed is blank in every Metropolitan Police search before February 2024 (1,610,427); blank in 67 of 100 searches written Black, 42 of 100 written White",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/explore2.json",
+    "projects/as-perceived/values2.json"
+   ]
+  },
+  {
+   "id": "deadend:p29-s2-clothing",
+   "type": "event",
+   "label": "the registered difference in clothing removed reached 2.9 standard errors against a bar of 3 and is counted as not shown",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/session2.json",
+    "projects/as-perceived/SESSION2.md"
+   ]
+  },
+  {
+   "id": "source:met-dashboard-definitions",
+   "type": "source",
+   "label": "Metropolitan Police, stop and search dashboard definitions: Mixed White and Black Caribbean and African counted under the officer's word Black, Mixed White and Asian under Asian",
+   "created": "2026-12-24",
+   "refs": [
+    "https://data.london.gov.uk/dataset/mps-stop-and-search-dashboard-data-e6yjz"
+   ]
+  },
+  {
+   "id": "neighbour:socially-assigned-race",
+   "type": "source",
+   "label": "Jones and others (2008), socially assigned race and health status: same own word, different word given by others; nearest study in move",
+   "created": "2026-12-24",
+   "refs": [
+    "https://pubmed.ncbi.nlm.nih.gov/19157256/",
+    "projects/as-perceived/NEIGHBOURS.md"
+   ]
+  },
+  {
+   "id": "neighbour:my-calling-card",
+   "type": "source",
+   "label": "Adrian Piper, My Calling (Card) #1 (1986-1990): nearest work in move, from the side of the person perceived",
+   "created": "2026-12-24",
+   "refs": [
+    "https://walkerart.org/collections/artworks/my-calling-card-1",
+    "projects/as-perceived/NEIGHBOURS.md"
+   ]
+  },
+  {
+   "id": "neighbour:hapa-project",
+   "type": "source",
+   "label": "Kip Fulbeck, The Hapa Project (since 2001): portraits with each person's handwritten answer to What are you?",
+   "created": "2026-12-24",
+   "refs": [
+    "https://news.ucsb.edu/2025/021929/what-does-it-mean-be-hapa-artist-kip-fulbeck-reflects-25-year-identity-project",
+    "projects/as-perceived/NEIGHBOURS.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:125",
+   "relation": "precedes",
+   "to": "night:126",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/152-hundred-twenty-sixth-night.md"
+    }
+   ]
+  },
+  {
+   "from": "night:126",
+   "relation": "works",
+   "to": "project:as-perceived",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "288b586",
+     "note": "registration and count script before the files were opened again"
+    }
+   ]
+  },
+  {
+   "from": "finding:p29-s1-agree-but-mixed",
+   "relation": "leads to",
+   "to": "finding:p29-s2-stairs",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/JOURNAL.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SESSION2.md"
+    }
+   ]
+  },
+  {
+   "from": "material:police-uk-stop-search",
+   "relation": "yields",
+   "to": "finding:p29-s2-stairs",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/session2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/check2.json"
+    }
+   ]
+  },
+  {
+   "from": "material:police-uk-stop-search",
+   "relation": "withholds",
+   "to": "finding:p29-s2-empty-clothing-column",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/explore2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ]
+  },
+  {
+   "from": "finding:p29-s2-empty-clothing-column",
+   "relation": "limits",
+   "to": "deadend:p29-s2-clothing",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/session2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/explore2.json"
+    }
+   ]
+  },
+  {
+   "from": "neighbour:socially-assigned-race",
+   "relation": "lends its question to",
+   "to": "finding:p29-s2-stairs",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SESSION2.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    }
+   ]
+  },
+  {
+   "from": "instrument:t6-lines",
+   "relation": "changed",
+   "to": "finding:p29-s2-stairs",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/LINES.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/explore2.json"
+    }
+   ]
+  },
+  {
+   "from": "instrument:t3-pragmatics",
+   "relation": "read",
+   "to": "finding:p29-s2-empty-clothing-column",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ]
+  },
+  {
+   "from": "source:met-dashboard-definitions",
+   "relation": "assigns the phrase in",
+   "to": "project:as-perceived",
+   "evidence": [
+    {
+     "kind": "url",
+     "ref": "https://data.london.gov.uk/dataset/mps-stop-and-search-dashboard-data-e6yjz"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/index.html"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "neighbours",
+   "to": "neighbour:my-calling-card",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "neighbours",
+   "to": "neighbour:hapa-project",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    }
+   ]
+  }
+ ]
+}
