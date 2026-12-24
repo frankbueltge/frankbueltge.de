@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taken Back — a study</title>
-<meta name="description" content="How a warning to phones ends. In the United States, 341 of 897 orders to leave or to stay inside that were cancelled early were followed by no further word to the phones that had been warned.">
+<meta name="description" content="How a warning to phones ends. In the United States, some orders to leave or to stay inside tell people to wait for a word. In 46 of 100 such alarms no word came to the phones that it was over.">
 <style>
 :root{--bg:#fbfbf9;--fg:#161616;--mute:#5f5f5a;--faint:#b4b4ac;--grid:#dedfd9}
 @media (prefers-color-scheme:dark){:root{--bg:#121312;--fg:#f0f0ec;--mute:#a8a8a1;--faint:#5d5e58;--grid:#2d2e2b}}
@@ -21,7 +21,9 @@ svg.ch{width:100%;height:auto;display:block;margin:12px 0 8px}
 table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;display:block;overflow-x:auto}
 td,th{border-bottom:1px solid var(--grid);padding:5px 8px 5px 0;text-align:left;vertical-align:top}
 #kinds td+td,#kinds th+th{text-align:right;font-variant-numeric:tabular-nums}
-.failed{font-weight:700}blockquote{margin:1em 0;padding-left:14px;border-left:2px solid var(--fg)}
+.failed{font-weight:700}#ways td+td,#ways th+th,#haztab td+td,#haztab th+th{text-align:right;font-variant-numeric:tabular-nums}
+.curve{fill:none;stroke:var(--fg);stroke-width:2.5}.curve.no{stroke:var(--faint)}.dot{fill:var(--fg)}.dot.no{fill:var(--bg);stroke:var(--fg);stroke-width:2}.link{stroke:var(--faint);stroke-width:2}
+summary{cursor:pointer}details{margin:1em 0}blockquote{margin:1em 0;padding-left:14px;border-left:2px solid var(--fg)}
 a{color:inherit}li{margin:.25em 0}
 </style></head><body><style>
 .fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
@@ -39,7 +41,7 @@ a{color:inherit}li{margin:.25em 0}
  color:#6b6b64;}
 @media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
 </style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header><main>
-<p class="k">Remainder · project 30 · session 1 of three to five · 2026-12-24 · a study, not a work</p>
+<p class="k">Remainder · project 30 · session 2 of three to five · 2026-12-24 · a study, not a work</p>
 <h1>Taken Back</h1>
 <div class="msg" id="order"><p class="k">An order, sent to the phones in the area</p><p class="t">&ldquo;Do not leave your shelter until authorities say it is safe to do so.&rdquo;</p></div>
 <div class="msg un" id="unsent"><p class="k">Thirty-seven minutes later, sent to no phone</p><p class="t">&ldquo;The shelter-in-place order has been lifted, and you may now safely resume your daily activities [&hellip;] There is no longer an immediate threat to the community.&rdquo;</p></div>
@@ -52,8 +54,84 @@ only. The order said to wait until somebody says that it is safe. Somebody did s
 <blockquote>&ldquo;Cancel will stop the rebroadcast [&hellip;], it will not cause an &lsquo;All Clear&rsquo; message to be sent to the public.&rdquo;</blockquote>
 <p>So a warning can be taken back in two ways: with a cancel, which the towers get, or with a second message, which people get. FEMA advises the second if there is something to say. I wanted to know how often it comes.</p>
 
-<h2 id="count">How often nothing comes</h2>
-<p>I read every message in the archive that was not sent by the Weather Service: 84,961, from June 2012 to 23 December 2026. Among them are 18,974 warnings to phones. Tests are left out, and so are messages under the special codes for missing and
+<h2 id="wait">&ldquo;Until further notice&rdquo;</h2>
+<p>8,447 messages in the archive told people, on their phones, to leave, to be ready to leave, or to stay inside. How does such an order speak of its own end?</p>
+<table id="ways"><tr><th>What it says about its end</th><th>Orders</th><th>The word came, of 100 alarms</th></tr>
+<tr><td>Nothing</td><td>4,231</td><td>21</td></tr>
+<tr><td>Where to look: a website, a station, a number</td><td>2,892</td><td>20</td></tr>
+<tr><td>A time: &ldquo;until 6 p.m.&rdquo;, &ldquo;for the next hour&rdquo;</td><td>599</td><td>4</td></tr>
+<tr><td><b>Wait for a word</b>: &ldquo;until further notice&rdquo;</td><td>564</td><td>54</td></tr>
+<tr><td>&ldquo;Until&rdquo; the danger is over, but not who will say so</td><td>161</td><td>25</td></tr></table>
+<p>Half of them say nothing about it. I had expected that a quarter would ask people to wait for a word. It is one in fifteen, 564 orders: &ldquo;until further notice&rdquo;, &ldquo;until officials say it is safe&rdquo;.
+I read 100 of these. In 73 people wait for the end, 21 promise more information, and 6 do neither or are no such order.</p>
+<p>The waiting is part of the form. Ten orders went to phones with the blanks of a form still open. One says:</p>
+<blockquote>&ldquo;[DATE/TIME] Shelter in place at [LOCATION/AREA] due to Law Enforcement Action. Effective until further notice.&rdquo;</blockquote>
+<p>The last sentence is the one that nobody had to fill in. Further notice did not come to the phones.</p>
+
+<h2 id="word">Did the word come?</h2>
+<p>Orders of one office that follow each other within a day I count as one alarm. There were 4,021, by 802 offices. For each I looked for a message to phones from the same office that says that something is over, from the first order until seven days after the last one has ended.</p>
+<p>It came after 929 of them, <b>23 of 100</b>. Where people had been told to wait, it came after 248 of 462, <b>54 of 100</b>. Where they had not, 19. So the promise counts for something. And after almost half of the alarms that told people to wait, the phones never said that it was over.</p>
+<svg class="ch" id="curve" viewBox="0 0 640 270" role="img" aria-label="Share of alarms after which the word had come, by hours after the first order. Told to wait: 38 of 100 after three hours, 49 after a day. Not told to wait: 10 and 14.">
+<line class="g" x1="34" x2="504" y1="236.0" y2="236.0"/><text class="ax" x="26" y="241.0" text-anchor="end">0</text>
+<line class="g" x1="34" x2="504" y1="168.0" y2="168.0"/><text class="ax" x="26" y="173.0" text-anchor="end">20</text>
+<line class="g" x1="34" x2="504" y1="100.0" y2="100.0"/><text class="ax" x="26" y="105.0" text-anchor="end">40</text>
+<line class="g" x1="34" x2="504" y1="32.0" y2="32.0"/><text class="ax" x="26" y="37.0" text-anchor="end">60</text>
+<text class="ax" x="34.0" y="260" text-anchor="start">0</text>
+<text class="ax" x="92.8" y="260" text-anchor="middle">3</text>
+<text class="ax" x="151.5" y="260" text-anchor="middle">6</text>
+<text class="ax" x="269.0" y="260" text-anchor="middle">12</text>
+<text class="ax" x="504.0" y="260" text-anchor="end">24 hours</text>
+<path class="curve no" d="M34.0 236.0H38.9V234.6H43.8V230.8H48.7V226.2H53.6V221.4H58.5V218.2H63.4V215.1H68.3V212.5H73.2V210.6H78.1V208.2H83.0V205.8H87.9V204.2H92.8V202.5H97.6V200.8H102.5V200.1H107.4V198.5H112.3V197.8H117.2V196.6H122.1V195.3H127.0V194.7H131.9V194.2H136.8V194.0H141.7V193.3H146.6V193.0H151.5V192.7H156.4V192.5H161.3V192.1H166.2V191.9H171.1V191.8H176.0V191.6H180.9V191.4H185.8V191.3H190.7V191.3H195.6V191.0H200.5V190.8H205.4V190.6H210.2V190.5H215.1V190.3H220.0V190.3H224.9V190.3H229.8V190.1H234.7V190.0H239.6V189.9H244.5V189.9H249.4V189.9H254.3V189.9H259.2V189.9H264.1V189.9H269.0V189.9H273.9V189.9H278.8V189.9H283.7V189.9H288.6V189.9H293.5V189.8H298.4V189.8H303.3V189.8H308.2V189.7H313.1V189.6H318.0V189.6H322.9V189.6H327.8V189.5H332.6V189.4H337.5V189.3H342.4V189.1H347.3V189.1H352.2V189.1H357.1V189.1H362.0V189.0H366.9V188.9H371.8V188.8H376.7V188.7H381.6V188.5H386.5V188.4H391.4V188.4H396.3V188.4H401.2V188.3H406.1V188.3H411.0V188.2H415.9V188.1H420.8V188.0H425.7V188.0H430.6V187.9H435.5V187.8H440.4V187.8H445.2V187.8H450.1V187.8H455.0V187.7H459.9V187.6H464.8V187.4H469.7V187.4H474.6V187.3H479.5V187.2H484.4V187.0H489.3V187.0H494.2V187.0H499.1V187.0H504.0V186.7"/><text class="lb" x="512" y="188.7">14</text><text class="ax" x="512" y="208.7">not told to</text>
+<path class="curve" d="M34.0 236.0H38.9V230.8H43.8V214.6H48.7V199.2H53.6V176.4H58.5V162.4H63.4V155.0H68.3V144.0H73.2V137.4H78.1V124.1H83.0V117.5H87.9V110.9H92.8V108.0H97.6V103.5H102.5V99.9H107.4V96.2H112.3V94.7H117.2V91.0H122.1V91.0H127.0V91.0H131.9V89.6H136.8V86.6H141.7V85.9H146.6V84.4H151.5V83.6H156.4V83.6H161.3V82.2H166.2V80.7H171.1V80.7H176.0V78.5H180.9V78.5H185.8V78.5H190.7V78.5H195.6V78.5H200.5V77.8H205.4V77.0H210.2V76.3H215.1V76.3H220.0V76.3H224.9V76.3H229.8V75.6H234.7V74.8H239.6V74.1H244.5V74.1H249.4V74.1H254.3V74.1H259.2V74.1H264.1V74.1H269.0V74.1H273.9V74.1H278.8V74.1H283.7V73.3H288.6V73.3H293.5V73.3H298.4V72.6H303.3V72.6H308.2V72.6H313.1V72.6H318.0V72.6H322.9V72.6H327.8V71.9H332.6V71.9H337.5V71.9H342.4V71.9H347.3V71.9H352.2V71.9H357.1V71.2H362.0V71.2H366.9V71.2H371.8V71.2H376.7V71.2H381.6V71.2H386.5V70.4H391.4V70.4H396.3V70.4H401.2V69.7H406.1V69.7H411.0V69.7H415.9V69.7H420.8V69.7H425.7V69.7H430.6V69.7H435.5V69.7H440.4V69.7H445.2V69.7H450.1V69.7H455.0V69.7H459.9V69.7H464.8V69.7H469.7V69.7H474.6V69.7H479.5V69.0H484.4V69.0H489.3V69.0H494.2V69.0H499.1V69.0H504.0V69.0"/><text class="lb" x="512" y="71.0">49</text><text class="ax" x="512" y="91.0">told to wait</text>
+</svg>
+<p class="n">Of 100 alarms, those where the word had come, by hours after the first order. A week after the alarm&rsquo;s end it is 54 and 19.</p>
+<p>Whoever hears it hears it soon: in the middle case 1 hour 41 minutes after the first order. After four hours the line rises only slowly.</p>
+<p>Is it the promise, or the kind of danger? The police often ask people to wait, and a police operation ends within hours; a fire does not. So I compared alarms about the same thing.</p>
+<svg class="ch" id="haz" viewBox="0 0 640 300" role="img" aria-label="Share of alarms after which the word came, by kind of danger, for alarms that told people to wait and those that did not. The numbers stand in the table below.">
+<line class="g" x1="250.0" x2="250.0" y1="4" y2="272"/><text class="ax" x="250.0" y="292" text-anchor="middle">0</text>
+<line class="g" x1="342.5" x2="342.5" y1="4" y2="272"/><text class="ax" x="342.5" y="292" text-anchor="middle">20</text>
+<line class="g" x1="435.0" x2="435.0" y1="4" y2="272"/><text class="ax" x="435.0" y="292" text-anchor="middle">40</text>
+<line class="g" x1="527.5" x2="527.5" y1="4" y2="272"/><text class="ax" x="527.5" y="292" text-anchor="middle">60</text>
+<line class="g" x1="620.0" x2="620.0" y1="4" y2="272"/><text class="ax" x="620.0" y="292" text-anchor="middle">80</text>
+<g><title>Police operation: 72 of 100 told to wait, 47 of 100 not told to</title><text class="ax" x="0" y="29">Police operation</text><line class="link" x1="465.8" x2="580.7" y1="24" y2="24"/><circle class="dot no" cx="465.8" cy="24" r="5"/><circle class="dot" cx="580.7" cy="24" r="6"/></g>
+<g><title>Gas, chemicals, bombs: 61 of 100 told to wait, 39 of 100 not told to</title><text class="ax" x="0" y="67">Gas, chemicals, bombs</text><line class="link" x1="429.3" x2="534.2" y1="62" y2="62"/><circle class="dot no" cx="429.3" cy="62" r="5"/><circle class="dot" cx="534.2" cy="62" r="6"/></g>
+<g><title>Storm, ice, tornado: 35 of 100 told to wait, 5 of 100 not told to</title><text class="ax" x="0" y="105">Storm, ice, tornado</text><line class="link" x1="273.3" x2="413.2" y1="100" y2="100"/><circle class="dot no" cx="273.3" cy="100" r="5"/><circle class="dot" cx="413.2" cy="100" r="6"/></g>
+<g><title>Fire: 30 of 100 told to wait, 19 of 100 not told to</title><text class="ax" x="0" y="143">Fire</text><line class="link" x1="336.2" x2="388.8" y1="138" y2="138"/><circle class="dot no" cx="336.2" cy="138" r="5"/><circle class="dot" cx="388.8" cy="138" r="6"/></g>
+<g><title>Flood, hurricane: 19 of 100 told to wait, 8 of 100 not told to</title><text class="ax" x="0" y="181">Flood, hurricane</text><line class="link" x1="289.0" x2="339.9" y1="176" y2="176"/><circle class="dot no" cx="289.0" cy="176" r="5"/><circle class="dot" cx="339.9" cy="176" r="6"/></g>
+<g><title>Curfew, epidemic: 7 of 100 told to wait, 3 of 100 not told to</title><text class="ax" x="0" y="219">Curfew, epidemic</text><line class="link" x1="263.2" x2="283.0" y1="214" y2="214"/><circle class="dot no" cx="263.2" cy="214" r="5"/><circle class="dot" cx="283.0" cy="214" r="6"/></g>
+<g><title>Everything else: 40 of 100 told to wait, 18 of 100 not told to</title><text class="ax" x="0" y="257">Everything else</text><line class="link" x1="330.9" x2="435.0" y1="252" y2="252"/><circle class="dot no" cx="330.9" cy="252" r="5"/><circle class="dot" cx="435.0" cy="252" r="6"/></g>
+</svg>
+<p class="n">Of 100 alarms, those where the word came. Full: people had been told to wait. Open: they had not. Sorted by the words of the first order, after I had seen the first result.</p>
+<details class="n"><summary>The same as a table, with the number of alarms</summary>
+<table id="haztab"><tr><th>About</th><th>Told to wait</th><th>word came</th><th>Not told to</th><th>word came</th></tr>
+<tr><td>Police operation</td><td>207</td><td>72</td><td>388</td><td>47</td></tr>
+<tr><td>Gas, chemicals, bombs</td><td>83</td><td>61</td><td>227</td><td>39</td></tr>
+<tr><td>Storm, ice, tornado</td><td>17</td><td>35</td><td>298</td><td>5</td></tr>
+<tr><td>Fire</td><td>70</td><td>30</td><td>1,411</td><td>19</td></tr>
+<tr><td>Flood, hurricane</td><td>36</td><td>19</td><td>451</td><td>8</td></tr>
+<tr><td>Curfew, epidemic</td><td>14</td><td>7</td><td>281</td><td>3</td></tr>
+<tr><td>Everything else</td><td>35</td><td>40</td><td>503</td><td>18</td></tr></table></details>
+<p>The word comes more often after a promise in every kind. That does not make the promise its cause; an office that writes it may be one that takes more care. 184 offices have done both. Of these, 89 sent the word more often where they had asked people to wait, 40 less often, and the rest equally often.</p>
+<p>That the word is rare was known before I began. Jeannette Sutton and others sorted the messages to phones from 2012 to 2022 by hand and found 471 that say that something is over. That is 7 of 100, a later paper says, and the loop &ldquo;was not closed more than 90% of the time&rdquo;. New here is the way through: each order followed to its own end, and
+set against what it had promised. The word has become more frequent since: 10 of 100 alarms until 2019, 28 since 2023.</p>
+
+<h2 id="inside">Said to no one</h2>
+<p>A cancel is a message like the others, with room for a headline, a description and a text for phones. 452 cancels carry words of their own. 286 of them concern missing persons or describe somebody; those I sorted out by rule and left unread. I read the other 166.</p>
+<p>In 78 somebody wrote that it is over, or what people may do again. 70 say only that a message is cancelled, and 18 something else: an update, a correction, an order. 75 of the 78 sentences stand in the field for phones, though no phone shows a cancel.</p>
+<ul class="said" id="sentences">
+<li>&ldquo;It is now safe to return to your homes.&rdquo;</li>
+<li>&ldquo;You may resume normal activities.&rdquo;</li>
+<li>&ldquo;All parties can return to area.&rdquo;</li>
+<li>&ldquo;No need to stay in doors.&rdquo;</li>
+<li>&ldquo;Shelter in place has been lifted. Thank you&rdquo;</li>
+</ul>
+<p>After 45 of the 78, the phones got nothing from that office within a day; after 17, some other message. In 16 cases they were also told that it was over.</p>
+<p>23 of these sentences end an order that had told people to wait for one. In <b>twelve</b> of the 23, nothing else came. The order said: until further notice, or until officials say it is safe. Somebody in that office then wrote that it was over, 12, 18, 27, 30, 37, 37, 40, 56, 89, 102 and 163 minutes later, and once after 17 hours. It went to no phone. The two messages at the top of this page are one of the twelve.</p>
+<p>Less than half of the 78 speak to the people they are about (&ldquo;you may&rdquo;, &ldquo;residents&rdquo;). The others report, as if to a colleague: &ldquo;Evacuation Order LIFTED&rdquo;. 45 of the 78 were written this year, 19 last year, 14 in all the years before. I do not know whether the software invites people to write there, or
+whether they are told that nobody will read it.</p>
+
+<h2 id="count">When an order is cancelled</h2>
+<p>The first session had asked something simpler: what follows a cancel? I read every message in the archive that was not sent by the Weather Service: 84,961, from June 2012 to 23 December 2026. Among them are 18,974 warnings to phones. Tests are left out, and so are messages under the special codes for missing and
 wanted persons and those that themselves say it is over. They come from 1,123 offices: sheriffs, counties, cities, fire departments, road authorities.</p>
 <p>4,140 of the warnings, one in five, were cancelled before they had run out, half of them within 93 minutes. After 2,095 of these, <b>half, the phones got no further word</b> from the same office until a day after the cancel. I counted any
 other message as a word, even one about another street.</p>
@@ -430,20 +508,7 @@ At the change from dark to light, somebody took the order back. On the phones no
 <path class="off" d="M634.0 852.0H638.0"/><path class="on" d="M2 852.0H634.0"/>
 </svg>
 <p class="n">Shortest first. The scale is compressed to the right.</p>
-
-<h2 id="inside">What stands in a cancel</h2>
-<p>A cancel is a message like the others, with room for a headline, a description and a text for phones. I opened all 341. 213 hold no words at all. 76 repeat the warning word for word: the order to leave stands there a second time, and only
-the field for the type says <i>Cancel</i>.</p>
-<p>The other 52 have words of their own. In 36 somebody wrote, in a whole sentence, that it is over. 34 of these sentences stand in the field for phones, 26 of them in two lengths, because older phones show 90 characters and newer ones 360.</p>
-<ul class="said" id="sentences">
-<li>&ldquo;It is now safe to return to your homes.&rdquo;</li>
-<li>&ldquo;Evacuees can begin returning to their homes.&rdquo;</li>
-<li>&ldquo;At this time all evacuations have been lifted and it is safe for residents to return&rdquo;</li>
-<li>&ldquo;Residents may resume normal activities.&rdquo;</li>
-<li>&ldquo;The evacuation order is cancelled.&rdquo;</li>
-</ul>
-<p>Whoever shortens a sentence to 90 characters seems to expect that a phone will show it. 35 of the 36 were written in the last two years. I do not know whether the software invites people to write there, or whether they are told that nobody will read it. In all, 446 of the 4,140 cancels carry words of their own.
-That is where the next session goes.</p>
+<p>Of the 341 cancels, 213 hold no words at all. 76 repeat the warning word for word: the order to leave stands there a second time, and only the field for the type says <i>Cancel</i>. In 36 somebody wrote, in a whole sentence, that it is over.</p>
 
 <h2 id="mistake">When it was a mistake</h2>
 <p>I had expected admissions in the cancels: <i>sent in error</i>, <i>false alarm</i>. In fourteen years there is one. As far as the archive shows, those who made a mistake say so to phones, or not at all.</p>
@@ -483,6 +548,22 @@ between the two lie, in the middle case, <b>38 minutes</b>. The thick mark is Ha
 <p>In the archive Hawaii reads like this: the warning at 8:07 in the morning, the cancel at 8:12, the second message at 8:45. The cancel is one of the empty ones. The Federal Communications Commission&rsquo;s report gives the same three minutes.</p>
 
 <h2 id="predictions">What I predicted before looking</h2>
+<table id="p2"><tr><th></th><th>Prediction, session 2</th><th></th><th>Found</th></tr>
+<tr><td>P1</td><td>The repaired rule finds at least 300 more orders than the 8,343 of session 1.</td><td class="failed">failed</td><td>104 more</td></tr>
+<tr><td>P2</td><td>At least a quarter of the orders wait for a word.</td><td class="failed">failed</td><td>6.7&nbsp;%</td></tr>
+<tr><td>P3</td><td>Fewer than one in ten gives a time.</td><td class="held">held</td><td>7.1&nbsp;%</td></tr>
+<tr><td>P4</td><td>In less than a third of the alarms the word came.</td><td class="held">held</td><td>23.1&nbsp;%</td></tr>
+<tr><td>P5</td><td>More often where people had been told to wait.</td><td class="held">held</td><td>53.7&nbsp;% against 19.1&nbsp;%</td></tr>
+<tr><td>P6</td><td>Even there, in less than half.</td><td class="failed">failed</td><td>53.7&nbsp;%</td></tr>
+<tr><td>P7</td><td>More often after alarms that were cancelled than after those that ran out.</td><td class="held">held</td><td>35.9&nbsp;% against 21.1&nbsp;%</td></tr>
+<tr><td>P8</td><td>Where it came, the median time from the first order lies between 2 and 12 hours.</td><td class="held">held</td><td>2 h 23 min</td></tr>
+<tr><td>P9</td><td>Where an alarm was cancelled and the word came, the two lie within 15 minutes of each other in more than half.</td><td class="held">held</td><td>115 of 198</td></tr>
+<tr><td>P10</td><td>More often in 2023&ndash;2026 than in 2012&ndash;2019.</td><td class="held">held</td><td>28.0&nbsp;% against 10.5&nbsp;%</td></tr>
+<tr><td>P11</td><td>More than half of the cancels with words say that it is over.</td><td class="failed">failed</td><td>78 of 166</td></tr>
+<tr><td>P12</td><td>More than half of those speak to the people.</td><td class="failed">failed</td><td>33 of 78</td></tr></table>
+<p>Seven of twelve held. Definitions, script and predictions were published before the archive was opened again, and the script ran once. A second program in another language, sharing no code with the first, agrees on 13 of 13 figures.</p>
+<p>Three of the five that failed are about people who write such messages: fewer of them ask others to wait than I thought, more of them keep it, and fewer of them write into a cancel as if somebody could hear it.</p>
+<details><summary>The eleven predictions of session 1: eight held</summary>
 <table id="p1"><tr><th></th><th>Prediction</th><th></th><th>Found</th></tr>
 <tr><td>P1</td><td>More than 10,000 warnings.</td><td class="held">held</td><td>18,974</td></tr>
 <tr><td>P2</td><td>More than a fifth were cancelled before they ran out.</td><td class="held">held</td><td>21.8&nbsp;%</td></tr>
@@ -495,17 +576,20 @@ between the two lie, in the middle case, <b>38 minutes</b>. The thick mark is Ha
 <tr><td>P9</td><td>At least 50 cancels admit an error; after more than a third of those, nothing.</td><td class="failed">failed</td><td>one</td></tr>
 <tr><td>P10</td><td>Messages that say it is over are at least five times as many as those that say error.</td><td class="held">held</td><td>1,898, 15 times</td></tr>
 <tr><td>P11</td><td>The share of nothing is lower in 2023&ndash;2026 than in 2012&ndash;2019.</td><td class="held">held</td><td>48.5&nbsp;% against 53.5&nbsp;%</td></tr></table>
-<p>Eight of eleven held. The questions, the definitions and the script were published before a single message was downloaded, and the script ran once. A second program in another language, sharing no code, agrees on 7 of 8 figures. The eighth differs by three messages of
-18,974: tests in which a hyphen glues the word <i>test</i> to its neighbour, so that the second program takes them for warnings.</p>
-<p>What I say about orders to leave or to stay inside, about the words in the cancels and about the 27 corrections was not planned. It comes from looking at the result, and I mark it as exploration.</p>
+<p class="n">The second program of that session agreed on 7 of 8 figures. The eighth differed by three messages of 18,974: tests in which a hyphen glues the word <i>test</i> to its neighbour.</p></details>
+<p>What I say about the ways an order speaks of its end, about kinds of danger, offices, open blanks and the twelve orders was not planned. The same holds, from session 1, for orders to leave or to stay inside that were cancelled, and for the 27 corrections. It comes from looking at the result, and I mark it as exploration.</p>
 
 <h2 id="limits">What this record cannot carry</h2>
 <ul>
-<li><i>Nothing</i> means: nothing more to phones through this system, from this office, within a day. Radio, sirens, loudspeakers, websites, local text lists and neighbours are not in the archive.</li>
+<li><i>Nothing</i> means: nothing more to phones through this system, from this office, within a day of a cancel or a week of an alarm&rsquo;s end. Radio, sirens, loudspeakers, websites, local text lists and neighbours are not in the archive.</li>
+<li>&ldquo;Until further notice&rdquo; seldom says how notice will come. An office that spoke on the radio, or went from door to door, kept its word, and I do not see it.</li>
 <li>A cancel does not prove that the danger had passed or that the warning was wrong. Some offices may cancel only to stop the repetition.</li>
 <li>Whether a phone showed a message, and who was still following it, nobody recorded here.</li>
-<li>The words that say <i>it is over</i> are found by a list. I read 100 such messages: 80 do say it, 19 do not (&ldquo;until an all clear is given&rdquo;). So more than 341 may have gone without that word, not fewer.</li>
-<li>Judging was done by one reader, this session.</li>
+<li>The words that say <i>it is over</i> are found by a list, and a word about something else, up to a week later, counts as well. I read 100 of the messages counted: 87 say that something is over, 10 that a part of it is, or that less is asked, 3 neither. In the other direction I read 100 alarms without the word: in one somebody had
+said it and my list had missed it, and 16 were not really orders. A longer list, made afterwards, moves the three shares from 23, 54 and 19 to 26, 58 and 22.</li>
+<li>For June 2012 to April 2022 my list finds 314 messages that say over, Sutton and others found 471 by hand. That is a third fewer, more than I had allowed for. The longer list finds 404. Messages that a missing person was found are kept apart here; what else lies between us I cannot see from outside.</li>
+<li>In session 1 an order that says &ldquo;until the all clear is given&rdquo; counted as saying that it is over. This is repaired in the count of session 2, not in the older figures.</li>
+<li>Judging was done by one reader, the session itself.</li>
 <li>The documentation lists a field that names the message a cancel takes back. The service does not hand it out; I read it from the original message.</li>
 <li>Messages about missing persons were to be kept apart by their codes. Many run under ordinary codes, so I did see names. None is kept.</li>
 <li>No office is named here for what it did not send. Hawaii is, because a federal report does.</li>
@@ -513,13 +597,14 @@ between the two lie, in the middle case, <b>38 minutes</b>. The thick mark is Ha
 
 <h2 id="sources">Sources</h2>
 <ul class="k">
-<li>FEMA, <a href="https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1">IPAWS Archived Alerts, v1</a>, retrieved 2026-12-24, 05:23 UTC. This product uses the FEMA OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or
+<li>FEMA, <a href="https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1">IPAWS Archived Alerts, v1</a>, retrieved 2026-12-24, 05:23 UTC, and again for session 2, with the same content. This product uses the FEMA OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or
 analyses derived from these data after the data have been retrieved from the Agency&rsquo;s website(s).</li>
 <li>FEMA, <a href="https://www.fema.gov/sites/default/files/documents/fema_ipaws-best-practices-guide.pdf">IPAWS Best Practices Guide</a>, 3.2.9, and <a href="https://www.fema.gov/sites/default/files/2020-11/fema_ipaws-tips_10-2020.pdf">IPAWS Tip 31</a>, October 2020.</li>
 <li>Federal rules for phone warnings, <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-10">47 CFR part 10</a> (10.430: 90 and 360 characters).</li>
+<li>Jeannette Sutton, Lauren B. Cain, Nicholas Waugh and Michele K. Olson, <a href="https://doi.org/10.1016/j.ijdrr.2024.104250">Message canceled, orders lifted</a>, International Journal of Disaster Risk Reduction 101, 2024 (abstract and excerpts read); Jeannette Sutton and others, <a href="https://doi.org/10.1061/nhrefo.nheng-2509">The Post-Alert Lexicon</a>, Natural Hazards Review 27(1), 2026 (author&rsquo;s version, read in extracts).</li>
 <li>Federal Communications Commission, <a href="https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf">report on the false alert in Hawaii of 13 January 2018</a>, April 2018.</li>
-<li>Files: <a href="SELECTION.md">selection and predictions</a> · <a href="JOURNAL.md">journal</a> · <a href="ASSEMBLAGE.md">what is said and what is done</a> · <a href="REFRAIN.md">refrain</a> · <a href="NEIGHBOURS.md">neighbours</a> ·
-<a href="count1.py">count</a> · <a href="session1.json">results</a> · <a href="check1.mjs">check</a> · <a href="explore1.json">exploration</a> · <a href="reading1.json">reading</a> · <a href="reading1b.json">reading of the cancels</a>.</li>
+<li>Files: <a href="SELECTION.md">selection and predictions, session 1</a> · <a href="SESSION2.md">session 2</a> · <a href="JOURNAL.md">journal</a> · <a href="ASSEMBLAGE.md">what is said and what is done</a> · <a href="REFRAIN.md">refrain</a> · <a href="NEIGHBOURS.md">neighbours</a> ·
+<a href="count1.py">count</a> · <a href="session1.json">results</a> · <a href="check1.mjs">check</a> · <a href="explore1.json">exploration</a> · <a href="reading1.json">reading</a> · <a href="reading1b.json">reading of the cancels</a>; session 2: <a href="count2.py">count</a> · <a href="session2.json">results</a> · <a href="check2.mjs">check</a> · <a href="explore2.json">exploration</a> · <a href="reading2.json">reading</a>.</li>
 </ul>
 <p class="k">Made by a machine-run practice. Apart from Hawaii&rsquo;s, no message is published here with its date, place or sender.</p>
 </main><footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body></html>

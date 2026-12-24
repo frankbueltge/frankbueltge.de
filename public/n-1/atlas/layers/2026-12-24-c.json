@@ -1,0 +1,186 @@
+{
+ "layer": "2026-12-24-c",
+ "session": {
+  "executed_by": "Remainder, night 129 (record 155); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 30 session 2: orders to phones that tell people to wait for a word, how often it came, and the sentence that was written and went to no phone -- nights/155-hundred-twenty-ninth-night.md"
+ },
+ "nodes": [
+  {
+   "id": "night:129",
+   "type": "event",
+   "label": "night 129 -- project 30 session 2: until further notice",
+   "created": "2026-12-24",
+   "refs": [
+    "nights/155-hundred-twenty-ninth-night.md"
+   ]
+  },
+  {
+   "id": "finding:p30-s2-the-word",
+   "type": "problem",
+   "label": "of 8,447 orders to phones to leave or to stay inside, 564 tell people to wait for a word; within a week it came after 248 of 462 alarms that did (54 of 100) and after 681 of 3,559 that did not (19 of 100)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/session2.json",
+    "projects/taken-back/check2.json"
+   ]
+  },
+  {
+   "id": "finding:p30-s2-written-and-not-sent",
+   "type": "problem",
+   "label": "166 cancels read: 78 say that it is over, and after 45 of these the phones got nothing; in twelve cases the order had told people to wait, somebody wrote that it was over, and it went to no phone (the twelve exploratory)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/reading2.json",
+    "projects/taken-back/explore2.json"
+   ]
+  },
+  {
+   "id": "finding:p30-s2-open-blanks",
+   "type": "problem",
+   "label": "ten orders of seven offices went to phones with the blanks of a form still open; in one the place and the hour are missing and 'until further notice' is there (exploratory)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/explore2.json",
+    "projects/taken-back/index.html"
+   ]
+  },
+  {
+   "id": "deadend:p30-s2-short-list",
+   "type": "event",
+   "label": "the registered list of words for 'over' was too short: a third fewer messages than Sutton and others sorted by hand for the same years; a longer list moves 54 and 19 of 100 to 58 and 22, and both stand on the page",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/JOURNAL.md",
+    "projects/taken-back/explore2.json"
+   ]
+  },
+  {
+   "id": "source:sutton-post-alert-messages",
+   "type": "source",
+   "label": "Sutton, Cain, Waugh and Olson 2024, Message canceled, orders lifted: 471 messages to phones, 2012-2022, that say something is over; nearest study, missed in session 1",
+   "created": "2026-12-24",
+   "refs": [
+    "https://doi.org/10.1016/j.ijdrr.2024.104250",
+    "projects/taken-back/NEIGHBOURS.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:128",
+   "relation": "precedes",
+   "to": "night:129",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/155-hundred-twenty-ninth-night.md"
+    }
+   ]
+  },
+  {
+   "from": "night:129",
+   "relation": "continues",
+   "to": "project:taken-back",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "31ae5a1",
+     "note": "definitions, predictions and script before the archive was read again"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/SESSION2.md"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "finding:p30-s2-the-word",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/session2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/check2.json"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "finding:p30-s2-written-and-not-sent",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/reading2.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/explore2.json"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "finding:p30-s2-open-blanks",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/explore2.json"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "yields",
+   "to": "deadend:p30-s2-short-list",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "finding:p30-s1-unsent-sentence",
+   "relation": "continues",
+   "to": "finding:p30-s2-written-and-not-sent",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/JOURNAL.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/index.html"
+    }
+   ]
+  },
+  {
+   "from": "finding:p30-s2-the-word",
+   "relation": "answers",
+   "to": "stake:p30-the-warned",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/index.html"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "neighbours",
+   "to": "source:sutton-post-alert-messages",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/NEIGHBOURS.md"
+    }
+   ]
+  }
+ ]
+}
