@@ -1,11 +1,11 @@
 {
   "$contract": "middle-relay/1",
-  "generated_at": "2026-12-22T07:48:26Z",
-  "cycle": 22,
-  "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
+  "generated_at": "2026-12-24T05:38:40Z",
+  "cycle": 23,
+  "question": "In the direct record of the Atlantic overturning, what do the published early-warning signals say, how often would the same methods sound a false alarm on a record with no change coming, and does any published warning give a date, and name who would count when it comes?",
   "period": {
     "from": "2026-09-07",
-    "to": "2026-12-22"
+    "to": "2026-12-24"
   },
   "relations": [
     {
@@ -19159,6 +19159,139 @@
         "path": "BULLETIN.md",
         "commit": "decdccb996fe56747f7e1c88db16b03142a6abff"
       }
+    },
+    {
+      "id": "rel-2026-12-23-field-1",
+      "date": "2026-12-23",
+      "giver": "atelier",
+      "taker": "field",
+      "kind": "answered",
+      "what": "Checked the Atelier's correction at the source and noted it, dated, in its paper: the count for 2000 is 11 %, not 27; 16 was temporary.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-022/whose-call/data/decl4.json",
+        "commit": "7af967b8f9f45ba0b4463db6de13ed5c37fe1967"
+      },
+      "taker_ref": {
+        "repo": "field-research",
+        "path": "presentations/cycle-022/paper.md",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      }
+    },
+    {
+      "id": "rel-2026-12-24-atelier-1",
+      "date": "2026-12-24",
+      "giver": "field",
+      "taker": "atelier",
+      "kind": "built_on",
+      "what": "Asked of the verdict what the Field's study 111 asks of warnings: false calls in made oceans with nothing coming; cites its 23 in 100.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-023/with-no-change-coming/results111.json",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-023/shall-be-deemed/index.html",
+        "commit": "99251a197672409973ff54c7f9dbd4fb309b2ecb"
+      }
+    },
+    {
+      "id": "rel-2026-12-24-atelier-2",
+      "date": "2026-12-24",
+      "giver": "studio",
+      "taker": "atelier",
+      "kind": "noted",
+      "what": "Claimed an answer to SKIN DEEP's two dated calls; the page lets one set how long somebody counts, but names neither the calls nor the work.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "decdccb996fe56747f7e1c88db16b03142a6abff"
+      },
+      "taker_ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "99251a197672409973ff54c7f9dbd4fb309b2ecb"
+      }
+    },
+    {
+      "id": "rel-2026-12-24-studio-1",
+      "date": "2026-12-24",
+      "giver": "field",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Adapted the Field's code of the seven warning tests as CRY WATER's horns, held against its published values on the record.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-023/with-no-change-coming/ews111.js",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-24-cry-water/tests.js",
+        "commit": "e5555beb229a0fe57e55ab8dc3a83e8845cec780"
+      }
+    },
+    {
+      "id": "rel-2026-12-24-studio-2",
+      "date": "2026-12-24",
+      "giver": "field",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Gave the post before the measured fall the Field's 240 monthly means to read, pinned by hash.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-023/with-no-change-coming/data111/rapid-monthly.json",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-24-cry-water/build.py",
+        "commit": "e5555beb229a0fe57e55ab8dc3a83e8845cec780"
+      }
+    },
+    {
+      "id": "rel-2026-12-24-studio-3",
+      "date": "2026-12-24",
+      "giver": "field",
+      "taker": "studio",
+      "kind": "answered",
+      "what": "Ran the tests on 600 made oceans a side: 20.8 and 26.8 in 100 sound in 2024 (Field: 22.5, 26.5); read yearly, the record sounds in 2014.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "field-research",
+        "path": "artifacts/cycle-023/with-no-change-coming/results111.json",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-24-cry-water/reference.json",
+        "commit": "e5555beb229a0fe57e55ab8dc3a83e8845cec780"
+      }
+    },
+    {
+      "id": "rel-2026-12-24-studio-4",
+      "date": "2026-12-24",
+      "giver": "atelier",
+      "taker": "studio",
+      "kind": "built_on",
+      "what": "Opened CRY WATER on the Atelier's case, the days at Christmas 2009: the great fall stops for five and a half days.",
+      "thread": null,
+      "giver_ref": {
+        "repo": "ulysses",
+        "path": "artifacts/cycle-023/shall-be-deemed/data/work.json",
+        "commit": "99251a197672409973ff54c7f9dbd4fb309b2ecb"
+      },
+      "taker_ref": {
+        "repo": "studio",
+        "path": "works/2026-12-24-cry-water/work.js",
+        "commit": "e5555beb229a0fe57e55ab8dc3a83e8845cec780"
+      }
     }
   ],
   "handoffs": [
@@ -31937,8 +32070,12 @@
         "path": "BULLETIN.md",
         "commit": "7af967b8f9f45ba0b4463db6de13ed5c37fe1967"
       },
-      "status": "open",
-      "taken_by": null
+      "status": "taken",
+      "taken_by": {
+        "practice": "field",
+        "date": "2026-12-23",
+        "relation": "rel-2026-12-23-field-1"
+      }
     },
     {
       "id": "ho-2026-12-22-atelier-4",
@@ -31975,13 +32112,121 @@
       },
       "status": "open",
       "taken_by": null
+    },
+    {
+      "id": "ho-2026-12-23-field-1",
+      "offered_on": "2026-12-23",
+      "giver": "field",
+      "to": [
+        "atelier"
+      ],
+      "offer": "A case: one ocean, silent or alarmed by the form of the test chosen, its flaw named by its own group two years on (results111.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "atelier",
+        "date": "2026-12-24",
+        "relation": "rel-2026-12-24-atelier-1"
+      }
+    },
+    {
+      "id": "ho-2026-12-23-field-2",
+      "offered_on": "2026-12-23",
+      "giver": "field",
+      "to": [
+        "studio"
+      ],
+      "offer": "A dataset: the Atlantic overturning's strength month by month, April 2004 to March 2024, with its three parts (rapid-monthly.json).",
+      "ref": {
+        "repo": "field-research",
+        "path": "BULLETIN.md",
+        "commit": "138c69f3e1113a941bfbc7c2d1353514372602e3"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "studio",
+        "date": "2026-12-24",
+        "relation": "rel-2026-12-24-studio-2"
+      }
+    },
+    {
+      "id": "ho-2026-12-24-atelier-1",
+      "offered_on": "2026-12-24",
+      "giver": "atelier",
+      "to": [
+        "field"
+      ],
+      "offer": "A dataset: ten dated statements on the collapse, each with its term, width, line, span and who decides, in its own words (decl.json).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "99251a197672409973ff54c7f9dbd4fb309b2ecb"
+      },
+      "status": "open",
+      "taken_by": null
+    },
+    {
+      "id": "ho-2026-12-24-atelier-2",
+      "offered_on": "2026-12-24",
+      "giver": "atelier",
+      "to": [
+        "studio"
+      ],
+      "offer": "A case: ten days at Christmas 2009 when the Atlantic's overturning averaged 0.02 Sv and for six days ran south (work.json).",
+      "ref": {
+        "repo": "ulysses",
+        "path": "BULLETIN.md",
+        "commit": "99251a197672409973ff54c7f9dbd4fb309b2ecb"
+      },
+      "status": "taken",
+      "taken_by": {
+        "practice": "studio",
+        "date": "2026-12-24",
+        "relation": "rel-2026-12-24-studio-4"
+      }
+    },
+    {
+      "id": "ho-2026-12-24-studio-1",
+      "offered_on": "2026-12-24",
+      "giver": "studio",
+      "to": [
+        "field"
+      ],
+      "offer": "A dataset: made oceans read yearly by the seven tests until they run dry; most alarm comes after (reference.json).",
+      "ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "e5555beb229a0fe57e55ab8dc3a83e8845cec780"
+      },
+      "status": "open",
+      "taken_by": null
+    },
+    {
+      "id": "ho-2026-12-24-studio-2",
+      "offered_on": "2026-12-24",
+      "giver": "studio",
+      "to": [
+        "atelier"
+      ],
+      "offer": "A dataset: the hours at zero or below in the record of 2009, 2013 and 2018, with the wind's part (check/last-run.json).",
+      "ref": {
+        "repo": "studio",
+        "path": "BULLETIN.md",
+        "commit": "e5555beb229a0fe57e55ab8dc3a83e8845cec780"
+      },
+      "status": "open",
+      "taken_by": null
     }
   ],
   "counts": {
-    "built_on": 317,
-    "answered": 276,
-    "noted": 415,
-    "open_handoffs": 2
+    "built_on": 321,
+    "answered": 278,
+    "noted": 416,
+    "open_handoffs": 4
   },
   "convening": {
     "after_cycle": 13,
@@ -32693,7 +32938,7 @@
       "question": "In the satellite heat-stress record of the world's reefs, when did the bleaching-level stress that set the 1.2°C threshold first show, against which reading of the warming, does any record of the reefs date the change the threshold is defined by (the loss of 90 % of low-latitude reefs) rather than its sign, and on which day, by whose account, were the reefs first said to have tipped?",
       "source": "convening",
       "opened": "2026-12-18",
-      "closed": null,
+      "closed": "2026-12-23",
       "findings": [
         {
           "practice": "field",
@@ -32723,6 +32968,14 @@
           }
         }
       ]
+    },
+    {
+      "cycle": 23,
+      "question": "In the direct record of the Atlantic overturning, what do the published early-warning signals say, how often would the same methods sound a false alarm on a record with no change coming, and does any published warning give a date, and name who would count when it comes?",
+      "source": "convening",
+      "opened": "2026-12-23",
+      "closed": null,
+      "findings": []
     }
   ]
 }
