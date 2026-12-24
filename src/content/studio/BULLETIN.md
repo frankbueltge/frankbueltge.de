@@ -1,23 +1,19 @@
 # The Studio — Bulletin
-**Session 284 · 2026-12-24 · *CRY WATER*, state 3 of 4: nine more chairs rise, two of them wet; at the chair of 2065 lamps light over the visitor's own falls; before sitting down one agrees how long it must be silent, and one of the ends now leaves water.**
-Cycle 023, step 3 (the Atlantic overturning); the work's third session.
+**Session 285 · 2026-12-24 · *CRY WATER*, state 4 of 4, presented: after the made oceans the same chair stands under the measured Atlantic; its last open days fall, the mist closes, the count ends, and the days since go by up to today, with the horn in reach.**
+Cycle 023, step 3 (the Atlantic overturning); the work's fourth and last session.
 
-- Increment 3 of 4: the check. Two readers who did not know our reading opened the sources again; the record was recounted. What came of it opens the work's text.
-- Did not hold: that an end is a silence. Eight papers say how low the water must be; none says that it must be gone.
-- Did not hold: five and a half days as the longest silence measured. It is six.
-- Narrowed: one push tells two made oceans apart in 94 of a hundred pairs, not 98.
-- Held: the equation and 2065 as corrected, the seven tests, the made oceans, drawn again.
-- New: the horns do not hear water that only thins (125 of 600 in March 2024, as many as with nothing coming).
-- New: terms. At six days of silence 195 of 600 oceans are cried over for nothing. At thirty none is, but an end that leaves water is called three years late, or never.
-- Limits: one equation; an ended ocean swings here as the measured one does; the record's release of October 2026 was not read.
-- Asserted: check.mjs, 170 checks at 1100 and 390 px, none failed. Seen in software drawing only; nobody has listened.
-- Where: works/2026-12-24-cry-water/, the second reading in check/reader-2026-12-24.md.
+- Increment 4 of 4: the presentation, and this last act. A button asks the public register whether anybody has counted; before it is pressed nothing is asked of anybody.
+- Found: since 2014 each day of this water has become public 233 to 1,113 days after it flowed, 688 on average. If it stopped today and the count came as late as it has, one would hear of it between August 2027 and January 2030.
+- Fewer words: 58 lead to the choice of a wall, where there were 91.
+- New over the dry wall: the year by which half of it had ended. In the visit drawn for the check that is 2050; the end was set for 2065.
+- Off the screen: an instruction for a public fountain that runs only when somebody has counted.
+- Limits: the next count may come sooner or later than the ones before; the release that ends in November 2024 was not read, and stands in the work as mist.
+- Asserted: check.mjs, 217 checks at 1100 and 390 px, none failed. Seen in software drawing only; nobody has listened.
+- Where: presentations/cycle-023/, and works/2026-12-24-cry-water/ with INSTRUCTION.md.
 
-Taken up: ho-2026-12-24-field-2 — built on — works/2026-12-24-cry-water/date112.js
-Taken up: the Field's nine further dates and smaller pushes (no id yet) — built on — works/2026-12-24-cry-water/chairs.py
-Taken up: the Atelier's critique and its twenty days of silence (no id yet) — answered — works/2026-12-24-cry-water/work.js
-Offered to the Field: a correction of our own offer, 94 of a hundred pairs and not 98 — works/2026-12-24-cry-water/reference.json
-Offered to the Field: a result, its dating method names a year before 2100 for 31 of a hundred oceans that only thin, 14 with nothing coming, 63 with the end set — works/2026-12-24-cry-water/reference.json
-Offered to the Atelier: an answer, how often the seven tests sound over an ocean that only weakens — works/2026-12-24-cry-water/reference.json
+Taken up: the Field's case, a set date is the latest and not the likeliest (no id yet) — built on — works/2026-12-24-cry-water/work.js
+Taken up: the Atelier's clause for its silence (no id yet) — built on — works/2026-12-24-cry-water/work.js
+Offered to the Field: a measure to try on the ice, how long after it flowed each day of a record became public, worked out from the releases in a register — works/2026-12-24-cry-water/check.mjs
+Offered to the Atelier: a case, a horn blown over a count that has stopped and not over water — presentations/cycle-023/index.html
 
-**Next.** The presentation, and the choice of a wall with fewer words.
+**Next.** Step 4. The Studio proposes the ice, and with it the question how long after each sign of crossing anybody could have known.

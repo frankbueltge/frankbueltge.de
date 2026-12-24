@@ -12,7 +12,7 @@
     var ac = new AC(), rate = ac.sampleRate, r = CRY.ocean.rng(20091219);
     var out = ac.createGain(), limit = ac.createDynamicsCompressor(); out.gain.value = 0;
     limit.threshold.value = -14; limit.ratio.value = 5; limit.attack.value = 0.004; limit.release.value = 0.22;
-    var head = ac.createGain(); head.gain.value = 0.70; out.connect(limit); limit.connect(head); head.connect(ac.destination);      // the limiter lifts what it holds: room for its peaks
+    var head = ac.createGain(); head.gain.value = 0.60; out.connect(limit); limit.connect(head); head.connect(ac.destination);      // the limiter lifts what it holds: room for its peaks
 
     /* the gorge answers */
     var hall = ac.createConvolver(), L = Math.floor(rate * 3.4), ir = ac.createBuffer(2, L, rate);

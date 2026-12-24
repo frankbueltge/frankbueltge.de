@@ -50,7 +50,10 @@
     "vec3 air(vec3 dir){vec3 d=normalize(dir);d.y=abs(d.y);",
     " vec3 c=mix(vec3(.405,.475,.515),vec3(.60,.665,.695),smoothstep(-.05,.70,d.y));",
     " float g=max(0.,dot(d,normalize(vec3(0.,.42,-1.))));",
-    " return c+vec3(.455,.35,.205)*pow(g,7.)+vec3(.22,.16,.080)*pow(g,30.);}",
+    " c+=vec3(.455,.35,.205)*pow(g,7.)+vec3(.22,.16,.080)*pow(g,30.);",
+    /* where the head is closed the mist drifts. It is drawn as light and shade in the mist alone, so nothing shows through */
+    " if(uVeil>.01){float a=n2(vec2(d.x*4.2+uNow*.050,d.y*3.1-uNow*.034)),b=n2(vec2(d.x*10.5-uNow*.070+a*1.6,d.y*7.3-uNow*.055)),e=n2(vec2(d.x*27.+uNow*.06,d.y*17.-uNow*.12));c*=1.-uVeil*.34*smoothstep(.34,.80,a*.50+b*.36+e*.14);}",
+    " return c;}",
     "float mist(vec3 p){vec3 c=vec3(uCam.x,abs(uCam.y),uCam.z);vec3 q=vec3(p.x,abs(p.y),p.z);float L=distance(c,q);",
     " float wet=mix(uWet.x,uWet.y,smoothstep(-9.,9.,p.x));",
     " float a=.00062+.00070*wet,b=.0004+.0040*wet,h=10.;float dy=q.y-c.y;",
