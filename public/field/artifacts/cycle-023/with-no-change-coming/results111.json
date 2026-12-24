@@ -1,0 +1,939 @@
+{
+ "study": 111,
+ "source": {
+  "source": "https://rapid.ac.uk/sites/default/files/rapid_data/moc_transports.nc",
+  "version": "v2024.1a",
+  "doi": "doi: 10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1",
+  "sha256": "ba135d9447a87c2bf5dcc8870e2cb73ff348c412fa1bc3501145e01c79788eed",
+  "first_value": "2004-04-02T00:00:00",
+  "last_value": "2024-03-27T00:00:00"
+ },
+ "ocean": {
+  "months": 240,
+  "mean": 16.970322916666667,
+  "sd_monthly": 3.2047291145040364,
+  "sd_anomaly": 2.809131506836603,
+  "trend_per_decade": -0.9239514522821576,
+  "settings": {
+   "b14_bandwidth": 30.0,
+   "b14_window": 120,
+   "b21_running": 79,
+   "b21_window": 111,
+   "dd_window": 79,
+   "dd_baseline": 86
+  },
+  "fit": {
+   "order": 1,
+   "phi": [
+    0.33210626182185143
+   ],
+   "sigma2": 7.020861132357997,
+   "variance": 7.891219822702084,
+   "acf": [
+    1.0,
+    0.33210626182185143,
+    0.1266926087421424,
+    0.16796670870120534,
+    0.13187688626976898,
+    0.08035233111164594,
+    0.07858174221243992,
+    0.05423505195570351,
+    -0.021310623125236537,
+    0.03592823384305341,
+    0.09404190468824267,
+    0.14106475542003588,
+    0.028195220697641393
+   ]
+  }
+ },
+ "ocean_tests": {
+  "B14 variance": {
+   "rise": -0.6245179063360882,
+   "measure": "Kendall tau",
+   "p": 0.8758124187581242,
+   "start": 60.0,
+   "sounds": false
+  },
+  "B14 autocorrelation": {
+   "rise": -0.668870523415978,
+   "measure": "Kendall tau",
+   "p": 0.9045095490450955,
+   "start": 60.0,
+   "sounds": false
+  },
+  "B14 variance (sd = bandwidth)": {
+   "rise": -0.6418732782369146,
+   "measure": "Kendall tau",
+   "p": 0.8869113088691131,
+   "start": 60.0,
+   "sounds": false
+  },
+  "B14 autocorrelation (sd = bandwidth)": {
+   "rise": -0.7283746556473829,
+   "measure": "Kendall tau",
+   "p": 0.944005599440056,
+   "start": 60.0,
+   "sounds": false
+  },
+  "B23 variance": {
+   "rise": -3.543854005353867,
+   "measure": "slope per decade",
+   "p": 0.9892010798920108,
+   "start": 55.5,
+   "sounds": false
+  },
+  "B21 variance": {
+   "rise": -3.543854005353867,
+   "measure": "slope per decade",
+   "p": 0.9996000399960004,
+   "sounds": false
+  },
+  "B23 autocorrelation": {
+   "rise": -0.36912616145799343,
+   "measure": "slope per decade",
+   "p": 0.9965003499650035,
+   "start": 55.5,
+   "sounds": false
+  },
+  "B21 autocorrelation": {
+   "rise": -0.36912616145799343,
+   "measure": "slope per decade",
+   "p": 1.0,
+   "sounds": false
+  },
+  "B23 restoring rate": {
+   "rise": -0.6545646494017905,
+   "measure": "slope per decade",
+   "p": 1.0,
+   "start": 55.5,
+   "sounds": false
+  },
+  "B21 restoring rate": {
+   "rise": -0.6545646494017905,
+   "measure": "slope per decade",
+   "p": 1.0,
+   "sounds": false
+  },
+  "DD23 variance": {
+   "rise": -4.1819944522603585,
+   "measure": "last window minus baseline",
+   "baseline": 10.786370269414425,
+   "edge": 15.009172590367939,
+   "last": 6.604375817154066,
+   "in_standard_errors": -1.9806726123594907,
+   "start": 39.5,
+   "sounds": false
+  },
+  "DD23 autocorrelation": {
+   "rise": -0.43851934603384013,
+   "measure": "last window minus baseline",
+   "baseline": 0.5164835876700382,
+   "edge": 0.7751484687547927,
+   "last": 0.07796424163619811,
+   "in_standard_errors": -3.3906369059057093,
+   "start": 39.5,
+   "sounds": false
+  },
+  "DD23 variance, strict": {
+   "rise": -4.1819944522603585,
+   "measure": "last window minus baseline",
+   "baseline": 10.786370269414425,
+   "edge": 15.009172590367939,
+   "last": 6.604375817154066,
+   "in_standard_errors": -1.9806726123594907,
+   "start": 39.5,
+   "sounds": false
+  },
+  "DD23 autocorrelation, strict": {
+   "rise": -0.43851934603384013,
+   "measure": "last window minus baseline",
+   "baseline": 0.5164835876700382,
+   "edge": 0.7751484687547927,
+   "last": 0.07796424163619811,
+   "in_standard_errors": -3.3906369059057093,
+   "start": 39.5,
+   "sounds": false
+  }
+ },
+ "worlds": {
+  "no_change": {
+   "records": 2000,
+   "already_fallen": 0,
+   "tests": {
+    "B14 variance": {
+     "sounds": 104,
+     "records": 2000,
+     "share": 5.2,
+     "ci95": [
+      4.3099571340804115,
+      6.261816602925547
+     ]
+    },
+    "B14 autocorrelation": {
+     "sounds": 107,
+     "records": 2000,
+     "share": 5.35,
+     "ci95": [
+      4.446603619344547,
+      6.424594982381258
+     ]
+    },
+    "B23 variance": {
+     "sounds": 96,
+     "records": 2000,
+     "share": 4.8,
+     "ci95": [
+      3.94667769183416,
+      5.82662973925221
+     ]
+    },
+    "B23 autocorrelation": {
+     "sounds": 94,
+     "records": 2000,
+     "share": 4.7,
+     "ci95": [
+      3.856126203966128,
+      5.7175646506403455
+     ]
+    },
+    "B23 restoring rate": {
+     "sounds": 104,
+     "records": 2000,
+     "share": 5.2,
+     "ci95": [
+      4.3099571340804115,
+      6.261816602925547
+     ]
+    },
+    "DD23 variance": {
+     "sounds": 262,
+     "records": 2000,
+     "share": 13.1,
+     "ci95": [
+      11.691744721003298,
+      14.649738557914564
+     ]
+    },
+    "DD23 autocorrelation": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    },
+    "B21 variance": {
+     "sounds": 552,
+     "records": 2000,
+     "share": 27.6,
+     "ci95": [
+      25.68521382764228,
+      29.60067304086071
+     ]
+    },
+    "B21 autocorrelation": {
+     "sounds": 562,
+     "records": 2000,
+     "share": 28.1,
+     "ci95": [
+      26.17346056555131,
+      30.110509185351162
+     ]
+    },
+    "B21 restoring rate": {
+     "sounds": 582,
+     "records": 2000,
+     "share": 29.1,
+     "ci95": [
+      27.15085100560338,
+      31.12928451009806
+     ]
+    },
+    "DD23 variance, strict": {
+     "sounds": 8,
+     "records": 2000,
+     "share": 0.4,
+     "ci95": [
+      0.2028222209821939,
+      0.7873558449886893
+     ]
+    },
+    "DD23 autocorrelation, strict": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    }
+   },
+   "any_of_seven": {
+    "sounds": 463,
+    "records": 2000,
+    "share": 23.15,
+    "ci95": [
+     21.35394912110507,
+     25.04900009404248
+    ]
+   },
+   "any_of_ten": {
+    "sounds": 1075,
+    "records": 2000,
+    "share": 53.75,
+    "ci95": [
+     51.559719830707806,
+     55.925901787288346
+    ]
+   },
+   "variance_and_autocorrelation": {
+    "B14": {
+     "sounds": 15,
+     "records": 2000,
+     "share": 0.75,
+     "ci95": [
+      0.4550336456172238,
+      1.2338024380333004
+     ]
+    },
+    "B23": {
+     "sounds": 24,
+     "records": 2000,
+     "share": 1.2,
+     "ci95": [
+      0.8077096183779809,
+      1.7794010594320817
+     ]
+    },
+    "DD23": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    },
+    "B21": {
+     "sounds": 257,
+     "records": 2000,
+     "share": 12.85,
+     "ci95": [
+      11.454248088520485,
+      14.388193749197626
+     ]
+    }
+   },
+   "how_many_of_seven": [
+    1537,
+    287,
+    88,
+    59,
+    18,
+    11,
+    0,
+    0
+   ]
+  },
+  "dd23_no_ramp": {
+   "records": 2000,
+   "already_fallen": 0,
+   "tests": {
+    "B14 variance": {
+     "sounds": 171,
+     "records": 2000,
+     "share": 8.55,
+     "ci95": [
+      7.402556186600879,
+      9.856372862481646
+     ]
+    },
+    "B14 autocorrelation": {
+     "sounds": 119,
+     "records": 2000,
+     "share": 5.95,
+     "ci95": [
+      4.995244596530257,
+      7.073653464074933
+     ]
+    },
+    "B23 variance": {
+     "sounds": 126,
+     "records": 2000,
+     "share": 6.3,
+     "ci95": [
+      5.316673334532161,
+      7.450882743752669
+     ]
+    },
+    "B23 autocorrelation": {
+     "sounds": 109,
+     "records": 2000,
+     "share": 5.45,
+     "ci95": [
+      4.537820318220411,
+      6.532994859985291
+     ]
+    },
+    "B23 restoring rate": {
+     "sounds": 97,
+     "records": 2000,
+     "share": 4.85,
+     "ci95": [
+      3.991995050443902,
+      5.881120668882416
+     ]
+    },
+    "DD23 variance": {
+     "sounds": 239,
+     "records": 2000,
+     "share": 11.95,
+     "ci95": [
+      10.60079741802593,
+      13.445095231373102
+     ]
+    },
+    "DD23 autocorrelation": {
+     "sounds": 24,
+     "records": 2000,
+     "share": 1.2,
+     "ci95": [
+      0.8077096183779809,
+      1.7794010594320817
+     ]
+    },
+    "B21 variance": {
+     "sounds": 624,
+     "records": 2000,
+     "share": 31.2,
+     "ci95": [
+      29.20712412683017,
+      33.26495949494912
+     ]
+    },
+    "B21 autocorrelation": {
+     "sounds": 575,
+     "records": 2000,
+     "share": 28.75,
+     "ci95": [
+      26.80862996529803,
+      30.772847532723762
+     ]
+    },
+    "B21 restoring rate": {
+     "sounds": 605,
+     "records": 2000,
+     "share": 30.25,
+     "ci95": [
+      28.276288582440863,
+      32.299437562779396
+     ]
+    },
+    "DD23 variance, strict": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    },
+    "DD23 autocorrelation, strict": {
+     "sounds": 1,
+     "records": 2000,
+     "share": 0.05,
+     "ci95": [
+      0.008826546015058293,
+      0.28269350227618395
+     ]
+    }
+   },
+   "any_of_seven": {
+    "sounds": 449,
+    "records": 2000,
+    "share": 22.45,
+    "ci95": [
+     20.67511679455928,
+     24.330516385228986
+    ]
+   },
+   "any_of_ten": {
+    "sounds": 953,
+    "records": 2000,
+    "share": 47.65,
+    "ci95": [
+     45.46767486796619,
+     49.841335584756216
+    ]
+   },
+   "variance_and_autocorrelation": {
+    "B14": {
+     "sounds": 60,
+     "records": 2000,
+     "share": 3.0,
+     "ci95": [
+      2.3377747806531355,
+      3.8424342737950803
+     ]
+    },
+    "B23": {
+     "sounds": 61,
+     "records": 2000,
+     "share": 3.05,
+     "ci95": [
+      2.381728747704533,
+      3.8982885949836317
+     ]
+    },
+    "DD23": {
+     "sounds": 24,
+     "records": 2000,
+     "share": 1.2,
+     "ci95": [
+      0.8077096183779809,
+      1.7794010594320817
+     ]
+    },
+    "B21": {
+     "sounds": 443,
+     "records": 2000,
+     "share": 22.15,
+     "ci95": [
+      20.384412579748044,
+      24.02237087060053
+     ]
+    }
+   },
+   "how_many_of_seven": [
+    1551,
+    232,
+    102,
+    54,
+    35,
+    14,
+    7,
+    5
+   ]
+  },
+  "dd23_collapse_2065": {
+   "records": 2000,
+   "already_fallen": 2,
+   "tests": {
+    "B14 variance": {
+     "sounds": 201,
+     "records": 1998,
+     "share": 10.06006006006006,
+     "ci95": [
+      8.816775087172127,
+      11.45663715483543
+     ]
+    },
+    "B14 autocorrelation": {
+     "sounds": 162,
+     "records": 1998,
+     "share": 8.108108108108109,
+     "ci95": [
+      6.990052875196937,
+      9.386947183149339
+     ]
+    },
+    "B23 variance": {
+     "sounds": 172,
+     "records": 1998,
+     "share": 8.608608608608609,
+     "ci95": [
+      7.456734343938382,
+      9.91934576150053
+     ]
+    },
+    "B23 autocorrelation": {
+     "sounds": 164,
+     "records": 1998,
+     "share": 8.208208208208209,
+     "ci95": [
+      7.083285640984838,
+      9.493530426779964
+     ]
+    },
+    "B23 restoring rate": {
+     "sounds": 156,
+     "records": 1998,
+     "share": 7.807807807807808,
+     "ci95": [
+      6.710679212783904,
+      9.06687281730679
+     ]
+    },
+    "DD23 variance": {
+     "sounds": 312,
+     "records": 1998,
+     "share": 15.615615615615615,
+     "ci95": [
+      14.090031724704296,
+      17.27316904003153
+     ]
+    },
+    "DD23 autocorrelation": {
+     "sounds": 43,
+     "records": 1998,
+     "share": 2.1521521521521523,
+     "ci95": [
+      1.6016749104229238,
+      2.88627258752097
+     ]
+    },
+    "B21 variance": {
+     "sounds": 703,
+     "records": 1998,
+     "share": 35.18518518518518,
+     "ci95": [
+      33.12143851156979,
+      37.30579209448815
+     ]
+    },
+    "B21 autocorrelation": {
+     "sounds": 656,
+     "records": 1998,
+     "share": 32.832832832832835,
+     "ci95": [
+      30.808325761652984,
+      34.92322862306956
+     ]
+    },
+    "B21 restoring rate": {
+     "sounds": 633,
+     "records": 1998,
+     "share": 31.68168168168168,
+     "ci95": [
+      29.678486310092687,
+      33.75518396631681
+     ]
+    },
+    "DD23 variance, strict": {
+     "sounds": 0,
+     "records": 1998,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.1919032954455537
+     ]
+    },
+    "DD23 autocorrelation, strict": {
+     "sounds": 1,
+     "records": 1998,
+     "share": 0.05005005005005005,
+     "ci95": [
+      0.008835381942916515,
+      0.28297591821190093
+     ]
+    }
+   },
+   "any_of_seven": {
+    "sounds": 529,
+    "records": 1998,
+    "share": 26.476476476476478,
+    "ci95": [
+     24.588302695868762,
+     28.454935090777294
+    ]
+   },
+   "any_of_ten": {
+    "sounds": 971,
+    "records": 1998,
+    "share": 48.5985985985986,
+    "ci95": [
+     46.4118083657333,
+     50.79076750240732
+    ]
+   },
+   "variance_and_autocorrelation": {
+    "B14": {
+     "sounds": 94,
+     "records": 1998,
+     "share": 4.704704704704705,
+     "ci95": [
+      3.860001535570162,
+      5.72325420254618
+     ]
+    },
+    "B23": {
+     "sounds": 121,
+     "records": 1998,
+     "share": 6.056056056056056,
+     "ci95": [
+      5.092098498235936,
+      7.1886733670305265
+     ]
+    },
+    "DD23": {
+     "sounds": 43,
+     "records": 1998,
+     "share": 2.1521521521521523,
+     "ci95": [
+      1.6016749104229238,
+      2.88627258752097
+     ]
+    },
+    "B21": {
+     "sounds": 560,
+     "records": 1998,
+     "share": 28.02802802802803,
+     "ci95": [
+      26.102221059534674,
+      30.038164873098555
+     ]
+    }
+   },
+   "how_many_of_seven": [
+    1469,
+    239,
+    102,
+    82,
+    50,
+    25,
+    21,
+    10
+   ]
+  },
+  "no_change_copies": {
+   "records": 2000,
+   "already_fallen": 0,
+   "tests": {
+    "B14 variance": {
+     "sounds": 112,
+     "records": 2000,
+     "share": 5.6,
+     "ci95": [
+      4.674817855579231,
+      6.6954221873463196
+     ]
+    },
+    "B14 autocorrelation": {
+     "sounds": 116,
+     "records": 2000,
+     "share": 5.8,
+     "ci95": [
+      4.857791291099535,
+      6.9116819047858105
+     ]
+    },
+    "B23 variance": {
+     "sounds": 104,
+     "records": 2000,
+     "share": 5.2,
+     "ci95": [
+      4.3099571340804115,
+      6.261816602925547
+     ]
+    },
+    "B23 autocorrelation": {
+     "sounds": 113,
+     "records": 2000,
+     "share": 5.65,
+     "ci95": [
+      4.720528543896546,
+      6.7495197872689525
+     ]
+    },
+    "B23 restoring rate": {
+     "sounds": 117,
+     "records": 2000,
+     "share": 5.85,
+     "ci95": [
+      4.9035882242763655,
+      6.965693259848928
+     ]
+    },
+    "DD23 variance": {
+     "sounds": 183,
+     "records": 2000,
+     "share": 9.15,
+     "ci95": [
+      7.963486262301064,
+      10.493142245660843
+     ]
+    },
+    "DD23 autocorrelation": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    },
+    "B21 variance": {
+     "sounds": 577,
+     "records": 2000,
+     "share": 28.85,
+     "ci95": [
+      26.906392752509685,
+      30.87470132199201
+     ]
+    },
+    "B21 autocorrelation": {
+     "sounds": 550,
+     "records": 2000,
+     "share": 27.5,
+     "ci95": [
+      25.58760098449861,
+      29.498669307524477
+     ]
+    },
+    "B21 restoring rate": {
+     "sounds": 590,
+     "records": 2000,
+     "share": 29.5,
+     "ci95": [
+      27.542135446644533,
+      31.53646637497649
+     ]
+    },
+    "DD23 variance, strict": {
+     "sounds": 7,
+     "records": 2000,
+     "share": 0.35,
+     "ci95": [
+      0.16964100455623193,
+      0.7207287731747025
+     ]
+    },
+    "DD23 autocorrelation, strict": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    }
+   },
+   "any_of_seven": {
+    "sounds": 435,
+    "records": 2000,
+    "share": 21.75,
+    "ci95": [
+     19.997020645224055,
+     23.61129649920493
+    ]
+   },
+   "any_of_ten": {
+    "sounds": 1045,
+    "records": 2000,
+    "share": 52.25,
+    "ci95": [
+     50.0586548898708,
+     54.43271808092689
+    ]
+   },
+   "variance_and_autocorrelation": {
+    "B14": {
+     "sounds": 15,
+     "records": 2000,
+     "share": 0.75,
+     "ci95": [
+      0.4550336456172238,
+      1.2338024380333004
+     ]
+    },
+    "B23": {
+     "sounds": 22,
+     "records": 2000,
+     "share": 1.1,
+     "ci95": [
+      0.727537083731509,
+      1.659957017598656
+     ]
+    },
+    "DD23": {
+     "sounds": 0,
+     "records": 2000,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.19171176005129348
+     ]
+    },
+    "B21": {
+     "sounds": 263,
+     "records": 2000,
+     "share": 13.15,
+     "ci95": [
+      11.739265446482014,
+      14.70202612067579
+     ]
+    }
+   },
+   "how_many_of_seven": [
+    1565,
+    241,
+    111,
+    62,
+    11,
+    8,
+    2,
+    0
+   ]
+  }
+ },
+ "verdicts": {
+  "P211": {
+   "held": true,
+   "sounding": []
+  },
+  "P212": {
+   "held": true,
+   "share": 23.15
+  },
+  "P213": {
+   "held": true,
+   "ratios": {
+    "B14 variance": 1.176615211702931,
+    "B14 autocorrelation": 1.3627072450601863,
+    "B23 variance": 1.3664458108902555,
+    "B23 autocorrelation": 1.5060932492125154,
+    "B23 restoring rate": 1.6098572799603728,
+    "DD23 variance": 1.3067460766205536,
+    "DD23 autocorrelation": 1.7934601267934602
+   },
+   "highest": "DD23 autocorrelation"
+  }
+ },
+ "after_the_fact": {
+  "low_months_mended": {
+   "what": "2009-12 to 2010-03 and 2010-12 set to their calendar month's mean",
+   "months": 240,
+   "sounding": []
+  },
+  "before_the_moorings_went": {
+   "what": "2004-04 to 2020-03, before the first moorings were taken out",
+   "months": 192,
+   "sounding": []
+  },
+  "after_the_low": {
+   "what": "2011-04 to 2024-03, after the low",
+   "months": 156,
+   "sounding": [
+    "B21 variance",
+    "B21 autocorrelation",
+    "B21 restoring rate"
+   ]
+  },
+  "b14_threshold": [
+   0.7363636363636363,
+   0.740234159779614
+  ]
+ },
+ "simulation": {
+  "records": 2000,
+  "copies": 399,
+  "dd23_parameters": {
+   "A_lambda0": 2.34,
+   "A": 0.86,
+   "sigma2": 0.3,
+   "t0": 1924.0,
+   "tc": 2065.0
+  }
+ }
+}

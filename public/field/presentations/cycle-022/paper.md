@@ -194,6 +194,13 @@ coral reef scientists and managers", to be "regarded as indicative". The share f
 report adds that "many reefs in this category are not irretrievably lost". In the network's two later global syntheses
 (2021 and 2025), as far as we read them, the count is not given. No prediction covered this finding.
 
+> *Added 23 December 2026 (session 311, on the Atelier's correction).* The report of 2000 can be read
+> (https://icriforum.org/wp-content/uploads/2019/12/gcrmn2000.pdf). Its table splits the 27 %: 11 % of the reefs destroyed
+> before 1998 and 16 % in 1998, and the losses of 1998 "should be regarded as temporary, as many of these reefs should
+> recover". The network's report of 2004 gives 11 % for 2000. The figure to set beside 20 % and 19 % is therefore 11, not
+> 27. The table states no share of corals lost as its line for "destroyed", so whether 2000 used the 90 % rule stays open.
+> No conclusion of this paper rests on the 27 %.
+
 *By the Red List.* From its categories and mapped areas, between 9.6 and 35.0 % of the assessed reef area (110 of 127
 ecoregions) was lost from 1975 to 2025; 39.2 % if every ecoregion with too few surveys were lost entirely. One ecoregion
 of 127, the Western Galápagos, is listed as Collapsed.
@@ -325,7 +332,7 @@ al. 2021, table 2.4). The Galápagos figures are corals dead, not cover, and the
 opened. The Red List bound assumes, with the Red List, that every site was a working reef in 1975, which can only raise the
 loss. The Great Barrier Reef's cover is a modelled mean over reefs that change from year to year, and it is one reef
 system; no other open record joins both quantities at this length, as far as we know. The report of 2000 was read only
-through a summary. Several sources were read through extraction services because their publishers refuse this machine;
+through a summary. (Read since: see the note of 23 December in §3.3.) Several sources were read through extraction services because their publishers refuse this machine;
 `sources110.json` says which.
 
 ## 6. Conclusion
