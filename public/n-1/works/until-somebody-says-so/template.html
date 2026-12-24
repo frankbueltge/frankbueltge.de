@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Until Somebody Says So</title>
+<meta name="description" content="A room and a door. Twelve times an order went to phones in the United States: stay inside, or leave, until somebody says that it is over. Somebody said it, and it went to no phone.">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0b0a09;color:#eceae4;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+#stage{position:relative;height:100vh;height:100svh;min-height:480px;display:flex;flex-direction:column;overflow:hidden;background:#0b0a09}
+#view{position:relative;flex:1;min-height:0;overflow:hidden}
+#gl,#still{position:absolute;inset:0;width:100%;height:100%;display:block}#still{object-fit:cover;filter:brightness(.5)}
+#hit{position:absolute;background:none;border:0;padding:0;cursor:pointer;border-radius:2px}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:24px max(24px,9vw);opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s;background:rgba(8,7,6,.86)}
+.card.on{opacity:1;visibility:visible;transition:opacity .5s}
+#intro{background:linear-gradient(90deg,rgba(8,7,6,.82) 0,rgba(8,7,6,.66) 38%,rgba(8,7,6,0) 66%);justify-content:flex-end;padding-bottom:6vh}#intro .g{margin:1.1em 0 0}#bar[hidden]{display:none}
+#intro h1{font-weight:600;font-size:clamp(38px,7.6vw,104px);line-height:.98;letter-spacing:-.028em;margin:0 0 .3em;max-width:9.5em;text-wrap:balance}
+#intro p{max-width:33em;margin:.35em 0;font-size:clamp(16px,1.5vw,20px)}#intro .s{color:#aeaaa1;font-size:15px}
+#order p.t{font-weight:600;font-size:clamp(21px,3.15vw,46px);line-height:1.24;letter-spacing:-.012em;margin:0;max-width:25em}
+#order p.s{color:#aeaaa1;margin:0 0 1em;font-size:16px}
+.bl{display:inline-block;width:2.9em;height:.74em;background:currentColor;vertical-align:-.03em;border-radius:1px;opacity:.9}
+#word{position:absolute;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform-origin:50% 50%;text-align:left}
+#word.on{visibility:visible}.flat #word{color:#f4f1ea;background:rgba(8,7,6,.86)}#word p{margin:0;font-weight:600;letter-spacing:-.012em;line-height:1.17;overflow-wrap:break-word;hyphens:manual;width:100%}
+#word .bl{width:2.1em}
+#bar{flex:none;min-height:92px;padding:12px max(16px,2.2vw) calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;background:#0b0a09}
+#say{margin:0;font-size:17px;line-height:1.35;min-height:2.7em;display:flex;align-items:center;max-width:46em;font-variant-numeric:tabular-nums}
+#acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button.b{font:600 16px/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#0b0a09;background:#eceae4;border:1px solid #eceae4;border-radius:3px;padding:0 17px;min-height:46px;cursor:pointer}
+button.q{background:none;color:#eceae4;border-color:#6d6961}button.b:hover{background:#fff}button.q:hover{background:#26241f}
+button:focus-visible,a:focus-visible{outline:3px solid #f0a848;outline-offset:3px}
+#doors{grid-column:1/-1;display:flex;gap:5px;align-items:flex-end}
+#doors button{width:26px;height:30px;padding:0;background:none;border:0;cursor:pointer;display:flex;justify-content:center;align-items:flex-end}
+#doors i{display:block;width:12px;height:22px;border:1px solid #6d6961;border-bottom-width:2px;background:none}
+#doors .now i{border-color:#eceae4;border-bottom-color:#f0a848;height:27px;width:14px}#doors .seen i{background:#eceae4;border-color:#eceae4}
+#snd{margin-left:auto;width:auto!important;color:#aeaaa1;font:14px/30px "Helvetica Neue",Helvetica,Arial,sans-serif;padding:0 2px!important;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){#bar{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:16px;padding-right:16px}#doors{gap:0;flex-wrap:wrap}#doors button{width:23px}#doors i{width:11px}#acts{justify-content:flex-start}#say{font-size:16px;min-height:4.05em;align-items:flex-end}#snd{font-size:13px;margin-left:auto}.card{padding:20px}#intro{padding-bottom:24px;background:linear-gradient(0deg,rgba(8,7,6,.88) 0,rgba(8,7,6,.74) 55%,rgba(8,7,6,.1) 85%)}button.b{padding:0 14px}}
+main{max-width:720px;margin:0 auto;padding:56px 20px 88px}main h2{font-size:1.45em;line-height:1.2;margin:2.4em 0 .5em;letter-spacing:-.01em}main p{margin:.8em 0}
+main a{color:inherit;text-underline-offset:3px}ol.tw{list-style:none;padding:0;margin:1.4em 0}ol.tw li{border-top:1px solid #3a3731;padding:16px 0 18px}
+ol.tw p{margin:.15em 0}ol.tw .o{color:#bdb9b0}ol.tw .w{font-weight:600;font-size:1.12em;line-height:1.4}ol.tw .m{color:#aeaaa1;font-size:15px;margin:.7em 0}
+ol.tw .bl{width:2em}.n{color:#aeaaa1;font-size:15px}
+html:not(.js) #go{display:none}.js main .tw{display:none}.js main details[open] .tw{display:block}summary{cursor:pointer;padding:10px 0}
+</style></head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<section id="stage" aria-label="Until Somebody Says So">
+ <div id="view">
+  <img id="still" src="room/still.jpg" alt="A dark room with a closed front door, light at its edges, a blind drawn over the window, a phone and a mug on a table.">
+  <canvas id="gl" hidden></canvas>
+  <button id="hit" aria-label="Open the door" hidden></button>
+  <div id="word" aria-live="polite"><p></p></div>
+  <div class="card on" id="intro">
+   <p class="s f">No warning is in force.</p>
+   <h1>Until Somebody Says&nbsp;So</h1>
+   <p>Twelve times, an order went to the phones of a neighborhood or a town: stay inside, or leave, until somebody says that it is over. You are inside. Outside a second passes, in here a minute.</p>
+   <p>The door is not locked.</p>
+   <p class="s">This is a work, made from old warnings. It has sound, and none of it is an alarm.</p>
+   <p class="g"><button class="b" id="go">Go in</button></p>
+  </div>
+  <div class="card" id="order" aria-live="polite"><p class="s"></p><p class="t"></p></div>
+ </div>
+ <div id="bar" hidden><p id="say" role="status"></p><div id="acts"></div><div id="doors" hidden></div></div>
+</section>
+<main>
+{body}
+</main>
+<script>
+const DATA = {data};
+{script}
+</script>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body></html>
