@@ -38,12 +38,13 @@
 
   /* ---------- the made falls ---------- */
   var S = { phase: "gate", day: dayOf(2009, 12, 14), playing: false, pace: 0, now: 20, on: 0, veil: 0, wet: [0.12, 0.12], choice: null, auto: true, moved: -99,
-    grip: false, gripAt: 0, letAt: 0, let: null, hands: 0, chose: null, seat: null, held: 0, seed: 0, falls: [], bits: [], cue: "", cam: { x: 0, y: 2.3, z: 200, yaw: 0, pitch: 0.3, fov: 1 }, glide: null, since: 0, rounds: 0, sound: null, frame: 0, slow: 0, scale: 1, result: null };
+    grip: false, gripAt: 0, letAt: 0, let: null, hands: 0, chose: null, seat: null, terms: 0, asked: false, held: 0, seed: 0, falls: [], bits: [], cue: "", cam: { x: 0, y: 2.3, z: 200, yaw: 0, pitch: 0.3, fov: 1 }, glide: null, since: 0, rounds: 0, sound: null, frame: 0, slow: 0, scale: 1, result: null };
   var lamps = new Float32Array(G.ALL), aim = new Float32Array(G.ALL), flare = new Float32Array(G.ALL).fill(-99), lit = new Float32Array(G.ALL).fill(-99), flows = [];
   /* a hand on the water: how far each fall's state is pushed from its course, when that ended it, and whether it is back */
-  var states = [], zero = new Float64Array(N), stretch = new Float64Array(N), away = new Float64Array(N), ended = new Float64Array(N), back = new Uint8Array(N);
+  var states = [], zero = new Float64Array(N), stretch = new Float64Array(N), away = new Float64Array(N), ended = new Float64Array(N), back = new Uint8Array(N), usual = new Float64Array(N);
+  var bare = new Float32Array(N);                                  // the bed of a fall that has run dry, from wet to bare
   function plant(seed) {
-    S.seed = seed; var r = O.rng(seed); S.held = r.u() < 0.5 ? 0 : 1; S.falls = []; S.bits = []; flows = []; states = [];
+    S.seed = seed; var r = O.rng(seed); years = []; bare.fill(0); S.held = r.u() < 0.5 ? 0 : 1; S.falls = []; S.bits = []; flows = []; states = [];
     away.fill(0); ended.fill(Infinity); S.grip = false; S.letAt = 0; S.let = null; S.hands = 0; S.chose = null;
     for (var i = 0; i < N; i++) {
       var wall = i < SIDE ? 0 : 1, set = wall !== S.held, x = O.made(seed * 1000 + i, set, MONTHS), f = O.asFlow(x, D.monthly_mean, D.monthly_sd, 240);
@@ -52,19 +53,29 @@
     for (i = 0; i <= N; i++) S.bits.push(new Int16Array(READINGS).fill(-1));
     read();
   }
+  /* the method behind the year 2065, as the Field rebuilt it for the browser, on the twenty years of months of every fall: it names
+     a year, or none. Its settings are the Field's: the change begins in June 2011, the penalty as in the published range. */
+  var DATING = { penalty: 0.002, a_min: 0.1, a_max: 30, sd_there: Math.sqrt(0.3 / (4 * Math.sqrt(2.34))), start: O.FIRST }, years = [];
+  function date(n) { for (; n > 0 && years.length < N; n--) { var r = DATE112.fit(Float64Array.from(flows[years.length].subarray(0, 240)), 86, DATING); years.push(r ? r.year : Infinity); } }
+  function dated(wall) { var c = 0; for (var i = wall * SIDE; i < wall * SIDE + SIDE; i++) if (years[i] < 2100) c++; return c; }
   function bitsAt(i, day) { var k = readingAt(day); if (k < 0 || (i === OURS && k > 10)) return 0; var b = S.bits[i][Math.min(READINGS - 1, k)]; return b < 0 ? 0 : b; }
   function ownEnd(i, day) { var d = S.falls[i].dry; return d >= 0 && day >= d * MONTH; }
   function dryAt(i, day) { return day >= ended[i] || ownEnd(i, day); }
   function month(a, day) { var m = Math.min(MONTHS - 1, Math.max(0, day / MONTH)), i = Math.floor(m), j = Math.min(MONTHS - 1, i + 1); return a[i] + (a[j] - a[i]) * (m - i); }
 
   /* The hand pushes every running fall to where nothing flows, and lets go. What follows is the equation: the push dies away
-     (the water comes back) or it grows (the hand has ended that fall). A fall is back when two thirds of its water are. */
+     (the water comes back) or it grows (the hand has ended that fall). A fall is back when its water, as it runs, weather and all,
+     first stands at two thirds of its mean over the ten years before the hand: nobody has the same ocean unpushed beside it. */
   function grip(yes) {
     if (S.phase === "reach") { $("hold").classList.toggle("on", yes); $("hold").setAttribute("aria-pressed", String(yes)); if (yes && !S.reach) S.reach = S.now; return; }
     if (yes === S.grip || yes && S.phase !== "wager") return;
     if (!yes && S.now - S.gripAt < 4.4) { S.letAt = S.gripAt + 4.4; return; }       // a short press still lets the last water fall
     S.grip = yes; S.letAt = 0; $("hold").setAttribute("aria-pressed", String(yes)); $("hold").classList.toggle("on", yes);
-    if (yes) { S.gripAt = S.now; S.let = null; return; }
+    if (yes) {
+      S.gripAt = S.now; S.let = null; var m0 = Math.floor(S.day / MONTH);
+      for (var j = 0; j < N; j++) { usual[j] = 0; for (var q = Math.max(0, m0 - 120); q < m0; q++) usual[j] += flows[j][q] / Math.min(120, m0); }
+      return;
+    }
     var n = [0, 0]; for (var i = 0; i < N; i++) { back[i] = dryAt(i, S.day) ? 9 : 0; if (!back[i]) n[i < SIDE ? 0 : 1]++; }
     S.let = { day: S.day, n: n, back: [0, 0], half: [null, null], told: [Infinity, Infinity], gone: [0, 0], ended: 0 }; S.hands++;
   }
@@ -75,7 +86,7 @@
       if (dryAt(i, S.day)) { away[i] = 0; if (L && !back[i]) back[i] = 9; continue; }
       if (S.grip) { x = zero[i] - month(states[i], S.day); if (x < 0) away[i] += (x - away[i]) * Math.min(1, dt * 14); continue; }
       if (away[i] < 0) { x = O.push(away[i], month(states[i], S.day), years); if (x === -Infinity) { ended[i] = S.day; away[i] = 0; if (L && !back[i]) { back[i] = 8; L.ended++; x = i < SIDE ? 0 : 1; if (++L.gone[x] * 2 > L.n[x] && L.half[x] === null && L.told[x] === Infinity) L.told[x] = S.now + FALLING; } continue; } away[i] = x; }
-      if (L && !back[i] && away[i] > -0.35 * (month(states[i], S.day) - zero[i])) { back[i] = 1; x = i < SIDE ? 0 : 1; if (++L.back[x] * 2 >= L.n[x] && L.half[x] === null) { L.half[x] = (S.day - L.day) / MONTH; L.told[x] = S.now + FALLING; } }
+      if (L && !back[i] && month(flows[i], S.day) + away[i] * stretch[i] >= 0.65 * usual[i]) { back[i] = 1; x = i < SIDE ? 0 : 1; if (++L.back[x] * 2 >= L.n[x] && L.half[x] === null) { L.half[x] = (S.day - L.day) / MONTH; L.told[x] = S.now + FALLING; } }
     }
   }
 
@@ -179,29 +190,36 @@
   }
 
   /* ---------- the chairs: one for every dated statement, and a last one ---------- */
-  var GAP = 10.5, FIRST = 312, LAST = FIRST - GAP * CHAIRS.length - 6;
-  var row = CHAIRS.map(function (c, i) { var side = i % 2 ? 1 : -1; return { x: side * 2.9, z: FIRST - GAP * i, lift: -9, turn: -side * 0.12, kind: c.judge ? 1 : 0, cell: i }; });           // a light in the seat where a judge is named
+  var FIRST = 312, LAST = 96, GAP = (FIRST - 6 - LAST) / CHAIRS.length, SECOND = 6.4;
+  /* a light in the seat where a judge is named; wet through where the statement has read the measured water itself */
+  var row = CHAIRS.map(function (c, i) { var side = i % 2 ? 1 : -1; return { x: side * 2.9, z: FIRST - GAP * i, lift: -9, turn: -side * 0.12, kind: c.judge ? 1 : c.wet ? 2 : 0, cell: i, late: c.late }; });
   row.push({ x: 0, z: LAST, lift: -9, turn: 0, kind: 0, cell: CHAIRS.length });
-  function rise(t) { row.forEach(function (c, i) { var u = Math.max(0, Math.min(1, (t - 0.3 - i * 0.14) / 2.6)); if (calm) u = 1; c.lift = -5.2 * Math.pow(1 - u, 3) - (u ? 0 : 4); }); }
+  /* first the twenty that were found first, and the last one; then, into the gaps, the nine of the second search */
+  (function () { var a = 0, b = 0; row.forEach(function (c) { c.at = c.late ? SECOND + 0.24 * b++ : 0.3 + 0.14 * a++; }); })();
+  function rise(t) { row.forEach(function (c) { var u = Math.max(0, Math.min(1, (t - c.at) / 2.6)); if (calm && t >= c.at) u = 1; c.lift = -5.2 * Math.pow(1 - u, 3) - (u ? 0 : 4); }); }
+  function place(id) { for (var i = 0; i < CHAIRS.length; i++) if (CHAIRS[i].id === id) return i; return -1; }
   function ahead() { for (var i = 0; i < CHAIRS.length; i++) if (row[i].z < S.cam.z - 4.5) return i; return CHAIRS.length; }
 
   /* ---------- the seat: one made Atlantic by the day, and whoever sits there says when it has ended ---------- */
-  var FALLING = 2.8, ANSWER = { after: 1.1, speed: 58, carry: 0.2 }, HALVES = Math.floor((END - 1 - OPEN) * 2), FAST = 365.25 / 0.75, SLOW = 0.8, RUNUP = 9, PATIENCE = 6, GIVEUP = 730, sky = null, seatWorker = null;
+  var FALLING = 2.8, ANSWER = { after: 1.1, speed: 58, carry: 0.2 }, HALVES = Math.floor((END - 1 - OPEN) * 2), FAST = 365.25 / 0.75, SLOW = 0.8, RUNUP = 9, PATIENCE = 6, GIVEUP = 730, AFTER = 3 * 365.25, HOLD = 3, CHANCES = 4, sky = null, gusts = null, seatWorker = null;
+  var NOTHING = 0, DRY = 1, SOME = 2;                              // what comes: nothing; an end that runs dry; an end that leaves some water
   function sit() {
     var seed = 1 + Math.floor(Math.random() * 99990); if (still) seed = S.nextSeat || S.seed * 13 + 5;
-    var r = O.rng(seed), set = S.nextSet === undefined ? r.u() < 0.5 : S.nextSet, x, f, t = 0;
-    do { x = O.made(seed * 7 + 700001 + t, set, MONTHS); f = O.asFlow(x, D.monthly_mean, D.monthly_sd, 240); t += 1000003; } while (f.dry >= 0 && f.dry * MONTH < OPEN + 365);   // running when the visitor sits down
-    sky = sky || O.weather(moc, D.first_day, D.monthly);
-    var half = O.days(f, sky, seed, OPEN, OPEN + HALVES / 2), stops = O.stops(half), run = new Uint16Array(HALVES), next = new Float32Array(HALVES), since = new Float32Array(HALVES), q, h;
+    var r = O.rng(seed), kind = S.nextKind === undefined ? Math.floor(r.u() * 3) : S.nextKind, f, low, t = 0;
+    /* an ocean that ends, ends while somebody sits here: a year after the open record at the earliest, four before 2070 at the latest */
+    do { f = O.asFlow(O.made(seed * 7 + 700001 + t, kind !== NOTHING, MONTHS), D.monthly_mean, D.monthly_sd, 240); low = O.under(f); t += 1000003; } while (kind !== NOTHING && (low * MONTH < OPEN + 365 || low * MONTH > END - AFTER || f.dry * MONTH > END - GIVEUP - 60));
+    if (kind === SOME) f = O.leave(f, 2 + 4 * r.u());
+    sky = sky || O.weather(moc, D.first_day, D.monthly); gusts = gusts || O.swings(moc);
+    var half = O.days(f, sky, seed, OPEN, OPEN + HALVES / 2, gusts), stops = O.stops(half), run = new Uint16Array(HALVES), next = new Float32Array(HALVES), since = new Float32Array(HALVES), q, h;
     stops.forEach(function (s) { for (var k = 0; k < s.half; k++) run[s.from + k] = k + 1; });
     for (q = 1e6, h = HALVES - 1; h >= 0; h--) { q = run[h] ? 0 : q + 1; next[h] = q; } for (q = 1e6, h = 0; h < HALVES; h++) { q = run[h] ? 0 : q + 1; since[h] = q; }
-    var end = stops.length && set ? stops[stops.length - 1] : null; if (end && end.back) end = null;
-    S.seat = { set: set, f: f, half: half, stops: stops, end: end, run: run, next: next, since: since, bits: new Int16Array(READINGS).fill(-1), slow: 0, cries: [], ears: N, word: "", wordAt: -99, over: false };
+    var end = stops.length && kind === DRY ? stops[stops.length - 1] : null; if (end && end.back) end = null;
+    S.seat = { kind: kind, low: kind === NOTHING ? Infinity : low * MONTH, f: f, half: half, stops: stops, end: end, run: run, next: next, since: since, bits: new Int16Array(READINGS).fill(-1), slow: 0, hold: 0, holdOf: -1, chances: 0, cries: [], ears: N, word: "", wordAt: -99, over: false };
     if (seatWorker) seatWorker.terminate();
     try { seatWorker = new Worker("reader.js"); } catch (e) { seatWorker = null; return; }
     var seat = S.seat, jobs = []; for (q = 10; q < READINGS; q++) jobs.push([0, q]);
     seatWorker.onmessage = function (e) { e.data.got.forEach(function (g) { seat.bits[g[1]] = g[2]; }); };
-    seatWorker.postMessage({ flows: [f.flow], own: Float64Array.from(D.monthly), limits: D.limits, seed: seed }); seatWorker.postMessage({ jobs: jobs });
+    seatWorker.postMessage({ flows: [O.monthsOf(f, half, OPEN)], own: Float64Array.from(D.monthly), limits: D.limits, seed: seed }); seatWorker.postMessage({ jobs: jobs });
   }
   function halfAt(day) { return Math.max(0, Math.min(HALVES - 1, Math.floor((day - OPEN) * 2))); }
   /* in quick time the eye gets months, as before; near a stop it gets the days */
@@ -210,23 +228,29 @@
     var m = O.line(s.f.flow, day), k = Math.max(0, Math.min(1, (90 - S.pace) / 70)); return Math.max(0, m + (v - m) * k);
   }
   /* Time runs at a year in three quarters of a second and slows before every stop, down to a day in little more than a
-     second. The longer nothing falls, the faster the days go by. Steps of a sixtieth of a second, so that no stop is missed. */
+     second. The longer nothing falls, the faster the days go by. On the day that was agreed on, time holds its breath: now it is
+     up to whoever sits there. Steps of a sixtieth of a second, so that no stop is missed. */
   function ride(dt) {
-    var s = S.seat;
+    var s = S.seat, called = s.cries[s.cries.length - 1], waits = called && called.good !== false;
+    if (s.hold > 0 && !waits) { s.hold -= dt; return; }
     while (dt > 1e-6 && !s.over) {
       var t = Math.min(dt, 1 / 60), h = halfAt(S.day), dry = s.run[h] / 2, near = Math.min(s.next[h], s.since[h]) / 2, g = 1 + s.slow / PATIENCE * Math.exp(-dry / 3);
       S.pace = Math.min(FAST, SLOW * g * Math.pow(1 + dry / 6, 1.6) + RUNUP * g * near); if (S.pace < FAST / 8) s.slow += t;
       S.day = Math.min(OPEN + HALVES / 2 - 0.5, S.day + S.pace * t); dt -= t;
       var now = halfAt(S.day);
       for (h = h + 1; h <= now; h++) if (!s.run[h] && s.run[h - 1]) returned(s.run[h - 1] / 2);
-      if (s.run[now] / 2 > GIVEUP || now >= HALVES - 1) s.over = true;
+      if (!waits && s.run[now] / 2 >= S.terms && s.holdOf !== now - s.run[now]) { s.holdOf = now - s.run[now]; s.hold = HOLD; if (S.day > s.low) s.chances++; break; }
+      if (s.run[now] / 2 > GIVEUP || now >= HALVES - 1 || s.kind === SOME && (S.day > s.low + AFTER || s.chances >= CHANCES) && !waits && s.half[now] > s.f.rest) s.over = true;      // an end that leaves water closes on running water, after three years or after four silences as long as agreed
     }
   }
   function word(t) { S.seat.word = t; S.seat.wordAt = S.now; }
   function daysOf(n) { n = Math.max(1, Math.round(n)); return n === 1 ? "one day" : n + " days"; }
   function returned(n) {
     var s = S.seat, c = s.cries[s.cries.length - 1];
-    if (c && c.good === null) { c.good = false; s.ears = Math.floor(s.ears / 2); word("It came back after " + daysOf(n) + ". Half the posts will not answer you again."); }
+    if (c && c.good === null) {
+      c.good = false; if (!c.kept) s.ears = Math.floor(s.ears / 2);                    // agreed beforehand is agreed: nobody leaves over it
+      word("It came back after " + daysOf(n) + ". " + (c.kept ? "But you had kept your word, and nobody stops listening." : "You had said " + S.terms + ". Half the posts will not answer you again."));
+    }
     else word("It came back after " + daysOf(n) + ".");
   }
   /* who listens longest: behind the chair the near posts, so that every false cry is answered from half as far; before it, evenly */
@@ -239,7 +263,7 @@
   /* the cry. Whoever sits here blows the horn, and the posts that still listen take it up along the gorge */
   function cry() {
     var s = S.seat; if (!s || s.over || S.phase !== "seat" || s.cries.length && s.cries[s.cries.length - 1].good === null) return;
-    var dry = s.run[halfAt(S.day)] / 2, c = { day: S.day, dry: dry, ears: s.ears, good: null }, loud = S.sound && S.sound.isOn(); s.cries.push(c);
+    var dry = s.run[halfAt(S.day)] / 2, c = { day: S.day, dry: dry, ears: s.ears, good: null, kept: dry >= S.terms, after: S.day >= s.low }, loud = S.sound && S.sound.isOn(); s.cries.push(c);
     flare[OURS] = S.now; lit[OURS] = S.now + 6; if (loud) S.sound.horn(0b0010101, 0, 20, 0, true);
     for (var i = 0; i < N; i++) if (rank[i] < s.ears) {            // the answer runs away down the gorge, as far as anybody still listens
       var d = Math.abs(G.fallZ(i % SIDE) - S.cam.z), wait = ANSWER.after + d / ANSWER.speed + Math.random() * 0.3; flare[i] = S.now + wait; lit[i] = S.now + wait + 6;
@@ -272,43 +296,47 @@
       [Y(2019, 10), "Which wall has nothing coming?"],
       [Y(2022, 6), ""]
     ],
-    chairs: ["Since 2019, someone has put a year on the end twenty times. Each has a chair.",
-      "A light is on in this one. It is a wager, and a wager needs a judge: whoever asked the question.",
-      "Eighteen come from research. None says who would sit there and count.",
-      "The other wager. Its judge: “multiple credible scientific reports”.",
-      "Three say how low the water must be. None says who reads the gauge.",
-      "The last chair has no year on it, and no name."]
+    chairs: { first: "Since 2019, someone has put a year on the end. We counted twenty times, and each has a chair.",
+      second: "A second search found nine more.",
+      MAN: "A light is on in this one. It is a wager, and a wager needs a judge: whoever asked the question.",
+      early: "Twenty-seven come from research. None says who would sit there and count.",
+      MC25: "This one is wet. It has read the water at the head of the gorge: no collapse by 2050, if the slope goes on as it is.",
+      MET: "The other wager. Its judge: “multiple credible scientific reports”.",
+      late: "Eight of them say how low the water must be. None says that it must be gone.",
+      RC26: "Wet as well. The same water, the same slope, and by 2100 it is close to where it tips.",
+      last: "The last chair has no year on it, and no name. How long must it be silent before you call it the end?" }
   };
   function cue(list) { var t = null; for (var i = 0; i < list.length; i++) if (S.day >= list[i][0]) t = list[i][1]; if (t !== null) say(t); }
 
   function enter(phase) {
     var was = S.phase; S.phase = phase; S.since = 0; S.skip = false; S.auto = true; document.body.dataset.phase = phase;
-    show("gate", phase === "gate"); show("band", phase !== "gate"); show("ask", phase === "wager"); show("act", false); show("skip", /^(stop|draw|after|chairs)$/.test(phase)); aside(""); $("ask").classList.toggle("alone", phase === "reach");
+    show("gate", phase === "gate"); show("band", phase !== "gate"); show("ask", phase === "wager"); show("act", false); show("terms", false); show("deed", true); S.asked = false; show("skip", /^(stop|draw|after|chairs)$/.test(phase)); aside(""); $("ask").classList.toggle("alone", phase === "reach");
     if (phase !== "seat" && phase !== "judged") S.seat = null;
     if (phase !== "wager" && S.grip) { S.gripAt = -99; grip(false); }
     if (phase === "stop") { S.day = lastDay = dayOf(2009, 12, 14); S.pace = 1 / 1.5; S.playing = true; S.on = 0; S.veil = 0; glide({ x: 0, z: 172, yaw: 0 }, 24); }
-    if (phase === "draw") { S.day = lastDay = 0; S.playing = true; S.veil = 0; S.choice = null; glide({ x: 0, z: G.FAR - 22, yaw: 0 }, 22); }
+    if (phase === "draw") { S.day = lastDay = 0; S.playing = true; S.veil = 0; S.choice = null; S.near = false; glide({ x: 0, z: G.FAR - 22, yaw: 0 }, 22); }
     if (phase === "end") { S.day = OPEN; S.playing = false; S.pace = 0; say("22 March 2024. Here the open record ends."); }
-    if (phase === "wager") { S.playing = true; S.pace = 365.25 / 5; }
+    if (phase === "wager") { S.playing = true; S.pace = 365.25 / 5; if (S.now - S.moved > 5 && S.cam.z < G.FAR - 40) glide({ x: 0, z: G.FAR - 22, yaw: 0 }, 8); }
     if (phase === "after") { S.playing = true; S.pace = 365.25 / 0.9; var s = S.choice ? 1 : -1; say("You stand on the " + wallName[S.choice] + ". Time runs on, a year in less than a second."); if (S.now - S.moved > 5) glide({ x: s * 7, z: 360, yaw: s * 0.10 }, 36); }
     /* the wall that ended, seen for eight seconds before a word: rock, and the horns still sounding over it */
     if (phase === "over") { S.day = END - 1; S.playing = false; S.result = null; say(""); var side = S.held ? -1 : 1; if (S.now - S.moved > 3 || S.skipped) glide({ x: -side * 7, z: Math.max(150, Math.min(400, S.cam.z)), yaw: side * 0.72 }, 4.5); nextRound = S.now + 1.2; }
     /* the hand once more, before the closed head of the gorge */
     if (phase === "reach") { S.on = 0; S.playing = false; S.reach = 0; S.pace = 0; say(""); glide({ x: 0, z: 124, yaw: 0 }, 6); }
     if (phase === "chairs") { S.on = 0; S.playing = true; S.pace = 0; S.day = lastDay = END - 1; if (was === "gate" || was === "free") S.veil = 1; S.leg = 0; S.legAt = 0; rise(0); say(""); }
-    if (phase === "seat") { S.settled = was === "judged"; sit(); S.on = 0; S.playing = true; S.pace = 0; S.day = lastDay = OPEN; before = 10; rise(99); deed("Blow the horn"); glide({ x: 0, z: LAST - 1.1, yaw: 0 }, 3.2); say("From here falls one made Atlantic, with its days and its weather."); }
+    if (phase === "seat") { S.settled = was === "judged"; S.terms = S.terms || 14; sit(); S.on = 0; S.playing = true; S.pace = 0; S.day = lastDay = OPEN; before = 10; rise(99); deed("Blow the horn"); glide({ x: 0, z: LAST - 1.1, yaw: 0 }, 3.2); say("From here falls one made Atlantic, with its days and its weather."); }
     if (phase === "judged") { S.playing = false; judged(); }
     buttons();
   }
   function aside(t) { $("aside").textContent = t; $("aside").hidden = !t; }
   /* the one thing to do now, and what else there is */
   function deed(what, others) { $("deed").textContent = what; $("deed").disabled = false; $("ears").textContent = ""; show("again", others); show("on", others); }
+  function terms(label) { $("terms-label").textContent = label; show("terms", true); $("terms").querySelector("button").focus({ preventScroll: true }); }
   function offer() { show("act", true); $("deed").focus({ preventScroll: true }); }
   function months(v) { v = Math.max(1, Math.round(v)); return v === 1 ? "one month" : v + " months"; }
   function wager() {
     var L = S.let, h, t, w, was = function (q) { return t[q] && h[q] !== null; };
     if (S.grip) return S.now - S.gripAt < 4.2 ? "You hold the water back. The last of it falls." : "Nothing falls. Let go, and see which wall comes back first.";
-    if (!L) return S.since < 9 ? "Which wall has nothing coming? Time runs on. Stand on the one you trust." : "Press and hold the water back. Then let go.";
+    if (!L) return S.since < 9 ? "Which wall has nothing coming? Time runs on. Stand on the one you trust." : "Press and hold the water back, then let go. What is near its end comes back late, or not at all.";
     h = L.half; t = L.told.map(function (at) { return S.now >= at; });      // the eye first: the water has to fall before a word says so
     if (was(0) && was(1)) return "Half the left wall was back after " + months(h[0]) + ", half the right after " + months(h[1]) + "." + (L.ended ? " " + (L.ended === 1 ? "One fall" : L.ended + " falls") + " will not come back." : "");
     w = was(0) ? 0 : 1; if (!was(w)) return "";
@@ -324,6 +352,7 @@
       "In March 2024, " + q.set.horns + " of 60 horns sounded there, and " + q.held.horns + " of 60 on the wall with nothing coming.",
       "A post reads once a year, and over the years a false horn becomes likely: by 2024, " + q.once + " of the 60 posts with nothing coming had sounded at least once. Our own post has sounded once too.",
       "Left alone, " + q.readBefore + " of the falls a post had read would have run dry by 2070. At the last March before, " + q.last + " of their posts sounded, at the first March after, " + q.after + ".",
+      years.length === N ? "The method that gave 2065, set on the twenty measured years of each fall, named a year before 2100 for " + dated(1 - S.held) + " of the 60 with the end set, and for " + dated(S.held) + " of the 60 with nothing coming." : "",
       S.hands ? "You held the water back " + (S.hands === 1 ? "once" : S.hands === 2 ? "twice" : S.hands + " times") + ". In this equation " + (by ? by + (by === 1 ? " fall" : " falls") : "no fall") + " did not survive it." : ""];
     $("visit").replaceChildren.apply($("visit"), lines.filter(Boolean).map(function (t) { var p = document.createElement("p"); p.textContent = t; return p; })); show("visit-box", true);
     deed("Go on", true); offer();
@@ -331,17 +360,23 @@
   function dayName(day) { var d = dateOf(day); return d.getUTCDate() + " " + NAMES[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
   /* of silences that had lasted this many days, the share that was the end: the largest length in the table that is not longer */
   function silence(n) { var t = CRYNUMBERS.silence.lasted, k = 0; while (k + 1 < t.length && t[k + 1].days <= n) k++; return t[k]; }
+  /* what the visitor's terms are worth: six hundred made oceans of each of the three kinds, called at the first silence that long */
+  function worth(days) {
+    var k = CRYNUMBERS.rest.kinds, of = function (kind) { return k[kind].terms.filter(function (t) { return t.days === days; })[0]; }, h = of("held"), d = of("dry"), l = of("rest");
+    var after = function (n) { return n < 45 ? n + " days" : n < 700 ? months(n / 30.44) : Math.round(n / 365.25) + " years"; };
+    return "On six hundred made oceans of each kind, " + days + " days of silence give " + (h.early || "no") + " false calls with nothing coming and " + (d.early || "none") + " too early where an end comes. The " + (d.early ? "others" : "calls") + " come " + after(d.wait) + " after an end that runs dry, " + after(l.wait) + " after one that leaves water" + (l.never > 9 ? "; in " + l.never + " of these the call never comes" : "") + ".";
+  }
   function judged() {
-    var s = S.seat, good = s.cries.filter(function (c) { return c.good; })[0], wrong = s.cries.filter(function (c) { return c.good === false; }).length, back_ = s.stops.filter(function (q) { return q.back; }), longest = 0, reads = 0, on = 0, k, stop = s.end ? s.end.from / 2 + OPEN : Infinity, last = null;
-    back_.forEach(function (q) { longest = Math.max(longest, q.half / 2); });
+    var s = S.seat, good = s.cries.filter(function (c) { return c.good; })[0], right = s.cries.filter(function (c) { return c.after; }).length, back_ = s.stops.filter(function (q) { return q.back; }).length, stop = Math.min(s.low, s.end ? s.end.from / 2 + OPEN : Infinity), reads = 0, on = 0, last = null, k;
     for (k = 11; k < READINGS; k++) if (dayOf(2014 + k, 3, 22) < stop && s.bits[k] >= 0) { reads++; last = s.bits[k] > 0; if (last) on++; }
-    var times = function (q) { return q === 1 ? "once" : q === 2 ? "twice" : q + " times"; }, t = silence(good ? Math.max(1, good.dry) : 5.5), n = Math.max(1, Math.ceil(good ? good.dry : 0));
-    if (s.end) say(good ? "You called it on day " + n + ", and the water never came back. " + (good.ears === N ? "All the posts took up your horn." : "You had called " + times(wrong) + " before, so " + good.ears + " of 120 posts took it up.")
-      : "On " + dayName(stop) + " the water stopped for good. You sat there, and nobody said so.");
-    else say("Nothing was coming. " + (back_.length ? "The water stopped " + times(back_.length) + " and always came back." : "The water never stopped.") + (wrong ? " You called " + times(wrong) + ", and " + s.ears + " of 120 posts would still answer." : ""));
-    aside((good ? "Whoever calls every silence once it has lasted " + daysOf(t.days) : "Whoever calls every silence once it has lasted five and a half days") + " is right " + Math.round(100 * t.end / t.stops) + " times in a hundred. "
-      + (reads ? "The horn in front of you, which reads the water every March, was on at " + on + " of " + reads + " readings" + (s.end ? ", and at the last before the end it was " + (last ? "on" : "silent") : "") + ". " : "") + "None of the eighteen dates from research says who should sit here.");
-    deed("Sit down again", true); offer();
+    var times = function (q) { return q === 1 ? "once" : q === 2 ? "twice" : q + " times"; }, called = s.cries.length, month_ = NAMES[dateOf(s.low === Infinity ? 0 : s.low).getUTCMonth()] + " " + dateOf(s.low === Infinity ? 0 : s.low).getUTCFullYear();
+    if (s.kind === DRY) say(good ? "You called it on day " + Math.max(1, Math.ceil(good.dry)) + ", and the water never came back. " + (good.ears === N ? "All the posts took up your horn." : "By then only " + good.ears + " of 120 posts took it up.")
+      : "On " + dayName(OPEN + s.end.from / 2) + " the water stopped for good. " + (called ? "You had called before, and not again." : "You sat there, and nobody said so."));
+    else if (s.kind === SOME) say("It ended in " + month_ + ", and the water still runs. " + (right === 1 ? "You called it once after that, and you were right, though the water came back." : right ? "You called it " + times(right) + " after that, and you were right each time, though the water came back."  : called ? "You had called before that, and not again." : "You never called it."));
+    else say("Nothing was coming. " + (back_ ? "The water stopped " + times(back_) + " and always came back." : "The water never stopped.") + (called ? " You called " + times(called) + ", and " + s.ears + " of 120 posts would still answer." : ""));
+    aside((s.kind === SOME ? s.f.rest.toFixed(0) + " million cubic metres a second are left. None of the papers says that it must be gone. " : "") + worth(S.terms)
+      + (reads ? " The horn in front of you was on at " + on + " of " + reads + " readings" + (s.kind !== NOTHING ? ", and at the last before the end it was " + (last ? "on" : "silent") : "") + "." : ""));
+    show("deed", false); show("again", true); show("on", true); $("ears").textContent = ""; show("act", true); terms("Sit down again, and call it the end after");
   }
 
   /* ---------- horns ---------- */
@@ -361,17 +396,24 @@
     S.rounds++;
   }
 
-  /* ---------- the walk past the chairs: a halt at each of the two with a light on, and fast past the others ---------- */
-  var LEGS = [{ z: row[0].z + 8.2, x: -1.5, yaw: -0.10, go: 3.6, stay: 9.5 }, { z: row[12].z + 8.2, x: -1.5, yaw: -0.10, go: 10.5, stay: 5 }, { z: LAST + 11, x: 0, yaw: 0, go: 9, stay: 1e9 }];
+  /* ---------- the walk past the chairs: a halt at five of them, and fast past the others ---------- */
+  var HALTS = [["MAN", 3.6, 10.8], ["MC25", 5.2, 5.2], ["DD25", 3.6, 7.4], ["MET", 2.4, 4.2], ["RC26", 4.8, 5.2]];
+  var LEGS = HALTS.map(function (h) { var i = place(h[0]), s = row[i].x < 0 ? -1 : 1; return { id: h[0], z: row[i].z + 8.2, x: s * 1.5, yaw: s * 0.10, go: h[1], stay: h[2] }; });
+  LEGS.push({ id: "last", z: LAST + 11, x: 0, yaw: 0, go: 4.6, stay: 1e9 });
+  /* the method behind the chair of 2065 has read the visitor's own falls. Where it put a year before 2100, the lamp is on */
+  function asked() { return "The method behind this one has read your falls. It put a year before 2100 on " + (dated(1 - S.held) || "none") + " of the 60 with an end, and on " + (dated(S.held) || "none") + " of the 60 with none."; }
   function chairs(dt) {
-    rise(S.since); S.legAt += S.playing ? dt : 0; var leg = LEGS[S.leg], t = S.legAt, w = cues.chairs;
+    rise(S.since); S.legAt += S.playing ? dt : 0; var leg = LEGS[S.leg], t = S.legAt, w = cues.chairs, at = ahead(), there = t > leg.go - 1.2, id;
     if (S.auto && S.legAt <= dt + 1e-6) glide({ x: leg.x, z: leg.z, yaw: leg.yaw }, leg.go);
     if (S.auto && S.now - S.moved < 0.5) S.auto = false;              // whoever walks alone is not led any further
     if (S.auto && t > leg.go + leg.stay) { S.leg++; S.legAt = 0; }
-    var at = ahead();
-    if (S.auto) say(S.leg === 0 ? (t < 1.2 ? "" : t < 7 ? w[0] : w[1]) : S.leg === 1 ? (t < 0.4 ? "" : t < leg.go - 1.5 ? w[2] : w[3]) : t < 0.8 ? "" : t < leg.go - 1.5 ? w[4] : w[5]);
-    else say(at === 0 ? w[1] : at < 12 ? w[2] : at === 12 ? w[3] : at < CHAIRS.length ? w[4] : w[5]);
-    if ($("act").hidden && S.cam.z < LAST + 12.5) { deed("Sit down"); offer(); show("skip", false); }
+    id = S.auto ? (there ? leg.id : "") : at < CHAIRS.length ? CHAIRS[at].id : "last"; S.asked = id === "DD25";
+    if (S.auto && S.leg === 0) say(t < 1.2 ? "" : t < SECOND - 0.3 ? w.first : t < SECOND + 3.7 ? w.second : w.MAN);
+    else if (id === "DD25") say(asked());
+    else if (w[id] && id !== "first") say(w[id]);
+    else if (S.auto) say(t < 0.4 ? "" : leg.id === "MC25" ? w.early : leg.id === "RC26" ? w.late : "");
+    else say(at < place("MET") ? w.early : w.late);
+    if ($("terms").hidden && S.cam.z < LAST + 12.5) { terms("Sit down, and call it the end after"); aside("Six days is the longest silence in twenty years of measurements."); show("skip", false); }
   }
 
   /* ---------- one step ---------- */
@@ -386,18 +428,20 @@
       var to = Math.min(END - 1, S.day + S.pace * dt), next = readingAt(to); S.wait = next > readingAt(S.day) && !known(next);
       S.day = S.wait ? Math.max(S.day, dayOf(2014 + next, 3, 22) - 0.01) : to;
     } else S.wait = false;
+    if (S.phase !== "gate") date(1);
     if (!S.seat) hand(dt); step(dt);
     if (S.phase === "stop") { cue(cues.stop); if (S.day >= dayOf(2010, 1, 2)) enter("draw"); }
     else if (S.phase === "draw") {
       while (S.on < SIDE && G.fallZ(S.on) < S.cam.z + 14) S.on++; if (S.since > 17) S.on = SIDE;
+      if (S.day >= Y(2021, 9) && !S.near) { S.near = true; if (S.now - S.moved > 5) glide({ x: 0, z: 205, yaw: 0 }, 8.5); }      // the record closes before the eye, not far off
       cue(cues.draw); if (S.day >= OPEN) enter("end");
-    } else if (S.phase === "end") { if (S.since > 8 && known(10)) enter("wager"); else if (S.since > 3.8) say("What the Atlantic has done since, the open file does not say."); }
+    } else if (S.phase === "end") { if (S.since > 8 && known(10)) enter("wager"); else if (S.since > 3.8) say("The mist is not the water’s. It stands for a count we do not have."); }
     else if (S.phase === "wager") { S.on = SIDE; if (!S.wait) say(wager()); if (S.day >= END - 1) enter("over"); }
     else if (S.phase === "over") { S.on = SIDE; if (S.since > 8.5 && !S.result) verdict(); }
     else if (S.phase === "reach") {                                 // the button is the same. Nothing answers it
       var r = S.reach ? S.now - S.reach : S.since > 22 ? 3 : -1;
       if (r < 0) { if (S.since > 4) say("And the Atlantic?"); if (S.since > 6 && $("ask").hidden) show("ask", true); }
-      else if (r < 2.6) say(""); else if (r < 7.5) say("Nothing answers. No hand reaches it."); else say("The tests have to wait until the weather pushes it, and then watch how it comes back.");
+      else if (r < 2.6) say(""); else if (r < 7.5) { var lost = 0; for (var u = 0; u < N; u++) if (ended[u] < Infinity) lost++; say("Nothing answers. No hand reaches it, and none should." + (lost ? " " + (lost === 1 ? "One" : lost) + " of your falls did not survive yours." : "")); } else say("The tests have to wait until the weather pushes it, and then watch how it comes back.");
       if (r > 8.5 && $("act").hidden) { show("ask", false); deed("Go on to the dates"); offer(); }
     }
     else if (S.phase === "chairs") chairs(dt);
@@ -407,9 +451,10 @@
       if ($("act").hidden && S.since > 4.2) offer();
       var open_ = last && last.good === null; $("deed").disabled = !!(open_ || last && last.good); if (S.since > 4.2) $("ears").textContent = s.ears + (s.ears === 1 ? " post listens" : " posts listen");
       if (S.since < 5.2) say("From here falls one made Atlantic, with its days and its weather.");
-      else if (S.since < 11 && !s.cries.length && !dry) say("Perhaps nothing is coming. Perhaps the end is set. When it has ended, blow the horn.");
+      else if (S.since < 11 && !s.cries.length && !dry) say("Perhaps nothing is coming. Perhaps an end is set. When you think that it has ended, blow the horn.");
       else if (s.word && S.now - s.wordAt < 3.2) say(s.word); else if (dry && last && last.good) say("It does not come back.");
-      else if (dry > 5.5) say(dry < 25 ? "In twenty years of measurements the longest silence lasted some five days." : dry < 365 ? "Is it over? Nobody else will say." : "A year without water.");
+      else if (dry >= S.terms && !open_ && dry < 365) say("No water for " + S.terms + " days. That is what you agreed to call the end.");
+      else if (dry > 6) say(dry < 25 ? "In twenty years of measurements the longest silence lasted six days." : dry < 365 ? "Is it over? Nobody else will say." : "A year without water.");
       else say(dry ? "It has stopped." : "");
       if (s.over) { if (!s.done) s.done = S.now; if (S.now - s.done > 1.6) enter("judged"); }
     }
@@ -421,11 +466,12 @@
     var shut = !S.seat && S.day >= OPEN - 0.5; S.veil += ((shut ? 1 : 0) - S.veil) * Math.min(1, dt * (shut ? 0.55 : S.seat ? 0.9 : 3));
     /* lamps follow the readings; a horn is one round of the year */
     var k = readingAt(S.day), i;
-    for (i = 0; i < N; i++) aim[i] = (i % SIDE) < S.on && bitsAt(i, S.day) ? 1 : 0; aim[OURS] = (S.seat ? S.seat.bits[Math.min(READINGS - 1, k)] > 0 : bitsAt(OURS, S.day)) ? 1 : 0;
+    for (i = 0; i < N; i++) aim[i] = S.asked ? (years[i] < 2100 ? 1 : 0) : (i % SIDE) < S.on && bitsAt(i, S.day) ? 1 : 0; aim[OURS] = (S.seat ? S.seat.bits[Math.min(READINGS - 1, k)] > 0 : bitsAt(OURS, S.day)) ? 1 : 0;
     if (S.seat) for (i = 0; i <= N; i++) aim[i] = S.now >= flare[i] && S.now < lit[i] ? 1 : i < N ? (rank[i] < S.seat.ears ? 0.2 : 0) : aim[i];      // a glow at every post that still listens
     for (i = 0; i <= N; i++) { var t = S.now - flare[i], up = calm || t < 0 || t > 4 ? 0 : Math.min(1, t / 0.12) * Math.exp(-Math.max(0, t - 0.12) * 1.5); lamps[i] += (aim[i] * (0.8 + 0.95 * up) - lamps[i]) * Math.min(1, dt * 9); }
     if (k !== before) { if (k >= 0 && S.playing && !/^(reach|chairs)$/.test(S.phase)) { sound("new"); nextRound = S.now + 9; } before = k; }
     else if (k >= 0 && S.now > nextRound && !/^(reach|chairs|seat|judged)$/.test(S.phase)) { sound("again"); nextRound = S.now + (S.phase === "over" ? 4.4 : 6); }
+    for (i = 0; i < N; i++) bare[i] += ((!S.seat && dryAt(i, S.day) ? 1 : S.seat ? bare[i] : 0) - bare[i]) * Math.min(1, dt * (still ? 4 : 0.7));
     scene.pour(S.now, fill);
     /* the air and the ear follow the water that lands now */
     var land = [0, 0], m = 0; scene.falls.forEach(function (f, q) { land[q < SIDE ? 0 : 1] += Math.max(0, scene.edge(f.idx, S.now - f.T)); });
@@ -433,7 +479,7 @@
     S.land = [land[0], land[1], Math.max(0, scene.edge(OURS, S.now - scene.headTime)) / D.mean * (1 - Math.min(1, S.veil * 1.1))];
     if (S.sound) { var e = S.playing && S.pace < 3 ? series(wind, S.day) : 3; S.sound.water(S.land[2], land[0], land[1], isNaN(e) ? 0 : Math.max(0, Math.min(1, (-e - 1) / 8)), S.cam.z, S.cam.yaw); }
   }
-  function paint() { size(); scene.draw(S.cam, { now: S.now, wet: S.wet, veil: S.veil, lamps: lamps, dim: 0, chairs: S.phase === "chairs" || S.seat ? row : null }); hud(); }
+  function paint() { size(); scene.draw(S.cam, { now: S.now, wet: S.wet, veil: S.veil, lamps: lamps, bare: bare, dim: 0, chairs: S.phase === "chairs" || S.seat ? row : null }); hud(); }
 
   var hudAt = -1;
   function hud() {
@@ -477,8 +523,8 @@
     S.playing = !S.playing; if (S.playing && !S.pace) S.pace = 365.25 / 4.4; buttons();
   });
   $("pace").addEventListener("click", function () { if (S.phase === "over" || S.phase === "end") free(); if (S.phase !== "free") free(); S.pace = S.pace < 3 && S.pace > 0 ? 365.25 / 4.4 : 1 / 1.5; S.playing = true; buttons(); });
-  $("skip").addEventListener("click", function () { if (S.phase === "stop") enter("draw"); else if (S.phase === "draw") { S.on = SIDE; S.cam.z = Math.max(S.cam.z, G.FAR - 22); S.glide = null; enter("end"); } else if (S.phase === "after") { S.skip = true; S.playing = false; } else if (S.phase === "chairs") { rise(99); S.since = 99; S.auto = false; S.moved = S.now; S.glide = null; S.cam.x = 0; S.cam.yaw = 0; S.cam.z = LAST + 11; } });
-  function free() { if (S.grip) { S.gripAt = -99; grip(false); } S.phase = "free"; document.body.dataset.phase = "free"; S.seat = null; S.on = SIDE; say(""); aside(""); show("act", false); show("ask", false); show("skip", false); show("band", true); }
+  $("skip").addEventListener("click", function () { if (S.phase === "stop") enter("draw"); else if (S.phase === "draw") { S.on = SIDE; S.cam.x = 0; S.cam.yaw = 0; S.cam.z = 205; S.glide = null; enter("end"); } else if (S.phase === "after") { S.skip = true; S.playing = false; } else if (S.phase === "chairs") { rise(99); S.since = 99; S.auto = false; S.moved = S.now; S.glide = null; S.cam.x = 0; S.cam.yaw = 0; S.cam.z = LAST + 11; } });
+  function free() { if (S.grip) { S.gripAt = -99; grip(false); } S.phase = "free"; document.body.dataset.phase = "free"; S.seat = null; S.on = SIDE; say(""); aside(""); show("act", false); show("terms", false); show("ask", false); show("skip", false); show("band", true); }
   $("when").max = String(END - 1); $("when").addEventListener("input", function () { if (S.phase !== "free") free(); S.playing = false; S.day = +this.value; buttons(); });
   [["choose-left", 0], ["choose-right", 1]].forEach(function (q) { $(q[0]).addEventListener("click", function () { S.choice = q[1]; S.chose = S.day; enter("after"); }); });
   (function () {                                                     // press and hold; a key does it too, and a bare click holds for as long as the last water falls
@@ -490,7 +536,8 @@
     b.addEventListener("keyup", function (e) { if (key(e)) { e.preventDefault(); grip(false); } });
     b.addEventListener("click", function (e) { if (!e.detail && !S.grip) { grip(true); grip(false); } });
   })();
-  $("deed").addEventListener("click", function () { if (S.phase === "seat") cry(); else { enter({ over: "reach", reach: "chairs", chairs: "seat", judged: "seat" }[S.phase] || "seat"); canvas.focus({ preventScroll: true }); } });
+  Array.prototype.forEach.call(document.querySelectorAll("#terms button"), function (b) { b.addEventListener("click", function () { S.terms = +b.dataset.days; enter("seat"); canvas.focus({ preventScroll: true }); }); });
+  $("deed").addEventListener("click", function () { if (S.phase === "seat") cry(); else { enter({ over: "reach", reach: "chairs" }[S.phase] || "seat"); canvas.focus({ preventScroll: true }); } });
   $("on").addEventListener("click", function () { free(); S.day = Math.min(S.day, END - 2); buttons(); });
   $("again").addEventListener("click", function () { S.moved = -99; plant((S.seed * 7 + 13) % 99991 + 1); S.cam.z = 200; S.cam.x = 0; S.cam.yaw = 0; S.on = 0; S.veil = 0; enter("draw"); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-stop]"), function (b) { b.addEventListener("click", function () { var p = b.dataset.stop.split("-"); about(false); free(); S.day = dayOf(+p[0], +p[1], +p[2]); S.pace = 1 / 1.5; S.playing = true; S.moved = S.now; S.glide = null; S.cam.x = 0; S.cam.yaw = 0; S.cam.z = 190; buttons(); }); });
@@ -523,6 +570,6 @@
 
   /* the check, and anyone curious, can read the state and step the clock */
   CRY.app = { S: S, tick: tick, paint: paint, enter: enter, begin: begin, count: count, summary: summary, dayOf: dayOf, oursAt: oursAt, free: free, buttons: buttons,
-    read: function () { return { done: done, wanted: wanted, workers: workers.length }; }, known: known, bitsAt: bitsAt, scene: scene, plant: plant, grip: grip, cry: cry, chairs: row, ended: ended, OPEN: OPEN, END: END, silence: silence,
+    read: function () { return { done: done, wanted: wanted, workers: workers.length }; }, known: known, bitsAt: bitsAt, scene: scene, plant: plant, grip: grip, cry: cry, date: date, dated: dated, years: function () { return years; }, worth: worth, chairs: row, ended: ended, bare: bare, OPEN: OPEN, END: END, silence: silence,
     run: function (seconds, dt) { dt = dt || 0.05; for (var t = 0; t < seconds - 1e-6; t += dt) tick(dt); paint(); } };
 })();

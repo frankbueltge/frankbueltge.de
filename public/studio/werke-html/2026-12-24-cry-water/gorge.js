@@ -37,6 +37,8 @@
     return -1.5 + 0.0065 * x * x * (Math.abs(x) < 60 ? 1 : 3600 / (x * x)) + (noise(x * 0.05 + 7, y * 0.03) - 0.5) * 6 * bed + (noise(x * 0.2, y * 0.09 + 5) - 0.5) * 2.2 * bed - y * 0.02;
   }
 
+  var LINES = 10;                                          // rows of lettering for the backs of the chairs, three to a row
+
   /* ---------- shaders ---------- */
   var HEADER = "#version 300 es\nprecision highp float;precision highp sampler2D;precision highp int;\n";
   var COMMON = [
@@ -60,7 +62,7 @@
 
   var VS_ROCK = HEADER + "layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aU;uniform mat4 uVP;uniform float uFlip;out vec3 vP;out vec3 vN;out vec2 vU;void main(){vP=aP;vN=aN;vU=aU;gl_Position=uVP*vec4(aP.x,aP.y*uFlip,aP.z,1.);}";
   var FS_ROCK = HEADER + COMMON + [
-    "in vec3 vP;in vec3 vN;in vec2 vU;out vec4 o;uniform sampler2D uRock;uniform float uHead;",
+    "in vec3 vP;in vec3 vN;in vec2 vU;out vec4 o;uniform sampler2D uRock;uniform float uHead;uniform vec4 uBare[30];",
     "void main(){",
     " vec4 r=texture(uRock,vU);vec4 big=texture(uRock,vU*.171+vec2(.37,.11));",
     " vec3 T=uHead>.5?vec3(1.,0.,0.):vec3(0.,0.,1.);vec3 N=normalize(vN);vec2 nn=r.rg*2.-1.;",
@@ -73,6 +75,7 @@
     " float ledge=smoothstep(.18,.62,nn.y);alb=mix(alb,vec3(.105,.115,.060)*(.6+.8*big.b),ledge*.75);",
     " float near;if(uHead>.5){near=1.-smoothstep(14.,24.,abs(vP.x));}else{float k=(vP.z-" + FIRSTZ.toFixed(1) + ")/" + PITCH.toFixed(1) + ";near=1.-smoothstep(.16,.42,abs(k-floor(k+.5)));}",
     " float wet=near*(.75+.25*big.a);alb*=mix(1.,.55,wet);",
+    " if(uHead<.5){float k=(vP.z-" + FIRSTZ.toFixed(1) + ")/" + PITCH.toFixed(1) + ",at=floor(k+.5);if(at>-.5&&at<59.5){int i=int(at)+(vP.x>0.?60:0);float bare=uBare[i/4][i%4],off=abs(k-at)+(n2(vec2(vP.y*.16,at*3.1))-.5)*.16;float bed=bare*(1.-smoothstep(.16,.29,off))*(.62+.38*n2(vec2(k*46.,vP.y*.11)));alb=mix(alb,vec3(.56,.53,.455)*(.55+.60*big.a)*(.50+.50*r.a),bed*.94);wet*=1.-bed;}}",
     " vec3 light=vec3(.82,.94,1.)*sky*open*1.45+vec3(1.,.88,.70)*head*1.9*(.30+.70*up)+vec3(.80,.90,1.)*mouth*.40*(.4+.6*up);",
     " vec3 c=alb*light*ao;",
     " vec3 V=normalize(vec3(uCam.x,uCam.y*uFlip,uCam.z)-vP);float fr=pow(1.-max(0.,dot(V,n)),4.);",
@@ -197,11 +200,12 @@
     "void main(){if(vP.y<0.)discard;vec3 n=normalize(vN);",
     " float g=n2(vec2(vP.x+vP.z,vP.y)*vec2(3.,26.))*.6+n2(vec2(vP.x-vP.z,vP.y)*vec2(11.,3.))*.4;",
     " vec3 alb=vec3(.80,.80,.77)*(.80+.26*g);",
-    " if(vU.z>.5&&vU.z<1.5){alb=texture(uText,vec2((uCell.x+vU.x)/3.,(uCell.y+vU.y)/7.)).rgb;alb*=alb*(.90+.12*g);}",
+    " if(vU.z>.5&&vU.z<1.5){alb=texture(uText,vec2((uCell.x+vU.x)/3.,(uCell.y+vU.y)/" + LINES + ".)).rgb;alb*=alb*(.90+.12*g);}",
     " else if(vU.z>1.5&&vU.z<2.5)alb=vec3(.05,.05,.05);",
-    " float wet=1.-smoothstep(.15,.95,vP.y+.3*g);alb*=mix(1.,.42,wet);",
+    " float soaked=step(1.5,uCell.z),wet=max(1.-smoothstep(.15,.95,vP.y+.3*g),soaked*(.80+.20*smoothstep(.3,.7,n2(vec2((vP.x+vP.z)*9.,vP.y*1.6+uNow*1.2)))));if(soaked>.5&&vU.z>.5&&vU.z<1.5){float run=smoothstep(.42,.70,n2(vec2(vU.x*17.,vP.y*2.2+uNow*1.1))*.65+n2(vec2(vU.x*43.+9.,vP.y*3.4+uNow*1.9))*.35);alb*=mix(.60,.34,run);}else alb*=mix(1.,mix(.42,.17,soaked),wet);",
     " vec3 light=vec3(.82,.94,1.)*(.46+.54*n.y)*.86+vec3(1.,.88,.70)*max(0.,dot(n,normalize(vec3(0.,.35,-1.))))*1.15+vec3(.86,.94,1.)*max(0.,dot(n,normalize(vec3(0.,.25,1.))))*.44;",
-    " light+=vec3(1.,.55,.20)*uCell.z*2.6*exp(-3.2*length(vP-uLamp))*step(vU.z,.5);",
+    " light+=vec3(1.,.55,.20)*step(.5,uCell.z)*(1.-soaked)*2.6*exp(-3.2*length(vP-uLamp))*step(vU.z,.5);",
+    " vec3 back=normalize(vec3(uCam.x,uCam.y*uFlip,uCam.z)-vP);light+=soaked*vec3(.8,.92,1.)*pow(max(0.,dot(reflect(-back,n),normalize(vec3(0.,.55,-1.)))),5.)*5.;",
     " vec3 c=alb*light;if(vU.z>2.5)c=vec3(2.6,1.55,.62);float m=mist(vP);o=vec4(mix(c,air(vP-vec3(uCam.x,uCam.y*uFlip,uCam.z)),m*(vU.z>2.5?.4:1.)),1.);}"
   ].join("\n");
 
@@ -407,9 +411,9 @@
       return { v: v, n: P.length / 3 };
     }
     var chairKinds = [0, 1].map(chairMesh), textTex = null;
-    /* what stands on the backs, set in the work's own type: [large, small] for each of 21 cells, three across */
+    /* what stands on the backs, set in the work's own type: [large, small] for each cell, three across and LINES down */
     function letters(list) {
-      var c = document.createElement("canvas"), w = opt.small ? 512 : 682, h = Math.round(w * 0.40); c.width = w * 3; c.height = h * 7; var g = c.getContext("2d");
+      var c = document.createElement("canvas"), w = opt.small ? 512 : 682, h = Math.round(w * 0.40); c.width = w * 3; c.height = h * LINES; var g = c.getContext("2d");
       g.fillStyle = "#f0f0ea"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#10181b"; g.textAlign = "center"; g.textBaseline = "alphabetic";
       list.forEach(function (t, i) {
         var x = (i % 3 + 0.5) * w, y = Math.floor(i / 3) * h, put = function (s, size, base, font) { g.font = font + " " + size + "px Cabin, sans-serif"; var m = g.measureText(s).width, k = Math.min(1, w * 0.90 / m); g.font = font + " " + Math.floor(size * k) + "px Cabin, sans-serif"; g.fillText(s, x, y + base - size * (1 - k) * 0.36); };
@@ -423,7 +427,7 @@
     function seats(cam, st, flip) {
       if (!st.chairs || !textTex) return;
       var u = common(prog.chair, cam, st, flip); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, textTex); gl.uniform1i(u.uText, 2);
-      st.chairs.forEach(function (c) { if (c.lift < -4) return; var k = chairKinds[c.kind || 0]; gl.uniform4f(u.uAt, c.x, c.z, c.lift, c.turn || 0); gl.uniform3f(u.uCell, c.cell % 3, Math.floor(c.cell / 3), c.kind || 0); gl.uniform3f(u.uLamp, c.x, 2.64 + c.lift, c.z + 0.12); gl.bindVertexArray(k.v); gl.drawArrays(gl.TRIANGLES, 0, k.n); });
+      st.chairs.forEach(function (c) { if (c.lift < -4) return; var k = chairKinds[c.kind === 1 ? 1 : 0]; gl.uniform4f(u.uAt, c.x, c.z, c.lift, c.turn || 0); gl.uniform3f(u.uCell, c.cell % 3, Math.floor(c.cell / 3), c.kind || 0); gl.uniform3f(u.uLamp, c.x, 2.64 + c.lift, c.z + 0.12); gl.bindVertexArray(k.v); gl.drawArrays(gl.TRIANGLES, 0, k.n); });
     }
 
     /* the last eight seconds of every edge */
@@ -493,6 +497,7 @@
       u = common(prog.sky, cam, st, flip); gl.uniformMatrix4fv(u.uInv, false, st.inv); gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
       u = common(prog.rock, cam, st, flip); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, rockTex); gl.uniform1i(u.uRock, 2);
+      if (st.bare) gl.uniform4fv(u["uBare[0]"], st.bare);
       gl.uniform1f(u.uHead, 1); gl.bindVertexArray(head.v); gl.drawElements(gl.TRIANGLES, head.n, gl.UNSIGNED_INT, 0);
       gl.uniform1f(u.uHead, 0); walls.forEach(function (m) { gl.bindVertexArray(m.v); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); });
       seats(cam, st, flip);

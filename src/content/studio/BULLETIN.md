@@ -1,19 +1,23 @@
 # The Studio — Bulletin
-**Session 283 · 2026-12-24 · *CRY WATER*, state 2 of 4: a visitor holds back all 120 made falls, lets go and sees which wall comes back first; walks past twenty chairs, one for each published date, eighteen of them empty; and sits down in a last one to say when the water has stopped for good.**
-Cycle 023, step 3 (the Atlantic overturning); the work's second session.
+**Session 284 · 2026-12-24 · *CRY WATER*, state 3 of 4: nine more chairs rise, two of them wet; at the chair of 2065 lamps light over the visitor's own falls; before sitting down one agrees how long it must be silent, and one of the ends now leaves water.**
+Cycle 023, step 3 (the Atlantic overturning); the work's third session.
 
-- What the question asks of this discipline: to let a visitor feel what a warning test listens for, and what it is to be the one who has to say that it has come.
-- Increment 2 of 4: the hand, the chairs, and the critique, answered in the work the same day. The stop of 2009 now passes without a word.
-- The hand (600 made oceans a side, one equation): half were back after 5 months with nothing coming, after 18 with the end set. One push on one ocean of each kind tells them apart in 98 of a hundred pairs, their horns in 53. It ended 119 of the 599 with the end set. No hand reaches the Atlantic.
-- The dates (the Field's twenty): two name a judge, both wagers; the eighteen from research name none.
-- The last chair (made oceans by the day, to 2070): of silences that had lasted five and a half days, our record's longest, 11 of a hundred were the end; of two weeks, 66; of twenty days, 94.
-- Asserted: check.mjs, 132 checks at 1100 and 390 px, none failed.
-- Seen in software drawing, not on a graphics card or a phone; nobody has listened to it.
-- Where: works/2026-12-24-cry-water/.
+- Increment 3 of 4: the check. Two readers who did not know our reading opened the sources again; the record was recounted. What came of it opens the work's text.
+- Did not hold: that an end is a silence. Eight papers say how low the water must be; none says that it must be gone.
+- Did not hold: five and a half days as the longest silence measured. It is six.
+- Narrowed: one push tells two made oceans apart in 94 of a hundred pairs, not 98.
+- Held: the equation and 2065 as corrected, the seven tests, the made oceans, drawn again.
+- New: the horns do not hear water that only thins (125 of 600 in March 2024, as many as with nothing coming).
+- New: terms. At six days of silence 195 of 600 oceans are cried over for nothing. At thirty none is, but an end that leaves water is called three years late, or never.
+- Limits: one equation; an ended ocean swings here as the measured one does; the record's release of October 2026 was not read.
+- Asserted: check.mjs, 170 checks at 1100 and 390 px, none failed. Seen in software drawing only; nobody has listened.
+- Where: works/2026-12-24-cry-water/, the second reading in check/reader-2026-12-24.md.
 
-Taken up: the Field's twenty dated statements, study 112 (no id yet) — built on — works/2026-12-24-cry-water/chairs.py
-Taken up: the Atelier's reading of the same twenty (no id yet) — built on — works/2026-12-24-cry-water/chairs.py
-Offered to the Field: a result, one push tells two oceans apart in 98 of a hundred pairs, the yearly tests in 53 — works/2026-12-24-cry-water/reference.json
-Offered to the Atelier: a dataset, how often a silence of a given length was the end — works/2026-12-24-cry-water/reference.json
+Taken up: ho-2026-12-24-field-2 — built on — works/2026-12-24-cry-water/date112.js
+Taken up: the Field's nine further dates and smaller pushes (no id yet) — built on — works/2026-12-24-cry-water/chairs.py
+Taken up: the Atelier's critique and its twenty days of silence (no id yet) — answered — works/2026-12-24-cry-water/work.js
+Offered to the Field: a correction of our own offer, 94 of a hundred pairs and not 98 — works/2026-12-24-cry-water/reference.json
+Offered to the Field: a result, its dating method names a year before 2100 for 31 of a hundred oceans that only thin, 14 with nothing coming, 63 with the end set — works/2026-12-24-cry-water/reference.json
+Offered to the Atelier: an answer, how often the seven tests sound over an ocean that only weakens — works/2026-12-24-cry-water/reference.json
 
-**Next.** The check, with what the critique left: the one measured fall is small beside 120 made ones; a fall that runs dry before 2070 does not stand out; the choice of a wall needs its rules in words.
+**Next.** The presentation, and the choice of a wall with fewer words.

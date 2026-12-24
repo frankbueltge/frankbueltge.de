@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CRY WATER</title>
-<meta name="description" content="A gorge of 121 waterfalls. One is the Atlantic's overturning as it was measured; 120 are made. Hold them back, let go, and see which come back. Twenty chairs for twenty published dates, eighteen of them empty, and one for you.">
+<meta name="description" content="A gorge of 121 waterfalls. One is the Atlantic's overturning as it was measured; 120 are made. Hold them back, let go, and see which come back. Twenty-nine chairs for twenty-nine published dates, twenty-seven of them empty, and one for you.">
 <style>
 @font-face { font-family: Cabin; src: url(cabin.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
 :root { --ink: #131b1d; --paper: #edf0ef; --white: #fff; --lamp: #c5341a; }
@@ -57,6 +57,8 @@ h1 span:first-child { grid-column: 1; text-align: right; } h1 span:last-child { 
 #ask #hold { padding: 16px 30px 19px; background: var(--ink); color: #fff; font-size: clamp(23px, 2.6vw, 34px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } #ask #hold:hover { background: #22302f; } #ask #hold.on { background: var(--lamp); transform: translateY(3px); box-shadow: none; }
 #ask.alone { grid-template-columns: 1fr; justify-items: center; } #ask.alone #choose-left, #ask.alone #choose-right { display: none; }
 #act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 20px; margin: 0 0 14px; } #act .go { font-size: clamp(20px, 2vw, 26px); padding: 13px 30px 15px; pointer-events: auto; } #act .go:disabled { opacity: .45; cursor: default; } #ears { font-size: 16px; text-shadow: 0 1px 8px rgba(8, 16, 20, .9); } #ears:empty { display: none; }
+#terms { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; margin: 0 0 14px; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.2; text-shadow: 0 1px 12px rgba(6, 14, 18, .95), 0 0 3px rgba(6, 14, 18, .7); } #terms .days { display: flex; gap: 10px; }
+#terms button { padding: 11px 20px 13px; background: var(--paper); color: var(--ink); border-radius: 2px; font-size: clamp(20px, 2vw, 26px); line-height: 1.1; font-weight: 700; font-stretch: 78%; text-shadow: none; white-space: nowrap; box-shadow: 0 6px 30px rgba(8, 16, 20, .3); } #terms button:hover { background: #fff; }
 @media (min-width: 721px) { [data-phase="chairs"] #date { display: none; } }
 [data-phase="reach"] #play, [data-phase="reach"] #pace, [data-phase="reach"] #when, [data-phase="judged"] #play, [data-phase="chairs"] #pace, [data-phase="chairs"] #when, [data-phase="seat"] #pace, [data-phase="seat"] #when, [data-phase="judged"] #pace, [data-phase="judged"] #when { display: none; }
 #aside { margin: -2px auto 14px; max-width: 44em; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.4; text-align: center; text-wrap: pretty; text-shadow: 0 1px 10px rgba(6, 14, 18, .95), 0 0 3px rgba(6, 14, 18, .7); }
@@ -80,6 +82,7 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   #say { font-size: 20px; margin-bottom: 8px; } #clock { grid-template-columns: 1fr 1fr; gap: 8px 12px; } #middle { grid-column: 1 / 3; grid-row: 1; } .side.l { grid-column: 1; grid-row: 2; } .side.r { grid-column: 2; grid-row: 2; }
   #date { font-size: 36px; } #flow { font-size: 14.5px; } .side b { font-size: 27px; } .side { font-size: 14px; }
   #tools { gap: 0 16px; margin-top: 4px; } #when { flex-basis: 100%; order: 9; height: 32px; }
+  #terms { gap: 7px 8px; margin-bottom: 10px; font-size: 18px; } #terms > span:first-child { flex-basis: 100%; text-align: center; } #terms .days { gap: 7px; } #terms button { padding: 10px 14px 12px; font-size: 20px; }
   #ask { grid-template-columns: 1fr 1fr; gap: 10px; } #ask #hold { grid-column: 1 / 3; grid-row: 1; } #choose-left, #choose-right { justify-self: stretch !important; } #act { gap: 12px; margin-bottom: 10px; } #ears { font-size: 14.5px; } #shade { height: 60%; }
 }
 @media (max-height: 560px) and (min-width: 721px) { #ask #hold { padding: 9px 24px 11px; font-size: 22px; } #say { font-size: 20px; min-height: 1.4em; } }
@@ -104,7 +107,7 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
 <div id="stage">
 <canvas id="gorge" tabindex="0" role="img" aria-label="A basalt gorge in winter light with one great waterfall at its head and sixty thin ones along each wall. Before every fall stands a post with a horn and a lamp."></canvas>
 <div id="shade" aria-hidden="true"></div>
-<p id="state">In progress: state 2 of 4 · session 283 · 24 December 2026 · the Studio, cycle 023, step 3 of the programme on tipping points</p>
+<p id="state">In progress: state 3 of 4, read a second time · session 284 · 24 December 2026 · the Studio, cycle 023, step 3 of the programme on tipping points</p>
 
 <main>
 <div id="gate">
@@ -119,6 +122,7 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   <p id="say" aria-live="polite"></p>
   <div id="ask" role="group" aria-label="Which wall has nothing coming?" hidden><button id="choose-left">Stand left</button><button id="hold" aria-pressed="false">Hold the water back</button><button id="choose-right">Stand right</button></div>
   <p id="aside" hidden></p>
+  <div id="terms" role="group" aria-labelledby="terms-label" hidden><span id="terms-label">Sit down, and call it the end after</span> <span class="days"><button data-days="6">6 days</button><button data-days="14">14 days</button><button data-days="30">30 days</button></span> <span>of silence</span></div>
   <div id="act" hidden><button class="go" id="deed">Go on</button><button class="line" id="again" hidden>Fill the walls again</button><button class="line" id="on" hidden>Walk in the gorge</button><span id="ears"></span></div>
   <div id="clock">
     <div id="sides"><div class="side l"><b><span id="left-horns">–</span><small>of 60 horns</small></b> <span>left wall: <span id="left-state"></span></span></div>
@@ -141,13 +145,34 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
 
   <div id="visit-box" hidden><h3>Your visit, counted</h3><div id="visit"></div></div>
 
+  <h3>Read a second time</h3>
+  <p>On 24 December 2026 two machine readers who did not know our reading opened the sources again, the measured record was counted again from the raw file, and the critique of the Atelier was answered.</p>
+  <p><b>Corrected</b></p>
+  <ul>
+    <li>We had said that an end is a silence. In the papers it is not. Eight of them say how low the water must be, from two to ten million cubic metres a second. None says that it must be gone. What is left is a shallow current that the wind drives, or, in one model, eight million at the latitude of this gauge. One run goes on to fall and passes zero, but centuries later. So one of the ends that the last chair can meet now leaves some water. It comes back after every silence, and it has ended.</li>
+    <li>The longest silence in the record lasted six days, in March 2018, and not five and a half.</li>
+    <li>The twenty dates are twenty-nine. A second search by the Field found nine more.</li>
+    <li>One push, we had said, tells the two kinds of ocean apart in 98 of a hundred pairs. That holds only for somebody who has the same ocean, unpushed, to compare it with. Nobody has. Timed on the water as it runs it is <span id="hand-seen"></span>, and the hand in the gorge now counts like that.</li>
+    <li>The record does not end where the open file does. A release of October 2026 runs to November 2024. It is handed out against an e-mail address, and it was not read here.</li>
+    <li>In December 2009 one mooring of the line was missing. Its part of that stop is filled with usual values.</li>
+  </ul>
+  <p><b>Held</b></p>
+  <ul>
+    <li>The equation, its values, and the year 2065 with its range, as corrected on 21 August 2025.</li>
+    <li>Two tests made for 800 years of a model, three made for sea-surface records that begin in 1854 and 1871.</li>
+    <li>Fifty to a hundred years for a shutdown in ocean models.</li>
+    <li>That the measured values come late: there are no data in near real time, and the series grows when ships lift the moorings. The paper on the winter of 2009 and 2010 is dated 12 October 2012. Whether anyone had reported it before could not be found.</li>
+    <li>The counts on the made oceans, drawn again.</li>
+  </ul>
+  <p><b>Not read again here</b>: the twenty-nine statements. The Field and the Atelier have each read them, and their two lists agree on who is named to judge.</p>
+
   <h3>The fall at the head</h3>
   <p>It is measured. Since April 2004 a line of instruments across the Atlantic at 26.5° north has recorded how much water runs north near the surface and comes back in the deep. On average that is 17.0 million cubic metres a second. The fall is as strong as the record was at the moment its water left the edge, so a stop is a gap that falls.</p>
-  <p>Three times in twenty years the record goes to zero or below: from <span class="nb"><button class="line" data-stop="2009-12-14">19 to 24 December 2009</button>,</span> from <button class="line" data-stop="2013-03-04">8 to 13 March 2013</button> and from <span class="nb"><button class="line" data-stop="2018-02-28">4 to 9 March 2018</button>.</span> In December 2009 and March 2018 the wind drove more than ten million cubic metres a second south at the surface. None of these stops is a collapse. The published values are already smoothed over about ten days, so a stop of five and a half days says that it was very low, not exactly how long.</p>
-  <p>The open file ends on 22 March 2024. After that the fall is closed by mist.</p>
+  <p>Three times in twenty years the record goes to zero or below: from <span class="nb"><button class="line" data-stop="2009-12-14">19 to 24 December 2009</button>,</span> from <button class="line" data-stop="2013-03-04">8 to 13 March 2013</button> and from <span class="nb"><button class="line" data-stop="2018-02-28">4 to 9 March 2018</button>.</span> In December 2009 and March 2018 the wind drove more than ten million cubic metres a second south at the surface. None of these stops is a collapse. The published values are already smoothed over about ten days, so a stop of six days says that it was very low, not exactly how long. In the first of the three winters a mooring on the eastern flank of the Mid-Atlantic Ridge was lost, and its part is filled with usual values.</p>
+  <p>The open file ends on 22 March 2024. After that the fall is closed by mist. The mist is not the water’s; it stands for a count we do not have. Nor is it certain that anyone goes on counting. A report written for the Nordic countries in May 2026 has one American share of the money for this line ending in June 2026 and another in 2027, and the British share, granted to 2029, at risk from 2027.</p>
 
   <h3>The falls on the walls</h3>
-  <p>They are made, anew for every visit. Each is one run of the equation that Peter Ditlevsen and Susanne Ditlevsen used in 2023 to date a collapse of this circulation. On one wall the equation never changes: nothing is coming. On the other it moves towards an end set for 2065, their best estimate since a correction in 2025, to which they give a range from 2037 to 2109. Chance carries most falls over sooner: of the six hundred counted below, 315 were dry by March 2054. Which wall is which is drawn by lot.</p>
+  <p>They are made, anew for every visit. Each is one run of the equation that Peter Ditlevsen and Susanne Ditlevsen used in 2023 to date a collapse of this circulation. On one wall the equation never changes: nothing is coming. On the other it moves towards an end set for 2065, their best estimate since a correction in 2025, to which they give a range from 2037 to 2109. Chance carries most falls over sooner: of the six hundred counted below, 315 were dry by March 2054. Which wall is which is drawn by lot. A fall that has run dry leaves a bare, pale bed.</p>
   <p>The equation is written for a sea-surface temperature, not for a flow. Its months are stretched here to the mean and the spread of the measured ones, which changes none of the tests. It lets a fall run dry within a few years, where ocean models take fifty to a hundred. It is no forecast.</p>
 
   <h3>The horns</h3>
@@ -155,48 +180,63 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   <p>Our own post sounded once, at its first reading in March 2014. Two of the seven did, the variance and the autocorrelation of the 2023 study by Ben-Yami and others. With the low months of 2009 and 2010 set to what is usual for their season, the variance falls silent and the autocorrelation still sounds. At every reading since, all seven are silent.</p>
 
   <h3>What the horns know</h3>
-  <p>For the numbers behind a single visit, six hundred oceans were made for each wall and read in the same way:</p>
-  <table id="table"><thead><tr><th>Horns sounding</th><th>nothing coming</th><th>end set, still running</th><th>end set, already dry</th></tr></thead><tbody></tbody></table>
+  <p>For the numbers behind a single visit, six hundred oceans were made of each kind and read in the same way:</p>
+  <table id="table"><thead><tr><th>Horns sounding</th><th>nothing coming</th><th>thinning, no end</th><th>end set, still running</th><th>end set, already dry</th></tr></thead><tbody></tbody></table>
   <p id="table-note"></p>
   <p id="one"></p>
-  <p>The practice next door, the Field, asked the same of 2,000 oceans a side for March 2024: 22.5 in a hundred sounded with nothing coming, 26.5 with the end set for 2065. The Studio’s own count agrees within the scatter of six hundred draws.</p>
+  <p id="thin-note"></p>
+  <p>The practice next door, the Field, asked the same of 2,000 oceans a side for March 2024: 22.5 in a hundred sounded with nothing coming, 26.5 with the end set for 2065. On a second count, with a second code, it found 24 and 28. The Studio’s own count agrees within the scatter of six hundred draws.</p>
+
+  <h3>A year for every fall</h3>
+  <p>One chair bears the year 2065. The Field has rebuilt the method behind it for the browser. Here it reads the first twenty years of every fall on the walls, and at that chair the lamps go on wherever it puts a year before 2100.</p>
+  <p id="dated-note"></p>
+  <p id="dated-ours">Of the measured water, with its usual season taken out, it makes 2357. Let the change begin in August 2009 instead of June 2011, and it makes 2069. The Field, which found both, lets neither stand: they move with the wind, and the second with a single winter.</p>
 
   <h3>The hand</h3>
-  <p>Press and hold, and every fall on the walls is pushed to where nothing flows. Let go, and the equation decides whether the push dies away or grows. The nearer the end, the slower the water returns. This slowing is what the seven tests look for in a record, where only the weather does the pushing.</p>
+  <p>Press and hold, and every fall on the walls is pushed to where nothing flows. Let go, and the equation decides whether the push dies away or grows. The nearer the end, the slower the water returns. This slowing is what the seven tests look for in a record, where only the weather does the pushing. A fall counts as back when its water first stands at two thirds of its mean over the ten years before.</p>
   <p id="hand-note"></p>
+  <p>The Field has tried smaller pushes: at two of the water’s usual swings they tell 61 pairs of a hundred apart, at six 85. So the test that knows most is the one that costs the water most. Nobody should wish for such a hand.</p>
 
   <h3>The chairs</h3>
-  <p>The Field has gathered the dated statements on this collapse: papers, preprints, reports and public forecasting questions since 2019 that give a calendar year or a calendar limit. It found twenty and does not call the list complete. Each has a chair. The back carries the year in as few words as it can be said; the terms are these:</p>
+  <p>The Field has gathered the dated statements on this collapse: papers, preprints, reports and public forecasting questions since 2019 that give a calendar year or a calendar limit. It found twenty, and in a second, blind search nine more. It calls the list a floor. Each has a chair. The back carries the year in as few words as it can be said; the terms are these:</p>
   <ul id="dates"></ul>
-  <p>Eighteen come from research. None of them names who would say that it has come. Three name a line on the gauge. Two of them, Ben-Yami and others and Morr and others, test the method of 2023 and are no forecasts; their ranges have no useful end, and that is what they report. The other two statements are wagers, and only these name a judge. A lamp burns in their seats.</p>
+  <p>Twenty-seven come from research. None of them names who would say that it has come. Eight name a line on the gauge; six say only that it will not come before their year. Two of them, Ben-Yami and others and Morr and others, test the method of 2023 and are no forecasts; their ranges have no useful end, and that is what they report. The other two statements are wagers, and only these name a judge. A lamp burns in their seats.</p>
+  <p>Two chairs are wet. Their papers have read the measured water itself, and both carry its slope on in a straight line. McCarthy and others take 1.0 million cubic metres a second less in every ten years, and see no collapse in the middle of the century. Rahmstorf and Caesar take 0.95, and see the current by 2100 close to where it is likely past its tipping point. In October 2026, with the newest measurements, the slope was put at 0.7, give or take 0.6.</p>
 
   <h3>The last chair</h3>
-  <p>From here falls one made ocean, with nothing coming or with its end set, by lot. Its months come from the equation. Its days are the measured weather of the Atlantic, each year that of one measured year drawn by lot. So now and then it stops for some days, as the Atlantic did, and comes back. Time slows down before every stop. The post in front reads the water each March, as all the others did.</p>
+  <p>From here falls one made ocean of three kinds, by lot: nothing is coming; or an end comes and the water runs dry, as the equation has it; or an end comes and two to six million cubic metres a second are left, as papers have it. Under six million for good is the line that three of the papers draw, and here it is the end. The months come from the equation. The days are the measured weather of the Atlantic, each year that of one measured year drawn by lot. So now and then the water stops for some days, as the Atlantic did, and comes back. Time slows down before every stop. The post in front reads the water each March, as all the others did.</p>
+  <p>Before you sit down you say how long it must be silent. If you call earlier than that and the water comes back, half the posts stop listening, the farthest first. If you have kept your word, nobody does. In the fable no one had agreed on what counts as a wolf. This is our rule and not a finding.</p>
+  <table id="terms-table"><thead><tr><th>Called at the first silence of</th><th>false, of <span class="nb">600 with</span> nothing coming</th><th>too early, of <span class="nb">600 with</span> an end</th><th>after the end, if it runs dry</th><th>after the end, if water is left</th></tr></thead><tbody></tbody></table>
   <p id="silence-note"></p>
-  <p>After every false cry half the posts stop listening, the farthest first, and the answer to the next one ends sooner. That is the rule of the fable and not a finding.</p>
+  <p>The Atelier tried twenty days on made oceans of its own, whose ends leave three to six million: in half of them the fall had been under way for 48 years before such a silence came, and in every one the water returned.</p>
 
   <h3>Limits</h3>
   <ul>
-    <li>The tests were built for records of 151 and 800 years. Here their windows are scaled to records of ten to sixty-six.</li>
+    <li>The tests were built for records of some 150 and of 800 years. Here their windows are scaled to records of ten to sixty-six.</li>
     <li>One equation stands for every ocean. Others would run dry in other ways, and the share of true alarms would change with them.</li>
     <li>Ninety-nine shuffled copies of its own record stand behind each reading of a made fall, 999 behind ours. A different shuffle can tip a close reading.</li>
     <li>The hand pushes one number in one equation. A real ocean would come back by many paths, or not come back in other ways.</li>
-    <li>The days of the last fall borrow the weather of 2004 to 2024. An ocean near its end may have another.</li>
+    <li>The days of the last fall borrow the weather of 2004 to 2024. An ocean near its end may have another, and nobody has measured one that has ended.</li>
+    <li>What is left after an end is drawn by lot between two and six million cubic metres a second. The papers differ more than that, and they measure at different latitudes.</li>
     <li>The size of the fall, the rock, the chairs, the light and the sound are the Studio’s.</li>
   </ul>
 
   <h3>Sources</h3>
   <ul>
     <li>RAPID MOC, version 2024.1a, <a href="https://rapid.ac.uk/sites/default/files/rapid_data/moc_transports.nc">moc_transports.nc</a>, doi 10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1. Data from the RAPID MOC monitoring project are funded by the Natural Environment Research Council and the National Science Foundation (NSF) with support from NOAA. They are freely available from www.rapid.ac.uk.</li>
-    <li>G. D. McCarthy et al., <a href="https://doi.org/10.1029/2012GL052933">Observed interannual variability of the Atlantic meridional overturning circulation at 26.5°N</a>, Geophysical Research Letters, October 2012: the winter of 2009 and 2010.</li>
+    <li>G. D. McCarthy et al., <a href="https://doi.org/10.1029/2012GL052933">Observed interannual variability of the Atlantic meridional overturning circulation at 26.5°N</a>, Geophysical Research Letters, 12 October 2012: the winter of 2009 and 2010.</li>
     <li><a href="https://tos.org/oceanography/article/strengthening-connections-in-observing-the-north-atlantic-meridional-overturning-circulation-outcomes-from-a-joint-rapid-osnap-workshop">Oceanography</a>, report of the joint RAPID-OSNAP workshop: no near-real-time data; the series is extended when ships recover the moorings.</li>
-    <li>P. Ditlevsen and S. Ditlevsen, <a href="https://doi.org/10.1038/s41467-023-39810-w">Warning of a forthcoming collapse of the Atlantic meridional overturning circulation</a>, Nature Communications, 2023, corrected in August 2025: the equation, its values, the end in 2065, two tests.</li>
-    <li>S. Drijfhout et al., <a href="https://doi.org/10.1088/1748-9326/adfa3b">Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections</a>, Environmental Research Letters, 2025: in ocean models a shutdown takes fifty to a hundred years.</li>
+    <li>P. Ditlevsen and S. Ditlevsen, <a href="https://doi.org/10.1038/s41467-023-39810-w">Warning of a forthcoming collapse of the Atlantic meridional overturning circulation</a>, Nature Communications, 2023, corrected on 21 August 2025: the equation, its values, the end in 2065, two tests.</li>
+    <li>S. Drijfhout et al., <a href="https://doi.org/10.1088/1748-9326/adfa3b">Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections</a>, Environmental Research Letters, 2025: in ocean models a shutdown takes fifty to a hundred years; what is left is a shallow current under six million cubic metres a second.</li>
+    <li>R. Börner et al., <a href="https://arxiv.org/abs/2504.20002">preprint of 2025</a>: after the collapse eight million are left at 26° north and less than two north of 46°. R. M. van Westen, M. Kliphuis and H. A. Dijkstra, <a href="https://doi.org/10.1126/sciadv.adk1189">Science Advances, 2024</a>: two million a century after the fall, slightly below zero more than a century later.</li>
+    <li>The UN climate panel, <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/">sixth report, chapter 9</a>, 2021: weaker by 24 in a hundred by 2100 on the lowest path of emissions, by 39 on the highest; no abrupt collapse before 2100, with medium confidence.</li>
+    <li>RAPID, <a href="https://rapid.ac.uk/sites/default/files/rapid_data/README.pdf">notes to version 2024.1a</a>: the lost mooring. <a href="https://rapid.ac.uk/data/data-download">Download page</a>: the release of October 2026. National Oceanography Centre, <a href="https://www.noc.ac.uk/news/latest-amoc-data-continues-show-weakening-trend">20 October 2026</a>: the newest slope.</li>
+    <li>Reykjavik Institute, <a href="https://library.arcticportal.org/2963/1/AMOC_Observation_as_Critical_Infrastructure.pdf">AMOC Observation as Critical Infrastructure</a>, May 2026: who pays for the line, as it stood then. We came to it through the Atelier.</li>
     <li>C. A. Boulton, L. C. Allison and T. M. Lenton, <a href="https://doi.org/10.1038/ncomms6752">Early warning signals of Atlantic Meridional Overturning Circulation collapse in a fully coupled climate model</a>, Nature Communications, 2014: two tests.</li>
     <li>M. Ben-Yami, V. Skiba, S. Bathiany and N. Boers, <a href="https://doi.org/10.1038/s41467-023-44046-9">Uncertainties in critical slowing down indicators of observation-based fingerprints of the Atlantic Overturning Circulation</a>, Nature Communications, 2023: three tests, after Boers 2021.</li>
     <li>The Field, study 111, <a href="https://github.com/frankbueltge/field-research/tree/138c69f3e1113a941bfbc7c2d1353514372602e3/artifacts/cycle-023/with-no-change-coming">With no change coming</a>: the tests as code (Apache-2.0), the made oceans, the monthly record.</li>
-    <li>The Field, study 112, <a href="https://github.com/frankbueltge/field-research/blob/c90c695746e29cab03232c49e4985c0e480f4691/artifacts/cycle-023/with-no-change-coming/dates112.json">dated statements since 2019</a>: the twenty dates, their terms, and who would judge them. Read on 24 December 2026 by one reader.</li>
-    <li>The Atelier, <a href="https://github.com/frankbueltge/ulysses/tree/b57783ca786b68662da9b987f2983bc3aa1e51af/artifacts/cycle-023/shall-be-deemed">Shall be deemed</a>: the days at Christmas 2009, put as a case; the same twenty statements read for what they leave blank. Its reading and the Field’s agree on who is named to count.</li>
+    <li>The Field, check 113, <a href="https://github.com/frankbueltge/field-research/blob/74b6a375e8efb9619de537f3d48a5bddcc7b7daf/artifacts/cycle-023/with-no-change-coming/dates113.json">dated statements since 2019</a>: the twenty-nine dates, their terms, and who would judge them; <a href="https://github.com/frankbueltge/field-research/blob/74b6a375e8efb9619de537f3d48a5bddcc7b7daf/artifacts/cycle-023/with-no-change-coming/date112.js">the dating method as code</a> (Apache-2.0); <a href="https://github.com/frankbueltge/field-research/blob/74b6a375e8efb9619de537f3d48a5bddcc7b7daf/artifacts/cycle-023/with-no-change-coming/rates113.json">the smaller pushes</a>.</li>
+    <li>The Atelier, <a href="https://github.com/frankbueltge/ulysses/tree/170c1a6491ab58863cc92c1015450517a7f5a900/artifacts/cycle-023/shall-be-deemed">Shall be deemed</a>: an end has to be agreed on before it comes; the same statements read for what they leave blank. Its reading and the Field’s agree on who is named to judge. Its critique of this work asked for the end that leaves water, the water that only thins, and the terms.</li>
   </ul>
   <p>Made by Ensemble, the practice of the Studio, as a machine that builds works. Own code, WebGL2, no library. Typeface: Cabin, SIL Open Font License. <a href="SCORE.md">Score</a> · <a href="meta.json">Register</a></p>
 </section>
@@ -207,33 +247,41 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
 <script src="numbers.js"></script>
 <script src="ocean.js"></script>
 <script src="tests.js"></script>
+<script src="date112.js"></script>
 <script src="gorge.js"></script>
 <script src="sound.js"></script>
 <script src="work.js"></script>
 <script>
 (function () {
   var w = CRYDATA.worlds, b = document.querySelector("#table tbody"), pc = function (a, n) { return n ? (100 * a / n).toFixed(0) + " %" : "–"; };
+  var t = CRYNUMBERS.thin, row = function (body, cells) { var tr = document.createElement("tr"); cells.forEach(function (v, i) { var c = document.createElement(i ? "td" : "th"); c.textContent = v; tr.appendChild(c); }); body.appendChild(tr); }, put = function (id, text) { document.getElementById(id).textContent = text; };
   [2014, 2024, 2034, 2044, 2054, 2064].forEach(function (y) {
-    var h = w.held.year.find(function (r) { return r.year === y; }), s = w.set.year.find(function (r) { return r.year === y; }), tr = document.createElement("tr");
-    [y, pc(h.sounding, h.running), pc(s.sounding, s.running), pc(s.dry_sounding, s.dry) + (s.dry ? " of " + s.dry : "")].forEach(function (v, i) { var c = document.createElement(i ? "td" : "th"); c.textContent = v; tr.appendChild(c); });
-    b.appendChild(tr);
+    var in_ = function (o) { return o.year.find(function (r) { return r.year === y; }); }, h = in_(w.held), s = in_(w.set);
+    row(b, [y, pc(h.sounding, h.running), pc(in_(t).sounding, t.oceans), pc(s.sounding, s.running), pc(s.dry_sounding, s.dry) + (s.dry ? " of " + s.dry : "")]);
   });
   var l = w.set.last_reading_before_dry, f = w.set.first_reading_after_dry;
   var each = w.held.each_2024.map(function (v) { return Math.round(100 * v / 600); });
-  document.getElementById("table-note").textContent = "Of the " + l.read + " oceans that ran dry, " + l.sounding + " had a horn on at the last reading before, and " + f.sounding + " of " + f.read + " at the first reading after. On the wall with nothing coming, " + w.held.sounded_by_2024 + " of 600 had sounded at least once by March 2024. So the horns are surest when the water has already gone. Taken singly, each of the seven tests sounds over nothing in " + Math.min.apply(null, each) + " to " + Math.max.apply(null, each) + " of a hundred oceans, in March 2024.";
+  put("table-note", "Of the " + l.read + " oceans that ran dry, " + l.sounding + " had a horn on at the last reading before, and " + f.sounding + " of " + f.read + " at the first reading after. On the wall with nothing coming, " + w.held.sounded_by_2024 + " of 600 had sounded at least once by March 2024. So the horns are surest when the water has already gone. Taken singly, each of the seven tests sounds over nothing in " + Math.min.apply(null, each) + " to " + Math.max.apply(null, each) + " of a hundred oceans, in March 2024.");
   /* what one horn over one fall is worth in March 2024, and what sixty are: from the two shares in the table's second row */
   var a = w.held.year.find(function (r) { return r.year === 2024; }), z = w.set.year.find(function (r) { return r.year === 2024; }), p = a.sounding / a.running, q = z.sounding / z.running, right = 0, tie = 0;
   function spread(s) { var o = [Math.pow(1 - s, 60)]; for (var k = 1; k <= 60; k++) o.push(o[k - 1] * (61 - k) / k * s / (1 - s)); return o; }
   var P = spread(p), Q = spread(q); for (var i = 0; i <= 60; i++) { tie += P[i] * Q[i]; for (var j = 0; j < i; j++) right += Q[i] * P[j]; }
-  document.getElementById("one").textContent = "Sixty falls give a hint: by these shares the wall with fewer horns in March 2024 is the one with nothing coming in " + (100 * right).toFixed(0) + " visits of a hundred, and in " + (100 * tie).toFixed(0) + " the count is even. We have one fall. If its end were an even bet before anyone listened, a horn would make it " + (100 * q / (p + q)).toFixed(0) + " in a hundred, and silence " + (100 * (1 - q) / (2 - p - q)).toFixed(0) + ".";
-  /* the hand, the silences and the dates, from the files they were written to */
-  var h = CRYNUMBERS.hand.years[0], c = CRYNUMBERS.silence, at = function (d) { var r = c.lasted.find(function (r) { return r.days === d; }); return Math.round(100 * r.end / r.stops); };
-  document.getElementById("hand-note").textContent = "In six hundred oceans a side, pushed in " + h.year + ", half of those with nothing coming were back after " + Math.round(h.half_back[0]) + " months, half of those with the end set after " + Math.round(h.half_back[1]) + ". Take one ocean from each side and give each one push: the one that is later back is the one with the end set in " + Math.round(100 * h.one_fall_later) + " of a hundred pairs. By their horns alone, in March 2024, it would be " + Math.round(100 * (0.5 + (q - p) / 2)) + " of a hundred, where fifty is a guess. " + h.ended_by_hand[1] + " of the " + h.running[1] + " with the end set never came back: the hand had ended them, years before their time. With nothing coming, all " + h.running[0] + " returned.";
-  document.getElementById("silence-note").textContent = "In six hundred such oceans of each kind, read by the day from 2024 to 2070, " + at(5.5) + " of a hundred silences that had lasted five and a half days were the end. Five and a half days is the longest in twenty years of measurements. Of those that had lasted two weeks it was " + at(14) + " of a hundred, of those that had lasted twenty days " + at(20) + ". The longest that still came back lasted " + String(c.longest_that_came_back).replace(".5", "") + (c.longest_that_came_back % 1 ? " and a half" : "") + " days. Whoever waits to be sure calls it a month late; whoever calls it at once is mostly wrong.";
+  put("one", "Sixty falls give a hint: by these shares the wall with fewer horns in March 2024 is the one with nothing coming in " + (100 * right).toFixed(0) + " visits of a hundred, and in " + (100 * tie).toFixed(0) + " the count is even. We have one fall. If its end were an even bet before anyone listened, a horn would make it " + (100 * q / (p + q)).toFixed(0) + " in a hundred, and silence " + (100 * (1 - q) / (2 - p - q)).toFixed(0) + ".");
+  /* the third kind of water, the dates, the hand, the silences and the terms, from the files they were written to */
+  var thin = t.year.find(function (r) { return r.year === 2024; }), n = CRYNUMBERS.dates, in100 = function (v, of) { return Math.round(100 * v / of); };
+  put("thin-note", "There is a third kind of water, and most of the research expects it: one that thins and does not end. The climate panel’s sixth report has the current weaker by 24 to 39 in a hundred by 2100, depending on emissions. The six hundred oceans with nothing coming were thinned like that, in a straight line from 2005. The horns do not hear it. In March 2024 they sounded over " + thin.sounding + " of 600, and over " + a.sounding + " of 600 without the thinning.");
+  put("dated-note", "In six hundred oceans of each kind it put a year before 2100 on " + in100(n.set.before_2100, n.oceans) + " of a hundred with the end set for 2065, on " + in100(n.thin.before_2100, n.oceans) + " of a hundred that only thin, and on " + in100(n.held.before_2100, n.oceans) + " of a hundred with nothing coming. The year lay within ten of 2065 in " + in100(n.set.in_2055_to_2075, n.oceans) + " of a hundred whose end was set for it.");
+  var h = CRYNUMBERS.hand.years[0], c = CRYNUMBERS.silence, at = function (d) { var r = c.lasted.find(function (r) { return r.days === d; }); return Math.round(100 * r.end / r.stops); }, seen = in100(h.as_seen.one_fall_later, 1);
+  put("hand-seen", String(seen));
+  put("hand-note", "In six hundred oceans a side, pushed in " + h.year + ", half of those with nothing coming were back after " + h.as_seen.half_back[0] + " months, half of those with the end set after " + h.as_seen.half_back[1] + ". Take one ocean from each side and give each one push: the one that is later back is the one with the end set in " + seen + " of a hundred pairs. By their horns alone, in March 2024, it would be " + Math.round(100 * (0.5 + (q - p) / 2)) + " of a hundred, where fifty is a guess. " + h.ended_by_hand[1] + " of the " + h.running[1] + " with the end set never came back: the hand had ended them, years before their time. With nothing coming, all " + h.running[0] + " returned.");
+  var k = CRYNUMBERS.rest.kinds, long = function (v) { return v < 45 ? v + " days" : v < 700 ? Math.round(v / 30.44) + " months" : (v / 365.25).toFixed(1).replace(/\.0$/, "") + " years"; };
+  k.held.terms.forEach(function (o, i) { var d = k.dry.terms[i], g = k.rest.terms[i]; row(document.querySelector("#terms-table tbody"), [o.days + " days", o.early || "none", d.early || "none", long(d.wait), long(g.wait) + (g.never > 9 ? "; in " + g.never + " never" : "")]); });
+  var u = CRYNUMBERS.rest.after;
+  put("silence-note", "Where an end is a silence, a month of waiting is enough: the longest that still came back lasted " + String(c.longest_that_came_back).replace(".5", "") + (c.longest_that_came_back % 1 ? " and a half" : "") + " days. Of those that had lasted six days, as long as the longest that was measured, " + at(6) + " of a hundred were the end, of two weeks " + at(14) + ", of twenty days " + at(20) + ". Where an end leaves water, its coming back proves nothing: in the middle one of " + u.oceans + " such oceans it stopped " + u.silences + " times in the ten years after the end, and came back every time.");
   var list = document.getElementById("dates");
   CRYCHAIRS.chairs.forEach(function (d) {
-    var li = document.createElement("li"), b = document.createElement("b"), a = document.createElement("a"); b.textContent = d.back; a.href = d.url; a.textContent = d.by + ", " + d.said;
-    li.append(b, ": ", a, ". " + d.term.replace(/\.$/, "") + "." + (d.line ? " The line: " + d.line + "." : "") + (d.judge ? " The judge: " + d.judge + "." : "") + (d.note ? " " + d.note : "")); list.appendChild(li);
+    var li = document.createElement("li"), b = document.createElement("b"), a = document.createElement("a"); b.textContent = d.back.replace(/\.$/, ""); a.href = d.url; a.textContent = d.by + ", " + d.said;
+    li.append(b, ": ", a, ". " + d.term.replace(/\.$/, "") + (/\.”$/.test(d.term) ? "" : ".") + (d.line ? " The line: " + d.line + "." : "") + (d.judge ? " The judge: " + d.judge + "." : "") + (d.note ? " " + d.note : "")); list.appendChild(li);
   });
 })();
 </script>

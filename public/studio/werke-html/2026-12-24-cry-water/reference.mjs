@@ -3,7 +3,10 @@
    node reference.mjs worlds 600        600 made Atlantics a side, read once a year from 2014 to 2070 with the page's code
    node reference.mjs hand 600          the hand: 600 oceans a side pushed to zero flow, let go, and timed until two thirds are back
    node reference.mjs silence 600       the seat: every silence in 600 oceans a side with days and weather, and how many were the end
-   All write into reference.json, the last two also into numbers.js for the page; with a fourth word, show, they only print. Seeds are fixed: anyone can draw them again. */
+   node reference.mjs thin 600          the 600 oceans with nothing coming once more, thinned by 24 to 39 in 100 to 2100, under the seven tests
+   node reference.mjs rest 600          three kinds of ocean, one of whose ends leaves two to six million cubic metres a second: what terms of 6, 14 and 30 days are worth
+   node reference.mjs dates 600         the Field's dating method on twenty years of months from each of the three kinds
+   All write into reference.json, and what the page needs into numbers.js; with a fourth word, show, they only print. Seeds are fixed: anyone can draw them again. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fork } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -11,8 +14,8 @@ import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
 
 const here = dirname(fileURLToPath(import.meta.url)), require = createRequire(import.meta.url);
-require('./ocean.js'); require('./tests.js');
-const { ocean, tests } = globalThis.CRY;
+require('./ocean.js'); require('./tests.js'); require('./date112.js');
+const { ocean, tests } = globalThis.CRY, { DATE112 } = globalThis;
 const OUT = join(here, 'reference.json');
 const load = () => existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const save = o => writeFileSync(OUT, JSON.stringify(o));
@@ -29,9 +32,11 @@ function limitFor(n) {
   const at = Math.floor(0.95 * DRAWS);
   return [+a[at].toFixed(4), +b[at].toFixed(4)];
 }
+/* the UN climate panel's sixth report, chapter 9: the weakening by 2100 against 1995 to 2014, its middle estimates for the lowest and the highest path */
+const WEAKER = [0.24, 0.39], shareOf = seed => WEAKER[0] + ocean.rng(seed * 7 + 1).u() * (WEAKER[1] - WEAKER[0]);
 function oneOcean(world, i, limits) {
-  const set = world === 'set', seed = (set ? 500000 : 100000) + i;
-  const f = ocean.asFlow(ocean.made(seed, set, MONTHS), 16.97, 3.2, 240), rows = [];
+  const set = world === 'set', seed = (set ? 500000 : 100000) + i, rows = [];
+  let f = ocean.asFlow(ocean.made(seed, set, MONTHS), 16.97, 3.2, 240); if (world === 'thin') f = ocean.thin(f, 16.97, shareOf(seed));
   for (const n of LENGTHS) {                         // the post listens to its fall: the flow, and nothing after it is dry
     const o = tests.run(f.flow.subarray(0, n), { rng: ocean.rng(seed * 31 + n), copies: 99, limits });
     rows.push(o.sounds.map(Number).join(''));
@@ -43,6 +48,21 @@ function oneOcean(world, i, limits) {
 function record() { const raw = readFileSync(join(here, 'data.js'), 'utf8'), D = JSON.parse(raw.slice(raw.indexOf('=', raw.indexOf('CRYDATA')) + 1).trim().replace(/;$/, '')), b = Buffer.from(D.moc, 'base64'); return { D, moc: new Int16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)) }; }
 const DAY = 864e5, SINCE = Date.UTC(2004, 3, 1), OPEN = (Date.UTC(2024, 2, 22) - SINCE) / DAY, END = (Date.UTC(2070, 3, 1) - SINCE) / DAY;
 const quant = (a, p) => { const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(p * b.length))]; };
+/* the same hold as somebody at the fall has to time it, with no second ocean beside it that was not pushed: months until the water,
+   weather and all, first stands at two thirds of its mean over the ten years before */
+function timed(D, set, i, m0) {
+  const x = ocean.made((set ? 500000 : 100000) + i, set, MONTHS), f = ocean.asFlow(x, D.monthly_mean, D.monthly_sd, 240), zero = ocean.atZero(f, D.monthly_mean, D.monthly_sd), step = 1 / 25;
+  if (f.dry >= 0 && f.dry <= m0) return null;
+  let usual = 0; for (let k = m0 - 120; k < m0; k++) usual += (x[k] - zero) / 120;
+  const at = m => { const a = Math.floor(m), b = Math.min(MONTHS - 1, a + 1); return x[a] + (x[b] - x[a]) * (m - a); };
+  for (let e = zero - at(m0), k = m0; k < MONTHS - 1;) {
+    for (let s = 0; s < 25; s++) { e = ocean.push(e, at(k + s * step), step / 12); if (e === -Infinity) return { back: Infinity, own: false }; }
+    k++; if (f.dry >= 0 && k >= f.dry) return { back: Infinity, own: true };
+    if (x[k] + e - zero >= 0.65 * usual) return { back: k - m0, own: false };
+  }
+  return { back: Infinity, own: true };
+}
+const pairs = (a, b) => { let l = 0, t = 0; for (const p of a) for (const q of b) { if (p.back > q.back) l++; else if (p.back === q.back) t++; } return +((l + t / 2) / (a.length * b.length)).toFixed(3); };
 /* one hold: from the state at zero flow in month m0; months until two thirds are back, Infinity if the hand ended it, null if the fall was dry */
 function held(D, set, i, m0) {
   const x = ocean.made((set ? 500000 : 100000) + i, set, MONTHS), f = ocean.asFlow(x, D.monthly_mean, D.monthly_sd, 240), zero = ocean.atZero(f, D.monthly_mean, D.monthly_sd), step = 1 / 25;
@@ -56,13 +76,15 @@ function held(D, set, i, m0) {
   return { back: Infinity, own: true };
 }
 function handNumbers(N) {
-  const { D } = record(), out = { oceans: N, note: 'pushed to zero flow and let go; back when 65 in 100 of the fall are; months', years: [] };
+  const { D } = record(), out = { oceans: N, note: 'pushed to zero flow and let go; back when 65 in 100 of the fall are; months. as_seen: timed on the water as it runs, against its mean of the ten years before. beside_an_unpushed_twin: against the same ocean under the same weather without the push, which nobody has', years: [] };
   for (const y of [2026, 2032, 2038, 2044, 2050]) {
     const m0 = Math.round((y - 2004.25) * 12), W = [false, true].map(set => Array.from({ length: N }, (_, i) => held(D, set, i, m0)).filter(Boolean));
     const half = W.map(w => quant(w.map(o => o.back), 0.5)), by = W.map(w => w.filter(o => o.back === Infinity && !o.own).length);
     let later = 0, tie = 0; for (const a of W[1]) for (const b of W[0]) { if (a.back > b.back) later++; else if (a.back === b.back) tie++; }
     const walls = W.map(w => { const g = []; for (let k = 0; k + 60 <= w.length; k += 60) g.push(quant(w.slice(k, k + 60).map(o => o.back), 0.5)); return g; }); let right = 0; for (const a of walls[1]) for (const b of walls[0]) if (a > b) right++;
-    out.years.push({ year: y, running: W.map(w => w.length), half_back: half.map(v => +v.toFixed(1)), ended_by_hand: by, one_fall_later: +((later + tie / 2) / (W[0].length * W[1].length)).toFixed(3), walls: { pairs: walls[0].length * walls[1].length, right } });
+    const V = [false, true].map(set => Array.from({ length: N }, (_, i) => timed(D, set, i, m0)).filter(Boolean)), hv = V.map(w => quant(w.map(o => o.back), 0.5));
+    out.years.push({ year: y, running: W.map(w => w.length), ended_by_hand: by, as_seen: { half_back: hv, one_fall_later: pairs(V[1], V[0]) },
+      beside_an_unpushed_twin: { half_back: half.map(v => +v.toFixed(1)), one_fall_later: +((later + tie / 2) / (W[0].length * W[1].length)).toFixed(3), walls: { pairs: walls[0].length * walls[1].length, right } } });
   }
   return out;
 }
@@ -77,6 +99,38 @@ function silenceNumbers(N) {
     lasted: T.map(d => { const l = all.filter(q => q.days >= d); return { days: d, stops: l.length, end: l.filter(q => q.end).length }; }) };
 }
 
+function forPage(o) { const n = {}; for (const k of ['hand', 'silence', 'thin', 'rest', 'dates']) if (o[k]) n[k] = o[k]; writeFileSync(join(here, 'numbers.js'), '/* CRY WATER — written by reference.mjs: what a hand, a silence, a thinning and a date are worth. */\n(typeof self !== \'undefined\' ? self : globalThis).CRYNUMBERS = ' + JSON.stringify(n) + ';\n'); }
+/* Three kinds of ocean, listened to for one rule: call it at the first silence that has lasted so many days. Nothing coming; an end that
+   runs dry; an end that leaves two to six million cubic metres a second. From 22 March 2024 to 2070, by the half-day. */
+function restNumbers(N) {
+  const { D, moc } = record(), sky = ocean.weather(moc, D.first_day, D.monthly), year = ocean.swings(moc), T = [6, 14, 30], PER = END / MONTHS, YEARS = 10, out = { oceans: N, note: 'a call at the first silence that has lasted so many days; the end: from then on under six million cubic metres a second, weather aside; early: before the end, on: at or after it, never: ended and never called; wait: days from the end to the call, median', kinds: {} };
+  for (const kind of ['held', 'dry', 'rest']) {
+    let ran = 0, ended = 0; const called = T.map(() => ({ early: 0, on: 0, never: 0, wait: [], returned: 0 })), longest = [], many = [];
+    for (let i = 0; i < N; i++) {
+      const seed = (kind === 'held' ? 100000 : 500000) + i; let f = ocean.asFlow(ocean.made(seed, kind !== 'held', MONTHS), D.monthly_mean, D.monthly_sd, 240);
+      const at = ocean.under(f); if (kind === 'rest') f = ocean.leave(f, 2 + 4 * ocean.rng(seed * 11 + 3).u());
+      if (at >= 0 && at * PER < OPEN + 365) continue; ran++; if (at >= 0) ended++;
+      const s = ocean.stops(ocean.days(f, sky, seed, OPEN, OPEN + Math.floor((END - 1 - OPEN) * 2) / 2, year)), end = at >= 0 ? at * PER - OPEN : Infinity;
+      if (kind === 'rest' && at * PER < END - 1 - YEARS * 365.25) { const l = s.filter(q => q.from / 2 >= end && q.from / 2 < end + YEARS * 365.25 && q.back); longest.push(Math.max(...l.map(q => q.half / 2))); many.push(l.length); }
+      T.forEach((d, k) => { const q = s.find(q => q.half / 2 >= d), c = called[k]; if (!q) { if (at >= 0) c.never++; return; } const day = q.from / 2 + d; if (day >= end) { c.on++; c.wait.push(day - end); if (q.back) c.returned++; } else c.early++; });
+    }
+    out.kinds[kind] = { ran, ended, terms: called.map((c, k) => ({ days: T[k], early: c.early, on: c.on, never: c.never, wait: c.wait.length ? Math.round(quant(c.wait, .5)) : null, came_back_after_a_right_call: c.returned })) };
+    if (longest.length) out.after = { oceans: longest.length, years: YEARS, silences: quant(many, .5), longest: quant(longest, .5), longest_of_all: Math.max(...longest) };
+  }
+  return out;
+}
+/* the Field's method, as published and as the Field runs it: June 2011 as the beginning, the penalty at the weight that returns the published range */
+function dateNumbers(N) {
+  const { D } = record(), opt = { penalty: 0.002, a_min: 0.1, a_max: 30, sd_there: Math.sqrt(0.3 / (4 * Math.sqrt(2.34))), start: 2004.25 }, out = { oceans: N, months: 240, begins: 'June 2011', note: 'date112.js of the Field on April 2004 to March 2024' };
+  for (const world of ['held', 'thin', 'set']) {
+    const set = world === 'set', y = []; for (let i = 0; i < N; i++) {
+      const seed = (set ? 500000 : 100000) + i; let f = ocean.asFlow(ocean.made(seed, set, MONTHS), D.monthly_mean, D.monthly_sd, 240); if (world === 'thin') f = ocean.thin(f, D.monthly_mean, shareOf(seed));
+      const r = DATE112.fit(Float64Array.from(f.flow.subarray(0, 240)), 86, opt); y.push(r ? r.year : NaN); }
+    out[world] = { before_2100: y.filter(v => v < 2100).length, in_2055_to_2075: y.filter(v => v >= 2055 && v < 2075).length, none: y.filter(v => v === Infinity).length, unreadable: y.filter(v => v !== v).length };
+  }
+  return out;
+}
+
 if (process.send) {
   process.on('message', m => {
     if (m.job === 'limit') process.send({ n: m.n, v: limitFor(m.n) });
@@ -85,14 +139,14 @@ if (process.send) {
   });
 } else {
   const mode = process.argv[2], jobs = [], done = [];
-  if (mode === 'hand' || mode === 'silence') {
-    const o = load(); o[mode] = (mode === 'hand' ? handNumbers : silenceNumbers)(+(process.argv[3] || 600)); console.log(JSON.stringify(o[mode])); if (process.argv[4] === 'show') process.exit(0);
-    save(o);
-    if (o.hand && o.silence) writeFileSync(join(here, 'numbers.js'), '/* CRY WATER — written by reference.mjs: what a hand and a silence are worth. */\n(typeof self !== \'undefined\' ? self : globalThis).CRYNUMBERS = ' + JSON.stringify({ hand: o.hand, silence: o.silence }) + ';\n');
-    process.exit(0);
+  const COUNTS = { hand: handNumbers, silence: silenceNumbers, rest: restNumbers, dates: dateNumbers };
+  if (COUNTS[mode]) {
+    const o = load(); o[mode] = COUNTS[mode](+(process.argv[3] || 600)); console.log(JSON.stringify(o[mode])); if (process.argv[4] === 'show') process.exit(0);
+    save(o); forPage(o); process.exit(0);
   }
   if (mode === 'limits') for (const n of [...LENGTHS].reverse()) jobs.push({ job: 'limit', n });
   if (mode === 'worlds') { const limits = load().limits; const N = +(process.argv[3] || 600); for (let i = 0; i < N; i++) for (const world of ['held', 'set']) jobs.push({ job: 'ocean', world, i, limits }); }
+  if (mode === 'thin') { const limits = load().limits; for (let i = 0; i < +(process.argv[3] || 600); i++) jobs.push({ job: 'ocean', world: 'thin', i, limits }); }
   const total = jobs.length;
   await Promise.all(Array.from({ length: PROCS }, () => new Promise(res => {
     const c = fork(fileURLToPath(import.meta.url));
@@ -122,6 +176,10 @@ if (process.send) {
         each_2024: tests.NAMES.map((_, q) => all.filter(d => d.rows[10][q] === '1').length) };
     }
     o.worlds = w; o.worlds_note = 'made Atlantics read once a year, each March from 2014 to 2070, with the code of the page (99 copies); a reading sounds when at least one of the seven tests does; a fall is dry from the month its flow reaches zero for good, and its post goes on reading';
+  }
+  if (mode === 'thin') {
+    const any = s => s.includes('1'), at = k => done.filter(d => any(d.rows[k])).length;
+    o.thin = { oceans: done.length, weaker_by_2100: WEAKER, note: 'the oceans with nothing coming, thinned in a straight line; a reading sounds when at least one of the seven tests does', year: LENGTHS.map((n, k) => ({ year: 2004 + n / 12, sounding: at(k) })), sounded_by_2024: done.filter(d => d.rows.slice(0, 11).some(any)).length, each_2024: tests.NAMES.map((_, q) => done.filter(d => d.rows[10][q] === '1').length) }; forPage(o);
   }
   save(o); console.log('written', OUT);
 }
