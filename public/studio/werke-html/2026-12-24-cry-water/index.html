@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CRY WATER</title>
-<meta name="description" content="A gorge of 121 waterfalls. One is the Atlantic's overturning as it was measured; 120 are made. Each has a horn that sounds when a published warning test does.">
+<meta name="description" content="A gorge of 121 waterfalls. One is the Atlantic's overturning as it was measured; 120 are made. Hold them back, let go, and see which come back. Twenty chairs for twenty published dates, eighteen of them empty, and one for you.">
 <style>
 @font-face { font-family: Cabin; src: url(cabin.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
 :root { --ink: #131b1d; --paper: #edf0ef; --white: #fff; --lamp: #c5341a; }
@@ -34,7 +34,7 @@ h1 span:first-child { grid-column: 1; text-align: right; } h1 span:last-child { 
 .line:hover { text-decoration-thickness: 2px; }
 
 #band { position: absolute; inset: auto 0 0 0; padding: 0 max(18px, 3vw) max(14px, env(safe-area-inset-bottom)); pointer-events: none; }
-#band button, #band input, #ask button, #verdict button { pointer-events: auto; }
+#band button, #band input { pointer-events: auto; }
 #say { min-height: 2.7em; margin: 0 auto 10px; max-width: 30em; font-size: clamp(20px, 2.35vw, 31px); line-height: 1.28; text-align: center; text-wrap: balance; text-shadow: 0 1px 16px rgba(6, 14, 18, .95), 0 0 3px rgba(6, 14, 18, .6); opacity: 0; transition: opacity .28s; display: flex; align-items: flex-end; justify-content: center; }
 #say.in { opacity: 1; }
 #clock { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; }
@@ -42,7 +42,7 @@ h1 span:first-child { grid-column: 1; text-align: right; } h1 span:last-child { 
 #flow { display: block; text-align: center; font-size: 16px; margin-top: 4px; font-feature-settings: "tnum"; }
 #sides { display: contents; }
 .side { font-size: 15px; line-height: 1.3; } .side.r { text-align: right; grid-column: 3; grid-row: 1; } .side.l { grid-column: 1; grid-row: 1; } #middle { grid-column: 2; grid-row: 1; }
-.side b { display: block; font-weight: 600; font-stretch: 75%; font-size: clamp(28px, 3.7vw, 48px); line-height: 1; font-feature-settings: "tnum", "lnum"; }
+.side b { display: block; font-weight: 600; font-stretch: 75%; font-size: clamp(28px, 3.7vw, 48px); line-height: 1.22; font-feature-settings: "tnum", "lnum"; }
 .side b small { font-size: .5em; font-weight: 500; margin-left: .25em; }
 #tools { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin-top: 10px; font-size: 15px; }
 #tools button { padding: 9px 0 10px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -51,22 +51,24 @@ h1 span:first-child { grid-column: 1; text-align: right; } h1 span:last-child { 
 #when::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
 #when::-moz-range-thumb { width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
 
-#ask { position: absolute; inset: 0; pointer-events: none; }
-#ask button { position: absolute; top: 30%; width: min(25vw, 250px); padding: 17px 18px 19px; background: var(--paper); color: var(--ink); text-align: left; border-radius: 2px; font-size: 17px; line-height: 1.25; box-shadow: 0 8px 40px rgba(8, 16, 20, .35); }
-#ask button:hover { background: #fff; } #ask b { display: block; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.02; font-weight: 700; font-stretch: 75%; margin-bottom: 7px; }
-#choose-left { left: 5vw; } #choose-right { right: 5vw; }
-#verdict { position: absolute; left: 50%; transform: translateX(-50%); width: min(740px, calc(100% - 36px)); pointer-events: none; top: 13%; padding: 26px 30px 28px; background: rgba(237, 240, 239, .95); color: var(--ink); text-align: left; }
-#verdict h2 { margin: 0 0 12px; font-size: clamp(27px, 3.3vw, 42px); line-height: 1.06; font-weight: 700; font-stretch: 78%; outline: 0; text-wrap: balance; }
-#verdict p { margin: 0 0 12px; font-size: clamp(17px, 1.5vw, 20px); text-wrap: pretty; }
-#verdict .go { background: var(--ink); color: #fff; } #verdict .go:hover { background: #2b3a3d; } #verdict .line, #about .line { text-shadow: none; }
+#ask { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin: 0 0 12px; }
+#ask button { padding: 11px 20px 13px; background: var(--paper); color: var(--ink); border-radius: 2px; font-size: clamp(20px, 2vw, 26px); line-height: 1.1; font-weight: 700; font-stretch: 78%; box-shadow: 0 6px 30px rgba(8, 16, 20, .3); }
+#ask button:hover { background: #fff; } #choose-left { justify-self: start; } #choose-right { justify-self: end; }
+#ask #hold { padding: 16px 30px 19px; background: var(--ink); color: #fff; font-size: clamp(23px, 2.6vw, 34px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } #ask #hold:hover { background: #22302f; } #ask #hold.on { background: var(--lamp); transform: translateY(3px); box-shadow: none; }
+#ask.alone { grid-template-columns: 1fr; justify-items: center; } #ask.alone #choose-left, #ask.alone #choose-right { display: none; }
+#act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 20px; margin: 0 0 14px; } #act .go { font-size: clamp(20px, 2vw, 26px); padding: 13px 30px 15px; pointer-events: auto; } #act .go:disabled { opacity: .45; cursor: default; } #ears { font-size: 16px; text-shadow: 0 1px 8px rgba(8, 16, 20, .9); } #ears:empty { display: none; }
+@media (min-width: 721px) { [data-phase="chairs"] #date { display: none; } }
+[data-phase="reach"] #play, [data-phase="reach"] #pace, [data-phase="reach"] #when, [data-phase="judged"] #play, [data-phase="chairs"] #pace, [data-phase="chairs"] #when, [data-phase="seat"] #pace, [data-phase="seat"] #when, [data-phase="judged"] #pace, [data-phase="judged"] #when { display: none; }
+#aside { margin: -2px auto 14px; max-width: 44em; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.4; text-align: center; text-wrap: pretty; text-shadow: 0 1px 10px rgba(6, 14, 18, .95), 0 0 3px rgba(6, 14, 18, .7); }
 
 #about { position: absolute; z-index: 8; inset: 0 0 0 auto; width: min(640px, 100%); overflow: auto; background: var(--paper); color: var(--ink); padding: 0 clamp(20px, 4vw, 44px) 60px; box-shadow: -10px 0 50px rgba(8, 16, 20, .4); }
+#dates li { margin-bottom: 7px; } #dates b { font-weight: 600; }
 #about .bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 12px; background: var(--paper); }
 #about h2 { margin: 0; font-size: 34px; line-height: 1.05; font-weight: 700; font-stretch: 78%; outline: 0; }
 #about h3 { margin: 28px 0 6px; font-size: 20px; line-height: 1.2; font-weight: 700; }
 #about p, #about li { font-size: 16.5px; line-height: 1.5; margin: 0 0 11px; text-wrap: pretty; } #about ul { padding-left: 1.1em; margin: 0 0 12px; }
 #about a { text-underline-offset: 3px; } #about p .line { padding: 0; font-size: inherit; text-underline-offset: 3px; } #close { padding: 8px 14px 9px; background: var(--ink); color: #fff; border-radius: 2px; font-weight: 600; }
-#about :focus-visible, #verdict :focus-visible { outline-color: var(--ink); box-shadow: none; }
+#about :focus-visible { outline-color: var(--ink); box-shadow: none; }
 .nb { white-space: nowrap; }
 table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 15.5px; font-feature-settings: "tnum", "lnum"; } th, td { text-align: right; padding: 5px 0 5px 12px; border-bottom: 1px solid #b9c2c2; font-weight: 400; } th:first-child, td:first-child { text-align: left; padding-left: 0; } thead th { font-weight: 600; vertical-align: bottom; line-height: 1.2; }
 .flat #gate, .flat #band { display: none; } .flat #stage { background: url(process/1.png) center / cover; } #plain { display: none; } .flat #plain { display: block; }
@@ -78,9 +80,9 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   #say { font-size: 20px; margin-bottom: 8px; } #clock { grid-template-columns: 1fr 1fr; gap: 8px 12px; } #middle { grid-column: 1 / 3; grid-row: 1; } .side.l { grid-column: 1; grid-row: 2; } .side.r { grid-column: 2; grid-row: 2; }
   #date { font-size: 36px; } #flow { font-size: 14.5px; } .side b { font-size: 27px; } .side { font-size: 14px; }
   #tools { gap: 0 16px; margin-top: 4px; } #when { flex-basis: 100%; order: 9; height: 32px; }
-  #ask button { top: 24%; width: 42vw; padding: 13px 13px 14px; font-size: 15px; } #ask b { font-size: 27px; } #choose-left { left: 14px; } #choose-right { right: 14px; } #verdict { top: 8%; padding: 18px 18px 20px; } #shade { height: 60%; }
+  #ask { grid-template-columns: 1fr 1fr; gap: 10px; } #ask #hold { grid-column: 1 / 3; grid-row: 1; } #choose-left, #choose-right { justify-self: stretch !important; } #act { gap: 12px; margin-bottom: 10px; } #ears { font-size: 14.5px; } #shade { height: 60%; }
 }
-@media (max-height: 560px) and (min-width: 721px) { #ask button { top: 14%; } #verdict { top: 7%; padding: 16px 22px; } #say { font-size: 20px; min-height: 1.4em; } }
+@media (max-height: 560px) and (min-width: 721px) { #ask #hold { padding: 9px 24px 11px; font-size: 22px; } #say { font-size: 20px; min-height: 1.4em; } }
 </style>
 </head>
 <body><style>
@@ -102,32 +104,22 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
 <div id="stage">
 <canvas id="gorge" tabindex="0" role="img" aria-label="A basalt gorge in winter light with one great waterfall at its head and sixty thin ones along each wall. Before every fall stands a post with a horn and a lamp."></canvas>
 <div id="shade" aria-hidden="true"></div>
-<p id="state">In progress: state 1 of 4 · session 282 · 24 December 2026 · the Studio, cycle 023, step 3 of the programme on tipping points</p>
+<p id="state">In progress: state 2 of 4 · session 283 · 24 December 2026 · the Studio, cycle 023, step 3 of the programme on tipping points</p>
 
 <main>
 <div id="gate">
   <h1><span>CRY</span> <span>WATER</span></h1>
   <div class="low">
-    <p>At the head of this gorge falls the Atlantic: its overturning at 26.5° north, measured twice a day for twenty years, poured as water. Along the walls stand a hundred and twenty made ones. Each has a horn.</p>
+    <p>At the head of this gorge falls the Atlantic: the current that carries warm water north and brings it back cold in the deep, as strong as it was measured, twice a day for twenty years. Along the walls stand a hundred and twenty made ones. Each has a horn.</p>
     <div class="row"><button class="go" id="enter">Enter with sound</button><button class="line" id="quiet">Enter without sound</button><button class="line" id="more-gate">What this is</button></div>
   </div>
 </div>
 
-<div id="ask" role="group" aria-label="Which wall has nothing coming?" hidden>
-  <button id="choose-left"><b>Stand left</b><span id="tally-left"></span></button>
-  <button id="choose-right"><b>Stand right</b><span id="tally-right"></span></button>
-</div>
-
-<div id="verdict" role="group" aria-labelledby="verdict-head" hidden>
-  <h2 id="verdict-head" tabindex="-1"></h2>
-  <p id="verdict-1"></p>
-  <p id="verdict-2"></p>
-  <p id="verdict-3"></p>
-  <div class="row"><button class="go" id="again">Fill the walls again</button><button class="line" id="on">Walk in the gorge</button></div>
-</div>
-
 <div id="band" hidden>
   <p id="say" aria-live="polite"></p>
+  <div id="ask" role="group" aria-label="Which wall has nothing coming?" hidden><button id="choose-left">Stand left</button><button id="hold" aria-pressed="false">Hold the water back</button><button id="choose-right">Stand right</button></div>
+  <p id="aside" hidden></p>
+  <div id="act" hidden><button class="go" id="deed">Go on</button><button class="line" id="again" hidden>Fill the walls again</button><button class="line" id="on" hidden>Walk in the gorge</button><span id="ears"></span></div>
   <div id="clock">
     <div id="sides"><div class="side l"><b><span id="left-horns">–</span><small>of 60 horns</small></b> <span>left wall: <span id="left-state"></span></span></div>
     <div class="side r"><b><span id="right-horns">–</span><small>of 60 horns</small></b> <span>right wall: <span id="right-state"></span></span></div></div>
@@ -144,8 +136,10 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
 <section id="about" aria-labelledby="about-head" hidden>
   <div class="bar"><h2 id="about-head" tabindex="-1">What this is</h2><button id="close">Close</button></div>
   <p id="plain">This device cannot draw the gorge. The picture behind this text shows it.</p>
-  <p>In the fable the boy cries wolf when no wolf is coming. This is a gorge of alarms over water, and the visitor has to say which of them to believe.</p>
+  <p>In the fable the boy cries wolf when no wolf is coming. This is a gorge of alarms over water. The visitor has to say which of them to believe, and at the end has to cry.</p>
   <p>Drag, scroll or use the arrow keys to walk and look. Headphones separate the walls.</p>
+
+  <div id="visit-box" hidden><h3>Your visit, counted</h3><div id="visit"></div></div>
 
   <h3>The fall at the head</h3>
   <p>It is measured. Since April 2004 a line of instruments across the Atlantic at 26.5° north has recorded how much water runs north near the surface and comes back in the deep. On average that is 17.0 million cubic metres a second. The fall is as strong as the record was at the moment its water left the edge, so a stop is a gap that falls.</p>
@@ -167,12 +161,28 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   <p id="one"></p>
   <p>The practice next door, the Field, asked the same of 2,000 oceans a side for March 2024: 22.5 in a hundred sounded with nothing coming, 26.5 with the end set for 2065. The Studio’s own count agrees within the scatter of six hundred draws.</p>
 
+  <h3>The hand</h3>
+  <p>Press and hold, and every fall on the walls is pushed to where nothing flows. Let go, and the equation decides whether the push dies away or grows. The nearer the end, the slower the water returns. This slowing is what the seven tests look for in a record, where only the weather does the pushing.</p>
+  <p id="hand-note"></p>
+
+  <h3>The chairs</h3>
+  <p>The Field has gathered the dated statements on this collapse: papers, preprints, reports and public forecasting questions since 2019 that give a calendar year or a calendar limit. It found twenty and does not call the list complete. Each has a chair. The back carries the year in as few words as it can be said; the terms are these:</p>
+  <ul id="dates"></ul>
+  <p>Eighteen come from research. None of them names who would say that it has come. Three name a line on the gauge. Two of them, Ben-Yami and others and Morr and others, test the method of 2023 and are no forecasts; their ranges have no useful end, and that is what they report. The other two statements are wagers, and only these name a judge. A lamp burns in their seats.</p>
+
+  <h3>The last chair</h3>
+  <p>From here falls one made ocean, with nothing coming or with its end set, by lot. Its months come from the equation. Its days are the measured weather of the Atlantic, each year that of one measured year drawn by lot. So now and then it stops for some days, as the Atlantic did, and comes back. Time slows down before every stop. The post in front reads the water each March, as all the others did.</p>
+  <p id="silence-note"></p>
+  <p>After every false cry half the posts stop listening, the farthest first, and the answer to the next one ends sooner. That is the rule of the fable and not a finding.</p>
+
   <h3>Limits</h3>
   <ul>
     <li>The tests were built for records of 151 and 800 years. Here their windows are scaled to records of ten to sixty-six.</li>
     <li>One equation stands for every ocean. Others would run dry in other ways, and the share of true alarms would change with them.</li>
     <li>Ninety-nine shuffled copies of its own record stand behind each reading of a made fall, 999 behind ours. A different shuffle can tip a close reading.</li>
-    <li>The size of the fall, the rock, the light and the sound are the Studio’s.</li>
+    <li>The hand pushes one number in one equation. A real ocean would come back by many paths, or not come back in other ways.</li>
+    <li>The days of the last fall borrow the weather of 2004 to 2024. An ocean near its end may have another.</li>
+    <li>The size of the fall, the rock, the chairs, the light and the sound are the Studio’s.</li>
   </ul>
 
   <h3>Sources</h3>
@@ -185,13 +195,16 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
     <li>C. A. Boulton, L. C. Allison and T. M. Lenton, <a href="https://doi.org/10.1038/ncomms6752">Early warning signals of Atlantic Meridional Overturning Circulation collapse in a fully coupled climate model</a>, Nature Communications, 2014: two tests.</li>
     <li>M. Ben-Yami, V. Skiba, S. Bathiany and N. Boers, <a href="https://doi.org/10.1038/s41467-023-44046-9">Uncertainties in critical slowing down indicators of observation-based fingerprints of the Atlantic Overturning Circulation</a>, Nature Communications, 2023: three tests, after Boers 2021.</li>
     <li>The Field, study 111, <a href="https://github.com/frankbueltge/field-research/tree/138c69f3e1113a941bfbc7c2d1353514372602e3/artifacts/cycle-023/with-no-change-coming">With no change coming</a>: the tests as code (Apache-2.0), the made oceans, the monthly record.</li>
-    <li>The Atelier, <a href="https://github.com/frankbueltge/ulysses/tree/99251a197672409973ff54c7f9dbd4fb309b2ecb/artifacts/cycle-023/shall-be-deemed">Shall be deemed</a>: the days at Christmas 2009, put as a case.</li>
+    <li>The Field, study 112, <a href="https://github.com/frankbueltge/field-research/blob/c90c695746e29cab03232c49e4985c0e480f4691/artifacts/cycle-023/with-no-change-coming/dates112.json">dated statements since 2019</a>: the twenty dates, their terms, and who would judge them. Read on 24 December 2026 by one reader.</li>
+    <li>The Atelier, <a href="https://github.com/frankbueltge/ulysses/tree/b57783ca786b68662da9b987f2983bc3aa1e51af/artifacts/cycle-023/shall-be-deemed">Shall be deemed</a>: the days at Christmas 2009, put as a case; the same twenty statements read for what they leave blank. Its reading and the Field’s agree on who is named to count.</li>
   </ul>
   <p>Made by Ensemble, the practice of the Studio, as a machine that builds works. Own code, WebGL2, no library. Typeface: Cabin, SIL Open Font License. <a href="SCORE.md">Score</a> · <a href="meta.json">Register</a></p>
 </section>
 </div>
 
 <script src="data.js"></script>
+<script src="chairs.js"></script>
+<script src="numbers.js"></script>
 <script src="ocean.js"></script>
 <script src="tests.js"></script>
 <script src="gorge.js"></script>
@@ -213,6 +226,15 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   function spread(s) { var o = [Math.pow(1 - s, 60)]; for (var k = 1; k <= 60; k++) o.push(o[k - 1] * (61 - k) / k * s / (1 - s)); return o; }
   var P = spread(p), Q = spread(q); for (var i = 0; i <= 60; i++) { tie += P[i] * Q[i]; for (var j = 0; j < i; j++) right += Q[i] * P[j]; }
   document.getElementById("one").textContent = "Sixty falls give a hint: by these shares the wall with fewer horns in March 2024 is the one with nothing coming in " + (100 * right).toFixed(0) + " visits of a hundred, and in " + (100 * tie).toFixed(0) + " the count is even. We have one fall. If its end were an even bet before anyone listened, a horn would make it " + (100 * q / (p + q)).toFixed(0) + " in a hundred, and silence " + (100 * (1 - q) / (2 - p - q)).toFixed(0) + ".";
+  /* the hand, the silences and the dates, from the files they were written to */
+  var h = CRYNUMBERS.hand.years[0], c = CRYNUMBERS.silence, at = function (d) { var r = c.lasted.find(function (r) { return r.days === d; }); return Math.round(100 * r.end / r.stops); };
+  document.getElementById("hand-note").textContent = "In six hundred oceans a side, pushed in " + h.year + ", half of those with nothing coming were back after " + Math.round(h.half_back[0]) + " months, half of those with the end set after " + Math.round(h.half_back[1]) + ". Take one ocean from each side and give each one push: the one that is later back is the one with the end set in " + Math.round(100 * h.one_fall_later) + " of a hundred pairs. By their horns alone, in March 2024, it would be " + Math.round(100 * (0.5 + (q - p) / 2)) + " of a hundred, where fifty is a guess. " + h.ended_by_hand[1] + " of the " + h.running[1] + " with the end set never came back: the hand had ended them, years before their time. With nothing coming, all " + h.running[0] + " returned.";
+  document.getElementById("silence-note").textContent = "In six hundred such oceans of each kind, read by the day from 2024 to 2070, " + at(5.5) + " of a hundred silences that had lasted five and a half days were the end. Five and a half days is the longest in twenty years of measurements. Of those that had lasted two weeks it was " + at(14) + " of a hundred, of those that had lasted twenty days " + at(20) + ". The longest that still came back lasted " + String(c.longest_that_came_back).replace(".5", "") + (c.longest_that_came_back % 1 ? " and a half" : "") + " days. Whoever waits to be sure calls it a month late; whoever calls it at once is mostly wrong.";
+  var list = document.getElementById("dates");
+  CRYCHAIRS.chairs.forEach(function (d) {
+    var li = document.createElement("li"), b = document.createElement("b"), a = document.createElement("a"); b.textContent = d.back; a.href = d.url; a.textContent = d.by + ", " + d.said;
+    li.append(b, ": ", a, ". " + d.term.replace(/\.$/, "") + "." + (d.line ? " The line: " + d.line + "." : "") + (d.judge ? " The judge: " + d.judge + "." : "") + (d.note ? " " + d.note : "")); list.appendChild(li);
+  });
 })();
 </script>
 <noscript><p style="position:fixed;inset:40% 0 auto;text-align:center;background:#edf0ef;color:#131b1d;padding:20px;margin:0">CRY WATER needs a script to pour. Its text and method: <a href="SCORE.md">the score</a>.</p></noscript>

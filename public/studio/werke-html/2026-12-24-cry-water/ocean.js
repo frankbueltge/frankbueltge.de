@@ -65,8 +65,43 @@
       if (dry < 0 && x[i] < 0 && s <= 0) dry = i;
       out[i] = dry >= 0 ? 0 : Math.max(0, s);
     }
-    return { flow: out, dry: dry };
+    return { flow: out, dry: dry, mean: m, sd: v };
   }
 
-  CRY.ocean = { P: P, FIRST: FIRST, rng: rng, made: made, asFlow: asFlow };
+  /* A hand on the water. The same ocean under the same weather, pushed away from its course by e: the difference of the two
+     runs of the equation is de = -A e (2 x + e) dt, exactly. Near its course the push dies away; past the point of no
+     return it grows, and the hand has ended the fall. */
+  function push(e, x, years) {
+    var n = Math.max(1, Math.ceil(years / 0.01)), h = years / n;
+    for (var i = 0; i < n; i++) { e += -P.A * e * (2 * x + e) * h; if (x + e < -2.6) return -Infinity; }
+    return e > -0.003 ? 0 : e;
+  }
+  /* the state at which a fall stretched like this one stands at zero flow */
+  function atZero(f, mean, sd) { return f.mean - mean * f.sd / sd; }
+
+  /* Days for one made ocean: the line through its months, and on it the measured weather, each year the half-days of one
+     measured year drawn by lot, less the line through that year's own months. After its end nothing falls. */
+  var PER_MONTH = 365.25 / 12;
+  function line(months, day) { var m = Math.max(0, Math.min(months.length - 1, day / PER_MONTH - 0.5)), a = Math.floor(m), b = Math.min(months.length - 1, a + 1); return months[a] + (months[b] - months[a]) * (m - a); }
+  function weather(half, firstDay, monthly) {
+    var w = new Float32Array(half.length);
+    for (var i = 0; i < half.length; i++) w[i] = half[i] === -32768 ? 0 : half[i] / 100 - line(monthly, firstDay + i / 2);
+    return w;
+  }
+  function days(f, w, seed, fromDay, toDay) {
+    var r = rng(seed), n = Math.floor((toDay - fromDay) * 2), out = new Float32Array(n), from = 0, end = f.dry < 0 ? Infinity : f.dry * PER_MONTH;
+    for (var h = 0; h < n; h++) {
+      if (h % 730 === 0) from = Math.floor(r.u() * 19) * 730;
+      var day = fromDay + h / 2; out[h] = day >= end ? 0 : line(f.flow, day) + w[from + h % 730];
+    }
+    return out;
+  }
+  /* every stretch at or below zero: first half-day, length in half-days, and whether water ever came again */
+  function stops(half) {
+    var out = [], a = -1;
+    for (var h = 0; h <= half.length; h++) { var z = h < half.length && half[h] <= 0; if (z && a < 0) a = h; if (!z && a >= 0) { out.push({ from: a, half: h - a, back: h < half.length }); a = -1; } }
+    return out;
+  }
+
+  CRY.ocean = { P: P, FIRST: FIRST, PER_MONTH: PER_MONTH, rng: rng, made: made, asFlow: asFlow, push: push, atZero: atZero, line: line, weather: weather, days: days, stops: stops };
 })(typeof self !== "undefined" ? self : globalThis);

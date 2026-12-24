@@ -189,6 +189,22 @@
     " c=mix(c,A,m*(1.-.55*la*vL));o=vec4(c*a,a);}"
   ].join("\n");
 
+  /* a chair: white-painted wood standing in the river, its back turned to whoever comes up the gorge. Its height above the
+     water, its place and which cell of the lettering it carries come with it. What lies below the water is not drawn. */
+  var VS_CHAIR = HEADER + "layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec3 aU;uniform mat4 uVP;uniform float uFlip;uniform vec4 uAt;out vec3 vP;out vec3 vN;out vec3 vU;void main(){float c=cos(uAt.w),s=sin(uAt.w);vec3 p=aP*1.25;p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z)+vec3(uAt.x,uAt.z,uAt.y);vP=p;vN=vec3(c*aN.x+s*aN.z,aN.y,-s*aN.x+c*aN.z);vU=aU;gl_Position=uVP*vec4(p.x,p.y*uFlip,p.z,1.);}";
+  var FS_CHAIR = HEADER + COMMON + [
+    "in vec3 vP;in vec3 vN;in vec3 vU;out vec4 o;uniform sampler2D uText;uniform vec3 uCell;uniform vec3 uLamp;",
+    "void main(){if(vP.y<0.)discard;vec3 n=normalize(vN);",
+    " float g=n2(vec2(vP.x+vP.z,vP.y)*vec2(3.,26.))*.6+n2(vec2(vP.x-vP.z,vP.y)*vec2(11.,3.))*.4;",
+    " vec3 alb=vec3(.80,.80,.77)*(.80+.26*g);",
+    " if(vU.z>.5&&vU.z<1.5){alb=texture(uText,vec2((uCell.x+vU.x)/3.,(uCell.y+vU.y)/7.)).rgb;alb*=alb*(.90+.12*g);}",
+    " else if(vU.z>1.5&&vU.z<2.5)alb=vec3(.05,.05,.05);",
+    " float wet=1.-smoothstep(.15,.95,vP.y+.3*g);alb*=mix(1.,.42,wet);",
+    " vec3 light=vec3(.82,.94,1.)*(.46+.54*n.y)*.86+vec3(1.,.88,.70)*max(0.,dot(n,normalize(vec3(0.,.35,-1.))))*1.15+vec3(.86,.94,1.)*max(0.,dot(n,normalize(vec3(0.,.25,1.))))*.44;",
+    " light+=vec3(1.,.55,.20)*uCell.z*2.6*exp(-3.2*length(vP-uLamp))*step(vU.z,.5);",
+    " vec3 c=alb*light;if(vU.z>2.5)c=vec3(2.6,1.55,.62);float m=mist(vP);o=vec4(mix(c,air(vP-vec3(uCam.x,uCam.y*uFlip,uCam.z)),m*(vU.z>2.5?.4:1.)),1.);}"
+  ].join("\n");
+
   var VS_FULL = HEADER + "layout(location=0) in vec2 aQ;out vec2 vQ;void main(){vQ=aQ;gl_Position=vec4(aQ,0.9999,1.);}";
   var FS_SKY = HEADER + COMMON + [
     "in vec2 vQ;out vec4 o;uniform mat4 uInv;",
@@ -297,7 +313,7 @@
     function attrib(b, loc, size, div) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); if (div) gl.vertexAttribDivisor(loc, div); }
 
     var prog = { rock: program(VS_ROCK, FS_ROCK), fall: program(VS_FALL, FS_FALL), puff: program(VS_PUFF, FS_PUFF), floor: program(VS_FLOOR, FS_FLOOR),
-      post: program(VS_POST, FS_POST), sky: program(VS_FULL, FS_SKY), fx: program(VS_FULL, FS_POSTFX), basalt: program(VS_FULL, FS_BASALT) };
+      post: program(VS_POST, FS_POST), sky: program(VS_FULL, FS_SKY), fx: program(VS_FULL, FS_POSTFX), basalt: program(VS_FULL, FS_BASALT), chair: program(VS_CHAIR, FS_CHAIR) };
 
     var quad = gl.createVertexArray(); gl.bindVertexArray(quad); attrib(buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])), 0, 2);
 
@@ -356,6 +372,59 @@
     for (k = 0; k < order.length; k++) { oA.push(order[k].side * POSTX, 0, order[k].z + 1.2, 1); oB.push(-order[k].side, 0, 0, 0); lampOrder.push(order[k].idx); }
     var lampData = new Float32Array(ALL), lampB = buffer(lampData, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     var postV = gl.createVertexArray(); gl.bindVertexArray(postV); attrib(quadB, 0, 2); attrib(buffer(new Float32Array(oA)), 1, 4, 1); attrib(buffer(new Float32Array(oB)), 2, 4, 1); attrib(lampB, 3, 1, 1);
+
+    /* a chair as high as a lifeguard's: four splayed legs, rungs, a seat, two arms, and a board across the back.
+       Kinds: 0 bare, 1 with a lantern burning on the seat */
+    function chairMesh(kind) {
+      var P = [], N = [], U = [];
+      function face(a, b, c, d, m, uv) {
+        var x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
+        [[a, 0], [b, 1], [c, 2], [a, 0], [c, 2], [d, 3]].forEach(function (q) { P.push(q[0][0], q[0][1], q[0][2]); N.push(n[0] / l, n[1] / l, n[2] / l); var t = uv ? uv[q[1]] : [0, 0]; U.push(t[0], t[1], m); });
+      }
+      /* a beam from a to b: half its width along x, half its depth along the third direction */
+      function beam(a, b, w, d, m, board) {
+        var up = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(up[0], up[1], up[2]); up = up.map(function (v) { return v / L; });
+        var s = Math.abs(up[0]) > 0.7 ? [0, 1, 0] : [1, 0, 0], k = s[0] * up[0] + s[1] * up[1] + s[2] * up[2]; s = [s[0] - k * up[0], s[1] - k * up[1], s[2] - k * up[2]]; L = Math.hypot(s[0], s[1], s[2]); s = s.map(function (v) { return v / L; });
+        var t = [s[1] * up[2] - s[2] * up[1], s[2] * up[0] - s[0] * up[2], s[0] * up[1] - s[1] * up[0]];
+        var c = function (e, i, j) { return [e[0] + s[0] * w * i + t[0] * d * j, e[1] + s[1] * w * i + t[1] * d * j, e[2] + s[2] * w * i + t[2] * d * j]; };
+        face(c(a, -1, 1), c(a, 1, 1), c(b, 1, 1), c(b, -1, 1), board ? 1 : m, board ? [[0, 1], [1, 1], [1, 0], [0, 0]] : null); face(c(a, 1, -1), c(a, -1, -1), c(b, -1, -1), c(b, 1, -1), m);
+        face(c(a, 1, 1), c(a, 1, -1), c(b, 1, -1), c(b, 1, 1), m); face(c(a, -1, -1), c(a, -1, 1), c(b, -1, 1), c(b, -1, -1), m);
+        face(c(b, -1, 1), c(b, 1, 1), c(b, 1, -1), c(b, -1, -1), m); face(c(a, -1, -1), c(a, 1, -1), c(a, 1, 1), c(a, -1, 1), m);
+      }
+      var foot = function (x, z, y) { var u = y / 1.85; return [x * (0.90 - 0.26 * u), y, z * (0.68 - 0.27 * u)]; };
+      [-1, 1].forEach(function (x) {
+        [-1, 1].forEach(function (z) { beam(foot(x, z, -0.8), foot(x, z, 1.85), 0.042, 0.042, 0); });
+        beam([x * 0.66, 1.80, 0.40], [x * 0.70, 3.10, 0.52], 0.040, 0.034, 0); beam([x * 0.66, 1.85, -0.38], [x * 0.68, 2.36, -0.38], 0.036, 0.036, 0);
+        beam([x * 0.68, 2.38, -0.50], [x * 0.68, 2.38, 0.46], 0.062, 0.022, 0); beam(foot(x, -1, 0.95), foot(x, 1, 0.95), 0.026, 0.026, 0);
+      });
+      [0.42, 0.90, 1.38].forEach(function (y) { beam(foot(-1, 1, y), foot(1, 1, y), 0.030, 0.026, 0); }); beam(foot(-1, -1, 0.62), foot(1, -1, 0.62), 0.030, 0.026, 0);
+      beam([0, 1.82, 0], [0, 1.88, 0], 0.70, 0.45, 0); beam([0, 2.50, 0.500], [0, 3.14, 0.560], 0.80, 0.014, 0, true);
+      if (kind) {
+        beam([0, 1.88, 0.10], [0, 1.93, 0.10], 0.17, 0.17, 2); beam([0, 1.95, 0.10], [0, 2.27, 0.10], 0.105, 0.105, 3); beam([0, 2.29, 0.10], [0, 2.35, 0.10], 0.18, 0.18, 2); beam([0, 2.35, 0.10], [0, 2.41, 0.10], 0.09, 0.09, 2);
+        [-1, 1].forEach(function (x) { [-1, 1].forEach(function (z) { beam([x * 0.145, 1.93, 0.10 + z * 0.145], [x * 0.145, 2.29, 0.10 + z * 0.145], 0.016, 0.016, 2); }); });
+      }
+      var v = gl.createVertexArray(); gl.bindVertexArray(v); attrib(buffer(new Float32Array(P)), 0, 3); attrib(buffer(new Float32Array(N)), 1, 3); attrib(buffer(new Float32Array(U)), 2, 3);
+      return { v: v, n: P.length / 3 };
+    }
+    var chairKinds = [0, 1].map(chairMesh), textTex = null;
+    /* what stands on the backs, set in the work's own type: [large, small] for each of 21 cells, three across */
+    function letters(list) {
+      var c = document.createElement("canvas"), w = opt.small ? 512 : 682, h = Math.round(w * 0.40); c.width = w * 3; c.height = h * 7; var g = c.getContext("2d");
+      g.fillStyle = "#f0f0ea"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#10181b"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+      list.forEach(function (t, i) {
+        var x = (i % 3 + 0.5) * w, y = Math.floor(i / 3) * h, put = function (s, size, base, font) { g.font = font + " " + size + "px Cabin, sans-serif"; var m = g.measureText(s).width, k = Math.min(1, w * 0.90 / m); g.font = font + " " + Math.floor(size * k) + "px Cabin, sans-serif"; g.fillText(s, x, y + base - size * (1 - k) * 0.36); };
+        if (t[0]) put(t[0], h * 0.60, h * 0.565, "condensed 700"); if (t[1]) put(t[1], h * 0.165, h * 0.885, "normal 500");
+      });
+      if (textTex) gl.deleteTexture(textTex); textTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, textTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    }
+    function seats(cam, st, flip) {
+      if (!st.chairs || !textTex) return;
+      var u = common(prog.chair, cam, st, flip); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, textTex); gl.uniform1i(u.uText, 2);
+      st.chairs.forEach(function (c) { if (c.lift < -4) return; var k = chairKinds[c.kind || 0]; gl.uniform4f(u.uAt, c.x, c.z, c.lift, c.turn || 0); gl.uniform3f(u.uCell, c.cell % 3, Math.floor(c.cell / 3), c.kind || 0); gl.uniform3f(u.uLamp, c.x, 2.64 + c.lift, c.z + 0.12); gl.bindVertexArray(k.v); gl.drawArrays(gl.TRIANGLES, 0, k.n); });
+    }
 
     /* the last eight seconds of every edge */
     var ring = new Float32Array(ALL * ROWS), ringTex = gl.createTexture(), written = 0;
@@ -426,12 +495,13 @@
       u = common(prog.rock, cam, st, flip); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, rockTex); gl.uniform1i(u.uRock, 2);
       gl.uniform1f(u.uHead, 1); gl.bindVertexArray(head.v); gl.drawElements(gl.TRIANGLES, head.n, gl.UNSIGNED_INT, 0);
       gl.uniform1f(u.uHead, 0); walls.forEach(function (m) { gl.bindVertexArray(m.v); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); });
+      seats(cam, st, flip);
       if (flip > 0) {
         u = common(prog.floor, cam, st, 1); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, mirror.tex); gl.uniform1i(u.uMirror, 3);
         gl.uniform2f(u.uRes, W, Hh); gl.uniform1f(u.uSideT, falls[0].T); gl.uniform1f(u.uHeadT, TH); gl.bindVertexArray(floor); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      common(prog.fall, cam, st, flip); gl.bindVertexArray(fallV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, 2);
+      common(prog.fall, cam, st, flip); gl.bindVertexArray(fallV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, 1);
       if (flip > 0) { common(prog.puff, cam, st, 1); gl.bindVertexArray(puffV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, headPuffs); }
       /* the sides, in bands from far to near, water then spray, so that near spray lies over far water */
       common(prog.fall, cam, st, flip); gl.bindVertexArray(fallV);
@@ -458,7 +528,8 @@
     function offsetPuffs(n) { shift(puffV, puffBufs, n); }
     function offsetPosts(n) { shift(postV, postBufs, n); }
 
-    /* draw one frame. cam {x,y,z,yaw,pitch,fov}; st {now, wet:[l,r], veil, dim, lamps:Float32Array(ALL)} */
+    /* draw one frame. cam {x,y,z,yaw,pitch,fov}; st {now, wet:[l,r], veil, dim, lamps:Float32Array(ALL),
+       chairs: [{x, z, lift, turn, kind, cell}] or nothing} */
     function draw(cam, st) {
       upload();
       for (var i = 0; i < ALL; i++) lampData[i] = st.lamps[lampOrder[i]];
@@ -472,7 +543,7 @@
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     function lost() { return gl.isContextLost(); }
-    return { gl: gl, draw: draw, pour: pour, edge: edge, resize: resize, falls: falls, lost: lost, headTime: TH, size: function () { return [W, Hh, samples]; } };
+    return { gl: gl, draw: draw, letters: letters, pour: pour, edge: edge, resize: resize, falls: falls, lost: lost, headTime: TH, size: function () { return [W, Hh, samples]; } };
   }
 
   CRY.gorge = { create: create, SIDE: SIDE, OURS: OURS, ALL: ALL, HEAD: HEAD, HEADHALF: HEADHALF, POSTX: POSTX, HALFGORGE: HALFGORGE,

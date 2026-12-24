@@ -12,7 +12,7 @@
     var ac = new AC(), rate = ac.sampleRate, r = CRY.ocean.rng(20091219);
     var out = ac.createGain(), limit = ac.createDynamicsCompressor(); out.gain.value = 0;
     limit.threshold.value = -14; limit.ratio.value = 5; limit.attack.value = 0.004; limit.release.value = 0.22;
-    out.connect(limit); limit.connect(ac.destination);
+    var head = ac.createGain(); head.gain.value = 0.70; out.connect(limit); limit.connect(head); head.connect(ac.destination);      // the limiter lifts what it holds: room for its peaks
 
     /* the gorge answers */
     var hall = ac.createConvolver(), L = Math.floor(rate * 3.4), ir = ac.createBuffer(2, L, rate);
@@ -60,7 +60,7 @@
     /* one blast. mask: which of the seven sounded. where: pan -1..1, dist in metres */
     var busy = 0;
     function horn(mask, pan, dist, delay, isOurs, short) {
-      if (busy > 46) return;
+      if (busy > 64) return;
       var g = ac.createGain(), p = ac.createStereoPanner(), lp = ac.createBiquadFilter(), at = ac.currentTime + (delay || 0), n = 0, q;
       for (q = 0; q < 7; q++) if (mask >> q & 1) n++;
       var level = (isOurs ? 0.75 : 0.30) / (1 + dist / (isOurs ? 260 : 60)) / Math.sqrt(n);
