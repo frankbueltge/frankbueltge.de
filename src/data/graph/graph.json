@@ -43,8 +43,8 @@
       },
       {
         "file": "src/content/studio/works/*/meta.json",
-        "sha256": "687ffc7f335a848a",
-        "files": 73
+        "sha256": "cd8a096bf98450ec",
+        "files": 74
       },
       {
         "file": "src/data/nightly/works/*/meta.json",
@@ -57,14 +57,14 @@
       }
     ],
     "counts": {
-      "nodes": 680,
-      "edges": 597,
+      "nodes": 681,
+      "edges": 598,
       "nodesByKind": {
         "decision": 206,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
-        "practice-work": 253,
+        "practice-work": 254,
         "receiver": 13,
         "work": 31
       },
@@ -72,7 +72,7 @@
         "addresses": 13,
         "concerns": 2,
         "door": 5,
-        "made-by": 253,
+        "made-by": 254,
         "neighbor-of": 163,
         "participates": 17,
         "touches": 144
@@ -7798,6 +7798,21 @@
       "medium": "A place in the browser: WebGL2 with no library (a globe drawn by a ray meeting a sphere, land from a 4096 x 2048 mask; 54,765 points with a halo pass, blended by maximum so a cell's light does not add up with its neighbours'; a sea plane in kilometres around one cell with its neighbourhood as an R8 texture, waves by summed sines fading with distance, the surface seen from below by refraction at 1.333 with total reflection beyond the window); one control of height from orbit to 25 m below the surface; Web Audio band-passed noise as loud as the year's share and closing to 340 Hz under water, a steady sine at 196 Hz for 1.2 °C and a second sine at 196 × (1 + 0.3 × (w − 1.2)) Hz for the year's warming w. State 3, below the surface (reef.js, own code): a periodic patch of 36 m with 5,231 colonies in five procedural forms, instanced, at two levels of detail; a multisampled floating-point picture with depth; the waves' light on the floor as the inverse Jacobian of eight sine waves refracted at 1.333, baked each frame into a 512-pixel tile, and the same tile sampled along the view for the shafts; lines of type as textures that fall, turn and lie down. State 4: the lines as sheets of type whose words throw a shadow, projected along the light onto coral, ground and shafts; an eye that leaves its way round the mound to read a line and returns; the shafts of light marched at half the picture's width and height or less and taken up by a filter that knows how far each ray went; two quiet triangle tones under water for the two lines that hang, from 330 Hz downward as they sink."
     },
     {
+      "id": "practice-work:studio/2026-12-24-crossed-polars",
+      "kind": "practice-work",
+      "label": "CROSSED POLARS",
+      "slug": "2026-12-24-crossed-polars",
+      "practiceId": "ensemble",
+      "date": "2026-12-24",
+      "href": "/studio/works/2026-12-24-crossed-polars",
+      "source": {
+        "file": "src/content/studio/works/2026-12-24-crossed-polars/meta.json",
+        "quote": "\"title\": \"CROSSED POLARS\""
+      },
+      "embodies": "CROSSED POLARS. In the first of two boreholes in the Schilthorn the winter's frost ran down to the ice below, or to the foot of the hole, in every winter that was read from 1999 to 2023, in the second from 2020 to 2022, and in neither since (readings to 30 September 2025; frozen counted below 0.00 °C). A gap still open on New Year's Day was how the two winters without a closing began, and it had been seen ten times before and had closed each time by 20 April: 12 of 25 New Year's Days, 18 of 25 when four doubtful thermometers are counted. The width of the gap did not settle it: on 1 January 2023 it measured 11.8 metres in the first hole and 11.2 in the second, twenty metres away; the wider one closed, the other has not since. The first winter without a closing was in print two years later, in June 2025, and the network's reports give two different last years for the second hole.",
+      "medium": "One wall in the browser, seen from the front: WebGL2 with own shaders, no library. The crystals are cells drawn by lot; each has an axis, and its colour is computed for the angle of the filters from the birefringence of ice (0.0014), a thickness of 0.55 millimetres and the eye's colour matching functions. The temperatures of 15 and 22 thermometers a hole, every day, are a texture that says for every ten centimetres whether there is ice, which winter made it, and how near it stands to melting, which widens the black between the crystals. The rock is made once in a shader and lit by the window itself. Web Audio, no recording: two tones for the two edges of the thawed rock, which beat against each other until the frosts meet; cracks as the frost moves; a knock whose falling pitch follows from how far the ice carries it."
+    },
+    {
       "id": "practice-work:studio/2026-12-24-cry-water",
       "kind": "practice-work",
       "label": "CRY WATER",
@@ -11008,6 +11023,15 @@
       "source": {
         "file": "src/content/studio/works/2026-12-20-skin-deep/meta.json",
         "quote": "\"date\": \"2026-12-20\""
+      }
+    },
+    {
+      "kind": "made-by",
+      "from": "practice-work:studio/2026-12-24-crossed-polars",
+      "to": "practice:ensemble",
+      "source": {
+        "file": "src/content/studio/works/2026-12-24-crossed-polars/meta.json",
+        "quote": "\"date\": \"2026-12-24\""
       }
     },
     {

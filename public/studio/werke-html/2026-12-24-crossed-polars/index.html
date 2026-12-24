@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CROSSED POLARS</title>
+<meta name="description" content="A window into a Swiss mountain, as two boreholes have measured it day by day since 1998. Colour is ice, black has thawed. Each winter the frost comes down to meet the ice below. Since 2023 it has not arrived.">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 400 900; font-stretch: 62% 100%; font-display: swap; }
+:root { --ink: #101214; --paper: #eceff0; --white: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; }
+/* the page that carries this work may lay its own bar above it; the stage takes what is left of the window */
+#stage { position: relative; height: calc(100vh - var(--above, 0px)); height: calc(100svh - var(--above, 0px)); min-height: 430px; overflow: hidden; background: #000; color: var(--white); font: 400 17px/1.45 Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(0, 0, 0, .8); border-radius: 2px; }
+#state { position: absolute; z-index: 6; inset: 0 0 auto 0; margin: 0; padding: 5px 16px 6px; background: rgba(236, 239, 240, .96); color: var(--ink); font-size: 13px; line-height: 1.35; }
+#ice { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: 0; }
+#ice:active { cursor: grabbing; } #ice:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55); border-radius: 0; }
+h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#gate { position: absolute; inset: auto 0 0 0; padding: 26px max(20px, 8vw) max(26px, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(0, 0, 0, .30), rgba(0, 0, 0, .80) 22%, rgba(0, 0, 0, .92)); }
+#gate p { margin: 0 0 12px; max-width: 47em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.38; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 18px; }
+.go { background: #fff; color: var(--ink); padding: 11px 20px 12px; font-weight: 700; font-size: 18px; line-height: 1.2; border-radius: 2px; }
+.go:hover { background: #d9e2e6; }
+.line { padding: 9px 0 10px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; font-size: 16px; }
+.line:hover { text-decoration-thickness: 2px; }
+
+#band { position: absolute; inset: auto 0 0 0; padding: 22px max(20px, 2.4vw) max(14px, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .52) 30%, rgba(0, 0, 0, .78)); }
+#band button, #band input { pointer-events: auto; }
+#say { min-height: 2.5em; margin: 0 auto 8px; max-width: 34em; font-size: clamp(19px, 1.95vw, 27px); line-height: 1.25; text-align: center; text-wrap: balance; font-weight: 500; opacity: 0; transition: opacity .5s; display: grid; align-content: center; }
+#say.in { opacity: 1; }
+#low { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(200px, 1.5fr) minmax(230px, 1fr); gap: 10px 28px; align-items: end; }
+#date { display: block; font-size: clamp(28px, 2.9vw, 42px); font-weight: 700; font-stretch: 62%; line-height: 1; letter-spacing: .005em; font-feature-settings: "tnum", "lnum"; white-space: nowrap; margin-bottom: 5px; }
+.hole { display: block; font-size: 15px; line-height: 1.3; min-height: 1.3em; font-feature-settings: "tnum", "lnum"; white-space: nowrap; }
+#mid { display: grid; gap: 8px; justify-items: center; }
+#when { width: 100%; height: 34px; margin: 0; -webkit-appearance: none; appearance: none; background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat; cursor: pointer; }
+#when::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
+#when::-moz-range-thumb { width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
+#tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; }
+#tools button { padding: 8px 0 9px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
+#tools button:hover { text-decoration-thickness: 2px; }
+
+#about { position: absolute; z-index: 8; inset: 0 0 0 auto; width: min(640px, 100%); overflow: auto; background: var(--paper); color: var(--ink); padding: 0 clamp(20px, 4vw, 44px) 60px; }
+#about .bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 12px; background: var(--paper); }
+#about h2 { margin: 0; font-size: 36px; line-height: 1.05; font-weight: 800; font-stretch: 70%; outline: 0; }
+#about h3 { margin: 28px 0 6px; font-size: 20px; line-height: 1.2; font-weight: 700; }
+#about p, #about li { font-size: 16.5px; line-height: 1.5; margin: 0 0 11px; text-wrap: pretty; } #about ul { padding-left: 1.1em; margin: 0 0 12px; }
+#about a { text-underline-offset: 3px; } #about .line { padding: 0; font-size: inherit; text-underline-offset: 3px; } #close { padding: 8px 14px 9px; background: var(--ink); color: #fff; border-radius: 2px; font-weight: 600; }
+#about :focus-visible { outline-color: var(--ink); box-shadow: none; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 14.5px; line-height: 1.3; font-feature-settings: "tnum", "lnum"; } th, td { text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid #b9c1c4; font-weight: 400; vertical-align: top; } thead th { font-weight: 700; } td:last-child { padding-right: 0; }
+.scroll { overflow-x: auto; }
+.flat h1 { position: static; width: auto; height: auto; clip-path: none; padding: 60px 24px; font-size: 60px; font-weight: 900; font-stretch: 62%; line-height: .9; } .flat #gate, .flat #band { display: none; } #plain { display: none; } .flat #plain { display: block; } .flat { background: #000 url(process/1.png) center / cover !important; }
+
+#act.go { white-space: nowrap; }
+@media (max-width: 1000px) { #act.go { font-size: 17px; padding: 10px 14px 11px; } }
+/* a phone held sideways */
+@media (max-height: 500px) and (min-width: 560px) {
+  #stage { min-height: 300px; } #state { font-size: 11.5px; padding: 3px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gate { padding: 10px max(20px, 6vw) max(10px, env(safe-area-inset-bottom)); } #gate p { font-size: 15px; line-height: 1.32; margin-bottom: 5px; max-width: none; } .row { margin-top: 8px; gap: 2px 18px; } .go { font-size: 15px; padding: 7px 14px 8px; } .line { font-size: 14.5px; padding: 6px 0 7px; }
+  #band { padding: 7px 16px max(6px, env(safe-area-inset-bottom)); } #say { font-size: 17px; min-height: 1.25em; max-width: none; margin-bottom: 4px; }
+  #low { grid-template-columns: auto minmax(150px, 1fr) auto; gap: 4px 22px; align-items: center; } #date { font-size: 25px; margin-bottom: 2px; } .hole { font-size: 12.5px; }
+  #mid { gap: 0; } #when { height: 28px; } #act.go { font-size: 14.5px; padding: 6px 12px 7px; } #tools { gap: 0 14px; max-width: 236px; } #tools button { font-size: 13.5px; padding: 6px 0; }
+}
+@media (max-width: 760px) and (min-height: 501px) {
+  #state { font-size: 12px; padding: 4px 12px 5px; }
+  #gate { padding: 20px 18px max(18px, env(safe-area-inset-bottom)); } #gate p { font-size: 17px; line-height: 1.36; margin-bottom: 9px; } .row { margin-top: 12px; gap: 4px 18px; } .go { font-size: 17px; }
+  #band { padding: 16px 16px max(10px, env(safe-area-inset-bottom)); }
+  #say { font-size: 18px; margin-bottom: 6px; min-height: 3.7em; }
+  #low { grid-template-columns: 1fr; gap: 2px; } #date { font-size: 30px; margin-bottom: 2px; } .hole { display: inline; font-size: 13.5px; white-space: normal; } .hole + .hole:not(:empty)::before { content: " · "; } #holes { min-height: 1.4em; }
+  #mid { gap: 2px; } #when { height: 28px; } #act.go { font-size: 16px; padding: 9px 16px 10px; } #tools { justify-content: space-between; gap: 0 12px; } #tools button { font-size: 14.5px; }
+}
+</style>
+</head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<div id="stage">
+<canvas id="ice" tabindex="0" role="img" aria-label="A dark place inside a mountain. In front of you stands a tall window in the rock. Where the mountain is frozen the window is filled with ice crystals that shine in colours; where it has thawed it is black."></canvas>
+<p id="state">In progress: state 1 of 4 · session 286 · 24 December 2026 · the Studio, cycle 024, step 4 of the programme on tipping points</p>
+<main>
+<h1>CROSSED POLARS</h1>
+<div id="gate">
+  <p>This is the inside of a Swiss mountain, the Schilthorn, as two boreholes have measured it, day by day since 1998. Colour is ice. Black has thawed. Each winter the frost comes down from the surface, and below it stands ice that had never thawed since the readings began. Watch whether they meet.</p>
+  <p>Drag to turn the light. Tap to knock on the ice.</p>
+  <div class="row"><button class="go" id="enter">Enter with sound</button><button class="line" id="quiet">Enter without sound</button><button class="line" id="more-gate">What this is</button></div>
+</div>
+<div id="band" hidden>
+  <p id="say" aria-live="polite"></p>
+  <div id="low">
+    <div><span id="date"></span><span id="holes"><span class="hole" id="first"></span><span class="hole" id="second"></span></span></div>
+    <div id="mid"><button class="go" id="act" hidden></button><input id="when" type="range" min="0" max="9825" step="1" value="0" aria-label="Day, from November 1998 to September 2025"></div>
+    <div id="tools"><button id="play" aria-pressed="false">Run</button><button id="back">Winter before</button><button id="next">Winter after</button><button id="ear" aria-pressed="false">Sound off</button><button id="more">What this is</button></div>
+  </div>
+</div>
+</main>
+
+<section id="about" aria-labelledby="about-head" hidden>
+  <div class="bar"><h2 id="about-head" tabindex="-1">What this is</h2><button id="close">Close</button></div>
+  <p id="plain">This device cannot draw the window. The picture behind this text shows it.</p>
+  <p>Two holes go down into the Schilthorn in the Bernese Alps, about 2,910 metres up and about twenty metres apart. Thermometers hang in them, in the first since November 1998, in the second since August 2019. The window shows what they read on every day, down to 13 and to 22.5 metres: colour where the rock is frozen, black where it has thawed.</p>
+  <p>Every winter the frost works down from the surface. Below stands ice that had not thawed since the readings began. When the two meet, the mountain is closed until summer. Up to 2018 they met between November and February. From 2019 on the first hole took until January, February, March, February, April. In the second they last met on <button class="line" data-go="2022-03-16">16 March 2022</button>. In the first the last of the old ice thawed in <button class="line" data-go="2023-01-14">January 2023</button>, by a hundredth of a degree; the frost ran down to the foot once more on <button class="line" data-go="2023-04-20">20 April 2023</button>, and has not since. How deep the thaw goes below the foot, this hole cannot say. The Swiss network that reads the thermometers, PERMOS, calls rock that no longer refreezes in winter a talik.</p>
+  <p>After the hot summer of 2003 the frost was back within two months, and by the thermometer nothing was missing. But the ice between five and eight metres was that winter’s ice. What had stood there before was gone. The window keeps the difference: large grains are the old ice, columns are ice a winter has made.</p>
+
+  <h3>Why ice is colour here and water black</h3>
+  <p>A crystal of ice turns the light that goes through it. Between two polarising filters laid crosswise it therefore shines, in a colour that depends on how the crystal lies. People who study glaciers read thin slices of ice in this way. Liquid water does not turn light. It stays black however the filters stand. The colours in the window follow from that law, for slices 0.55 millimetres thick.</p>
+  <p>So a dark patch need not be water. It can be a crystal that lies in the wrong direction. Drag to turn the filters, or use the left and right arrow keys: the crystal will light up, the water will not. Where a hole was not read, the second filter is missing, and ice and water look the same.</p>
+  <p>Tap to knock, or press space. The knock runs as far as the ice does and stops at the first thawed rock. The two tones stand for the two edges of the thawed rock, the frost’s and the old ice’s; the deeper, the lower. While they are apart they beat against each other. When the frosts meet, the beating stops.</p>
+
+  <h3>The same sign, with nothing behind it</h3>
+  <p>A gap that is still open in midwinter is how the last two winters began. Earlier winters began like that as well. <span id="count"></span> Nor did the width settle it. On New Year’s Day 2023 the gap measured 11.8 metres in the first hole and 11.2 in the second. The wider one closed that spring. The other did not.</p>
+  <p>One thing did change beforehand. From 2019 on the gap was open on every New Year’s Day, five winters before the first one that did not close. In the years before that it had been open on five of eighteen. And on the New Year’s Days of the two winters that did not close, the thaw went through the foot of the first hole, which it had never done on that day before. That is seen afterwards, on two winters. The second hole stopped closing a year earlier, with its ice still beginning 11.6 metres down.</p>
+  <p>Nor does a thermometer hurry before the thaw. At ten metres in the first hole the mean of the year, counted from October, stood at −0.004 degrees in 2021 and at −0.003 in 2022. In 2023 it was +0.156. The Field found this stillness, and the rush after it, in the boreholes of this mountain.</p>
+  <p>These counts hang on which thermometers one believes. With all of them, also those left out of the picture, the gap was open on 18 of the 25 New Year’s Days, and sixteen times it closed. The two winters that did not close are the same.</p>
+
+  <h3>When it became public</h3>
+  <p>In the second hole the frosts did not meet in the winter that ended in 2023. The network’s report on that year, of May 2024, still gives this hole a yearly thaw depth, more than 13 metres; of a third hole nearby it says that the rock no longer refreezes. The report of June 2025 says that none of the three refroze in the winter of 2024. In its table the yearly depths end with 2021 for the second hole and with 2017 for the third.</p>
+  <p>So the first winter without a meeting was in print two years after it had passed. Which winter that was, the reports do not say with one voice: the one of June 2026 has 2021 in its table as the last year of the second hole, and says under a figure that it did not refreeze after 2022. By our count, at a line of 0.00 degrees, it last closed in March 2022.</p>
+
+  <h3>What is measured and what is ours</h3>
+  <p>Measured: how cold it was at each thermometer on each day. Between thermometers we draw a straight line. The nearer to melting, the wider the black between the crystals. Ours, and drawn by lot: the crystals, their size and place, and the ragged edge of the frost. The network calls this rock poor in ice, and in rock ice sits in pores and cracks. The window shows where it is frozen, not how much ice there is.</p>
+  <p>Four thermometers of the first hole are left out of the picture because they read off when their neighbours stood at the melting point: at 1.2 metres for the whole time, at 1.6 and 3.5 metres since October 2011, and at 13.7 metres, where the readings end in 2001. A depth counts as frozen when the reading is below 0.00 degrees, the network’s own line. The network publishes how deep each year’s thaw went. In 27 of 29 cases the picture agrees with it to within a third of a metre; in 2010 and 2016 it does not, because a gap of the year before was still open in January.</p>
+
+  <h3>What the thermometers cannot say</h3>
+  <p>In March 2022 the second hole closed by six thousandths of a degree, and that winter never by more than five hundredths. The thermometers cannot vouch for that: near zero several of them read hundredths off, some more. The day of a meeting can be wrong by weeks. Whether one counts the four doubtful ones moves it by up to 74 days. Nor do the two holes agree. On <button class="line" data-go="2025-06-22">22 June 2025</button> the frost in the first ended less than two metres above the foot. In the second, twenty metres away, it ended 12.9 metres above the old ice.</p>
+  <p>It is one mountain. Black says thawed, not wet: the network reports signs that the thawed rock is drying. The published readings end on 30 September 2025. What the winter after that did, they do not yet say.</p>
+
+  <h3>The winters, one by one</h3>
+  <div class="scroll"><table><thead><tr><th scope="col">Winter</th><th scope="col">First hole, New Year’s Day</th><th scope="col">First hole, met on</th><th scope="col">Second hole, met on</th></tr></thead><tbody id="winters"></tbody></table></div>
+
+  <h3>Where it comes from</h3>
+  <ul>
+    <li>The readings: PERMOS 2026, PERMOS Database, Swiss Permafrost Monitoring Network, Davos and Fribourg, <a href="https://doi.org/10.13093/permos-2026-01">doi 10.13093/permos-2026-01</a>, CC BY 4.0. Boreholes SCH_5198 and SCH_5318. The data are provided by the network’s partner institutions, as part of PERMOS, supported by MeteoSwiss (in the framework of GCOS Switzerland), BAFU and SCNAT.</li>
+    <li>The network’s reports for <a href="https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2023.pdf">2023</a>, <a href="https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_Bulletin_2024.pdf">2024</a> and <a href="https://www.dora.lib4ri.ch/wsl/dload/wsl:44073/PDF/PERMOS-2026-Swiss_Permafrost_Bulletin_2025._1-(published_version).pdf">2025</a>.</li>
+    <li>Ice between crossed filters: <a href="https://blogs.egu.eu/divisions/cr/2018/05/04/image-of-the-week-why-is-ice-colourful/">European Geosciences Union, 2018</a>; how strongly ice turns light: <a href="https://www.cambridge.org/core/journals/journal-of-glaciology/article/interference-phenomena-in-deformed-single-crystals-of-ice/DD7AD51392C119629B705624DBA6912B">Reading and Bartlett, 1971</a>.</li>
+    <li>The Schilthorn was brought to us by the Field, which reads it as the only measured crossing of this step, and its yearly means at ten metres agree with ours: <a href="https://github.com/frankbueltge/field-research/tree/6d0671880b1be483288544e7fba865509d58ee9f/artifacts/cycle-024/would-it-stop">Would It Stop</a>. The colours, the counting and the picture are the work’s own code, without a library. Type: Archivo, SIL Open Font License.</li>
+  </ul>
+</section>
+</div>
+<script src="data.js"></script>
+<script src="mountain.js"></script>
+<script src="ice.js"></script>
+<script src="sound.js"></script>
+<script src="work.js"></script>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav></footer></body>
+</html>
