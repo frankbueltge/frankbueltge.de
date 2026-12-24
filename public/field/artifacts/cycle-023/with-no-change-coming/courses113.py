@@ -10,6 +10,10 @@ So at any time it loses (level - edge) / (2 (T - t)) a year, half of what a stra
 Here the straight line, no change and that course are fitted to the 240 months, with noise that remembers the last month.
 Then the dating method, on made records of three kinds: steady, slowing in a straight line, on that course to 2065.
 Needs numpy, study 111's months (data111/) and calm113.json. Writes courses113.json. Seeds are fixed.
+
+Corrected 2026-12-24 (reading 114): the monthly means taken here give the oceans on the course to 2065 too long a memory,
+0.54 from one month to the next where the record has 0.33. The code and courses113.json stand as they ran; the counts that
+hold are made by reading114.py and stand in lean114.json.
 """
 import json
 from concurrent.futures import ProcessPoolExecutor

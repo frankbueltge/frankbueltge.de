@@ -1,5 +1,6 @@
 /* Check 113, state 3 — what the check found. No library. Fixed numbers come from data113.js, which build113.py writes;
-   the courses of figure 5 are fitted here, as courses113.py does it. */
+   the courses of figure 5 are fitted here, as courses113.py does it. The table of made oceans in section 6 is repaired and
+   filled by page114.js. */
 (function () {
   "use strict";
   var C = window.DATA113, O = window.DATA111, D = window.DATA112, NS = "http://www.w3.org/2000/svg";
@@ -100,23 +101,12 @@
   }
 
   /* ---------- the numbers the text names ---------- */
-  var A = C.agreement, Q = C.list, G = C.dates, K = C.courses, M = K.all.made, W = K.without_wind.made, H = C.rates.worlds;
+  var A = C.agreement, Q = C.list, G = C.dates, K = C.courses, H = C.rates.worlds;
   var tip = K.all.tipping["6"], calm = K.without_wind.tipping["6"];
   each("n-all", Q.statements); each("n-sci", Q.science); each("n-give", Q.science_naming_years); each("n-not", ["none", "one", "two", "three", "four", "five", "six", "seven"][Q.science_only_saying_not_before]);
   each("n-line", Q.name_a_line.length); each("n-new", ["", "", "", "", "", "", "", "", "eight", "nine", "ten"][Q.added.length]);
   each("w-reg", yr(G.june_2011.without[0])); each("w-best", yr(G.best_beginning.without[0])); each("w-six", yr(G.edge_at_6_sv.without.year));
   each("w-from", yr(G.edge_at_6_sv.without.from)); each("w-to", yr(G.edge_at_6_sv.without.to));
-  each("s-own", yr(M.as_published.the_ocean)); each("s-tl", Math.round(M.as_published.tipping_2065.as_late_as_the_ocean)); each("s-ll", Math.round(M.as_published.straight_line.as_late_as_the_ocean));
-  each("s-nl", Math.round(M.as_published.steady.as_late_as_the_ocean)); fill("s-gone", M.fallen_already || "none"); fill("s-gone2", W.fallen_already || "none");
-  fill("s-pair", Math.round(M.as_published.told_apart_in_pairs)); fill("s-pair2", Math.round(M.as_published.told_apart_in_pairs_when_as_steep)); fill("s-n2", M.records.toLocaleString("en"));
-  [["steady", "stay as they are"], ["straight_line", "slow in a straight line as fast as measured, towards no edge"], ["straight_line_as_steep", "slow in a straight line as steeply as the next row, towards no edge"], ["tipping_2065", "tip in 2065, on the course of figure 5"]].forEach(function (r) {
-    var tr = document.createElement("tr"), h = document.createElement("th");
-    tr.setAttribute("data-w", r[0]); h.textContent = r[1]; tr.appendChild(h);
-    [["as_published", "as_late_as_the_ocean"], ["as_published", "before_2100"], ["edge_at_6", "before_2100"]].forEach(function (q) {
-      [M, W].forEach(function (m) { var c = document.createElement("td"); c.className = "num"; c.textContent = f1(m[q[0]][r[0]][q[1]]); tr.appendChild(c); });
-    });
-    $("leantable").tBodies[0].appendChild(tr);
-  });
   fill("c-65", f1(tip.sv_per_decade_in_2065)); each("c-from", tip.from); fill("c-calm", calm.from + " to " + calm.to); fill("c-2100", f1(K.all.line.at_2100));
   fill("z-years", A.years.same); fill("z-l1", Q.line_among_the_twenty.first); fill("z-l2", Q.line_among_the_twenty.ruled); fill("z-lk", A.line.kappa.toFixed(2)); fill("z-l", A.line.same);
   fill("z-quotes", C.passages_looked_up); fill("z-chap", Math.round(Q.search.chapman)); fill("z-both", Q.search.on_both); fill("z-any", Math.round(H.steady.any_of_seven)); fill("z-left", Math.round(H.steady.first_years_with_their_slope.any_of_seven));

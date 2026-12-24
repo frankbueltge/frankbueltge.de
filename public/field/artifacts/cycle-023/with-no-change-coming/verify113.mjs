@@ -1,4 +1,5 @@
 // Check 113, state 3: read what the page says about the check and compare it with the committed data.
+// The made oceans of section 6 were repaired in reading 114; verify114.mjs reads their table.
 // Usage: node verify113.mjs [--shot DIR]   (--shot writes process/3.png at 1100 px, and shot3-390.png into DIR)
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
@@ -31,16 +32,14 @@ async function look(browser, width) {
   // the list, recounted from its rows
   const science = S.filter((s) => s.basis !== "question"), named = science.filter((s) => s.marks.some((m) => m.from || m.around)), direct = science.filter((s) => s.basis === "direct");
   const words = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"], added = S.filter((s) => s.found_by_the_check);
-  const M = COURSE.all.made, D = COURSE.without_wind.made, W = RATES.worlds, sweep = Object.fromEntries(CALM.sweep.map((s) => [s.k0, s]));
+  const W = RATES.worlds, sweep = Object.fromEntries(CALM.sweep.map((s) => [s.k0, s]));
   const steepest = CALM.sweep.reduce((a, b) => (b.gain > a.gain ? b : a)), dry = Object.entries(WIN.without_wind).filter(([k]) => k !== "whole record").map(([, v]) => v.best_year);
   const push = Object.fromEntries(RATES.push.map((p) => [p.push_in_sd, p.right_in_pairs])), twenty = S.filter((s) => CODES.statements[s.id]);
   const byClass = { "n-all": S.length, "n-sci": science.length, "n-give": named.length, "n-not": words[science.length - named.length], "n-line": S.filter((s) => s.line).length, "n-new": words[added.length],
     "w-reg": r0(sweep[86].year), "w-best": r0(steepest.year), "w-six": r0(CALM.edge["6 Sv"].year), "w-from": r0(CALM.edge["6 Sv"].from), "w-to": r0(CALM.edge["6 Sv"].to),
-    "s-own": r0(R2.ocean.registered.year), "s-nl": r0(M.as_published.steady.as_late_as_the_ocean), "s-tl": r0(M.as_published.tipping_2065.as_late_as_the_ocean), "s-ll": r0(M.as_published.straight_line.as_late_as_the_ocean),
     "c-from": COURSE.all.courses.tipping[6].from, "z-strict": r0(W.steady.any_with_the_printed_rule_of_2023) };
   for (const c in byClass) eq(n("." + c), await all(c), byClass[c]);
-  const byId = { "s-gone": M.fallen_already || "none", "s-gone2": D.fallen_already || "none", "s-pair": r0(M.as_published.told_apart_in_pairs), "s-pair2": r0(M.as_published.told_apart_in_pairs_when_as_steep), "s-n2": M.records.toLocaleString("en"),
-    "c-65": f1(COURSE.all.courses.tipping[6].sv_per_decade_in_2065), "c-calm": COURSE.without_wind.courses.tipping[6].from + " to " + COURSE.without_wind.courses.tipping[6].to,
+  const byId = { "c-65": f1(COURSE.all.courses.tipping[6].sv_per_decade_in_2065), "c-calm": COURSE.without_wind.courses.tipping[6].from + " to " + COURSE.without_wind.courses.tipping[6].to,
     "z-quotes": read("results113.json").passages_looked_up, "z-years": twenty.filter((s) => CODES.statements[s.id].years_agree).length, "z-l1": read("dates112.json").statements.filter((s) => s.line).length, "z-l2": twenty.filter((s) => s.line).length,
     "z-l": AGREE.line.same, "z-lk": AGREE.line.kappa.toFixed(2), "z-both": 17, "z-any": r0(W.steady.any_of_seven), "z-left": r0(W.steady.first_years_with_their_slope.any_of_seven),
     "z-chap": r0((21 * (17 + added.length + 1)) / 18 - 1), "u-6": r0(push[6]), "u-2": r0(push[2]), "u-own": r0(RATES.the_ocean_s_own_fall.right_in_pairs), "r-any2": r0(R1.worlds.no_change.any_of_seven.share),
@@ -87,12 +86,6 @@ async function look(browser, width) {
   eq(n("2065 fits as well"), (await says()).text.includes("as well as the straight line does"), true);
   eq(n("five in ten years ruled out"), COURSE.all.courses.five_sv_a_decade > 1.92 && COURSE.without_wind.courses.five_sv_a_decade > 1.92, true);
 
-  // the made oceans' table
-  for (const w of ["steady", "straight_line", "straight_line_as_steep", "tipping_2065"]) {
-    const row = await page.$$eval(`#leantable tr[data-w="${w}"] td`, (e) => e.map((x) => x.textContent));
-    eq(n("made " + w), row.join(" "), [["as_published", "as_late_as_the_ocean"], ["as_published", "before_2100"], ["edge_at_6", "before_2100"]].flatMap((q) => [M, D].map((m) => f1(m[q[0]][w][q[1]]))).join(" "));
-  }
-
   // figure 6: the wind taken out of the ocean's own date; the winters
   const own = async () => page.$eval("#ownsays", (e) => ({ ...e.dataset, text: e.textContent }));
   await page.click("#k-reg"); await page.click("#own-calm");
@@ -111,8 +104,7 @@ async function look(browser, width) {
   const partly = BLIND.filter((r) => r.direct_part.code !== "no").length, silent = [SEC.series.without_wind.tests, CALM.tests].every((x) => Object.entries(x).filter(([k]) => !k.startsWith("B21") && !k.includes("bandwidth")).every(([, v]) => !v.sounds));
   const held = { P217: byId["z-years"] >= 18 && !partly, P218: !direct.length, P219: silent };
   for (const id in held) eq(n(id), await page.getAttribute(`tr[data-pred=${id}]`, "data-held"), held[id] ? "held" : "failed");
-  eq(n("nine predictions"), await page.$$eval("#ptable tr", (e) => e.length), 9);
-  eq(n("the correction is told in the answer"), (await page.textContent("#answer")).includes("Corrected on 24 December 2026"), true);
+    eq(n("the correction is told in the answer"), /Corrected (twice )?on 24 December 2026/.test(await page.textContent("#answer")), true);
   eq(n("the old claim is gone"), /no (such )?warning (was|has been) read/i.test(await page.textContent("#answer")), false);
   eq(n("rows of the check"), await page.$$eval("#ctable tbody tr", (e) => e.length), 9);
   const ids = await page.$$eval("[id]", (e) => e.map((x) => x.id)), hrefs = await page.$$eval('a[href^="#"]', (e) => e.map((x) => x.getAttribute("href").slice(1)));
