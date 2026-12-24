@@ -43,8 +43,8 @@
       },
       {
         "file": "src/content/studio/works/*/meta.json",
-        "sha256": "d019dc252bfdd5dd",
-        "files": 72
+        "sha256": "b5c767c4e9d49ff0",
+        "files": 73
       },
       {
         "file": "src/data/nightly/works/*/meta.json",
@@ -57,14 +57,14 @@
       }
     ],
     "counts": {
-      "nodes": 679,
-      "edges": 596,
+      "nodes": 680,
+      "edges": 597,
       "nodesByKind": {
         "decision": 206,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
-        "practice-work": 252,
+        "practice-work": 253,
         "receiver": 13,
         "work": 31
       },
@@ -72,7 +72,7 @@
         "addresses": 13,
         "concerns": 2,
         "door": 5,
-        "made-by": 252,
+        "made-by": 253,
         "neighbor-of": 163,
         "participates": 17,
         "touches": 144
@@ -7798,6 +7798,21 @@
       "medium": "A place in the browser: WebGL2 with no library (a globe drawn by a ray meeting a sphere, land from a 4096 x 2048 mask; 54,765 points with a halo pass, blended by maximum so a cell's light does not add up with its neighbours'; a sea plane in kilometres around one cell with its neighbourhood as an R8 texture, waves by summed sines fading with distance, the surface seen from below by refraction at 1.333 with total reflection beyond the window); one control of height from orbit to 25 m below the surface; Web Audio band-passed noise as loud as the year's share and closing to 340 Hz under water, a steady sine at 196 Hz for 1.2 °C and a second sine at 196 × (1 + 0.3 × (w − 1.2)) Hz for the year's warming w. State 3, below the surface (reef.js, own code): a periodic patch of 36 m with 5,231 colonies in five procedural forms, instanced, at two levels of detail; a multisampled floating-point picture with depth; the waves' light on the floor as the inverse Jacobian of eight sine waves refracted at 1.333, baked each frame into a 512-pixel tile, and the same tile sampled along the view for the shafts; lines of type as textures that fall, turn and lie down. State 4: the lines as sheets of type whose words throw a shadow, projected along the light onto coral, ground and shafts; an eye that leaves its way round the mound to read a line and returns; the shafts of light marched at half the picture's width and height or less and taken up by a filter that knows how far each ray went; two quiet triangle tones under water for the two lines that hang, from 330 Hz downward as they sink."
     },
     {
+      "id": "practice-work:studio/2026-12-24-cry-water",
+      "kind": "practice-work",
+      "label": "CRY WATER",
+      "slug": "2026-12-24-cry-water",
+      "practiceId": "ensemble",
+      "date": "2026-12-24",
+      "href": "/studio/works/2026-12-24-cry-water",
+      "source": {
+        "file": "src/content/studio/works/2026-12-24-cry-water/meta.json",
+        "quote": "\"title\": \"CRY WATER\""
+      },
+      "embodies": "CRY WATER. The Atlantic's overturning at 26.5° north, measured for twenty years, went to zero or below three times and came back. The seven published warning tests, read on it once a year, sounded once, at the first reading in March 2014, and have been silent since. On made oceans with nothing coming the same tests sound in 20.8 of a hundred (125 of 600, March 2024), on oceans whose end is set for 2065 in 26.8 (161 of 600); of 583 oceans that ran dry, 212 had a horn on at the last reading before and 318 at the first reading after.",
+      "medium": "A place in the browser: WebGL2 with no library. A gorge of 60 columns a side, each fall a strip of strands whose brightness and width at every height is the value its record had when that water left the edge (a ring of 512 rows at 64 a second, one column a fall); water that climbs where the record is below zero; the scene drawn a second time for the mirror of the river; spray, mist, posts, and lamps whose light hangs in the haze and flares as their horn is heard. Web Audio, no recording: noise as loud as the water that lands at that moment, the two walls apart in the ears, wind as strong as the wind-driven part of the record, one horn pitch for each of the seven tests. The tests in web workers (99 shuffled copies for each reading of a made fall, 999 for ours)."
+    },
+    {
       "id": "receiver:center-for-humane-technology",
       "kind": "receiver",
       "label": "Center for Humane Technology",
@@ -10993,6 +11008,15 @@
       "source": {
         "file": "src/content/studio/works/2026-12-20-skin-deep/meta.json",
         "quote": "\"date\": \"2026-12-20\""
+      }
+    },
+    {
+      "kind": "made-by",
+      "from": "practice-work:studio/2026-12-24-cry-water",
+      "to": "practice:ensemble",
+      "source": {
+        "file": "src/content/studio/works/2026-12-24-cry-water/meta.json",
+        "quote": "\"date\": \"2026-12-24\""
       }
     },
     {

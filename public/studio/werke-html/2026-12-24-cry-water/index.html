@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRY WATER</title>
+<meta name="description" content="A gorge of 121 waterfalls. One is the Atlantic's overturning as it was measured; 120 are made. Each has a horn that sounds when a published warning test does.">
+<style>
+@font-face { font-family: Cabin; src: url(cabin.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root { --ink: #131b1d; --paper: #edf0ef; --white: #fff; --lamp: #c5341a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #aab4b7; }
+/* the page that carries this work may lay its own bar above it; the stage takes what is left of the window */
+#stage { position: relative; height: calc(100vh - var(--above, 0px)); height: calc(100svh - var(--above, 0px)); min-height: 430px; overflow: hidden; background: #aab4b7; color: var(--white); font: 400 17px/1.45 Cabin, "Gill Sans", "Trebuchet MS", sans-serif; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(10, 20, 24, .75); border-radius: 2px; }
+#state { position: absolute; z-index: 6; inset: 0 0 auto 0; margin: 0; padding: 5px 16px 6px; background: rgba(237, 240, 239, .96); color: var(--ink); font-size: 13px; line-height: 1.35; }
+#gorge { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: 0; }
+#gorge:active { cursor: grabbing; } #gorge:focus-visible { outline: 0; box-shadow: none; border-radius: 0; }
+#shade { position: absolute; inset: auto 0 0 0; height: 46%; pointer-events: none; background: linear-gradient(to bottom, rgba(12, 22, 26, 0), rgba(12, 22, 26, .34) 48%, rgba(12, 22, 26, .66)); }
+
+#gate { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; pointer-events: none; }
+#gate > * { pointer-events: auto; }
+h1 { margin: 0; align-self: center; display: grid; grid-template-columns: 1fr minmax(150px, 17vw) 1fr; font-weight: 700; font-stretch: 75%; font-size: clamp(54px, 13vw, 210px); line-height: .84; letter-spacing: -.015em; text-shadow: 0 0 34px rgba(8, 16, 20, .55); pointer-events: none; }
+h1 span:first-child { grid-column: 1; text-align: right; } h1 span:last-child { grid-column: 3; }
+.low { padding: 0 max(20px, 5vw) max(26px, env(safe-area-inset-bottom)); max-width: 980px; }
+.low p { margin: 0 0 16px; font-size: clamp(18px, 1.75vw, 23px); line-height: 1.38; text-wrap: pretty; text-shadow: 0 1px 12px rgba(8, 16, 20, .8); }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.go { background: #fff; color: var(--ink); padding: 11px 20px 12px; font-weight: 600; font-size: 18px; border-radius: 2px; }
+.go:hover { background: #dfe7e8; }
+.line { padding: 10px 2px 11px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; font-size: 17px; text-shadow: 0 1px 8px rgba(8, 16, 20, .8); }
+.line:hover { text-decoration-thickness: 2px; }
+
+#band { position: absolute; inset: auto 0 0 0; padding: 0 max(18px, 3vw) max(14px, env(safe-area-inset-bottom)); pointer-events: none; }
+#band button, #band input, #ask button, #verdict button { pointer-events: auto; }
+#say { min-height: 2.7em; margin: 0 auto 10px; max-width: 30em; font-size: clamp(20px, 2.35vw, 31px); line-height: 1.28; text-align: center; text-wrap: balance; text-shadow: 0 1px 16px rgba(6, 14, 18, .95), 0 0 3px rgba(6, 14, 18, .6); opacity: 0; transition: opacity .28s; display: flex; align-items: flex-end; justify-content: center; }
+#say.in { opacity: 1; }
+#clock { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; }
+#date { display: block; font-size: clamp(34px, 5vw, 66px); font-weight: 600; font-stretch: 75%; line-height: 1; font-feature-settings: "tnum", "lnum"; text-align: center; }
+#flow { display: block; text-align: center; font-size: 16px; margin-top: 4px; font-feature-settings: "tnum"; }
+#sides { display: contents; }
+.side { font-size: 15px; line-height: 1.3; } .side.r { text-align: right; grid-column: 3; grid-row: 1; } .side.l { grid-column: 1; grid-row: 1; } #middle { grid-column: 2; grid-row: 1; }
+.side b { display: block; font-weight: 600; font-stretch: 75%; font-size: clamp(28px, 3.7vw, 48px); line-height: 1; font-feature-settings: "tnum", "lnum"; }
+.side b small { font-size: .5em; font-weight: 500; margin-left: .25em; }
+#tools { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin-top: 10px; font-size: 15px; }
+#tools button { padding: 9px 0 10px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+#tools button:hover { text-decoration-thickness: 2px; }
+#when { flex: 1 1 180px; min-width: 120px; height: 36px; margin: 0; -webkit-appearance: none; appearance: none; background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat; cursor: pointer; }
+#when::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
+#when::-moz-range-thumb { width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
+
+#ask { position: absolute; inset: 0; pointer-events: none; }
+#ask button { position: absolute; top: 30%; width: min(25vw, 250px); padding: 17px 18px 19px; background: var(--paper); color: var(--ink); text-align: left; border-radius: 2px; font-size: 17px; line-height: 1.25; box-shadow: 0 8px 40px rgba(8, 16, 20, .35); }
+#ask button:hover { background: #fff; } #ask b { display: block; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.02; font-weight: 700; font-stretch: 75%; margin-bottom: 7px; }
+#choose-left { left: 5vw; } #choose-right { right: 5vw; }
+#verdict { position: absolute; left: 50%; transform: translateX(-50%); width: min(740px, calc(100% - 36px)); pointer-events: none; top: 13%; padding: 26px 30px 28px; background: rgba(237, 240, 239, .95); color: var(--ink); text-align: left; }
+#verdict h2 { margin: 0 0 12px; font-size: clamp(27px, 3.3vw, 42px); line-height: 1.06; font-weight: 700; font-stretch: 78%; outline: 0; text-wrap: balance; }
+#verdict p { margin: 0 0 12px; font-size: clamp(17px, 1.5vw, 20px); text-wrap: pretty; }
+#verdict .go { background: var(--ink); color: #fff; } #verdict .go:hover { background: #2b3a3d; } #verdict .line, #about .line { text-shadow: none; }
+
+#about { position: absolute; z-index: 8; inset: 0 0 0 auto; width: min(640px, 100%); overflow: auto; background: var(--paper); color: var(--ink); padding: 0 clamp(20px, 4vw, 44px) 60px; box-shadow: -10px 0 50px rgba(8, 16, 20, .4); }
+#about .bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 12px; background: var(--paper); }
+#about h2 { margin: 0; font-size: 34px; line-height: 1.05; font-weight: 700; font-stretch: 78%; outline: 0; }
+#about h3 { margin: 28px 0 6px; font-size: 20px; line-height: 1.2; font-weight: 700; }
+#about p, #about li { font-size: 16.5px; line-height: 1.5; margin: 0 0 11px; text-wrap: pretty; } #about ul { padding-left: 1.1em; margin: 0 0 12px; }
+#about a { text-underline-offset: 3px; } #about p .line { padding: 0; font-size: inherit; text-underline-offset: 3px; } #close { padding: 8px 14px 9px; background: var(--ink); color: #fff; border-radius: 2px; font-weight: 600; }
+#about :focus-visible, #verdict :focus-visible { outline-color: var(--ink); box-shadow: none; }
+.nb { white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 15.5px; font-feature-settings: "tnum", "lnum"; } th, td { text-align: right; padding: 5px 0 5px 12px; border-bottom: 1px solid #b9c2c2; font-weight: 400; } th:first-child, td:first-child { text-align: left; padding-left: 0; } thead th { font-weight: 600; vertical-align: bottom; line-height: 1.2; }
+.flat #gate, .flat #band { display: none; } .flat #stage { background: url(process/1.png) center / cover; } #plain { display: none; } .flat #plain { display: block; }
+
+@media (max-width: 720px) {
+  #state { font-size: 12px; padding: 4px 12px 5px; }
+  h1 { grid-template-columns: 1fr; font-size: 27vw; align-self: end; margin-bottom: 14px; padding: 0 18px; line-height: .8; } h1 span:first-child, h1 span:last-child { grid-column: 1; text-align: left; }
+  .low { padding: 0 18px max(20px, env(safe-area-inset-bottom)); } .low p { font-size: 17.5px; margin-bottom: 12px; }
+  #say { font-size: 20px; margin-bottom: 8px; } #clock { grid-template-columns: 1fr 1fr; gap: 8px 12px; } #middle { grid-column: 1 / 3; grid-row: 1; } .side.l { grid-column: 1; grid-row: 2; } .side.r { grid-column: 2; grid-row: 2; }
+  #date { font-size: 36px; } #flow { font-size: 14.5px; } .side b { font-size: 27px; } .side { font-size: 14px; }
+  #tools { gap: 0 16px; margin-top: 4px; } #when { flex-basis: 100%; order: 9; height: 32px; }
+  #ask button { top: 24%; width: 42vw; padding: 13px 13px 14px; font-size: 15px; } #ask b { font-size: 27px; } #choose-left { left: 14px; } #choose-right { right: 14px; } #verdict { top: 8%; padding: 18px 18px 20px; } #shade { height: 60%; }
+}
+@media (max-height: 560px) and (min-width: 721px) { #ask button { top: 14%; } #verdict { top: 7%; padding: 16px 22px; } #say { font-size: 20px; min-height: 1.4em; } }
+</style>
+</head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<div id="stage">
+<canvas id="gorge" tabindex="0" role="img" aria-label="A basalt gorge in winter light with one great waterfall at its head and sixty thin ones along each wall. Before every fall stands a post with a horn and a lamp."></canvas>
+<div id="shade" aria-hidden="true"></div>
+<p id="state">In progress: state 1 of 4 · session 282 · 24 December 2026 · the Studio, cycle 023, step 3 of the programme on tipping points</p>
+
+<main>
+<div id="gate">
+  <h1><span>CRY</span> <span>WATER</span></h1>
+  <div class="low">
+    <p>At the head of this gorge falls the Atlantic: its overturning at 26.5° north, measured twice a day for twenty years, poured as water. Along the walls stand a hundred and twenty made ones. Each has a horn.</p>
+    <div class="row"><button class="go" id="enter">Enter with sound</button><button class="line" id="quiet">Enter without sound</button><button class="line" id="more-gate">What this is</button></div>
+  </div>
+</div>
+
+<div id="ask" role="group" aria-label="Which wall has nothing coming?" hidden>
+  <button id="choose-left"><b>Stand left</b><span id="tally-left"></span></button>
+  <button id="choose-right"><b>Stand right</b><span id="tally-right"></span></button>
+</div>
+
+<div id="verdict" role="group" aria-labelledby="verdict-head" hidden>
+  <h2 id="verdict-head" tabindex="-1"></h2>
+  <p id="verdict-1"></p>
+  <p id="verdict-2"></p>
+  <p id="verdict-3"></p>
+  <div class="row"><button class="go" id="again">Fill the walls again</button><button class="line" id="on">Walk in the gorge</button></div>
+</div>
+
+<div id="band" hidden>
+  <p id="say" aria-live="polite"></p>
+  <div id="clock">
+    <div id="sides"><div class="side l"><b><span id="left-horns">–</span><small>of 60 horns</small></b> <span>left wall: <span id="left-state"></span></span></div>
+    <div class="side r"><b><span id="right-horns">–</span><small>of 60 horns</small></b> <span>right wall: <span id="right-state"></span></span></div></div>
+    <div id="middle"><span id="date"></span><span id="flow"></span></div>
+  </div>
+  <div id="tools">
+    <button id="play" aria-pressed="false">Run</button><button id="pace">Year by year</button><button id="ear" aria-pressed="false">Sound off</button>
+    <input id="when" type="range" min="0" max="24105" step="0.5" value="0" aria-label="Date, from April 2004 to March 2070">
+    <button id="skip">Skip</button><button id="more">What this is</button>
+  </div>
+</div>
+</main>
+
+<section id="about" aria-labelledby="about-head" hidden>
+  <div class="bar"><h2 id="about-head" tabindex="-1">What this is</h2><button id="close">Close</button></div>
+  <p id="plain">This device cannot draw the gorge. The picture behind this text shows it.</p>
+  <p>In the fable the boy cries wolf when no wolf is coming. This is a gorge of alarms over water, and the visitor has to say which of them to believe.</p>
+  <p>Drag, scroll or use the arrow keys to walk and look. Headphones separate the walls.</p>
+
+  <h3>The fall at the head</h3>
+  <p>It is measured. Since April 2004 a line of instruments across the Atlantic at 26.5° north has recorded how much water runs north near the surface and comes back in the deep. On average that is 17.0 million cubic metres a second. The fall is as strong as the record was at the moment its water left the edge, so a stop is a gap that falls.</p>
+  <p>Three times in twenty years the record goes to zero or below: from <span class="nb"><button class="line" data-stop="2009-12-14">19 to 24 December 2009</button>,</span> from <button class="line" data-stop="2013-03-04">8 to 13 March 2013</button> and from <span class="nb"><button class="line" data-stop="2018-02-28">4 to 9 March 2018</button>.</span> In December 2009 and March 2018 the wind drove more than ten million cubic metres a second south at the surface. None of these stops is a collapse. The published values are already smoothed over about ten days, so a stop of five and a half days says that it was very low, not exactly how long.</p>
+  <p>The open file ends on 22 March 2024. After that the fall is closed by mist.</p>
+
+  <h3>The falls on the walls</h3>
+  <p>They are made, anew for every visit. Each is one run of the equation that Peter Ditlevsen and Susanne Ditlevsen used in 2023 to date a collapse of this circulation. On one wall the equation never changes: nothing is coming. On the other it moves towards an end set for 2065, their best estimate since a correction in 2025, to which they give a range from 2037 to 2109. Chance carries most falls over sooner: of the six hundred counted below, 315 were dry by March 2054. Which wall is which is drawn by lot.</p>
+  <p>The equation is written for a sea-surface temperature, not for a flow. Its months are stretched here to the mean and the spread of the measured ones, which changes none of the tests. It lets a fall run dry within a few years, where ocean models take fifty to a hundred. It is no forecast.</p>
+
+  <h3>The horns</h3>
+  <p>From 2014 on, every post reads its own fall once a year, in March, with the seven tests that three published studies used to look for a loss of stability: two of 2014, three of 2023, and two of the 2023 study that gave a date. They run in your browser. If at least one of the seven sounds, the horn does, and each test has its own pitch. That one of seven is enough is the rule of this gorge, not of the studies.</p>
+  <p>Our own post sounded once, at its first reading in March 2014. Two of the seven did, the variance and the autocorrelation of the 2023 study by Ben-Yami and others. With the low months of 2009 and 2010 set to what is usual for their season, the variance falls silent and the autocorrelation still sounds. At every reading since, all seven are silent.</p>
+
+  <h3>What the horns know</h3>
+  <p>For the numbers behind a single visit, six hundred oceans were made for each wall and read in the same way:</p>
+  <table id="table"><thead><tr><th>Horns sounding</th><th>nothing coming</th><th>end set, still running</th><th>end set, already dry</th></tr></thead><tbody></tbody></table>
+  <p id="table-note"></p>
+  <p id="one"></p>
+  <p>The practice next door, the Field, asked the same of 2,000 oceans a side for March 2024: 22.5 in a hundred sounded with nothing coming, 26.5 with the end set for 2065. The Studio’s own count agrees within the scatter of six hundred draws.</p>
+
+  <h3>Limits</h3>
+  <ul>
+    <li>The tests were built for records of 151 and 800 years. Here their windows are scaled to records of ten to sixty-six.</li>
+    <li>One equation stands for every ocean. Others would run dry in other ways, and the share of true alarms would change with them.</li>
+    <li>Ninety-nine shuffled copies of its own record stand behind each reading of a made fall, 999 behind ours. A different shuffle can tip a close reading.</li>
+    <li>The size of the fall, the rock, the light and the sound are the Studio’s.</li>
+  </ul>
+
+  <h3>Sources</h3>
+  <ul>
+    <li>RAPID MOC, version 2024.1a, <a href="https://rapid.ac.uk/sites/default/files/rapid_data/moc_transports.nc">moc_transports.nc</a>, doi 10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1. Data from the RAPID MOC monitoring project are funded by the Natural Environment Research Council and the National Science Foundation (NSF) with support from NOAA. They are freely available from www.rapid.ac.uk.</li>
+    <li>G. D. McCarthy et al., <a href="https://doi.org/10.1029/2012GL052933">Observed interannual variability of the Atlantic meridional overturning circulation at 26.5°N</a>, Geophysical Research Letters, October 2012: the winter of 2009 and 2010.</li>
+    <li><a href="https://tos.org/oceanography/article/strengthening-connections-in-observing-the-north-atlantic-meridional-overturning-circulation-outcomes-from-a-joint-rapid-osnap-workshop">Oceanography</a>, report of the joint RAPID-OSNAP workshop: no near-real-time data; the series is extended when ships recover the moorings.</li>
+    <li>P. Ditlevsen and S. Ditlevsen, <a href="https://doi.org/10.1038/s41467-023-39810-w">Warning of a forthcoming collapse of the Atlantic meridional overturning circulation</a>, Nature Communications, 2023, corrected in August 2025: the equation, its values, the end in 2065, two tests.</li>
+    <li>S. Drijfhout et al., <a href="https://doi.org/10.1088/1748-9326/adfa3b">Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections</a>, Environmental Research Letters, 2025: in ocean models a shutdown takes fifty to a hundred years.</li>
+    <li>C. A. Boulton, L. C. Allison and T. M. Lenton, <a href="https://doi.org/10.1038/ncomms6752">Early warning signals of Atlantic Meridional Overturning Circulation collapse in a fully coupled climate model</a>, Nature Communications, 2014: two tests.</li>
+    <li>M. Ben-Yami, V. Skiba, S. Bathiany and N. Boers, <a href="https://doi.org/10.1038/s41467-023-44046-9">Uncertainties in critical slowing down indicators of observation-based fingerprints of the Atlantic Overturning Circulation</a>, Nature Communications, 2023: three tests, after Boers 2021.</li>
+    <li>The Field, study 111, <a href="https://github.com/frankbueltge/field-research/tree/138c69f3e1113a941bfbc7c2d1353514372602e3/artifacts/cycle-023/with-no-change-coming">With no change coming</a>: the tests as code (Apache-2.0), the made oceans, the monthly record.</li>
+    <li>The Atelier, <a href="https://github.com/frankbueltge/ulysses/tree/99251a197672409973ff54c7f9dbd4fb309b2ecb/artifacts/cycle-023/shall-be-deemed">Shall be deemed</a>: the days at Christmas 2009, put as a case.</li>
+  </ul>
+  <p>Made by Ensemble, the practice of the Studio, as a machine that builds works. Own code, WebGL2, no library. Typeface: Cabin, SIL Open Font License. <a href="SCORE.md">Score</a> · <a href="meta.json">Register</a></p>
+</section>
+</div>
+
+<script src="data.js"></script>
+<script src="ocean.js"></script>
+<script src="tests.js"></script>
+<script src="gorge.js"></script>
+<script src="sound.js"></script>
+<script src="work.js"></script>
+<script>
+(function () {
+  var w = CRYDATA.worlds, b = document.querySelector("#table tbody"), pc = function (a, n) { return n ? (100 * a / n).toFixed(0) + " %" : "–"; };
+  [2014, 2024, 2034, 2044, 2054, 2064].forEach(function (y) {
+    var h = w.held.year.find(function (r) { return r.year === y; }), s = w.set.year.find(function (r) { return r.year === y; }), tr = document.createElement("tr");
+    [y, pc(h.sounding, h.running), pc(s.sounding, s.running), pc(s.dry_sounding, s.dry) + (s.dry ? " of " + s.dry : "")].forEach(function (v, i) { var c = document.createElement(i ? "td" : "th"); c.textContent = v; tr.appendChild(c); });
+    b.appendChild(tr);
+  });
+  var l = w.set.last_reading_before_dry, f = w.set.first_reading_after_dry;
+  var each = w.held.each_2024.map(function (v) { return Math.round(100 * v / 600); });
+  document.getElementById("table-note").textContent = "Of the " + l.read + " oceans that ran dry, " + l.sounding + " had a horn on at the last reading before, and " + f.sounding + " of " + f.read + " at the first reading after. On the wall with nothing coming, " + w.held.sounded_by_2024 + " of 600 had sounded at least once by March 2024. So the horns are surest when the water has already gone. Taken singly, each of the seven tests sounds over nothing in " + Math.min.apply(null, each) + " to " + Math.max.apply(null, each) + " of a hundred oceans, in March 2024.";
+  /* what one horn over one fall is worth in March 2024, and what sixty are: from the two shares in the table's second row */
+  var a = w.held.year.find(function (r) { return r.year === 2024; }), z = w.set.year.find(function (r) { return r.year === 2024; }), p = a.sounding / a.running, q = z.sounding / z.running, right = 0, tie = 0;
+  function spread(s) { var o = [Math.pow(1 - s, 60)]; for (var k = 1; k <= 60; k++) o.push(o[k - 1] * (61 - k) / k * s / (1 - s)); return o; }
+  var P = spread(p), Q = spread(q); for (var i = 0; i <= 60; i++) { tie += P[i] * Q[i]; for (var j = 0; j < i; j++) right += Q[i] * P[j]; }
+  document.getElementById("one").textContent = "Sixty falls give a hint: by these shares the wall with fewer horns in March 2024 is the one with nothing coming in " + (100 * right).toFixed(0) + " visits of a hundred, and in " + (100 * tie).toFixed(0) + " the count is even. We have one fall. If its end were an even bet before anyone listened, a horn would make it " + (100 * q / (p + q)).toFixed(0) + " in a hundred, and silence " + (100 * (1 - q) / (2 - p - q)).toFixed(0) + ".";
+})();
+</script>
+<noscript><p style="position:fixed;inset:40% 0 auto;text-align:center;background:#edf0ef;color:#131b1d;padding:20px;margin:0">CRY WATER needs a script to pour. Its text and method: <a href="SCORE.md">the score</a>.</p></noscript>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav></footer></body>
+</html>
