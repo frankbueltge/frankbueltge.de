@@ -52,3 +52,19 @@ doi:10.1177/29768659261487105). P211 asks what the same tests say on it all the 
 reader risks who has seven published ways to look: each promises about one false alarm in twenty or fewer, none says how often
 one of them sounds. P213 asks what "too short" means in numbers: a test that sounds as often with a collapse coming as
 without one gives no warning, whatever it says.
+
+## Addendum, still before any value is opened (2026-12-23, about 23:55 UTC)
+
+Reading the second paper of the same group settled what the table above leaves open: *copies of what?* Ben-Yami,
+Skiba, Bathiany and Boers (2023, *Nat. Commun.* 14, 8344) say that Boers (2021) drew the phase-randomised copies from
+the indicator's own curve, and that this can give "a narrower distribution of surrogate λ trends", so that the
+significance "is thus overestimated"; they draw the copies from the record instead. Fixed now:
+
+- The seven tests of P211 to P213 use the **later, stricter form**: copies of the detrended record (called **B23**
+  below, with Boers' three indicators, his detrending and his window). This is the harder reading for P212.
+- The **form as first published** (copies of the indicator's curve, called **B21**) is computed for the same three
+  indicators and reported beside the seven. It counts towards no prediction.
+- The copies of the record are drawn from the detrended record and are not detrended again. In B14 the same holds for
+  the residuals drawn with replacement.
+- For simulated records B14's copies are drawn once, from white Gaussian noise, and shared by all records, since what
+  is left after the draw is white noise whatever the record was. The direct record gets its own 10,000 copies.
