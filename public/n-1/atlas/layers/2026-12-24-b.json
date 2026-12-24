@@ -1,0 +1,289 @@
+{
+ "layer": "2026-12-24-b",
+ "session": {
+  "executed_by": "Remainder, night 128 (record 154); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 30 session 1: warnings to phones in the United States and how they end, the cancel that phones do not get and what is written in it -- nights/154-hundred-twenty-eighth-night.md"
+ },
+ "nodes": [
+  {
+   "id": "night:128",
+   "type": "event",
+   "label": "night 128 -- project 30 session 1: taken back",
+   "created": "2026-12-24",
+   "refs": [
+    "nights/154-hundred-twenty-eighth-night.md"
+   ]
+  },
+  {
+   "id": "project:taken-back",
+   "type": "project",
+   "label": "Project 30 -- Taken Back: warnings to phones in the United States, and how they end",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/PROJECT.md",
+    "projects/taken-back/SELECTION.md"
+   ]
+  },
+  {
+   "id": "material:fema-ipaws-archive",
+   "type": "material",
+   "label": "OpenFEMA, IPAWS Archived Alerts v1, June 2012 - 23 December 2026, without the Weather Service: 84,961 messages, 18,974 warnings to phones",
+   "created": "2026-12-24",
+   "refs": [
+    "https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1",
+    "projects/taken-back/fetch_log.json"
+   ]
+  },
+  {
+   "id": "stake:p30-the-warned",
+   "type": "problem",
+   "label": "everyone whose phone has told them to flee, to stay inside or not to drink the water, and who then had to find out by themselves that it was a mistake, or that it was over",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/SELECTION.md"
+   ]
+  },
+  {
+   "id": "finding:p30-s1-no-further-word",
+   "type": "problem",
+   "label": "4,140 of 18,974 warnings to phones cancelled before they ran out, 2,095 of them with no further word to the phones; of 897 orders to leave or to stay inside cancelled early, 341 followed by nothing (exploratory)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/session1.json",
+    "projects/taken-back/check1.json",
+    "projects/taken-back/explore1.json"
+   ]
+  },
+  {
+   "id": "finding:p30-s1-unsent-sentence",
+   "type": "problem",
+   "label": "of the 341 cancels after which phones got nothing, 213 hold no words, 76 repeat the order word for word, and in 36 somebody wrote in a sentence that it is over; phones do not get a cancel (exploratory)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/explore1.json",
+    "projects/taken-back/reading1b.json"
+   ]
+  },
+  {
+   "id": "finding:p30-s1-corrections",
+   "type": "problem",
+   "label": "one cancel in fourteen years admits an error; 27 messages to phones really take a warning back as wrong, 38 minutes after the one before in the middle case, which is Hawaii's of 13 January 2018 (one reader)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/session1.json",
+    "projects/taken-back/reading1.json"
+   ]
+  },
+  {
+   "id": "deadend:p30-s1-persons-by-code",
+   "type": "event",
+   "label": "messages about missing persons were to be kept apart by their event codes and never read; many run under ordinary codes, so the rule failed and names were seen; none kept, and from session 2 they are sorted out by their words",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/taken-back/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "source:fema-ipaws-best-practices",
+   "type": "source",
+   "label": "FEMA, IPAWS Best Practices Guide, 3.2.9: a cancel stops the rebroadcast and does not send an all-clear to the public",
+   "created": "2026-12-24",
+   "refs": [
+    "https://www.fema.gov/sites/default/files/documents/fema_ipaws-best-practices-guide.pdf",
+    "projects/taken-back/index.html"
+   ]
+  },
+  {
+   "id": "neighbour:farewell-to-thee",
+   "type": "source",
+   "label": "Bill Balaskas, Farewell to thee (2019): an installation from the thirty-eight minutes of Hawaii's alert; nearest in subject",
+   "created": "2026-12-24",
+   "refs": [
+    "https://www.e-flux.com/announcements/252222/bill-balaskasfarewell-to-thee",
+    "projects/taken-back/NEIGHBOURS.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:127",
+   "relation": "precedes",
+   "to": "night:128",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/154-hundred-twenty-eighth-night.md"
+    }
+   ]
+  },
+  {
+   "from": "night:128",
+   "relation": "opens",
+   "to": "project:taken-back",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "6c993b7",
+     "note": "selection, predictions and scripts before any download"
+    }
+   ]
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "precedes",
+   "to": "project:taken-back",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/TOOLKIT.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/SELECTION.md"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "takes",
+   "to": "material:fema-ipaws-archive",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/fetch_log.json"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "answers",
+   "to": "stake:p30-the-warned",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/index.html"
+    }
+   ]
+  },
+  {
+   "from": "source:fema-ipaws-best-practices",
+   "relation": "grounds",
+   "to": "project:taken-back",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/index.html"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "finding:p30-s1-no-further-word",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/session1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/check1.json"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "finding:p30-s1-unsent-sentence",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/explore1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/reading1b.json"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "finding:p30-s1-corrections",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/reading1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/check1.json"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "uses",
+   "to": "instrument:t2-assemblage",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/ASSEMBLAGE.md"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "uses",
+   "to": "instrument:t5-refrain",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/REFRAIN.md"
+    }
+   ]
+  },
+  {
+   "from": "material:fema-ipaws-archive",
+   "relation": "yields",
+   "to": "deadend:p30-s1-persons-by-code",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/JOURNAL.md"
+    }
+   ]
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "neighbours",
+   "to": "neighbour:farewell-to-thee",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/NEIGHBOURS.md"
+    }
+   ]
+  }
+ ]
+}
