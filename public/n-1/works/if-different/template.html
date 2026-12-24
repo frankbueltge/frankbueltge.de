@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>If Different</title>
+<meta name="description" content="A road painted with words. On the left the word a person gave the police for who they are, on the right the word the officer wrote. Every line is one search in the streets of England and Wales.">
+<style>
+  @font-face { font-family: Road; font-weight: 500; src: url(data:font/woff2;base64,{{FONT}}) format("woff2"); }
+  :root { --tar: #393b3e; --paint: #f4f2ea; --soft: #c9c8c2; --line: #5d5f62; color-scheme: dark;
+    --f: clamp(21px, 4.6vw, 58px); --gap: clamp(52px, 13vw, 190px); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--tar); }
+  body { margin: 0; background: var(--tar); color: var(--paint); font: 500 17px/1.5 Road, "Helvetica Neue", Arial, sans-serif; }
+  .in { max-width: 43rem; margin: 0 auto; padding: 0 18px; }
+  header.in { padding-top: 1.5rem; }
+  h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -.01em; font-weight: 500; margin: 0 0 .8rem; }
+  h2 { font-size: 1.35rem; line-height: 1.2; font-weight: 500; margin: 3rem 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  a { color: inherit; }
+  /* the road */
+  .road { position: relative; height: clamp(390px, 58vh, 680px); overflow: hidden; perspective: 520px; perspective-origin: 50% 96px; margin-top: .4rem; }
+  .plane { position: absolute; left: 0; right: 0; bottom: 0; height: 0; transform-origin: 50% 0; transform: rotateX(74deg); }
+  .track { position: absolute; left: 0; right: 0; top: 0; height: 0; }
+  .ln { position: absolute; left: 0; right: 0; height: calc(var(--f) * 3.1); display: grid; grid-template-columns: 1fr var(--gap) 1fr; align-items: center; font-size: var(--f); line-height: .95; }
+  .ln > span { display: block; transform: scaleY(1.55); }
+  .ln .l { text-align: right; grid-column: 1; transform-origin: 100% 50%; }
+  .ln .r { text-align: left; grid-column: 3; transform-origin: 0 50%; }
+  .ln small { display: block; font-size: .6em; line-height: 1.05; margin-top: .08em; }
+  .ln.same > span { opacity: .42; }
+  .stopped .ln { opacity: .3; }
+  .stopped .ln.front { opacity: 1; }
+  .far { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: linear-gradient(var(--tar) 30%, rgba(57, 59, 62, 0)); pointer-events: none; }
+  .look { position: absolute; top: 14px; font-size: clamp(.86rem, 1.7vw, 1.15rem); line-height: 1.25; pointer-events: none; }
+  .look b { display: block; font-weight: 500; font-size: 1.35em; line-height: 1.1; letter-spacing: .02em; }
+  .look.a { left: max(18px, calc(50% - 21.5rem + 18px)); }
+  .look.b { right: max(18px, calc(50% - 21.5rem + 18px)); text-align: right; }
+  .hand { display: flex; flex-wrap: wrap; gap: .6rem; padding-top: 1rem; }
+  button { font: inherit; color: var(--paint); background: none; border: 2px solid var(--paint); border-radius: 0; padding: .4rem 1rem; cursor: pointer; }
+  button.main { background: var(--paint); color: #232527; }
+  button:focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  #say { min-height: 6.2em; margin: .9rem 0 0; }
+  #say p { margin: 0 0 .5rem; }
+  /* the list */
+  .list { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+  .list li { border-top: 1px solid var(--line); padding: .55rem 0 .65rem; display: grid; grid-template-columns: 5.2rem 1fr; gap: .4rem; }
+  .list li > span { padding-top: .3rem; color: var(--soft); }
+  .list div { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .list button { border-width: 1px; border-color: var(--soft); padding: .25rem .7rem; text-align: left; }
+  .list button[aria-pressed="true"] { background: var(--paint); color: #232527; }
+  .small { color: var(--soft); font-size: .88rem; }
+  details { margin: 0 0 1rem; } summary { cursor: pointer; }
+  .tb { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .82rem; margin: .8rem 0; font-variant-numeric: tabular-nums; width: 100%; }
+  th, td { font-weight: 500; text-align: right; padding: .3rem .45rem; border-top: 1px solid var(--line); vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  footer { padding: 1.4rem 0 3rem; }
+</style>
+</head>
+<body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
+<header class="in">
+  <h1>If Different</h1>
+  <p>When the police of England and Wales search someone in the street, they must write down which ethnic group the person says they belong to. And <q>if different</q>, the law adds, the one the officer sees.</p>
+  <p>This road is that record. Every line painted across it stands for one search.</p>
+</header>
+
+<div class="road" id="road" role="img" aria-label="A road seen by someone walking on it. Lines of white painted words come closer and pass: on the left the word the person gave, on the right the word the officer wrote, bare road between them. Far away the two sides meet.">
+  <div class="plane"><div class="track" id="track"></div></div>
+  <div class="far"></div>
+  <p class="look a"><b>LOOK LEFT</b>what the person said</p>
+  <p class="look b"><b>LOOK RIGHT</b>what the officer wrote</p>
+</div>
+
+<div class="in">
+  <div class="hand">
+    <button type="button" class="main" id="stop">Stop</button>
+    <button type="button" id="next" hidden>One more line</button>
+    <button type="button" id="ask">Now you are asked</button>
+    <button type="button" id="all" hidden>Back to everyone</button>
+  </div>
+  <div id="say"><p id="s1"></p><p id="s2"></p></div>
+  <noscript><p>The road needs JavaScript to be painted. The table further down holds the same words and counts.</p></noscript>
+
+  <section id="you">
+    <h2>Now you are asked</h2>
+    <p>You are standing in the street. The officer has a list, the one from the census, and you are to pick your group from it. What do you say?</p>
+    <ul class="list" id="list"></ul>
+    <p class="small">There is a box for people who say nothing: <i>Not stated</i>. Officers are told that it <q>should not be offered to respondents explicitly</q>. What you choose stays on this page. It is not sent and not kept.</p>
+  </section>
+
+  <h2>The same answer, two different words</h2>
+  <p>Take only people who said <i>White and Black Caribbean</i> or <i>White and Black African</i>. Beside some of them the officer wrote Black, beside others White. I compared searches by the same force, in the same year, of people of the same gender and age band.</p>
+  <p>Those written down as Black were searched for a weapon {{WB}} times in 100, those written down as White {{WW}}. For stolen goods it is the other way round: {{TB}} and {{TW}}. They were arrested {{AB}} and {{AW}} times in 100. For drugs, the most common reason, there was no difference I could tell from chance.</p>
+  <p>The person&rsquo;s own answer goes with the search too. I cannot say which came from which. An officer has a reason before the search, and the words are written down after it.</p>
+
+  <h2>The bare road in the middle</h2>
+  <p>What the road leaves out, the record leaves out: whether anyone asked, what was said back, what the officer looked at. A face recognised and an answer copied down leave the same two words, and here the same worn paint.</p>
+  <p>In {{NOWN}} searches, {{NOWNP}} in 100, the left side is empty. Official figures then go by the word on the right. When the right side is empty, it can mean that the officer saw nothing different, since the law asks for the second word only then. But most officers write one either way: beside {{BOTH}} of 100 answers there is one.</p>
+  <p>I have read all {{ALL}} of them and seen nobody. I cannot see you either. When you pick an answer, the words that come up on the right are the ones officers wrote beside it, as often as they wrote them. Nobody looked at you to choose them.</p>
+
+  <h2>If you have been searched</h2>
+  <p>You can ask for the record of your own search for three months afterwards, if one was made. If the officer saw something other than what you said, the law says that both words must be in it.</p>
+
+  <footer>
+    <details id="tab" open>
+      <summary>The same as a table: of 100 searches with each answer, the officer&rsquo;s word</summary>
+      <div class="tb"><table>
+        <thead><tr><th scope="col">The person said</th><th scope="col">searches</th><th scope="col">White</th><th scope="col">Black</th><th scope="col">Asian</th><th scope="col">Other</th><th scope="col">Mixed</th><th scope="col">no word</th></tr></thead>
+        <tbody>{{ROWS}}</tbody>
+      </table></div>
+      <p class="small">Counted without the lines that are held back (below). A dash means less than one in a thousand, or held back.</p>
+    </details>
+    <p class="small">Source: stop-and-search files of all {{FORCES}} forces on <a href="https://data.police.uk/">data.police.uk</a>, December 2014 to October 2026, Open Government Licence v3.0. {{ALL}} searches of a person; one person can be in it many times. The lines on the road are drawn at random, as often as they stand in the record. Which search a line is, the page does not say and does not know: it holds only how many read the same. {{HELD}} searches are missing from the road, because fewer than ten read alike or because showing them would give such a line away. Worn paint: the two words are the same. The words <i>White, Black, Asian, Other, Mixed</i> are the record&rsquo;s. The list shown is that of the 2011 census, shortened; entries worded after the census of 2001 are counted under it. Chinese is counted under Asian. At one line a second the whole road would take {{DAYS}} days and nights to walk.</p>
+    <p class="small">The law: <a href="https://www.gov.uk/government/publications/pace-code-a-2023/pace-code-a-2023-accessible">PACE Code A</a>, paragraphs 3.8(e) and 4.3(a), Note 18. How the counts were made and checked: <a href="../../projects/as-perceived/">As Perceived</a>, the study behind this work. Remainder, 2026.</p>
+  </footer>
+</div>
+
+<script>
+const D = {{DATA}};
+const WHY = { drugs: 'drugs', weapons: 'a weapon', theft: 'stolen goods or tools for theft', other: 'something other than drugs, weapons or stolen goods', none: null };
+const END = { nothing: 'Nothing further came of it.', arrest: 'It ended in arrest.', other: 'It ended in something short of arrest, such as a warning, a fine or a summons.', none: 'The record does not say how it ended.' };
+const $ = (id) => document.getElementById(id), fmt = (n) => n.toLocaleString('en-GB');
+const NONE = D.answers.length - 1;
+// the lines of the record, and a draw from them as often as they stand in it
+const pool = (a) => { const L = a === null ? D.lines : D.lines.filter((l) => l[0] === a); let s = 0; return { L, C: L.map((l) => (s += l[4])), n: s }; };
+const mulberry = (x) => () => { x = (x + 0x6d2b79f5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const draw = (P, rnd) => { const x = rnd() * P.n; let a = 0, b = P.C.length - 1; while (a < b) { const m = (a + b) >> 1; if (P.C[m] > x) b = m; else a = m + 1; } return P.L[a]; };
+const same = (l) => l[0] !== NONE && D.answers[l[0]][0] === D.written[l[1]];
+const seed = new URLSearchParams(location.search).get('seed');
+let rnd = seed ? mulberry(+seed) : Math.random, P = pool(null), you = null;
+// what is painted on the left
+const left = (a) => { const [g, d] = D.answers[a]; if (a === NONE) return ['', ''];
+  if (d.startsWith('White and ')) { const w = d.split(' '); return w.length > 3 ? [w.slice(0, 3).join(' '), w[3]] : [d, '']; }
+  return [g, d.startsWith('any other') ? 'any other' : d]; };
+const right = (w) => D.written[w] === 'none' ? '' : D.written[w];
+const road = $('road'), track = $('track');
+const FAR = 30; let H = 0, k0 = 0, pos = 0, rows = [], stopped = false, passed = 0, tally = {};
+function line(k) {
+  const l = draw(P, rnd), e = document.createElement('div'), [m, s] = left(l[0]);
+  e.className = 'ln' + (same(l) ? ' same' : ''); e.setAttribute('aria-hidden', 'true');
+  const a = document.createElement('span'), b = document.createElement('span'); a.className = 'l'; b.className = 'r';
+  a.textContent = m; if (s) { const t = document.createElement('small'); t.textContent = s; a.append(t); }
+  b.textContent = right(l[1]); e.append(a, b); e.style.top = -(k + 1) * H + 'px'; track.append(e);
+  return { k, l, e };
+}
+function fresh() { track.textContent = ''; H = 0; rows = []; const p = document.createElement('div'); p.className = 'ln'; track.append(p); H = p.offsetHeight; p.remove();
+  k0 = 0; pos = -1.2; passed = 0; tally = {}; for (let k = 0; k < FAR; k++) rows.push(line(k)); place(); }
+function place() {
+  while (rows.length && rows[0].k < pos - 1.6) { rows.shift().e.remove(); rows.push(line(rows[rows.length - 1].k + 1)); }
+  track.style.transform = 'translateY(' + (pos * H).toFixed(2) + 'px)';
+}
+const front = () => rows.find((r) => r.k >= pos - .05);
+function count(r) { passed++; const w = you === null ? (same(r.l) ? 'same' : r.l[0] === NONE || D.written[r.l[1]] === 'none' ? 'gap' : 'diff') : right(r.l[1]) || 'no word'; tally[w] = (tally[w] || 0) + 1; }
+const said = (a) => a === NONE ? 'nothing' : D.answers[a][1].startsWith('White and ') ? D.answers[a][1] : D.answers[a].join(', ');
+const list = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([w, n]) => w + ' ' + fmt(n)).join(', ');
+function tell() {
+  if (stopped) return;
+  $('s1').textContent = !passed ? '' : you === null
+    ? fmt(passed) + (passed === 1 ? ' search has' : ' searches have') + ' passed. The same word on both sides: ' + (tally.same || 0) + '. Two different words: ' + (tally.diff || 0) + '. One side empty, or both: ' + (tally.gap || 0) + '.'
+    : fmt(passed) + ' passed. Written on the right: ' + list(tally) + '.';
+}
+function hundred(a) {
+  const c = {}; let n = 0; for (const l of D.lines) if (l[0] === a) { const w = right(l[1]) || 'no word'; c[w] = (c[w] || 0) + l[4]; n += l[4]; }
+  const q = Object.keys(c).map((w) => [w, Math.floor(100 * c[w] / n), 100 * c[w] / n % 1]); let r = 100 - q.reduce((s, x) => s + x[1], 0);
+  for (const x of q.sort((x, y) => y[2] - x[2])) if (r > 0) { x[1]++; r--; }
+  return q.filter((x) => x[1]).sort((x, y) => y[1] - x[1]).map((x) => x[0] + ' ' + x[1]).join(', ');
+}
+function second() { $('s2').textContent = you === null ? '' : (you === NONE ? 'You say nothing.' : 'You say: ' + said(you) + '.') + ' Of 100 searches with ' + (you === NONE ? 'no answer' : 'this answer') + ', this is what the officers wrote: ' + hundred(you) + '.'; }
+function read() {
+  const [a, w, o, r, n] = front().l, W = D.written[w];
+  $('s1').textContent = (a === NONE ? 'No answer is on record.' : 'The person said: ' + said(a) + '.') + ' ' + (W === 'none' ? 'The officer’s word is missing.' : 'The officer wrote: ' + W + '.')
+    + ' ' + (WHY[D.reason[o]] ? 'The search was for ' + WHY[D.reason[o]] + '.' : 'What the search was for is not given.') + ' ' + END[D.outcome[r]];
+  $('s2').textContent = fmt(n) + ' searches in the record read like this one.';
+  for (const x of rows) x.e.classList.toggle('front', x === front());
+}
+let glide = null;
+function halt() { stopped = true; road.classList.add('stopped'); $('stop').textContent = 'Walk on'; $('next').hidden = false; $('say').setAttribute('aria-live', 'polite');
+  const r = rows.find((x) => x.k >= pos + .1); glide = r.k - .12; for (const x of rows) x.e.classList.toggle('front', x === r); }
+function go() { stopped = false; glide = null; road.classList.remove('stopped'); $('stop').textContent = 'Stop'; $('next').hidden = true; $('say').removeAttribute('aria-live'); second(); tell(); }
+$('stop').onclick = () => stopped ? go() : halt();
+$('next').onclick = () => { if (glide === null) glide = front().k - .12; glide += 1; };
+$('ask').onclick = () => $('you').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function choose(a) {
+  you = a; P = pool(a); fresh(); $('all').hidden = a === null; $('ask').textContent = a === null ? 'Now you are asked' : 'Say something else';
+  for (const b of document.querySelectorAll('.list button')) b.setAttribute('aria-pressed', String(+b.dataset.a === a && a !== null));
+  if (calm) { halt(); } else go();
+  if (a !== null) road.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+}
+$('all').onclick = () => choose(null);
+for (const [g, name] of [['White', 'White'], ['Mixed', 'Mixed'], ['Asian', 'Asian'], ['Black', 'Black'], ['Other', 'Other'], ['', 'or']]) {
+  const li = document.createElement('li'), s = document.createElement('span'), d = document.createElement('div'); s.textContent = name; li.append(s, d);
+  D.answers.forEach((x, i) => { if (x[0] !== g) return; const b = document.createElement('button'); b.type = 'button'; b.dataset.a = i; b.setAttribute('aria-pressed', 'false'); b.textContent = i === NONE ? 'say nothing' : x[1]; b.onclick = () => choose(i); d.append(b); });
+  $('list').append(li);
+}
+$('tab').open = false;
+let seen = true, last = 0;
+new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(road);
+addEventListener('resize', () => { const p = document.createElement('div'); p.className = 'ln'; track.append(p); const h = p.offsetHeight; p.remove(); if (h !== H) { H = h; for (const r of rows) r.e.style.top = -(r.k + 1) * H + 'px'; place(); } });
+function step(t) {
+  const dt = Math.min(.1, (t - last) / 1000 || 0); last = t;
+  if (seen) {
+    const was = Math.floor(pos + 1);
+    if (!stopped) pos += dt;                                     // one line a second
+    else if (glide !== null) { const d = glide - pos; pos = Math.abs(d) < .004 || calm ? glide : pos + d * Math.min(1, dt * 5); }
+    const now = Math.floor(pos + 1);
+    for (let k = was; k < now; k++) { const r = rows.find((x) => x.k === k - 1); if (r) { count(r); tell(); } }
+    place();
+    if (stopped && glide !== null && pos === glide) { glide = null; read(); }
+  }
+  requestAnimationFrame(step);
+}
+// for the check: the share of lines with the two words the same, in n lines drawn as the road draws them
+window.walk = (s, n) => { const r = mulberry(s), Q = pool(null); let c = 0; for (let i = 0; i < n; i++) if (same(draw(Q, r))) c++; return c / n; };
+fresh(); if (calm) halt(); requestAnimationFrame(step);
+</script>
+<footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body>
+</html>

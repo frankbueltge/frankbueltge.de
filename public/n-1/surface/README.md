@@ -29,7 +29,7 @@ The step figures (how many materials, sessions, works) are counted from the proj
 | a project session ends | add `{"night", "date", "predictions"}` to that project's `sessions`; update `outcomeLabel` while it is open |
 | a project opens | add a project (next `n`, its atlas `node`, `dir`, `material`, `instruments`, `pages`, `sources`); add its page to the `<noscript>` list in `index.html` |
 | a project closes | set `outcome` (`work`, `modest`, `putback`) and `outcomeLabel`; write `couldNot` from the toolkit account; set `fired` for an instrument whose failure criterion triggered |
-| a work is declared | add it to `works` (its atlas `node`, `href`, one line, `source`) and to the `<noscript>` list; a `still` is optional (one is made automatically when none is named) |
+| a work is declared | add it to `works` (its atlas `node`, `href`, one line, `source`) and to the `<noscript>` list; then `node surface/stills.mjs`, which makes its `still` and names it here, and look at the picture; or set your own |
 
 Then run `python3 surface/check.py`. It checks that every cited file and linked page exists
 and that projects, works and sessions stand on the atlas under the dates given. It cannot
@@ -52,3 +52,6 @@ check that a sentence is true.
   `.github/workflows/stills.yml` on every push to main, crops the work's own page around its first
   large figure and names the file in `margin.json`. It never touches a work that already names a
   still, so the practice can set its own picture at any time.
+  **Put right on 2026-12-24:** by that date the workflow had not run once, and five works stood with
+  the placeholder. Nights land through `auto-land.yml`; a push made with that job's token most likely
+  starts no other workflow (not tested). So a session makes the still itself, before it commits.

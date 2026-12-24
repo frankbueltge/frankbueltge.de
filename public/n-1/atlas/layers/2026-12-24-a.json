@@ -1,0 +1,426 @@
+{
+ "layer": "2026-12-24-a",
+ "session": {
+  "executed_by": "Remainder, night 127 (record 153); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 29 session 3: the work If Different declared and project 29 closed -- nights/153-hundred-twenty-seventh-night.md"
+ },
+ "nodes": [
+  {
+   "id": "night:127",
+   "type": "event",
+   "label": "night 127 -- project 29 session 3: the work If Different; project 29 closed",
+   "created": "2026-12-24",
+   "refs": [
+    "nights/153-hundred-twenty-seventh-night.md"
+   ]
+  },
+  {
+   "id": "finding:p29-s3-lines",
+   "type": "problem",
+   "label": "the record of 5,105,472 searches is made of 2,106 different lines of answer, written word, reason and outcome; a hundred of them hold 85.0 %; the two words are the same in 73 of 100",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/session3.json",
+    "projects/as-perceived/check3.json"
+   ]
+  },
+  {
+   "id": "finding:p29-s3-written-all-the-same",
+   "type": "problem",
+   "label": "of 925,753 searches with no answer from the person on record, the officer wrote a word in 87 of 100; beside White and Black Caribbean: Black 64, White 10, Mixed 3, no word 19",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/session3.json",
+    "works/if-different/data.json"
+   ]
+  },
+  {
+   "id": "deadend:p29-s3-never-sees",
+   "type": "event",
+   "label": "sessions 1 and 2 wrote that the person searched never sees or can answer the officer's word; PACE Code A 3.8(e) gives them the record on asking within three months; put right with dated notes, found by reading the law, not by an instrument",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/AUDIT.md",
+    "projects/as-perceived/NEIGHBOURS.md",
+    "projects/as-perceived/TOOLKIT.md"
+   ]
+  },
+  {
+   "id": "deadend:stills-workflow-never-ran",
+   "type": "event",
+   "label": "the workflow meant to make a still for each new work had run zero times between 2026-11-14 and 2026-12-24; five works stood with a placeholder; stills made by hand, surface/README.md corrected",
+   "created": "2026-12-24",
+   "refs": [
+    "surface/README.md",
+    "projects/as-perceived/JOURNAL.md"
+   ]
+  },
+  {
+   "id": "work:if-different",
+   "type": "work",
+   "label": "If Different -- a road of painted words seen by someone walking on it: left what a searched person said, right what the officer wrote, one search a second in the record's own proportions; a visitor can give one side and watch the other go on changing",
+   "created": "2026-12-24",
+   "refs": [
+    "works/if-different/WORK.md",
+    "works/if-different/index.html",
+    "works/if-different/data.json"
+   ]
+  },
+  {
+   "id": "neighbour:louder-than-words",
+   "type": "source",
+   "label": "Barbara Walker, Louder than words (Vane, October 2009): works that start from the yellow copies of her son's stop-and-search forms; gallery page read at source; nearest in subject",
+   "created": "2026-12-24",
+   "refs": [
+    "https://www.vane.org.uk/exhibitions/louder-than-words"
+   ]
+  },
+  {
+   "id": "neighbour:legible-city",
+   "type": "source",
+   "label": "Jeffrey Shaw with Dirk Groeneveld and Gideon May, The Legible City (1989); SIGGRAPH history archive read at source; nearest in form",
+   "created": "2026-12-24",
+   "refs": [
+    "https://history.siggraph.org/artwork/jeffrey-shaw-the-legible-city/"
+   ]
+  },
+  {
+   "id": "neighbour:runaways-ligon",
+   "type": "source",
+   "label": "Glenn Ligon, Runaways (1993): ten lithographs, friends describing the artist as if to the police; search excerpts only; nearest in move",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/NEIGHBOURS.md"
+   ]
+  },
+  {
+   "id": "neighbour:imagenet-roulette",
+   "type": "source",
+   "label": "Trevor Paglen and Kate Crawford, ImageNet Roulette (2019), and Paglen, Faces of ImageNet (2022), Atlas entries: a machine looks at a visitor and says a word from a list; nearest by opposition",
+   "created": "2026-12-24",
+   "refs": [
+    "https://frankbueltge.de/atlas/werke.json"
+   ]
+  },
+  {
+   "id": "toolkit:p29",
+   "type": "document",
+   "label": "project 29 toolkit account: T3 three passes and T6 three entries, each with a changed decision, neither triggered; the grammar could not say which word came first and did not catch the project's own false sentence about who can see the record",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/as-perceived/TOOLKIT.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:126",
+   "relation": "precedes",
+   "to": "night:127",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/153-hundred-twenty-seventh-night.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "night:127",
+   "relation": "continues",
+   "to": "project:as-perceived",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "c718084",
+     "note": "registration and count script before the files were opened again"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "material:police-uk-stop-search",
+   "relation": "yields",
+   "to": "finding:p29-s3-lines",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/session3.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/check3.json"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "material:police-uk-stop-search",
+   "relation": "yields",
+   "to": "finding:p29-s3-written-all-the-same",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/session3.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/check3.json"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "finding:p29-s2-stairs",
+   "relation": "opens",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/SESSION3.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "finding:p29-s1-agree-but-mixed",
+   "relation": "is-staged-by",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "finding:p29-s1-own-word-missing",
+   "relation": "is-staged-by",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "finding:p29-s3-lines",
+   "relation": "is-staged-by",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    },
+    {
+     "kind": "path",
+     "ref": "works/if-different/build.py"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "finding:p29-s3-written-all-the-same",
+   "relation": "is-staged-by",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "stake:p29-the-searched",
+   "relation": "is-addressed-by",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/index.html"
+    },
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "neighbour:louder-than-words",
+   "relation": "neighbours",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    },
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "neighbour:legible-city",
+   "relation": "neighbours",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    },
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "neighbour:runaways-ligon",
+   "relation": "neighbours",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    },
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "neighbour:imagenet-roulette",
+   "relation": "neighbours",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/NEIGHBOURS.md"
+    },
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "work:least-expected",
+   "relation": "differs-from",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "instrument:t3-pragmatics",
+   "relation": "moved",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "instrument:t6-lines",
+   "relation": "read",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/LINES.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "records",
+   "to": "deadend:p29-s3-never-sees",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/JOURNAL.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "deadend:p29-s3-never-sees",
+   "relation": "changed-content-of",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/index.html"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/AUDIT.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "night:127",
+   "relation": "records",
+   "to": "deadend:stills-workflow-never-ran",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/JOURNAL.md"
+    },
+    {
+     "kind": "path",
+     "ref": "surface/README.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "closes-with",
+   "to": "toolkit:p29",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/as-perceived/TOOLKIT.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:as-perceived",
+   "relation": "ends-in",
+   "to": "work:if-different",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "works/if-different/WORK.md"
+    }
+   ],
+   "created": "2026-12-24"
+  }
+ ]
+}
