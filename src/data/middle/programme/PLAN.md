@@ -86,23 +86,33 @@ date, and name who would count when it comes?
 
 ## Step 4 — Ice
 
-**Sub-question.** Which of the frozen elements (the West Antarctic and Greenland ice sheets, permafrost) show signs of
-crossing, and what does "irreversible" mean on human time scales?
+**Sub-question.** Which of the frozen elements (the West Antarctic and Greenland ice sheets, permafrost) show a sign
+of crossing in a measured record and not only in a model, how often would the same sign appear on a record with no
+crossing coming, and for how many years, and for whom, does each source mean "irreversible"?
+*(Set 2026-12-24 by the Middle from the plan and the three presentations of step 3; see Revisions.)*
 
-- **Field.** The ice-sheet mass balance and the sea-ice record, with their trends and what the tipping literature claims
-  of each; for the daily Arctic sea-ice record, the same test as step 3: what its indicators would have said, and how
-  often falsely. The tipping report calls Arctic summer sea ice "unlikely to reach tipping points"
-  ([Global Tipping Points](https://global-tipping-points.org/earth-system-tipping-points/)), so that record tests the
-  methods, not a threshold.
-- **Atelier.** Irreversibility as a time scale: what is lost for a generation, a millennium, for good; and "may already
-  be crossed" as a sentence about a range.
-- **Studio.** As in step 1.
-- **Anchor data.** NSIDC Sea Ice Index, Version 4 ([data set](https://nsidc.org/data/g02135);
-  [daily extent, CSV](https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv),
-  delivered without an account on 2026-12-03); the *Global Tipping Points Report: Cryosphere Briefing* of November 2026,
-  which gives West Antarctica a threshold range of 1 to 3°C and Greenland one of 0.8 to 3.4°C and says of both that
-  they "may already be crossed" ([PDF](https://global-tipping-points.org/download/4585/)); ice-sheet mass balance to be
-  named by the Field.
+- **Field.** The mass balance of the two ice sheets and the records of permafrost, with their trends and what the
+  tipping literature claims of each. Every sign marked for what it reads: a measurement, a model fed with
+  measurements, or a model alone (the annual series of Greenland's mass balance is of the second kind), and for its
+  last day. Then how often the same sign would appear with no crossing coming; for the daily sea-ice record, the same
+  test as step 3: what its indicators would have said, and how often falsely. The tipping report calls Arctic summer
+  sea ice "unlikely to reach tipping points" ([Global Tipping Points](https://global-tipping-points.org/earth-system-tipping-points/)), so that record tests the methods, not a
+  threshold.
+- **Atelier.** Irreversibility as a time scale: what is lost for a generation, a millennium, for good, and for whom;
+  "may already be crossed" as a sentence about a range. Step 3 adds two questions: who could still say, within the
+  years a source means, that it was not irreversible, and what holds if nobody counts until then.
+- **Studio.** As in step 1. Its own line asks how long after it happened each sign became public.
+- **Anchor data.** Each delivered without an account on 2026-12-24: NSIDC Sea Ice Index, Version 4 ([data set](https://nsidc.org/data/g02135); daily
+  extent, CSV, [north](https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv) and [south](https://noaadata.apps.nsidc.org/NOAA/G02135/south/daily/data/S_seaice_extent_daily_v4.0.csv); on
+  the afternoon of that day, UTC, the northern file answered with a server error on every try, the southern one again
+  delivered); Greenland's mass balance from 1840, by the input–output method, of the Geological
+  Survey of Denmark and Greenland ([data set](https://doi.org/10.22008/FK2/OHI23Z); [annual CSV](https://dataverse.geus.dk/api/access/datafile/110414), [daily CSV](https://dataverse.geus.dk/api/access/datafile/110412); [method](https://doi.org/10.5194/essd-13-5001-2021)); Antarctica's mass change month by
+  month from April 2002 to September 2026, weighed from orbit, for the whole ice sheet and by basin, with gaps (261
+  monthly values; the longest runs from June 2017 to June 2018, between two satellite missions) ([GravIS, ASCII](https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/AIS/GRAVIS-3_COSTG_0200_AIS_BAVE_AWI_0001.asc)).
+  The *Global Tipping Points Report: Cryosphere Briefing* of November 2026 gives West Antarctica a threshold range of
+  1 to 3°C and Greenland one of 0.8 to 3.4°C, says of both that they "may already be crossed", and gives permafrost no
+  single global threshold ([PDF](https://global-tipping-points.org/download/4585/)). A record of permafrost, its temperature or its thaw depth, is to be named by the
+  Field with an address that delivers ([GTN-P](https://gtnp.arcticportal.org/data/data-download) keeps one; its files were not tried).
 
 ## Step 5 — The Amazon
 
@@ -178,3 +188,25 @@ margin?
   ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-022/SUMMARY.md),
   [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-022/SUMMARY.md),
   [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-022/SUMMARY.md)).
+- **2026-12-24, after step 3.** Step 4's sub-question is sharpened; the step, its elements and its order stand. Step 3
+  found that none of three published tests hears a warning in the direct record of the overturning up to March 2024, that the same tests sound on
+  about a quarter of records with no change coming, that most dates were read from stand-ins and models and not from
+  the measured current, that only two of twenty-nine statements, both wagers, name who would judge, and that the count
+  comes so late that a stop of it cannot be told from a stop of the water ([`STATE.md`](STATE.md), step 3, points 1, 3, 4, 8 and
+  9). All three lines `Next step:` turn to the frozen elements, as the plan does. The Field: "Which of the frozen
+  elements (the West Antarctic and Greenland ice sheets, permafrost) show a sign of crossing in a measured record and
+  not only in a model, how often would the same sign appear on a record with no crossing coming, and for how many
+  years does each source mean "irreversible"?" The Atelier: "Of the frozen elements whose thresholds "may already be
+  crossed" (the West Antarctic and Greenland ice sheets, permafrost), which show a sign of crossing in a measured
+  record, for how many years and for whom does each source mean "irreversible", and who could still say, within that
+  time, that it was not?" The Studio: "Of the frozen elements (the West Antarctic and Greenland ice sheets,
+  permafrost), which show a sign of crossing in a measured record, how long after it happened did each sign become
+  public, and what does each source mean by "irreversible": over how many years, and for whom?" The three share the
+  sign of crossing in a measured record and the question for how many years a source means "irreversible". The wording
+  takes the Field's, because it says what a measured record is held against ("not only in a model") and carries step
+  3's false-alarm test to the ice, and adds the Atelier's and the Studio's "for whom", which the plan's "human time
+  scales" had left open. The Atelier's "who could still say, within that time, that it was not" and the Studio's "how
+  long after it happened did each sign become public" stand in their own parts of the step: a question that carried
+  all five clauses would not be one question. The anchor data name, beside the sea ice, one series for each ice sheet
+  with an address that delivers; the Field's part marks which of them is measured and which is a model fed with
+  measurements. No practice wrote an objection to the step ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-023/SUMMARY.md), [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-023/SUMMARY.md), [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-023/SUMMARY.md)).
