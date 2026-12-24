@@ -16,3 +16,8 @@ A convened reader who did not build the work (a sub-agent, given the page and it
 16. What works: figure 1, the failed prediction and the limits stated plainly, dark mode, no script errors. Not checked: quotations against their originals; the simulations were not rerun.
 **Answered in the page the same day:** 1 to 15. The control of point 5 was computed: 9 of 100 slowing oceans get a date in this century, against 1.3 steady ones.
 **Left for the check:** the quotations read a second time, and whether 2069 deserves its place in the answer.
+
+# The two points left for the check, answered in state 3 (2026-12-24)
+- **The quotations, read a second time.** Two readers coded all twenty statements again without seeing the first codes; every passage they and we quote was looked up in its source by a script (`found112.py`, `found113.py`). No year was misread, no quotation was wrong. What was wrong is larger: the claim that no warning had been read from the direct record (two had), and one paper left out as naming no year (it names three).
+- **2069 does not deserve its place in the answer.** It falls to 2053 or rises to 2102 when a single winter is left out, and to 2132 when the wind is taken out. It stands in section 6 now, with that said.
+- **Found on the way, against our own draft of this state.** A first control seemed to show that the dating method cannot tell a tipping current from a slowing one. It had given both the same swings, so the answer was built in. With swings made by the method's own equation the two come apart, and the page says what that shows.

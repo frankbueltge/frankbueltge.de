@@ -1,9 +1,9 @@
-// Study 111, state 1: read every figure the page shows a visitor and compare it with results111.json.
-// Usage: node verify111.mjs [--shot DIR]   (--shot writes process/1.png at 1100 px, and shot-390.png into DIR)
+// Study 111: read every figure the page shows a visitor and compare it with results111.json.
+// Usage: node verify111.mjs [--shot DIR]   (--shot writes shot-1100.png and shot-390.png into DIR; process/1.png is state 1)
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
@@ -112,10 +112,7 @@ async function look(browser, width) {
   const rang = await page.$$eval("#lineup button.rings", (e) => e.length);
   eq(n("rang"), await page.getAttribute("#ask", "data-rang"), rang);
   eq(n("tally"), `${await page.getAttribute("#tally", "data-n")} ${await page.getAttribute("#tally", "data-rang")}`, `19 ${rang}`);
-  if (shot > 0) {
-    if (width === 1100) { mkdirSync(path.join(here, "process"), { recursive: true }); await page.screenshot({ path: path.join(here, "process", "1.png"), fullPage: true }); }
-    else await page.screenshot({ path: path.join(process.argv[shot + 1], "shot-390.png"), fullPage: true });
-  }
+  if (shot > 0) await page.screenshot({ path: path.join(process.argv[shot + 1], `shot-${width}.png`), fullPage: true });
   await page.click("#again");
   eq(n("new round closed"), await page.$$eval("#lineup.open", (e) => e.length), 0);
   await page.click("#keep");

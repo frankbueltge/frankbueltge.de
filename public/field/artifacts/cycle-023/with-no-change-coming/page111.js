@@ -1,8 +1,8 @@
-/* Study 111, state 1 — the page's three figures. No library. Every fixed number comes from data111.js, which
+/* Study 111, state 1 — the page's three figures; since state 3 figure 2 can take the wind out (data113.js). No library. Every fixed number comes from data111.js, which
    build111.py writes; the made records of figure 1 are drawn and tested here with ews111.js. */
 (function () {
   "use strict";
-  var D = window.DATA111, E = window.EWS111, NS = "http://www.w3.org/2000/svg";
+  var D = window.DATA111, E = window.EWS111, CALM = window.DATA113.calm, NS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
   var LABEL = {
     "B14 variance": ["Boulton 2014", "variance"], "B14 autocorrelation": ["Boulton 2014", "autocorrelation"],
@@ -139,14 +139,14 @@
   window.addEventListener("resize", function () { showTally(); if (narrow() !== was) { was = narrow(); drawOcean(); drawRates(); } });
 
   /* ---------- 2 · the ocean's record under each test ---------- */
-  var state = { test: "B14 variance", pos: null };
+  var state = { test: "B14 variance", pos: null, calm: false };
   var WIN = { B14: D.settings.b14_window, B23: D.settings.b21_window, DD23: D.settings.dd_window };
   var svg = $("ocean"), n = D.months.length, L = 60, RR = 18, W = 1000;
   function narrow() { return $("ocean").parentNode.clientWidth < 620; }
   function X(k) { return L + (W - L - RR) * k / n; }                    // k = months since April 2004
 
   function drawOcean() {
-    var t = D.tests[state.test], fam = state.test.split(" ")[0], w = WIN[fam], c = t.curve, last = c.length - 1;
+    var t = (state.calm ? CALM : D).tests[state.test], fam = state.test.split(" ")[0], w = WIN[fam], c = t.curve, last = c.length - 1;
     if (state.pos === null || state.pos > last) state.pos = last;
     var pos = state.pos;
     svg.textContent = "";
@@ -160,7 +160,7 @@
     txt(svg, L, 18, "Strength of the overturning at 26.5° N, Sv", "head");
     el("rect", { x: X(pos), y: A.t, width: X(pos + w) - X(pos), height: A.b - A.t, "class": "win" }, svg);
     [pos, pos + w].forEach(function (k) { el("line", { x1: X(k), x2: X(k), y1: A.t, y2: A.b, "class": "winb" }, svg); });
-    el("path", { d: D.moc.map(function (v, k) { return (k ? "L" : "M") + X(k + 0.5).toFixed(1) + " " + Y(v).toFixed(1); }).join(""), "class": "raw" }, svg);
+    el("path", { d: (state.calm ? CALM : D).moc.map(function (v, k) { return (k ? "L" : "M") + X(k + 0.5).toFixed(1) + " " + Y(v).toFixed(1); }).join(""), "class": "raw" }, svg);
     for (var y = 2005; y <= 2024; y += 1) {
       var k = (y - 2004) * 12 - 3;
       if (y % 5 === 0) { txt(svg, X(k), A.b + 17, y, "", "middle"); txt(svg, X(k), B.b + 17, y, "", "middle"); }
@@ -190,12 +190,11 @@
     var sl = $("pos"); sl.max = last; sl.value = pos;
     $("poslab").textContent = month(pos) + " to " + month(pos + w - 1) + ": " + plain(c[pos], 2);
     var s = $("says");
-    s.setAttribute("data-test", state.test); s.setAttribute("data-sounds", t.sounds ? "yes" : "no");
-    s.textContent = LABEL[state.test].join(", ") + ": " + (t.sounds ? "alarm" : "silent") + ". From the first window to the last it goes from " +
-      plain(c[0], 2) + " to " + plain(c[last], 2) + ". " + verdict(state.test);
+    s.setAttribute("data-test", state.test); s.setAttribute("data-sounds", t.sounds ? "yes" : "no"); s.setAttribute("data-calm", state.calm ? "yes" : "no");
+    s.textContent = LABEL[state.test].join(", ") + (state.calm ? ", without the wind’s push: " : ": ") + (t.sounds ? "alarm" : "silent") + ". From the first window to the last it goes from " +
+      plain(c[0], 2) + " to " + plain(c[last], 2) + ". " + verdict(t);
   }
-  function verdict(k) {
-    var t = D.tests[k];
+  function verdict(t) {
     return "p" in t ? "A record with no change coming climbs at least as much in " + chance(t.p) + "."
       : "The last window stands " + Math.abs(t.in_standard_errors).toFixed(1) + " standard errors " + (t.in_standard_errors < 0 ? "below" : "above") +
         " the first " + D.settings.dd_baseline + " months; an alarm needs 2 above.";
@@ -213,11 +212,13 @@
     var t = D.tests[k], tr = document.createElement("tr"), last = t.curve.length - 1;
     tr.setAttribute("data-k", k); tr.setAttribute("data-sounds", t.sounds ? "yes" : "no");
     [LABEL[k][0], LABEL[k][1], plain(t.curve[0], 2) + " to " + plain(t.curve[last], 2),
-      "p" in t ? chance(t.p) : signed(t.in_standard_errors, 1) + " standard errors (alarm above +2)", t.sounds ? "alarm" : "silent"
+      "p" in t ? chance(t.p) : signed(t.in_standard_errors, 1) + " standard errors (alarm above +2)", t.sounds ? "alarm" : "silent", CALM.tests[k].sounds ? "alarm" : "silent"
     ].forEach(function (s) { var d = document.createElement("td"); d.textContent = s; tr.appendChild(d); });
     $("otable").tBodies[0].appendChild(tr);
   });
   $("pos").addEventListener("input", function () { state.pos = +this.value; drawOcean(); });
+  $("calm").addEventListener("click", function () { state.calm = !state.calm; this.setAttribute("aria-pressed", state.calm ? "true" : "false"); drawOcean(); });
+  fill("w-mean", CALM.wind_mean.toFixed(1));
 
   /* ---------- 3 · the rates ---------- */
   function drawRates() {
@@ -263,7 +264,7 @@
   fill("a-b21", b21[0] + " to " + b21[2]);
   fill("s-n", WN.no_change.records.toLocaleString("en")); fill("s-c", "399");
   fill("r-n", WN.no_change.records.toLocaleString("en"));
-  fill("r-any", Math.round(WN.no_change.any_of_seven.share));
+  fill("r-any", Math.round(WN.no_change.any_of_seven.share)); fill("r-any2", Math.round(WN.no_change.any_of_seven.share));
   fill("r-strict", f1(Math.max(WN.dd23_collapse_2065.tests["DD23 variance, strict"].share, WN.dd23_collapse_2065.tests["DD23 autocorrelation, strict"].share)));
   fill("m-phi", D.fit.phi[0].toFixed(2));
   fill("m-copies", Math.round(WN.no_change_copies.any_of_seven.share));

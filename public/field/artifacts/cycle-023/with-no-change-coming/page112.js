@@ -1,8 +1,8 @@
-/* Study 112, state 2 — the dates. No library. Fixed numbers come from data112.js, which build112.py writes; the
-   ocean's own date in figure 5 is worked out here with date112.js. */
+/* Study 112 — the dates. No library. Fixed numbers come from data112.js (build112.py); since state 3 the list of dates and
+   the record without the wind come from data113.js (build113.py). The ocean's own date is worked out here with date112.js. */
 (function () {
   "use strict";
-  var D = window.DATA112, O = window.DATA111, M = window.DATE112, NS = "http://www.w3.org/2000/svg";
+  var D = window.DATA112, C = window.DATA113, O = window.DATA111, M = window.DATE112, NS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
@@ -25,15 +25,19 @@
   function yr(v) { return isFinite(v) ? String(Math.round(v)) : "none"; }
 
   /* ---------- 4 · every date ---------- */
-  var S = D.statements, picked = "DD25", NOW = 2026 + 357 / 365;
-  var BASIS = [["stand-in", "A stand-in record, carried forward"], ["models", "Climate models, run ahead"], ["assessment", "Reports that weigh the literature"], ["question", "A question and a bet"]];
+  var S = C.statements, picked = "DD25", NOW = 2026 + 357 / 365;
+  var BASIS = [["direct", "The measured current itself"], ["stand-in", "A stand-in record, carried forward"], ["models", "Climate models, run ahead"], ["assessment", "Reports that weigh the literature"], ["question", "A question and a bet"]];
+  var EVENTS = [["tipping", "A point passed: the current is bound to fall"], ["onset", "The beginning of the fall"], ["state", "A state reached: down to a line, or stopped"], ["forcing", "A level of carbon dioxide reached"], ["none", "Nothing of the kind in the years named"]];
+  var DATES = { tipping: "a point passed, after which the fall is bound to come", onset: "the beginning of the fall", state: "a state reached: down to a line, or stopped", forcing: "a level of carbon dioxide reached", none: "nothing of the kind within them" };
+  function grouped(list, key) {
+    var out = [];
+    list.forEach(function (b) { out.push(b[1]); S.forEach(function (s) { if (s[key] === b[0]) out.push(s); }); });
+    return out;
+  }
   function earliest(s) { return Math.min.apply(null, s.marks.map(function (m) { return m.deadlines ? m.deadlines[0] : m.window ? m.window[0] : m.from || m.around || m.after; })); }
   var ORDERS = {
-    "what it was read from": function () {
-      var out = [];
-      BASIS.forEach(function (b) { out.push(b[1]); S.forEach(function (s) { if (s.basis === b[0]) out.push(s); }); });
-      return out;
-    },
+    "what it was read from": function () { return grouped(BASIS, "basis"); },
+    "what its years date": function () { return grouped(EVENTS, "event"); },
     "when it was published": function () { return S.slice().sort(function (a, b) { return a.published < b.published ? -1 : a.published > b.published ? 1 : 0; }); },
     "the earliest year it names": function () { return S.slice().sort(function (a, b) { return earliest(a) - earliest(b); }); }
   };
@@ -50,8 +54,9 @@
       var g = el("g", { "class": "row" + (s.id === picked ? " on" : ""), tabindex: 0, role: "button", "data-id": s.id,
         "aria-label": s.who + ", " + s.said + ": " + s.term }, f);
       el("rect", { x: 2, y: y, width: W - 4, height: H - 1, rx: 3, "class": "hit" }, g);
-      var short = s.who.replace(" and co-authors", " et al.").replace("Ditlevsen and Ditlevsen", "Ditlevsen & Ditlevsen").replace("Smolders, van Westen and Dijkstra", "Smolders et al.").replace("Public forecasting question", "Forecasting question");
+      var short = s.who.replace(" and co-authors", " et al.").replace("Ditlevsen and Ditlevsen", "Ditlevsen & Ditlevsen").replace("Smolders, van Westen and Dijkstra", "Smolders et al.").replace("Seidov, Mishonov and Reagan", "Seidov et al.").replace("Rahmstorf and Caesar", "Rahmstorf & Caesar").replace("Public forecasting question", "Forecasting question");
       txt(g, thin ? 10 : 12, y + 16, short + " · " + s.published.slice(0, 4), "who");
+      if (s.found_by_the_check) el("tspan", { "class": "new" }, g.querySelector("text")).textContent = "  new";
       if (s.only) el("tspan", { "class": "only" }, g.querySelector("text")).textContent = "  " + s.only;
       var cy = y + (thin ? 29 : 12.5), step = 0;
       s.marks.forEach(function (m) {
@@ -98,9 +103,9 @@
     var s = S.filter(function (q) { return q.id === picked; })[0], c = $("dcard");
     c.textContent = ""; c.setAttribute("data-id", s.id);
     var p = html("p", null, c); html("b", s.who, p); p.appendChild(document.createTextNode(", " + s.said + ". " + s.term));
-    p = html("p", "Read from: " + s.read_from + ". How one would tell: " + (s.told_by || "not said") + ". How far down: " + (s.line || "not said") + ". Who would say so: " + (s.judge || "nobody is named") + ".", c, "src");
+    p = html("p", "Read from: " + s.read_from + ". What its years date: " + DATES[s.event] + ". How one would tell: " + (s.told_by || "not said") + ". How far down: " + (s.line || "not said") + ". Who would say so: " + (s.judge || "nobody is named") + ".", c, "src");
     s.quotes.forEach(function (q) { html("blockquote", "“" + q.q + "”", c); });
-    p = html("p", s.note ? s.note + " " : "", c, "src");
+    p = html("p", (s.found_by_the_check ? "Found by the check. " : "") + (s.note ? s.note + " " : ""), c, "src");
     var a = html("a", "The source", p); a.href = s.url;
   }
   Object.keys(ORDERS).forEach(function (k, i) {
@@ -116,11 +121,12 @@
     [s.said, s.term, s.read_from, [s.told_by, s.line].filter(Boolean).join(": ") || "not said", s.judge || "nobody named"].forEach(function (v) { html("td", v, tr); });
   });
 
-  /* ---------- 5 · the ocean's own date ---------- */
+  /* ---------- 6 · the ocean's own date ---------- */
   var sea = Float64Array.from(O.anomaly), mend = Float64Array.from(D.mended), mean = O.moc.reduce(function (a, b) { return a + b; }, 0) / O.moc.length;
-  var own = { k0: D.method.k0, free: true, level: 6, mended: false };
+  var calm = Float64Array.from(C.calm.anomaly), calmMend = Float64Array.from(C.calm.mended);
+  var own = { k0: D.method.k0, free: true, level: 6, mended: false, calm: false };
   function work() {
-    var x = own.mended ? mend : sea, b = M.baseline(x, own.k0), top = mean + b.mu;
+    var x = own.calm ? (own.mended ? calmMend : calm) : own.mended ? mend : sea, b = M.baseline(x, own.k0), top = mean + b.mu;
     var r = own.free ? M.fit(x, own.k0, D.method) : M.given(x, own.k0, top - own.level, D.method);
     r.top = top; r.edge = top - r.below; r.begin = D.method.start + own.k0 / 12; r.x = x;
     return r;
@@ -135,7 +141,7 @@
     if (span) el("rect", { x: X(Math.min(Y1, r.from)), y: T, width: Math.max(0, X(Math.min(Y1, r.to)) - X(Math.min(Y1, r.from))), height: B - T, "class": "span" }, s);
     [0, 5, 10, 15, 20, 25].forEach(function (v) { el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), "class": "grid" }, s); txt(s, L - 6, Y(v) + 4, v, "", "end"); });
     (thin ? [2024, 2100, 2200] : [2004, 2024, 2050, 2100, 2150, 2200]).forEach(function (v) { txt(s, X(v), B + 18, v, "", v === 2200 ? "end" : "middle"); });
-    el("path", { d: O.moc.map(function (v, k) { return (k ? "L" : "M") + X(D.method.start + (k + 0.5) / 12).toFixed(1) + " " + Y(own.mended ? mean + mend[k] : v).toFixed(1); }).join(""), "class": "raw" }, s);
+    el("path", { d: O.moc.map(function (v, k) { return (k ? "L" : "M") + X(D.method.start + (k + 0.5) / 12).toFixed(1) + " " + Y(own.mended || own.calm ? mean + r.x[k] : v).toFixed(1); }).join(""), "class": "raw" }, s);
     el("line", { x1: X(r.begin), x2: X(r.begin), y1: T - 4, y2: B, "class": "beg" }, s);
     el("path", { d: "M" + (X(r.begin) - 6) + " " + (T - 12) + "h12l-6 9z", "class": "begt" }, s);
     var dated = isFinite(r.year), end = D.method.start + 20, len = dated ? r.year - r.begin : 1;
@@ -158,16 +164,17 @@
     o.textContent = say; o.setAttribute("data-year", dated ? r.year.toFixed(2) : "none"); o.setAttribute("data-gain", r.gain.toFixed(3)); o.setAttribute("data-edge", r.edge.toFixed(2)); o.setAttribute("data-from", r.from ? r.from.toFixed(1) : "");
     fill("k0lab", month(own.k0)); fill("edgelab", own.free ? "" : own.level + " Sv");
     $("k0").value = own.k0; $("edge").value = own.level;
-    $("e-free").setAttribute("aria-pressed", own.free ? "true" : "false"); $("mend").setAttribute("aria-pressed", own.mended ? "true" : "false");
+    $("e-free").setAttribute("aria-pressed", own.free ? "true" : "false"); $("mend").setAttribute("aria-pressed", own.mended ? "true" : "false"); $("own-calm").setAttribute("aria-pressed", own.calm ? "true" : "false");
   }
   $("k0").addEventListener("input", function () { own.k0 = +this.value; drawOwn(); });
   $("edge").addEventListener("input", function () { own.level = +this.value; own.free = false; drawOwn(); });
   $("e-free").addEventListener("click", function () { own.free = !own.free; drawOwn(); });
   $("mend").addEventListener("click", function () { own.mended = !own.mended; drawOwn(); });
+  $("own-calm").addEventListener("click", function () { own.calm = !own.calm; drawOwn(); });
   $("k-reg").addEventListener("click", function () { own.k0 = D.method.k0; own.free = true; own.mended = false; drawOwn(); });
   $("k-best").addEventListener("click", function () { own.k0 = D.beginning_chosen_freely.ocean.k0; own.free = true; own.mended = false; drawOwn(); });
 
-  /* ---------- 6 · dates for made oceans ---------- */
+  /* ---------- 7 · dates for made oceans ---------- */
   var ROWS = [
     ["no_change", "d0", "Nothing coming", "the ocean’s own swings, 20 years", false],
     ["sea_slowing", "d0", "Slowing, but towards no edge", "the ocean’s own swings, 20 years", false],
@@ -214,24 +221,23 @@
   });
 
   /* ---------- the numbers the text names ---------- */
-  var W = D.worlds, reg = D.ocean.registered, free = D.beginning_chosen_freely, sweep = {}, moc = O.moc, Q = D.sums;
+  var W = D.worlds, reg = D.ocean.registered, free = D.beginning_chosen_freely, sweep = {}, moc = O.moc, Q = C.list;
   D.sweep.forEach(function (p) { sweep[p[0]] = p[1]; });
   function avg(a) { return a.reduce(function (p, q) { return p + q; }, 0) / a.length; }
+  function word(n) { var t = ["", "ten", "twenty", "thirty", "forty"], u = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]; n = +n; return n < 10 || n > 49 ? String(n) : t[Math.floor(n / 10)] + (n % 10 ? "-" + u[n % 10] : ""); }
   function below(v) { var n = moc.filter(function (m) { return m < v; }).length; return n ? String(n) : "no"; }
-  fill("a-n", Q.statements); fill("a-give", Q.science_naming_years); fill("a-not", ["no", "one", "two", "three", "four", "five"][Q.science_only_saying_not_before]); fill("a-year", yr(reg.year)); fill("a-early", yr(free.ocean.year)); fill("a-mend", yr(free.ocean_without_the_low_months.earliest)); fill("a-six", yr(D.edge.lines["6 Sv"].year)); fill("a-eq", Math.round(100 - W.dd23_collapse_2065.before_2100.share));
-  fill("o-six", yr(D.edge.lines["6 Sv"].year)); fill("o-zero", yr(D.edge.lines["0 Sv"].year)); fill("o-slow", free.slowing.best_beginning_before_2100.share.toFixed(0)); fill("mv-e", yr(reg.year)); fill("mv-f", yr(D.edge.lines["6 Sv"].year));
+  fill("o-six", yr(D.edge.lines["6 Sv"].year)); fill("o-zero", yr(D.edge.lines["0 Sv"].year)); fill("o-slow", free.slowing.best_beginning_before_2100.share.toFixed(0)); fill("mv-e", yr(reg.year)); fill("mv-g", yr(reg.year)); fill("mv-h", yr(D.edge.lines["6 Sv"].year)); fill("mv-f", yr(D.edge.lines["6 Sv"].year));
   fill("m-eq", Math.round(W.dd23_no_ramp.before_2100.share)); fill("m-e21", Math.round(W.dd23_collapse_2065.before_2100.share)); fill("m-e10", Math.round(W.dd23_collapse_2065.within_ten_years_of_2065.share));
-  fill("r-one", Math.round(O.worlds.no_change.tests["DD23 variance"].share)); fill("a-sci", Q.science);
-  fill("a-miss", Math.round(100 - W.sea_collapse_2065.before_2100.share));
-  fill("d-n", ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Twenty"][Q.statements] || Q.statements);
+  fill("r-one", Math.round(O.worlds.no_change.tests["DD23 variance"].share));
+  fill("d-n", word(Q.statements).replace(/^./, function (c) { return c.toUpperCase(); }));
   fill("o-year", yr(reg.year)); fill("o-edge", minus(reg.edge_at, 0)); fill("o-bare", yr(D.ocean.without_penalty.year)); fill("o-early", yr(free.ocean.year));
-  fill("o-lvl0", avg(moc.slice(0, free.ocean.k0)).toFixed(1)); fill("o-lvl1", avg(moc.slice(free.ocean.k0)).toFixed(1));
-  fill("o-free", free.steady.best_beginning_before_2100.share.toFixed(1)); fill("o-mend", yr(free.ocean_without_the_low_months.earliest));
+  
+  fill("o-free", free.steady.best_beginning_before_2100.share.toFixed(1)); 
   fill("mv-reg", yr(reg.year)); fill("mv-a", yr(sweep[64])); fill("mv-b", yr(sweep[70])); fill("mv-c", yr(reg.year)); fill("mv-d", yr(D.ocean.without_penalty.year));
   fill("m-n", W.no_change.records.toLocaleString("en")); fill("m-n2", W.collapse_2065_151.records.toLocaleString("en"));
   fill("m-no", pct(W.no_change.before_2100.share)); fill("m-slow", Math.round(W.sea_slowing.before_2100.share)); fill("m-c21", Math.round(W.sea_collapse_2065.before_2100.share)); fill("m-c10", Math.round(W.sea_collapse_2065.within_ten_years_of_2065.share)); fill("m-151", Math.round(D.check.within_published));
   fill("w-sci", Q.science); fill("w-judge", Q.science_naming_a_judge === 0 ? "none" : Q.science_naming_a_judge);
-  fill("l-n", moc.length); fill("l-min", Math.min.apply(null, moc).toFixed(1)); fill("l-5", below(5)); fill("l-6", below(6)); fill("l-half", below(avg(moc) / 2));
+  fill("l-n", moc.length); fill("l-min", Math.min.apply(null, moc).toFixed(1)); fill("l-10", below(10)); fill("l-5", below(5)); fill("l-6", below(6)); fill("l-half", below(avg(moc) / 2));
   fill("h-lo", yr(D.check.ci95[0])); fill("h-hi", yr(D.check.ci95[1])); fill("h-mean", yr(D.check.mean)); fill("h-fall", D.slowing_sv_by_2024.toFixed(1));
   [["P214", "A date where nothing is coming: of 2,000 made records with no change coming, more than 20 in 100 are given a date before 2100.",
     W.no_change.before_2100.share.toFixed(1) + " of 100 (95 % interval " + W.no_change.before_2100.ci95.map(function (v) { return v.toFixed(1); }).join(" to ") + "). The method seldom invents a date this near."],
