@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In a Timely Manner — a study</title>
+<meta name="description" content="Somebody in a nursing home presses the button by the bed. How long until somebody comes? What 418,221 inspection reports from the United States say about it.">
+<style>
+:root{--bg:#f6f5f1;--fg:#17171a;--mute:#5d5c58;--grid:#d9d7cf;--lamp:#b36a00;--bar:#b36a00;--log:#4a4d57}
+@media (prefers-color-scheme:dark){:root{--bg:#131316;--fg:#f0efe9;--mute:#a9a8a2;--grid:#2f2f34;--lamp:#ffb341;--bar:#ffb341;--log:#9a9dab}}
+body{background:var(--bg);color:var(--fg);font:18px/1.55 Georgia,"Times New Roman",serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+h1{font-size:2.5em;line-height:1.08;font-weight:400;margin:.3em 0 .5em;letter-spacing:-.01em}h2{font-size:1.4em;line-height:1.25;font-weight:400;margin:2.4em 0 .5em}
+.k,.n,table,.ctl,.out,summary{font-family:"Helvetica Neue",Arial,sans-serif}.k,.n{color:var(--mute);font-size:14px;line-height:1.5}.k{margin:0}
+a{color:inherit}li{margin:.3em 0}
+#hall{background:#0f1013;color:#f3f1ea;margin:1.6em -18px;padding:20px 18px 18px}
+@media (min-width:800px){#hall{margin:1.6em -34px;padding:26px 34px 24px}}
+.doors{display:grid;grid-template-columns:repeat(20,1fr);gap:16px 7px;margin:18px 0 20px}
+@media (max-width:640px){.doors{grid-template-columns:repeat(10,1fr);gap:11px 8px}.d{height:46px}}
+.d{appearance:none;background:none;border:0;padding:12px 0 0;margin:0;position:relative;height:60px;cursor:default;display:block;min-width:0}
+.d i{position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#33353c}
+.d b{position:absolute;top:14px;left:0;right:0;bottom:0;background:#1d1f25;border:1px solid #2c2f37;border-bottom:0}
+.d.on i{background:#ffb341;box-shadow:0 0 10px 3px rgba(255,179,65,.55)}
+.d.on b{background:linear-gradient(#5a4420,#2b2820 62%);border-color:#6b5328}
+.d.on{cursor:pointer}
+.d.off b{border-color:#c9c6bc;border-style:dashed}
+.out{font-size:clamp(20px,4.4vw,26px);line-height:1.3;margin:0;min-height:2.6em}.out b{color:#ffb341;font-weight:600}
+.sub{font:14px/1.5 "Helvetica Neue",Arial,sans-serif;color:#bdbab1;margin:.5em 0 0;min-height:3em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.ctl button{font:inherit;color:#f3f1ea;background:#24262d;border:1px solid #565963;border-radius:3px;padding:10px 14px;min-height:44px;cursor:pointer}
+.ctl button.go{background:#ffb341;border-color:#ffb341;color:#17130a;font-weight:600}
+.ctl button[aria-pressed=true]{background:#f3f1ea;color:#17171a}
+.ctl button:focus-visible,#t:focus-visible{outline:3px solid #f3f1ea;outline-offset:2px}
+.time{display:block;width:100%;margin:4px 0 6px}#t{width:100%;height:32px;accent-color:#ffb341;margin:0}
+.js{display:none}.on-js .js{display:flex}.on-js .js.time{display:block}
+svg.ch{width:100%;height:auto;display:block;margin:14px 0 8px}
+.ax{font:13px "Helvetica Neue",Arial,sans-serif;fill:var(--mute)}.lb{font:600 15px "Helvetica Neue",Arial,sans-serif;fill:var(--fg)}
+@media (max-width:560px){.ax{font-size:19px}.lb{font-size:21px}}
+.up{fill:var(--bar)}.dn{fill:var(--log)}
+.said{list-style:none;padding:0;margin:1.2em 0}.said li{padding:12px 0 12px 20px;margin:0;border-left:4px solid var(--lamp);font-size:1.12em;line-height:1.4}.said li+li{margin-top:14px}
+blockquote{margin:1em 0;padding-left:16px;border-left:1px solid var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--grid);padding:6px 10px 6px 0;text-align:left;vertical-align:top}.failed{font-weight:700}
+</style></head><body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header><main>
+<p class="k">Remainder · project 31, session 1 · 2026-12-24 · a study</p>
+<h1>In a Timely Manner</h1>
+<p>Somebody lies in bed in a nursing home and cannot get up alone. There is a button within reach, or there should be. They press it. A light goes on above the door, and somebody is meant to come.</p>
+<p>In the United States the button is the law: by every bed, at every toilet, in every bath. The government tells its inspectors that the rule is met only if &ldquo;calls are being answered&rdquo;. How soon, it does not say. In the reports the word for it is <i>timely</i>.</p>
+<p>I went through 418,221 reports, those of the last three regular inspections of every home and of three years of complaints. The oldest is from 2017, nine in ten are from 2023 or later. I looked for one thing: somebody pressed the button. How long did it take? 29,059 reports speak of the button.</p>
+
+<section id="hall" aria-label="A hundred doors with a light above each">
+<p class="out" id="out" aria-live="off">After 60 minutes <b>40 of 100</b> lights are still on.</p>
+<div class="doors" id="doors"><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d on" tabindex="-1" aria-hidden="true"><i></i><b></b></button><button type="button" class="d" tabindex="-1" aria-hidden="true"><i></i><b></b></button></div>
+<div class="ctl js"><button type="button" class="go" id="go">Press the button</button><button type="button" id="mt" aria-pressed="true">What people told</button><button type="button" id="ml" aria-pressed="false">What the logs recorded</button><button type="button" id="dark">Switch off one light</button></div>
+<label class="time js"><span class="n" style="color:#bdbab1">Minutes since the button was pressed</span><input type="range" id="t" min="0" max="240" value="60" aria-label="Minutes since the button was pressed"></label>
+<p class="sub" id="sub">Each door is a hundredth of the 9,270 waits that people told an inspector about. After 10 minutes 96 lights were on, after half an hour 74, after two hours 13.</p>
+</section>
+<p class="n">This is not how long people in nursing homes wait. Whoever was helped at once is in no report. It is how long it took where somebody complained, or an inspector asked, and a fault was written down.</p>
+
+<h2 id="two">People say an hour. The system says 47 minutes and 38 seconds.</h2>
+<p>I had expected people&rsquo;s words only. But many homes have a call system that keeps a log, and inspectors ask for it and copy it into the report. So there are two kinds of wait in these texts: 9,270 that somebody told, and 7,115 that a machine recorded. 453 more are what an inspector saw.</p>
+<svg class="ch" id="mirror" viewBox="0 0 640 330" role="img" aria-label="Lengths of the waits, minute by minute. Above the line what people told: tall bars at 15, 20, 30, 45, 60, 90 and 120 minutes. Below it what the call logs recorded: an even hill that begins at 15 minutes and falls off after 30.">
+<rect class="up" x="9.0" y="234.9" width="4" height="1.1"/>
+<rect class="dn" x="9.0" y="258.0" width="4" height="2.4"/>
+<rect class="up" x="14.0" y="232.3" width="4" height="3.7"/>
+<rect class="dn" x="14.0" y="258.0" width="4" height="1.5"/>
+<rect class="up" x="19.1" y="232.2" width="4" height="3.8"/>
+<rect class="dn" x="19.1" y="258.0" width="4" height="1.6"/>
+<rect class="up" x="24.1" y="235.5" width="4" height="0.5"/>
+<rect class="dn" x="24.1" y="258.0" width="4" height="1.9"/>
+<rect class="up" x="29.1" y="208.3" width="4" height="27.7"/>
+<rect class="dn" x="29.1" y="258.0" width="4" height="3.4"/>
+<rect class="up" x="34.1" y="235.1" width="4" height="0.9"/>
+<rect class="dn" x="34.1" y="258.0" width="4" height="2.3"/>
+<rect class="up" x="39.2" y="234.7" width="4" height="1.3"/>
+<rect class="dn" x="39.2" y="258.0" width="4" height="2.3"/>
+<rect class="up" x="44.2" y="233.9" width="4" height="2.1"/>
+<rect class="dn" x="44.2" y="258.0" width="4" height="2.0"/>
+<rect class="up" x="49.2" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="49.2" y="258.0" width="4" height="2.0"/>
+<rect class="up" x="54.2" y="208.6" width="4" height="27.4"/>
+<rect class="dn" x="54.2" y="258.0" width="4" height="5.5"/>
+<rect class="up" x="59.3" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="59.3" y="258.0" width="4" height="4.0"/>
+<rect class="up" x="64.3" y="234.2" width="4" height="1.8"/>
+<rect class="dn" x="64.3" y="258.0" width="4" height="3.0"/>
+<rect class="up" x="69.3" y="235.0" width="4" height="1.0"/>
+<rect class="dn" x="69.3" y="258.0" width="4" height="4.3"/>
+<rect class="up" x="74.3" y="235.1" width="4" height="0.9"/>
+<rect class="dn" x="74.3" y="258.0" width="4" height="2.8"/>
+<rect class="up" x="79.4" y="149.0" width="4" height="87.0"/>
+<rect class="dn" x="79.4" y="258.0" width="4" height="26.3"/>
+<rect class="up" x="84.4" y="235.3" width="4" height="0.7"/>
+<rect class="dn" x="84.4" y="258.0" width="4" height="34.5"/>
+<rect class="up" x="89.4" y="235.1" width="4" height="0.9"/>
+<rect class="dn" x="89.4" y="258.0" width="4" height="35.2"/>
+<rect class="up" x="94.4" y="234.8" width="4" height="1.2"/>
+<rect class="dn" x="94.4" y="258.0" width="4" height="31.6"/>
+<rect class="up" x="99.5" y="235.2" width="4" height="0.8"/>
+<rect class="dn" x="99.5" y="258.0" width="4" height="28.9"/>
+<rect class="up" x="104.5" y="172.0" width="4" height="64.0"/>
+<rect class="dn" x="104.5" y="258.0" width="4" height="43.3"/>
+<rect class="up" x="109.5" y="235.1" width="4" height="0.9"/>
+<rect class="dn" x="109.5" y="258.0" width="4" height="33.7"/>
+<rect class="up" x="114.5" y="233.8" width="4" height="2.2"/>
+<rect class="dn" x="114.5" y="258.0" width="4" height="27.8"/>
+<rect class="up" x="119.6" y="233.9" width="4" height="2.1"/>
+<rect class="dn" x="119.6" y="258.0" width="4" height="26.7"/>
+<rect class="up" x="124.6" y="234.8" width="4" height="1.2"/>
+<rect class="dn" x="124.6" y="258.0" width="4" height="29.3"/>
+<rect class="up" x="129.6" y="226.1" width="4" height="9.9"/>
+<rect class="dn" x="129.6" y="258.0" width="4" height="29.4"/>
+<rect class="up" x="134.6" y="234.6" width="4" height="1.4"/>
+<rect class="dn" x="134.6" y="258.0" width="4" height="22.8"/>
+<rect class="up" x="139.6" y="234.7" width="4" height="1.3"/>
+<rect class="dn" x="139.6" y="258.0" width="4" height="20.9"/>
+<rect class="up" x="144.7" y="234.1" width="4" height="1.9"/>
+<rect class="dn" x="144.7" y="258.0" width="4" height="21.2"/>
+<rect class="up" x="149.7" y="235.1" width="4" height="0.9"/>
+<rect class="dn" x="149.7" y="258.0" width="4" height="18.5"/>
+<rect class="up" x="154.7" y="24.3" width="4" height="211.7"/>
+<rect class="dn" x="154.7" y="258.0" width="4" height="30.6"/>
+<rect class="up" x="159.7" y="234.2" width="4" height="1.8"/>
+<rect class="dn" x="159.7" y="258.0" width="4" height="19.3"/>
+<rect class="up" x="164.8" y="234.9" width="4" height="1.1"/>
+<rect class="dn" x="164.8" y="258.0" width="4" height="17.7"/>
+<rect class="up" x="169.8" y="235.4" width="4" height="0.6"/>
+<rect class="dn" x="169.8" y="258.0" width="4" height="15.2"/>
+<rect class="up" x="174.8" y="235.3" width="4" height="0.7"/>
+<rect class="dn" x="174.8" y="258.0" width="4" height="16.2"/>
+<rect class="up" x="179.8" y="230.3" width="4" height="5.7"/>
+<rect class="dn" x="179.8" y="258.0" width="4" height="14.6"/>
+<rect class="up" x="184.9" y="235.2" width="4" height="0.8"/>
+<rect class="dn" x="184.9" y="258.0" width="4" height="15.8"/>
+<rect class="up" x="189.9" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="189.9" y="258.0" width="4" height="15.5"/>
+<rect class="up" x="194.9" y="235.4" width="4" height="0.6"/>
+<rect class="dn" x="194.9" y="258.0" width="4" height="12.1"/>
+<rect class="up" x="199.9" y="235.4" width="4" height="0.6"/>
+<rect class="dn" x="199.9" y="258.0" width="4" height="13.6"/>
+<rect class="up" x="205.0" y="214.5" width="4" height="21.5"/>
+<rect class="dn" x="205.0" y="258.0" width="4" height="16.3"/>
+<rect class="up" x="210.0" y="235.2" width="4" height="0.8"/>
+<rect class="dn" x="210.0" y="258.0" width="4" height="11.6"/>
+<rect class="up" x="215.0" y="235.4" width="4" height="0.6"/>
+<rect class="dn" x="215.0" y="258.0" width="4" height="10.1"/>
+<rect class="up" x="220.0" y="235.2" width="4" height="0.8"/>
+<rect class="dn" x="220.0" y="258.0" width="4" height="8.9"/>
+<rect class="up" x="225.1" y="235.1" width="4" height="0.9"/>
+<rect class="dn" x="225.1" y="258.0" width="4" height="11.6"/>
+<rect class="up" x="230.1" y="171.7" width="4" height="64.3"/>
+<rect class="dn" x="230.1" y="258.0" width="4" height="16.2"/>
+<rect class="up" x="235.1" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="235.1" y="258.0" width="4" height="10.9"/>
+<rect class="up" x="240.1" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="240.1" y="258.0" width="4" height="9.2"/>
+<rect class="up" x="245.2" y="235.2" width="4" height="0.8"/>
+<rect class="dn" x="245.2" y="258.0" width="4" height="9.7"/>
+<rect class="up" x="250.2" y="235.2" width="4" height="0.8"/>
+<rect class="dn" x="250.2" y="258.0" width="4" height="6.6"/>
+<rect class="up" x="255.2" y="230.5" width="4" height="5.5"/>
+<rect class="dn" x="255.2" y="258.0" width="4" height="8.0"/>
+<rect class="up" x="260.2" y="235.3" width="4" height="0.7"/>
+<rect class="dn" x="260.2" y="258.0" width="4" height="6.5"/>
+<rect class="up" x="265.2" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="265.2" y="258.0" width="4" height="7.0"/>
+<rect class="up" x="270.3" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="270.3" y="258.0" width="4" height="5.4"/>
+<rect class="up" x="275.3" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="275.3" y="258.0" width="4" height="3.8"/>
+<rect class="up" x="280.3" y="234.4" width="4" height="1.6"/>
+<rect class="dn" x="280.3" y="258.0" width="4" height="5.7"/>
+<rect class="up" x="285.3" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="285.3" y="258.0" width="4" height="5.8"/>
+<rect class="up" x="290.4" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="290.4" y="258.0" width="4" height="4.6"/>
+<rect class="up" x="295.4" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="295.4" y="258.0" width="4" height="4.9"/>
+<rect class="up" x="300.4" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="300.4" y="258.0" width="4" height="6.2"/>
+<rect class="up" x="305.4" y="13.1" width="4" height="222.9"/>
+<rect class="dn" x="305.4" y="258.0" width="4" height="13.5"/>
+<rect class="up" x="310.5" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="310.5" y="258.0" width="4" height="4.0"/>
+<rect class="up" x="315.5" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="315.5" y="258.0" width="4" height="3.8"/>
+<rect class="up" x="320.5" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="320.5" y="258.0" width="4" height="3.8"/>
+<rect class="up" x="325.5" y="235.3" width="4" height="0.7"/>
+<rect class="dn" x="325.5" y="258.0" width="4" height="2.6"/>
+<rect class="up" x="330.6" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="330.6" y="258.0" width="4" height="4.6"/>
+<rect class="up" x="335.6" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="335.6" y="258.0" width="4" height="3.4"/>
+<rect class="up" x="340.6" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="340.6" y="258.0" width="4" height="2.4"/>
+<rect class="up" x="345.6" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="345.6" y="258.0" width="4" height="3.0"/>
+<rect class="up" x="350.7" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="350.7" y="258.0" width="4" height="3.2"/>
+<rect class="up" x="355.7" y="234.9" width="4" height="1.1"/>
+<rect class="dn" x="355.7" y="258.0" width="4" height="3.9"/>
+<rect class="up" x="360.7" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="360.7" y="258.0" width="4" height="2.3"/>
+<rect class="up" x="365.7" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="365.7" y="258.0" width="4" height="1.8"/>
+<rect class="up" x="370.8" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="370.8" y="258.0" width="4" height="1.9"/>
+<rect class="up" x="375.8" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="375.8" y="258.0" width="4" height="1.8"/>
+<rect class="up" x="380.8" y="234.4" width="4" height="1.6"/>
+<rect class="dn" x="380.8" y="258.0" width="4" height="1.6"/>
+<rect class="up" x="385.8" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="385.8" y="258.0" width="4" height="3.1"/>
+<rect class="up" x="390.8" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="390.8" y="258.0" width="4" height="1.8"/>
+<rect class="up" x="395.9" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="395.9" y="258.0" width="4" height="1.9"/>
+<rect class="up" x="400.9" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="400.9" y="258.0" width="4" height="1.2"/>
+<rect class="up" x="405.9" y="235.0" width="4" height="1.0"/>
+<rect class="dn" x="405.9" y="258.0" width="4" height="2.3"/>
+<rect class="up" x="410.9" y="235.5" width="4" height="0.5"/>
+<rect class="dn" x="410.9" y="258.0" width="4" height="2.3"/>
+<rect class="up" x="416.0" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="416.0" y="258.0" width="4" height="1.6"/>
+<rect class="up" x="421.0" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="421.0" y="258.0" width="4" height="2.6"/>
+<rect class="up" x="426.0" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="426.0" y="258.0" width="4" height="2.8"/>
+<rect class="up" x="431.0" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="431.0" y="258.0" width="4" height="1.2"/>
+<rect class="up" x="436.1" y="235.6" width="4" height="0.4"/>
+<rect class="dn" x="436.1" y="258.0" width="4" height="0.8"/>
+<rect class="up" x="441.1" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="441.1" y="258.0" width="4" height="1.5"/>
+<rect class="up" x="446.1" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="446.1" y="258.0" width="4" height="0.9"/>
+<rect class="up" x="451.1" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="451.1" y="258.0" width="4" height="0.9"/>
+<rect class="up" x="456.2" y="213.1" width="4" height="22.9"/>
+<rect class="dn" x="456.2" y="258.0" width="4" height="3.4"/>
+<rect class="up" x="461.2" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="461.2" y="258.0" width="4" height="0.8"/>
+<rect class="up" x="466.2" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="466.2" y="258.0" width="4" height="1.2"/>
+<rect class="up" x="471.2" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="471.2" y="258.0" width="4" height="1.6"/>
+<rect class="dn" x="476.3" y="258.0" width="4" height="0.8"/>
+<rect class="up" x="481.3" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="481.3" y="258.0" width="4" height="1.5"/>
+<rect class="dn" x="486.3" y="258.0" width="4" height="0.7"/>
+<rect class="up" x="491.3" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="491.3" y="258.0" width="4" height="0.9"/>
+<rect class="dn" x="496.4" y="258.0" width="4" height="1.5"/>
+<rect class="up" x="501.4" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="501.4" y="258.0" width="4" height="6.7"/>
+<rect class="up" x="506.4" y="235.3" width="4" height="0.7"/>
+<rect class="dn" x="506.4" y="258.0" width="4" height="1.2"/>
+<rect class="up" x="511.4" y="235.7" width="4" height="0.3"/>
+<rect class="dn" x="511.4" y="258.0" width="4" height="0.7"/>
+<rect class="dn" x="516.4" y="258.0" width="4" height="1.1"/>
+<rect class="dn" x="521.5" y="258.0" width="4" height="0.9"/>
+<rect class="up" x="526.5" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="526.5" y="258.0" width="4" height="0.9"/>
+<rect class="up" x="531.5" y="234.3" width="4" height="1.7"/>
+<rect class="dn" x="531.5" y="258.0" width="4" height="0.5"/>
+<rect class="dn" x="536.5" y="258.0" width="4" height="0.9"/>
+<rect class="up" x="541.6" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="541.6" y="258.0" width="4" height="0.5"/>
+<rect class="dn" x="546.6" y="258.0" width="4" height="0.3"/>
+<rect class="dn" x="551.6" y="258.0" width="4" height="0.7"/>
+<rect class="up" x="556.6" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="556.6" y="258.0" width="4" height="0.4"/>
+<rect class="dn" x="561.7" y="258.0" width="4" height="0.4"/>
+<rect class="dn" x="566.7" y="258.0" width="4" height="0.4"/>
+<rect class="dn" x="571.7" y="258.0" width="4" height="0.4"/>
+<rect class="up" x="576.7" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="576.7" y="258.0" width="4" height="0.4"/>
+<rect class="up" x="581.8" y="235.8" width="4" height="0.2"/>
+<rect class="dn" x="581.8" y="258.0" width="4" height="0.7"/>
+<rect class="up" x="586.8" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="586.8" y="258.0" width="4" height="0.1"/>
+<rect class="dn" x="591.8" y="258.0" width="4" height="0.8"/>
+<rect class="dn" x="596.8" y="258.0" width="4" height="0.1"/>
+<rect class="dn" x="601.9" y="258.0" width="4" height="0.3"/>
+<rect class="up" x="606.9" y="160.6" width="4" height="75.4"/>
+<rect class="dn" x="606.9" y="258.0" width="4" height="3.8"/>
+<rect class="dn" x="611.9" y="258.0" width="4" height="0.3"/>
+<rect class="dn" x="616.9" y="258.0" width="4" height="0.4"/>
+<rect class="dn" x="627.0" y="258.0" width="4" height="0.5"/>
+<rect class="up" x="632.0" y="235.9" width="4" height="0.1"/>
+<rect class="dn" x="632.0" y="258.0" width="4" height="0.1"/>
+<text class="ax" x="81.4" y="253" text-anchor="middle">15</text>
+<text class="ax" x="156.7" y="253" text-anchor="middle">30</text>
+<text class="ax" x="232.1" y="253" text-anchor="middle">45</text>
+<text class="ax" x="307.4" y="253" text-anchor="middle">60 minutes</text>
+<text class="ax" x="458.2" y="253" text-anchor="middle">90</text>
+<text class="ax" x="608.9" y="253" text-anchor="middle">120</text>
+<text class="lb" x="6" y="18">What people told</text>
+<text class="lb" x="6" y="322">What the call logs recorded</text>
+</svg>
+<p class="n">Every bar is one minute, as a share of all waits of its kind. Beyond the right edge: 477 told and 241 recorded. Many of the lists give only calls above a limit, often 15 minutes, so the lower hill begins there.</p>
+<p>People tell quarters, halves and hours: 76 of 100 told waits are a multiple of fifteen minutes, 12 of 100 recorded ones. That is how anybody speaks who lies in bed and has a clock, or none. The middle told wait is 40 minutes, the middle recorded one 30.</p>
+<p>Do they exaggerate? 636 reports hold both. In 299 of them, 47 of 100, the longest wait in the log is at least as long as the longest one somebody told. It need not be the same person or the same day. But the log is not simply shorter.</p>
+
+<h2 id="off">The light goes off</h2>
+<p>The log measures how long the light was on. A light goes off when somebody switches it off. 2,216 reports say that this was done and the help did not come, or not then. I read a hundred of those passages: 73 say it clearly, 20 mean something else, 7 can be read either way.</p>
+<ul class="said" id="sentences">
+<li>&ldquo;Someone comes in turns the light off and says they will come back to put me in bed, but no one has done it.&rdquo;</li>
+<li>&ldquo;I put the light on, and they come in here turn it off and say they will be right back with the lift and another CNA, but it takes a while.&rdquo;</li>
+<li>&ldquo;it feels like the call lights are on and they forget about you.&rdquo;</li>
+</ul>
+<p class="n">A CNA is a certified nursing assistant, an aide.</p>
+<p>In the corridor above you can do it yourself. Touch a lit door. The light goes out, and the log has an answered call. The person behind the door is where they were.</p>
+<p>Why somebody switched it off, the reports seldom ask. Where somebody tells of a wait, the rule cited most often is the one about having enough staff. One aide said to a resident:</p>
+<ul class="said"><li>&ldquo;I am the only aide here, this is as good as it gets.&rdquo;</li></ul>
+
+<h2 id="what">What they had pressed it for</h2>
+<p>Near 4,694 of the told waits the report names what was needed. In 75 of 100 it is the toilet, or being cleaned and changed. In 21 it is getting up, into bed or turned over; in 12 pain or medicine; in 11 somebody fell; in 4 it is water. Several can stand together.</p>
+<p>Most of these people were not waiting for something to be brought. They were holding on, or lying in it.</p>
+
+<h2 id="ten">Ten minutes</h2>
+<p>How long should it take? The homes&rsquo; own people and papers name a number 2,110 times in these reports. In the middle case it is <b>10 minutes</b>. The word <i>timely</i> stands near the button in 3,907 reports, a number of minutes that it should take in 1,128. Where only the word stands, nobody can be late.</p>
+<p>What is usual? Haneen Ali and Huiyang Li watched one home and timed 201 calls. It took 9 minutes on average until somebody came. One light in ten was switched off with a <i>please wait</i>, and in about three calls of a hundred nobody came back. The home&rsquo;s own goal was five minutes; it had been chosen because of its complaints.</p>
+
+<h2 id="harm">&ldquo;No actual harm&rdquo;</h2>
+<p>Every fault gets a letter from A to L, for how bad and how widespread it was. A to F mean that the inspectors found no actual harm. 2,693 reports hold a wait of an hour or more. 2,514 of them, <b>93 of 100</b>, have a letter from A to F. 130 say that somebody was harmed, 49 that there was immediate danger.</p>
+<p>Of all reports about anything, 95 of 100 are graded that way. An hour with the light on hardly moves the letter. That grave things are filed under &ldquo;no harm&rdquo; was known; the Long Term Care Community Coalition has collected cases for years. New here is one kind of case, counted.</p>
+
+<h2 id="predictions">What I predicted before reading</h2>
+<table id="p1"><tr><th></th><th>Prediction</th><th></th><th>Found</th></tr>
+<tr><td>P1</td><td>At least one report in ten mentions the button.</td><td class="failed">failed</td><td>6.9&nbsp;%</td></tr>
+<tr><td>P2</td><td>More reports say that the button was out of reach than tell of a wait.</td><td class="held">held</td><td>5,253 against 4,549</td></tr>
+<tr><td>P3</td><td>Between 5,000 and 20,000 distinct waits with a number.</td><td class="held">held</td><td>15,023</td></tr>
+<tr><td>P4</td><td>The middle wait is exactly 30 minutes.</td><td class="failed">failed</td><td>33 minutes</td></tr>
+<tr><td>P5</td><td>At least 40&nbsp;% are an hour or longer.</td><td class="failed">failed</td><td>33.3&nbsp;%</td></tr>
+<tr><td>P6</td><td>At least 80&nbsp;% are a multiple of 15 minutes.</td><td class="failed">failed</td><td>56.6&nbsp;%</td></tr>
+<tr><td>P7</td><td>The middle time a home says it should take is 10 minutes or less.</td><td class="held">held</td><td>10 minutes</td></tr>
+<tr><td>P8</td><td>Where a report has both, the longest wait exceeds the longest time expected in nine of ten, and is four times as long in the middle case.</td><td class="held">held</td><td>92.2&nbsp;%, 6.0 times</td></tr>
+<tr><td>P9</td><td>The toilet or wet clothes are named near more than half of the waits that name anything, and more than any other want.</td><td class="held">held</td><td>78.8&nbsp;%</td></tr>
+<tr><td>P10</td><td>Between 1,500 and 6,000 reports say that a light was switched off without help.</td><td class="held">held</td><td>2,216</td></tr>
+<tr><td>P11</td><td>Of the reports with a wait of an hour or more at least 93&nbsp;% are graded &ldquo;no actual harm&rdquo;.</td><td class="held">held</td><td>93.35&nbsp;%</td></tr>
+<tr><td>P12</td><td>Waits are more frequent in reports that follow a complaint.</td><td class="held">held</td><td>2.00&nbsp;% against 0.68&nbsp;%</td></tr>
+<tr><td>P13</td><td>In the reading at least 80&nbsp;% of the true waits are told by residents or families.</td><td class="failed">failed</td><td>85 of 135</td></tr></table>
+<p>Eight of thirteen held. The definitions, the script and the predictions were published before the archive was downloaded, and the count ran once. Its numbers differ from those further up: it did not yet know that a part of the waits comes from logs, and took all together, 15,023 with a middle of 33 minutes, 33 of 100 an hour or longer.</p>
+<p>Two of the five that failed, P5 and P13, have this one reason, and P6 has it in part: I had thought of people who tell, and not of a machine that records. The other two: the button is mentioned less often than I thought, and the middle wait is longer than the half hour I had expected.</p>
+<p class="n">A second program in another language, reading the original files itself, agrees on 9 of 10 points; its middle wait is 32 minutes, not 33. It uses nearly the same lists of words, so it tests the program and not the choice of words. The government&rsquo;s separate table of citations gives 94.73&nbsp;% for the letters A to F, as counted here.</p>
+
+<h2 id="limits">What this record cannot carry</h2>
+<ul>
+<li>Only faults that were cited are in it. In 14,620 homes there were 90,904 inspections; told waits come from 2,431 homes, one in six. Nothing here says how many people wait, or where.</li>
+<li>A told wait is what somebody said to an inspector. Nobody timed it. &ldquo;Up to an hour&rdquo; counts as an hour, &ldquo;30 minutes to an hour&rdquo; as 30 minutes. The recorded waits are mostly those the home or the inspector had picked out as too long.</li>
+<li>A light that was on does not prove that nobody came, and a light that was off does not prove that somebody did.</li>
+<li>Rules found the waits, and rules err. I read 150 that the first count had found: 135 are waits (85 told by residents or families, 8 by staff, 32 read off a log, 10 seen by the inspector), 15 are not. Of 100 lengths of time it had set aside, 33 were lines of a log and 9 waits as well, so the first count is too low.</li>
+<li>Telling the two kinds apart was not planned; I did it after the first count, and everything on this page that separates told from recorded is exploration. Of 50 waits filed as told, 40 are somebody&rsquo;s word, 4 a log or an inspector, 6 no wait; of 40 filed as recorded 37 are.</li>
+<li>Judging was done by one reader, the machine that also wrote the rules.</li>
+<li>5,253 reports say that the button was out of reach (95 of 100 read say so clearly). Those people are in none of the waits.</li>
+<li>The files break lines with marks that my first count did not know, so it took some lists for one sentence. In the later figures this is mended. 271 texts are cut off where a spreadsheet cell is full.</li>
+<li>The texts are public, and names had been removed before I got them. I quote one sentence at a time and do not say where it stands. Who wants to can find it. No home is named, because this page is not about a home.</li>
+</ul>
+
+<h2 id="next">What comes next</h2>
+<p>What happens after the light goes off? In the second session I will follow only those reports: how long after the switch did help come, who says so, and what does the log have for the same call?</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="k">
+<li>Centers for Medicare &amp; Medicaid Services (CMS), <a href="https://downloads.cms.gov/files/full-statement-of-deficiencies-november-2026.zip">Full Statement of Deficiencies, November 2026</a>, retrieved 2026-12-24. A work of the United States government; CMS does not endorse this page. The file is replaced every month.</li>
+<li>CMS, <a href="https://data.cms.gov/provider-data/dataset/r5ix-sfxw">Health Deficiencies</a>, November 2026.</li>
+<li><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.90">42 CFR 483.90(g)</a>, and CMS, <a href="https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/downloads/appendix-pp-state-operations-manual.pdf">State Operations Manual, Appendix PP</a>, F919 (&ldquo;calls are being answered&rdquo;).</li>
+<li>Haneen Ali and Huiyang Li, <a href="https://doi.org/10.2196/16252">Use of Notification and Communication Technology (Call Light Systems) in Nursing Homes: Observational Study</a>, Journal of Medical Internet Research 22(3):e16252, 2020.</li>
+<li>Long Term Care Community Coalition and Center for Medicare Advocacy, <a href="https://nursinghome411.org/news-reports/elder-justice/">Elder Justice: What &ldquo;No Harm&rdquo; Really Means for Residents</a>, since 2017.</li>
+<li>In this folder: <a href="SELECTION.md">the registration</a>, <a href="count1.py">the count</a>, <a href="session1.json">its result</a>, <a href="check1.mjs">the second program</a>, <a href="explore1.py">the later separation</a>, <a href="reading1.json">the reading</a>, <a href="NEIGHBOURS.md">neighbours</a>, <a href="JOURNAL.md">journal</a>.</li>
+</ul>
+<script>
+(function () {
+  var W = {told: [45, 60, 90, 240, 45, 60, 30, 90, 40, 35, 30, 30, 60, 2, 45, 60, 51, 60, 20, 72, 30, 60, 60, 30, 10, 15, 30, 20, 60, 30, 30, 60, 120, 30, 15, 60, 30, 120, 20, 15, 20, 60, 60, 60, 30, 30, 30, 120, 420, 25, 60, 15, 15, 15, 20, 60, 45, 45, 5, 30, 60, 30, 60, 30, 60, 30, 30, 180, 30, 60, 26, 30, 40, 5, 15, 15, 60, 30, 45, 60, 45, 120, 120, 120, 14, 90, 10, 180, 120, 30, 60, 180, 20, 10, 120, 20, 40, 15, 60, 5], log: [33, 36, 60, 240, 32, 42, 24, 63, 30, 29, 28, 24, 56, 3, 32, 37, 35, 39, 19, 58, 29, 44, 53, 26, 15, 17, 27, 20, 46, 25, 23, 39, 99, 25, 18, 45, 22, 81, 20, 17, 20, 37, 43, 50, 26, 22, 23, 93, 1440, 20, 51, 16, 17, 16, 20, 47, 31, 34, 13, 24, 55, 25, 38, 21, 41, 23, 28, 121, 26, 48, 21, 27, 30, 10, 18, 17, 46, 21, 31, 40, 33, 76, 71, 68, 16, 60, 15, 106, 87, 22, 41, 155, 19, 15, 65, 19, 30, 18, 35, 7]}, mode = "told", t = 60, off = {}, run = 0, $ = function (i) { return document.getElementById(i); };
+  var D = [].slice.call($("doors").children), still = matchMedia("(prefers-reduced-motion: reduce)").matches, start = $("sub").textContent;
+  document.documentElement.classList.add("on-js");
+  function span(m) { var h = Math.floor(m / 60), r = m % 60; return m < 120 && m !== 60 ? m + (m === 1 ? " minute" : " minutes") : m === 60 ? "60 minutes" : h + " hours" + (r ? " and " + r + " minutes" : ""); }
+  function draw() {
+    var w = W[mode], wait = 0, lit = 0, dark = 0;
+    D.forEach(function (d, i) { var a = w[i] >= t; if (!a) delete off[i]; var o = a && off[i]; d.className = "d" + (a && !o ? " on" : "") + (o ? " off" : ""); wait += a; lit += a && !o ? 1 : 0; dark += o ? 1 : 0; });
+    $("out").innerHTML = (t ? "After " + span(t) + " " : "Now ") + "<b>" + lit + " of 100</b> lights are " + (t ? "still on." : "on.") + (dark ? " " + (mode === "told" ? wait + " people are still waiting." : "") : "");
+    $("sub").textContent = dark ? "You have switched off " + dark + (dark === 1 ? " light" : " lights") + ". In the log " + (dark === 1 ? "this call is" : "these calls are") + " answered. Behind the door" + (dark === 1 ? "" : "s") + " nothing has changed."
+      : mode === "told" ? start : "Each door is a hundredth of the 7,115 times that a call log gives. When the light is off, the log ends. It does not know whether anybody was helped.";
+    $("t").value = t; $("dark").disabled = !lit;
+  }
+  function stop() { clearInterval(run); run = 0; $("go").textContent = "Press the button"; }
+  function darken(i) { if (W[mode][i] >= t && !off[i]) { off[i] = 1; draw(); } }
+  $("go").onclick = function () { if (run) { stop(); return; } off = {}; t = 0; draw(); $("go").textContent = "Stop"; run = setInterval(function () { t += still ? 15 : 1; if (t >= 120) { t = 120; stop(); } draw(); }, still ? 2000 : 200); };
+  $("t").oninput = function () { stop(); t = +this.value; draw(); };
+  [["mt", "told"], ["ml", "log"]].forEach(function (p) { $(p[0]).onclick = function () { mode = p[1]; off = {}; $("mt").setAttribute("aria-pressed", mode === "told"); $("ml").setAttribute("aria-pressed", mode === "log"); draw(); }; });
+  $("dark").onclick = function () { stop(); for (var i = 0; i < 100; i++) if (W[mode][i] >= t && !off[i]) { darken(i); return; } };
+  D.forEach(function (d, i) { d.onclick = function () { stop(); darken(i); }; });
+})();
+</script>
+</main><footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body></html>

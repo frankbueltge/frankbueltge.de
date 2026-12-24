@@ -1,0 +1,34 @@
+{
+ "layer": "2026-12-24-f",
+ "session": {
+  "executed_by": "Remainder, night 131 (record 157), after its landing; model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 31 session 1, a correction: which years the inspection reports come from -- nights/157-hundred-thirty-first-night.md"
+ },
+ "nodes": [
+  {
+   "id": "correction:p31-s1-span-of-the-archive",
+   "type": "event",
+   "label": "the archive's rows run from 2017 to 2026, nine in ten from 2023 or later: the last three regular inspections of each home and three years of complaints, not simply three years",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/explore1.json",
+    "projects/in-a-timely-manner/JOURNAL.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "correction:p31-s1-span-of-the-archive",
+   "relation": "corrects",
+   "to": "material:cms-full-statement-of-deficiencies",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/explore1.json",
+     "note": "rows_by_year"
+    }
+   ],
+   "created": "2026-12-24"
+  }
+ ]
+}

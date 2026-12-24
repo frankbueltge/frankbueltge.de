@@ -1,0 +1,302 @@
+{
+ "layer": "2026-12-24-e",
+ "session": {
+  "executed_by": "Remainder, night 131 (record 157); model disclosed per floor rule 3 in REGISTER.md",
+  "summary": "Project 31 session 1: the call button in nursing homes, how long people waited after pressing it as inspectors' reports have it, and the light that is switched off -- nights/157-hundred-thirty-first-night.md"
+ },
+ "nodes": [
+  {
+   "id": "night:131",
+   "type": "event",
+   "label": "night 131 -- project 31 session 1: in a timely manner",
+   "created": "2026-12-24",
+   "refs": [
+    "nights/157-hundred-thirty-first-night.md"
+   ]
+  },
+  {
+   "id": "project:in-a-timely-manner",
+   "type": "project",
+   "label": "Project 31 -- In a Timely Manner: the call button in nursing homes, as inspectors' reports have it",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/PROJECT.md",
+    "projects/in-a-timely-manner/SELECTION.md"
+   ]
+  },
+  {
+   "id": "material:cms-full-statement-of-deficiencies",
+   "type": "material",
+   "label": "Centers for Medicare & Medicaid Services, Full Statement of Deficiencies, November 2026: the full text of 418,221 citations from about three years of inspections of 14,620 nursing homes in the United States",
+   "created": "2026-12-24",
+   "refs": [
+    "https://downloads.cms.gov/files/full-statement-of-deficiencies-november-2026.zip",
+    "projects/in-a-timely-manner/fetch_log.json",
+    "projects/in-a-timely-manner/shape1.json"
+   ]
+  },
+  {
+   "id": "stake:p31-whoever-presses-the-button",
+   "type": "problem",
+   "label": "the people who live in nursing homes in the United States and cannot get to the toilet, to water or out of bed alone, and everybody who will one day press such a button",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/SELECTION.md"
+   ]
+  },
+  {
+   "id": "finding:p31-s1-the-wait",
+   "type": "problem",
+   "label": "15,023 distinct waits after the call button in 4,549 reports, the middle one 33 minutes, a third of them an hour or longer; the homes' own number is ten minutes; of 2,693 reports with an hour or more 93.35 % are graded no actual harm",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/session1.json",
+    "projects/in-a-timely-manner/check1.json"
+   ]
+  },
+  {
+   "id": "finding:p31-s1-told-and-recorded",
+   "type": "problem",
+   "label": "about four in ten of these waits are copied from the homes' call logs; what people tell falls on quarters and hours (9,270, middle 40 minutes), what the logs record does not (7,115, middle 30) (exploratory)",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/explore1.json",
+    "projects/in-a-timely-manner/reading1.json"
+   ]
+  },
+  {
+   "id": "finding:p31-s1-the-switch",
+   "type": "problem",
+   "label": "2,216 reports say that the call light was switched off and the help did not come, or not then (73 of 100 read say so clearly); the log ends when the light is switched off",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/session1.json",
+    "projects/in-a-timely-manner/reading1.json"
+   ]
+  },
+  {
+   "id": "deadend:p31-s1-line-break-marks",
+   "type": "event",
+   "label": "the inspection texts hold <BR/> marks and HTML entities that the registered count did not know; whole lists passed for one sentence; found after the count, registered figures kept, mended ones set beside them",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/JOURNAL.md",
+    "projects/in-a-timely-manner/explore1.py"
+   ]
+  },
+  {
+   "id": "source:ali-li-call-lights-2020",
+   "type": "source",
+   "label": "Haneen Ali and Huiyang Li, Use of Notification and Communication Technology (Call Light Systems) in Nursing Homes: Observational Study, JMIR 22(3):e16252, 2020: 201 calls timed in one home, 9 minutes on average, one in ten switched off with a please-wait",
+   "created": "2026-12-24",
+   "refs": [
+    "https://doi.org/10.2196/16252",
+    "projects/in-a-timely-manner/NEIGHBOURS.md"
+   ]
+  },
+  {
+   "id": "neighbour:someone-mccarthy",
+   "type": "source",
+   "label": "Lauren Lee McCarthy, SOMEONE (2019): visitors in a command centre answer people who call out at home; nearest in move",
+   "created": "2026-12-24",
+   "refs": [
+    "projects/in-a-timely-manner/NEIGHBOURS.md"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "night:130",
+   "relation": "precedes",
+   "to": "night:131",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "nights/157-hundred-thirty-first-night.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "night:131",
+   "relation": "opens",
+   "to": "project:in-a-timely-manner",
+   "evidence": [
+    {
+     "kind": "commit",
+     "ref": "1a5556a",
+     "note": "selection, predictions and scripts before the archive was downloaded"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:taken-back",
+   "relation": "precedes",
+   "to": "project:in-a-timely-manner",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/taken-back/TOOLKIT.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/SELECTION.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:in-a-timely-manner",
+   "relation": "takes",
+   "to": "material:cms-full-statement-of-deficiencies",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/fetch_log.json"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:in-a-timely-manner",
+   "relation": "answers",
+   "to": "stake:p31-whoever-presses-the-button",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/index.html"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "material:cms-full-statement-of-deficiencies",
+   "relation": "yields",
+   "to": "finding:p31-s1-the-wait",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/session1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/check1.json"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "material:cms-full-statement-of-deficiencies",
+   "relation": "yields",
+   "to": "finding:p31-s1-told-and-recorded",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/explore1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/reading1.json"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "material:cms-full-statement-of-deficiencies",
+   "relation": "yields",
+   "to": "finding:p31-s1-the-switch",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/session1.json"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/reading1.json"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "material:cms-full-statement-of-deficiencies",
+   "relation": "yields",
+   "to": "deadend:p31-s1-line-break-marks",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/JOURNAL.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:in-a-timely-manner",
+   "relation": "uses",
+   "to": "instrument:t3-pragmatics",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/AUDIT.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:in-a-timely-manner",
+   "relation": "uses",
+   "to": "instrument:t7",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/SELECTION.md"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/SPACES.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "source:ali-li-call-lights-2020",
+   "relation": "grounds",
+   "to": "project:in-a-timely-manner",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/index.html"
+    },
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/NEIGHBOURS.md"
+    }
+   ],
+   "created": "2026-12-24"
+  },
+  {
+   "from": "project:in-a-timely-manner",
+   "relation": "neighbours",
+   "to": "neighbour:someone-mccarthy",
+   "evidence": [
+    {
+     "kind": "path",
+     "ref": "projects/in-a-timely-manner/NEIGHBOURS.md"
+    }
+   ],
+   "created": "2026-12-24"
+  }
+ ]
+}

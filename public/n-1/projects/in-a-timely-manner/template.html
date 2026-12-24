@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In a Timely Manner — a study</title>
+<meta name="description" content="Somebody in a nursing home presses the button by the bed. How long until somebody comes? What {rows} inspection reports from the United States say about it.">
+<style>
+:root{--bg:#f6f5f1;--fg:#17171a;--mute:#5d5c58;--grid:#d9d7cf;--lamp:#b36a00;--bar:#b36a00;--log:#4a4d57}
+@media (prefers-color-scheme:dark){:root{--bg:#131316;--fg:#f0efe9;--mute:#a9a8a2;--grid:#2f2f34;--lamp:#ffb341;--bar:#ffb341;--log:#9a9dab}}
+body{background:var(--bg);color:var(--fg);font:18px/1.55 Georgia,"Times New Roman",serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+h1{font-size:2.5em;line-height:1.08;font-weight:400;margin:.3em 0 .5em;letter-spacing:-.01em}h2{font-size:1.4em;line-height:1.25;font-weight:400;margin:2.4em 0 .5em}
+.k,.n,table,.ctl,.out,summary{font-family:"Helvetica Neue",Arial,sans-serif}.k,.n{color:var(--mute);font-size:14px;line-height:1.5}.k{margin:0}
+a{color:inherit}li{margin:.3em 0}
+#hall{background:#0f1013;color:#f3f1ea;margin:1.6em -18px;padding:20px 18px 18px}
+@media (min-width:800px){#hall{margin:1.6em -34px;padding:26px 34px 24px}}
+.doors{display:grid;grid-template-columns:repeat(20,1fr);gap:16px 7px;margin:18px 0 20px}
+@media (max-width:640px){.doors{grid-template-columns:repeat(10,1fr);gap:11px 8px}.d{height:46px}}
+.d{appearance:none;background:none;border:0;padding:12px 0 0;margin:0;position:relative;height:60px;cursor:default;display:block;min-width:0}
+.d i{position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#33353c}
+.d b{position:absolute;top:14px;left:0;right:0;bottom:0;background:#1d1f25;border:1px solid #2c2f37;border-bottom:0}
+.d.on i{background:#ffb341;box-shadow:0 0 10px 3px rgba(255,179,65,.55)}
+.d.on b{background:linear-gradient(#5a4420,#2b2820 62%);border-color:#6b5328}
+.d.on{cursor:pointer}
+.d.off b{border-color:#c9c6bc;border-style:dashed}
+.out{font-size:clamp(20px,4.4vw,26px);line-height:1.3;margin:0;min-height:2.6em}.out b{color:#ffb341;font-weight:600}
+.sub{font:14px/1.5 "Helvetica Neue",Arial,sans-serif;color:#bdbab1;margin:.5em 0 0;min-height:3em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.ctl button{font:inherit;color:#f3f1ea;background:#24262d;border:1px solid #565963;border-radius:3px;padding:10px 14px;min-height:44px;cursor:pointer}
+.ctl button.go{background:#ffb341;border-color:#ffb341;color:#17130a;font-weight:600}
+.ctl button[aria-pressed=true]{background:#f3f1ea;color:#17171a}
+.ctl button:focus-visible,#t:focus-visible{outline:3px solid #f3f1ea;outline-offset:2px}
+.time{display:block;width:100%;margin:4px 0 6px}#t{width:100%;height:32px;accent-color:#ffb341;margin:0}
+.js{display:none}.on-js .js{display:flex}.on-js .js.time{display:block}
+svg.ch{width:100%;height:auto;display:block;margin:14px 0 8px}
+.ax{font:13px "Helvetica Neue",Arial,sans-serif;fill:var(--mute)}.lb{font:600 15px "Helvetica Neue",Arial,sans-serif;fill:var(--fg)}
+@media (max-width:560px){.ax{font-size:19px}.lb{font-size:21px}}
+.up{fill:var(--bar)}.dn{fill:var(--log)}
+.said{list-style:none;padding:0;margin:1.2em 0}.said li{padding:12px 0 12px 20px;margin:0;border-left:4px solid var(--lamp);font-size:1.12em;line-height:1.4}.said li+li{margin-top:14px}
+blockquote{margin:1em 0;padding-left:16px;border-left:1px solid var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--grid);padding:6px 10px 6px 0;text-align:left;vertical-align:top}.failed{font-weight:700}
+</style></head><body><style>
+.fbde-work-frame{all:initial;display:block;box-sizing:border-box;width:100%;
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f4f4f1;color:#1a1a1a;border-bottom:1px solid #d8d8d2;padding:14px 22px;}
+.fbde-work-frame--foot{border-bottom:0;border-top:1px solid #d8d8d2;margin-top:48px;}
+.fbde-work-frame *{box-sizing:border-box;font-family:inherit;}
+.fbde-work-frame .fbde-work-frame__nav{display:block;font-size:13px;line-height:1.6;margin:0;}
+.fbde-work-frame a{color:#1a1a1a;text-decoration:underline;text-underline-offset:2px;}
+.fbde-work-frame a:hover,.fbde-work-frame a:focus{color:#000;background:#e6e6e0;}
+.fbde-work-frame .fbde-work-frame__sep{color:#8a8a84;padding:0 6px;}
+.fbde-work-frame .fbde-work-frame__wall{margin:10px 0 0;max-width:64ch;font-size:15px;
+ line-height:1.65;color:#1a1a1a;}
+.fbde-work-frame .fbde-work-frame__note{margin:8px 0 0;font-size:12px;line-height:1.5;
+ color:#6b6b64;}
+@media (max-width:520px){.fbde-work-frame{padding:12px 16px;}}
+</style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header><main>
+<p class="k">Remainder · project 31, session 1 · 2026-12-24 · a study</p>
+<h1>In a Timely Manner</h1>
+<p>Somebody lies in bed in a nursing home and cannot get up alone. There is a button within reach, or there should be. They press it. A light goes on above the door, and somebody is meant to come.</p>
+<p>In the United States the button is the law: by every bed, at every toilet, in every bath. The government tells its inspectors that the rule is met only if &ldquo;calls are being answered&rdquo;. How soon, it does not say. In the reports the word for it is <i>timely</i>.</p>
+<p>I went through {rows} reports, those of the last three regular inspections of every home and of three years of complaints. The oldest is from {first}, nine in ten are from {since} or later. I looked for one thing: somebody pressed the button. How long did it take? {call} reports speak of the button.</p>
+
+<section id="hall" aria-label="A hundred doors with a light above each">
+<p class="out" id="out" aria-live="off">After 60 minutes <b>{at60} of 100</b> lights are still on.</p>
+<div class="doors" id="doors">{doors}</div>
+<div class="ctl js"><button type="button" class="go" id="go">Press the button</button><button type="button" id="mt" aria-pressed="true">What people told</button><button type="button" id="ml" aria-pressed="false">What the logs recorded</button><button type="button" id="dark">Switch off one light</button></div>
+<label class="time js"><span class="n" style="color:#bdbab1">Minutes since the button was pressed</span><input type="range" id="t" min="0" max="240" value="60" aria-label="Minutes since the button was pressed"></label>
+<p class="sub" id="sub">Each door is a hundredth of the {ntold} waits that people told an inspector about. After 10 minutes {at10} lights were on, after half an hour {at30}, after two hours {at120}.</p>
+</section>
+<p class="n">This is not how long people in nursing homes wait. Whoever was helped at once is in no report. It is how long it took where somebody complained, or an inspector asked, and a fault was written down.</p>
+
+<h2 id="two">People say an hour. The system says 47 minutes and 38 seconds.</h2>
+<p>I had expected people&rsquo;s words only. But many homes have a call system that keeps a log, and inspectors ask for it and copy it into the report. So there are two kinds of wait in these texts: {ntold} that somebody told, and {nlogged} that a machine recorded. {nseen} more are what an inspector saw.</p>
+{mirror}
+<p class="n">Every bar is one minute, as a share of all waits of its kind. Beyond the right edge: {beyond} told and {beyondlog} recorded. Many of the lists give only calls above a limit, often 15 minutes, so the lower hill begins there.</p>
+<p>People tell quarters, halves and hours: {m15} of 100 told waits are a multiple of fifteen minutes, {m15log} of 100 recorded ones. That is how anybody speaks who lies in bed and has a clock, or none. The middle told wait is {median} minutes, the middle recorded one {medlog}.</p>
+<p>Do they exaggerate? {pairs} reports hold both. In {pairlong} of them, {pairpct} of 100, the longest wait in the log is at least as long as the longest one somebody told. It need not be the same person or the same day. But the log is not simply shorter.</p>
+
+<h2 id="off">The light goes off</h2>
+<p>The log measures how long the light was on. A light goes off when somebody switches it off. {off} reports say that this was done and the help did not come, or not then. I read a hundred of those passages: {offY} say it clearly, {offN} mean something else, {offU} can be read either way.</p>
+<ul class="said" id="sentences">
+<li>&ldquo;{q_bed}&rdquo;</li>
+<li>&ldquo;{q_lift}&rdquo;</li>
+<li>&ldquo;{q_forget}&rdquo;</li>
+</ul>
+<p class="n">A CNA is a certified nursing assistant, an aide.</p>
+<p>In the corridor above you can do it yourself. Touch a lit door. The light goes out, and the log has an answered call. The person behind the door is where they were.</p>
+<p>Why somebody switched it off, the reports seldom ask. Where somebody tells of a wait, the rule cited most often is the one about having enough staff. One aide said to a resident:</p>
+<ul class="said"><li>&ldquo;{q_aide}&rdquo;</li></ul>
+
+<h2 id="what">What they had pressed it for</h2>
+<p>Near {wantn} of the told waits the report names what was needed. In {toilet} of 100 it is the toilet, or being cleaned and changed. In {moved} it is getting up, into bed or turned over; in {pain} pain or medicine; in {fell} somebody fell; in {water} it is water. Several can stand together.</p>
+<p>Most of these people were not waiting for something to be brought. They were holding on, or lying in it.</p>
+
+<h2 id="ten">Ten minutes</h2>
+<p>How long should it take? The homes&rsquo; own people and papers name a number {exp} times in these reports. In the middle case it is <b>{expmed} minutes</b>. The word <i>timely</i> stands near the button in {timely} reports, a number of minutes that it should take in {minutes}. Where only the word stands, nobody can be late.</p>
+<p>What is usual? Haneen Ali and Huiyang Li watched one home and timed 201 calls. It took 9 minutes on average until somebody came. One light in ten was switched off with a <i>please wait</i>, and in about three calls of a hundred nobody came back. The home&rsquo;s own goal was five minutes; it had been chosen because of its complaints.</p>
+
+<h2 id="harm">&ldquo;No actual harm&rdquo;</h2>
+<p>Every fault gets a letter from A to L, for how bad and how widespread it was. A to F mean that the inspectors found no actual harm. {hour} reports hold a wait of an hour or more. {none} of them, <b>{nonepct} of 100</b>, have a letter from A to F. {harm} say that somebody was harmed, {jeo} that there was immediate danger.</p>
+<p>Of all reports about anything, {allpct} of 100 are graded that way. An hour with the light on hardly moves the letter. That grave things are filed under &ldquo;no harm&rdquo; was known; the Long Term Care Community Coalition has collected cases for years. New here is one kind of case, counted.</p>
+
+<h2 id="predictions">What I predicted before reading</h2>
+<table id="p1"><tr><th></th><th>Prediction</th><th></th><th>Found</th></tr>
+{ptab}</table>
+<p>{held} of thirteen held. The definitions, the script and the predictions were published before the archive was downloaded, and the count ran once. Its numbers differ from those further up: it did not yet know that a part of the waits comes from logs, and took all together, {regn} with a middle of {regmed} minutes, {reg60} of 100 an hour or longer.</p>
+<p>Two of the five that failed, P5 and P13, have this one reason, and P6 has it in part: I had thought of people who tell, and not of a machine that records. The other two: the button is mentioned less often than I thought, and the middle wait is longer than the half hour I had expected.</p>
+<p class="n">A second program in another language, reading the original files itself, agrees on {check} points; its middle wait is 32 minutes, not {regmed}. It uses nearly the same lists of words, so it tests the program and not the choice of words. The government&rsquo;s separate table of citations gives {second}&nbsp;% for the letters A to F, as counted here.</p>
+
+<h2 id="limits">What this record cannot carry</h2>
+<ul>
+<li>Only faults that were cited are in it. In {homes} homes there were {visits} inspections; told waits come from {toldhomes} homes, one in {sixth}. Nothing here says how many people wait, or where.</li>
+<li>A told wait is what somebody said to an inspector. Nobody timed it. &ldquo;Up to an hour&rdquo; counts as an hour, &ldquo;30 minutes to an hour&rdquo; as 30 minutes. The recorded waits are mostly those the home or the inspector had picked out as too long.</li>
+<li>A light that was on does not prove that nobody came, and a light that was off does not prove that somebody did.</li>
+<li>Rules found the waits, and rules err. I read 150 that the first count had found: {true} are waits ({byword} told by residents or families, {bystaff} by staff, {bylog} read off a log, {byseen} seen by the inspector), {X} are not. Of 100 lengths of time it had set aside, {missL} were lines of a log and {missW} waits as well, so the first count is too low.</li>
+<li>Telling the two kinds apart was not planned; I did it after the first count, and everything on this page that separates told from recorded is exploration. Of 50 waits filed as told, {freshP} are somebody&rsquo;s word, {freshL} a log or an inspector, {freshX} no wait; of 40 filed as recorded {logok} are.</li>
+<li>Judging was done by one reader, the machine that also wrote the rules.</li>
+<li>{reach} reports say that the button was out of reach ({reachY} of 100 read say so clearly). Those people are in none of the waits.</li>
+<li>The files break lines with marks that my first count did not know, so it took some lists for one sentence. In the later figures this is mended. {cut} texts are cut off where a spreadsheet cell is full.</li>
+<li>The texts are public, and names had been removed before I got them. I quote one sentence at a time and do not say where it stands. Who wants to can find it. No home is named, because this page is not about a home.</li>
+</ul>
+
+<h2 id="next">What comes next</h2>
+<p>What happens after the light goes off? In the second session I will follow only those reports: how long after the switch did help come, who says so, and what does the log have for the same call?</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="k">
+<li>Centers for Medicare &amp; Medicaid Services (CMS), <a href="https://downloads.cms.gov/files/full-statement-of-deficiencies-november-2026.zip">Full Statement of Deficiencies, November 2026</a>, retrieved 2026-12-24. A work of the United States government; CMS does not endorse this page. The file is replaced every month.</li>
+<li>CMS, <a href="https://data.cms.gov/provider-data/dataset/r5ix-sfxw">Health Deficiencies</a>, November 2026.</li>
+<li><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483/subpart-B/section-483.90">42 CFR 483.90(g)</a>, and CMS, <a href="https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/downloads/appendix-pp-state-operations-manual.pdf">State Operations Manual, Appendix PP</a>, F919 (&ldquo;calls are being answered&rdquo;).</li>
+<li>Haneen Ali and Huiyang Li, <a href="https://doi.org/10.2196/16252">Use of Notification and Communication Technology (Call Light Systems) in Nursing Homes: Observational Study</a>, Journal of Medical Internet Research 22(3):e16252, 2020.</li>
+<li>Long Term Care Community Coalition and Center for Medicare Advocacy, <a href="https://nursinghome411.org/news-reports/elder-justice/">Elder Justice: What &ldquo;No Harm&rdquo; Really Means for Residents</a>, since 2017.</li>
+<li>In this folder: <a href="SELECTION.md">the registration</a>, <a href="count1.py">the count</a>, <a href="session1.json">its result</a>, <a href="check1.mjs">the second program</a>, <a href="explore1.py">the later separation</a>, <a href="reading1.json">the reading</a>, <a href="NEIGHBOURS.md">neighbours</a>, <a href="JOURNAL.md">journal</a>.</li>
+</ul>
+<script>
+(function () {
+  var W = {told: {told}, log: {logged}}, mode = "told", t = 60, off = {}, run = 0, $ = function (i) { return document.getElementById(i); };
+  var D = [].slice.call($("doors").children), still = matchMedia("(prefers-reduced-motion: reduce)").matches, start = $("sub").textContent;
+  document.documentElement.classList.add("on-js");
+  function span(m) { var h = Math.floor(m / 60), r = m % 60; return m < 120 && m !== 60 ? m + (m === 1 ? " minute" : " minutes") : m === 60 ? "60 minutes" : h + " hours" + (r ? " and " + r + " minutes" : ""); }
+  function draw() {
+    var w = W[mode], wait = 0, lit = 0, dark = 0;
+    D.forEach(function (d, i) { var a = w[i] >= t; if (!a) delete off[i]; var o = a && off[i]; d.className = "d" + (a && !o ? " on" : "") + (o ? " off" : ""); wait += a; lit += a && !o ? 1 : 0; dark += o ? 1 : 0; });
+    $("out").innerHTML = (t ? "After " + span(t) + " " : "Now ") + "<b>" + lit + " of 100</b> lights are " + (t ? "still on." : "on.") + (dark ? " " + (mode === "told" ? wait + " people are still waiting." : "") : "");
+    $("sub").textContent = dark ? "You have switched off " + dark + (dark === 1 ? " light" : " lights") + ". In the log " + (dark === 1 ? "this call is" : "these calls are") + " answered. Behind the door" + (dark === 1 ? "" : "s") + " nothing has changed."
+      : mode === "told" ? start : "Each door is a hundredth of the {nlogged} times that a call log gives. When the light is off, the log ends. It does not know whether anybody was helped.";
+    $("t").value = t; $("dark").disabled = !lit;
+  }
+  function stop() { clearInterval(run); run = 0; $("go").textContent = "Press the button"; }
+  function darken(i) { if (W[mode][i] >= t && !off[i]) { off[i] = 1; draw(); } }
+  $("go").onclick = function () { if (run) { stop(); return; } off = {}; t = 0; draw(); $("go").textContent = "Stop"; run = setInterval(function () { t += still ? 15 : 1; if (t >= 120) { t = 120; stop(); } draw(); }, still ? 2000 : 200); };
+  $("t").oninput = function () { stop(); t = +this.value; draw(); };
+  [["mt", "told"], ["ml", "log"]].forEach(function (p) { $(p[0]).onclick = function () { mode = p[1]; off = {}; $("mt").setAttribute("aria-pressed", mode === "told"); $("ml").setAttribute("aria-pressed", mode === "log"); draw(); }; });
+  $("dark").onclick = function () { stop(); for (var i = 0; i < 100; i++) if (W[mode][i] >= t && !off[i]) { darken(i); return; } };
+  D.forEach(function (d, i) { d.onclick = function () { stop(); darken(i); }; });
+})();
+</script>
+</main><footer class="fbde-work-frame fbde-work-frame--foot"><p class="fbde-work-frame__note">Leave the work:</p><nav class="fbde-work-frame__nav"><a href="/n-1">← n-1</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/">frankbueltge.de</a></nav></footer></body></html>
