@@ -50,7 +50,7 @@ export interface Screens {
   painPoint: { source: string; status: string; showing: string }
   mrMore: { source: string; episodes: Episode[] }
   dataSnack: { source: string; serving: string }
-  datavism: { source: string; status: string; waitlist: string }
+  datavism: { source: string; showing: string }
 }
 
 const isDay = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
@@ -75,7 +75,7 @@ export function readScreens(raw: unknown): Screens {
   }
   need('painPoint', ['source', 'status', 'showing'])
   need('dataSnack', ['source', 'serving'])
-  need('datavism', ['source', 'status', 'waitlist'])
+  need('datavism', ['source', 'showing'])
   need('mrMore', ['source'])
   const list = s.mrMore?.episodes
   if (!Array.isArray(list) || list.length === 0) throw new Error('screens.json: mrMore.episodes is empty')
@@ -153,7 +153,26 @@ export const MEDIA = {
       { id: 'menu', src: '/projects/data-snack/shot-menu.webp', width: 1120, height: 700 },
     ],
   },
-  datavism: { front: '/projects/datavism/front.webp' },
+  datavism: {
+    /** the screen's film and the project page's head (2026-12-25): a ride through Underground
+     *  Berlin, from the map through an opening eye to three stations and back, photographed frame
+     *  by frame from the page itself; 16:10, 16 s, H.264 so Safari plays it */
+    ride: '/projects/datavism/ride.mp4',
+    /** the film's first frame, the page's map */
+    poster: '/projects/datavism/ride-poster.webp',
+    width: 1280,
+    height: 800,
+    /** screenshots for the page's gallery, 16:10, in the order the page shows them */
+    shots: [
+      { id: 'city', src: '/projects/datavism/shot-city.webp', width: 1600, height: 1000 },
+      { id: 'kottbusser-tor', src: '/projects/datavism/shot-kottbusser-tor.webp', width: 1120, height: 700 },
+      { id: 'alexanderplatz', src: '/projects/datavism/shot-alexanderplatz.webp', width: 1120, height: 700 },
+      { id: 'tauentzienstrasse', src: '/projects/datavism/shot-tauentzienstrasse.webp', width: 1120, height: 700 },
+      { id: 'hauptbahnhof', src: '/projects/datavism/shot-hauptbahnhof.webp', width: 1120, height: 700 },
+      { id: 'mollstrasse', src: '/projects/datavism/shot-mollstrasse.webp', width: 1120, height: 700 },
+      { id: 'yorckstrasse', src: '/projects/datavism/shot-yorckstrasse.webp', width: 1120, height: 700 },
+    ],
+  },
   /** a website's front page, 16:10 */
   frontSize: { width: 960, height: 600 },
 } as const
@@ -245,8 +264,8 @@ export function buildChannels(screens: Screens, research: ResearchCounts): Chann
       case 'datavism':
         return {
           ...base,
-          live: WALL.live.datavism({ status: screens.datavism.status, waitlist: screens.datavism.waitlist }),
-          bug: project.status.en,
+          live: WALL.live.datavism({ showing: screens.datavism.showing }),
+          bug: project.badge === 'live' ? WALL.bug.live : project.status.en,
         }
       default:
         throw new Error(`wall: no screen for channel "${words.id}"`)

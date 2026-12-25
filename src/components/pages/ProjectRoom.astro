@@ -33,6 +33,13 @@ const episodes = slug === 'mr-more' ? screens.mrMore.episodes : []
 const newestN = episodes.length ? Math.max(...episodes.map((e) => e.n)) : 0
 const visit = p.url && /^https?:/.test(p.url) ? { href: p.url, label: `${hostOf(p.url)} ↗` } : null
 const F = WALL.page.facts
+// the two websites show themselves in screenshots, each with its own words
+const gallery =
+  slug === 'data-snack'
+    ? { title: WALL.page.dataSnack.gallery, words: WALL.page.dataSnack.shots, shots: MEDIA.dataSnack.shots }
+    : slug === 'datavism'
+      ? { title: WALL.page.datavism.gallery, words: WALL.page.datavism.shots, shots: MEDIA.datavism.shots }
+      : null
 ---
 
 <main id="main" class="room">
@@ -66,7 +73,9 @@ const F = WALL.page.facts
     )}
     {slug === 'datavism' && (
       <div class="pr-hero">
-        <img src={MEDIA.datavism.front} alt={`The front page of ${p.name}`} width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} />
+        <video data-pr-play muted loop playsinline preload="none" poster={MEDIA.datavism.poster} width={MEDIA.datavism.width} height={MEDIA.datavism.height} aria-label={WALL.page.datavism.hero}>
+          <source src={MEDIA.datavism.ride} type="video/mp4" />
+        </video>
       </div>
     )}
 
@@ -85,14 +94,14 @@ const F = WALL.page.facts
       </div>
     </header>
 
-    {slug === 'data-snack' && (
+    {gallery && (
       <section aria-labelledby="pr-shots-h">
-        <h2 class="pr-eps-h" id="pr-shots-h">{WALL.page.dataSnack.gallery}</h2>
+        <h2 class="pr-eps-h" id="pr-shots-h">{gallery.title}</h2>
         <ul class="pr-shots">
-          {MEDIA.dataSnack.shots.map((shot) => (
+          {gallery.shots.map((shot) => (
             <li data-shot={shot.id}>
-              <img src={shot.src} alt={WALL.page.dataSnack.shots[shot.id]} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
-              <span>{WALL.page.dataSnack.shots[shot.id]}</span>
+              <img src={shot.src} alt={gallery.words[shot.id]} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+              <span>{gallery.words[shot.id]}</span>
             </li>
           ))}
         </ul>
@@ -178,8 +187,8 @@ const F = WALL.page.facts
 <script>
   import type { Plaza } from '@/lib/wall/plaza'
 
-  // The trailer clip plays on its own page, muted and looping, unless the reader asked for less
-  // motion; it stops before the page is swapped away.
+  // The clip at the head of a page (Pain Point's trailer, datavism.org's ride) plays muted and
+  // looping, unless the reader asked for less motion; it stops before the page is swapped away.
   const start = () => {
     const video = document.querySelector<HTMLVideoElement>('video[data-pr-play]')
     if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return

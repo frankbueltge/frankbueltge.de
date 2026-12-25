@@ -410,8 +410,8 @@ export const NAMING = {
       {
         name: 'datavism.org',
         href: 'https://datavism.org',
-        description: 'A data-activism lab for the AI era — turning suspicion into testable questions, hidden systems into public evidence. A main project in its own right.',
-        short: 'A data-activism lab for the AI era.',
+        description: 'A data-activism lab, now showing Underground Berlin: a map of fourteen real places where people are counted, filmed, scanned or stored. A main project in its own right.',
+        short: 'A data-activism lab, now showing Underground Berlin.',
       },
       {
         name: 'data-snack.com',

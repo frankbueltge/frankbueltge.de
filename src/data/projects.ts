@@ -67,24 +67,26 @@ export const projects: Project[] = [
     slug: 'datavism',
     name: 'datavism.org',
     year: '2026',
-    // in development — links to the public landing + open waitlist
     url: 'https://datavism.org',
-    status: { de: 'In Entwicklung', en: 'In development' },
+    status: { de: 'Aktiv', en: 'Active' },
     role: { de: 'Eigenprojekt · Konzept & Entwicklung', en: 'Personal project · concept & build' },
+    // Brought up to date 2026-12-25 (Frank's ask, wording private): datavism.org's front page is
+    // Underground Berlin since that day, and the waitlist, the lines and GHOST's chat it used to
+    // show are gone from it. Everything below follows the page's own words, in both languages.
     tagline: {
-      de: 'Sie tracken dich. Lern zurückzutracken.',
-      en: 'They track you. Learn to track back.',
+      de: 'Untergrund Berlin: ein Netzplan von vierzehn echten Orten, an denen Menschen gezählt, gefilmt, gescannt oder gespeichert werden.',
+      en: 'Underground Berlin: a map of fourteen real places where people are counted, filmed, scanned or stored.',
     },
     description: {
-      de: 'datavism.org ist ein Data-Activism-Lab für das KI-Zeitalter — der „Data Underground“. Statt programmieren zu lernen, lernst du zu kommandieren: KI, Daten und die richtigen Fragen — und machst aus vagem Verdacht eine prüfbare Frage und aus verborgenen Systemen öffentliche Belege. Jede Untersuchung kann zu einem „Case File“ werden; der KI-Agent GHOST führt durch die Methode, statt fertige Antworten zu liefern. Noch in aktiver Entwicklung — die Waitlist ist offen.',
-      en: 'datavism.org is a data-activism lab for the AI era — the “Data Underground”. Instead of learning to code, you learn to command: AI, data and the right questions — turning a vague suspicion into a testable question and hidden systems into public evidence. Every investigation can become a “Case File”; the AI agent GHOST guides the method rather than handing you answers. Still in active development — the waitlist is open.',
+      de: 'datavism.org ist ein Data-Activism-Lab und zeigt gerade Untergrund Berlin, den Daten-Untergrund der Stadt, gezeichnet wie ein U-Bahn-Plan. Jede Station ist ein Auge. Es öffnet sich, und du stehst vor einem bewegten Mosaik, einer Zahl mit Quelle und einem Ausgang, etwa einem Musterbrief oder einem Zähler, den du dir für dein eigenes Fenster leihen kannst. Vier Linien heißen nach dem, was genommen wird: Gesicht, Bewegung, Ort und die Akte, die es behält. Die fünfte, die Gegenmessung, zählt zurück. In der Stadtansicht liegen dieselben Linien auf den echten Haltestellen. Berlin ist die erste Stadt; wer die eigene kartieren will, schreibt an ghost@datavism.org.',
+      en: 'datavism.org is a data-activism lab, and right now it shows Underground Berlin: the city’s data underground, drawn like a metro map. Every station is an eye. It opens, and you stand in front of a moving mosaic, a number with its source, and an exit, such as a template letter or a counter you can borrow for your own window. Four lines are named for what is taken: your face, your movement, your place, and the file that keeps it. The fifth, Countback, lets you do the counting. In the city view the same lines lie on the real stops. Berlin is the first city; if you want to map yours, write to ghost@datavism.org.',
     },
     highlights: {
-      de: ['GHOST als methodischer KI-Mentor — schärft Fragen, statt Antworten zu liefern', 'Aus Verdacht wird eine prüfbare Frage', 'Case Files: Untersuchung als öffentlicher Beleg', 'Waitlist offen — früher Zugang zuerst'],
-      en: ['GHOST as a methodological AI mentor — sharpens questions, not answers', 'Turn suspicion into a testable question', 'Case Files: investigation as public evidence', 'Waitlist open — early access first'],
+      de: ['Vierzehn echte Orte auf einem Plan', 'Jede Zahl hat eine Quelle', 'Jede Station hat einen Ausgang: ein Musterbrief, offene Daten, ein Zähler fürs Fenster', 'Auf Englisch und Deutsch, ohne Konto'],
+      en: ['Fourteen real places on one map', 'Every number has a source', 'Every station has an exit: a template letter, open data, a counter for your window', 'In English and German, no account'],
     },
-    tech: ['Astro', 'Svelte', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Gemini'],
-    badge: 'dev',
+    tech: ['Astro', 'TypeScript', 'Canvas', 'Open data'],
+    badge: 'live',
     order: 3,
   },
   {
