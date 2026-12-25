@@ -99,7 +99,9 @@ describe('the snapshot of the projects that live elsewhere', () => {
       MEDIA.dataSnack.diner,
       ...(['far', 'near', 'matte'] as const).flatMap((l) => [MEDIA.dataSnack.plaza(l, false), MEDIA.dataSnack.plaza(l, true)]),
       ...MEDIA.dataSnack.shots.map((s) => s.src),
-      MEDIA.datavism.front,
+      MEDIA.datavism.ride,
+      MEDIA.datavism.poster,
+      ...MEDIA.datavism.shots.map((s) => s.src),
       ...screens.mrMore.episodes.map((e) => MEDIA.mrMore(e.short.id)),
     ]
     for (const f of files) {
@@ -323,7 +325,7 @@ describe('the wall’s words', () => {
   const strings: string[] = []
   const walk = (v: unknown): void => {
     if (typeof v === 'string') strings.push(v)
-    else if (typeof v === 'function') strings.push(String(v({ n: 2, title: 't', showing: 's', host: 'h', serving: 's', status: 's', waitlist: 'w', experiments: 2, catalogues: 2, lines: 2, from: 1, to: 2, arrivals: '2', name: 'n', role: 'r', city: 'c', of: 5 })))
+    else if (typeof v === 'function') strings.push(String(v({ n: 2, title: 't', showing: 's', host: 'h', serving: 's', status: 's', experiments: 2, catalogues: 2, lines: 2, from: 1, to: 2, arrivals: '2', name: 'n', role: 'r', city: 'c', of: 5 })))
     else if (Array.isArray(v)) v.forEach(walk)
     else if (v && typeof v === 'object') Object.values(v).forEach(walk)
   }

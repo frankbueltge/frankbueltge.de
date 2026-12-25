@@ -78,7 +78,7 @@ export const WALL = {
     painPoint: (p: { showing: string; host: string }) => `${p.showing} · ${p.host}`,
     mrMore: (p: { n: number; title: string }) => `New: Ep. ${p.n}, ${p.title}`,
     dataSnack: (p: { serving: string }) => `Now serving ${p.serving}`,
-    datavism: (p: { status: string; waitlist: string }) => `${p.status} · waitlist ${p.waitlist}`,
+    datavism: (p: { showing: string }) => `Now showing ${p.showing}`,
   },
 
   /** the sixth screen: where the reader's attention went on this page */
@@ -101,7 +101,7 @@ export const WALL = {
     fullEpisodes: (p: { from: number; to: number }) => `Full episodes ${p.from}–${p.to} on YouTube`,
     painPoint: (p: { showing: string; status: string }) => `${p.showing.toLowerCase()} out · ${p.status.toLowerCase()}`,
     dataSnack: (p: { serving: string }) => `now serving ${p.serving}`,
-    datavism: (p: { status: string; waitlist: string }) => `${p.status.toLowerCase()}, waitlist ${p.waitlist}`,
+    datavism: (p: { showing: string }) => `now showing ${p.showing}`,
   },
 
   inside: {
@@ -146,6 +146,21 @@ export const WALL = {
         counter: 'At the counter, in the middle of a game.',
         crew: 'The crew: Rook, Key, Bite and Vesper host the games.',
         menu: 'Tonight’s menu: two snacks serving, two still cooking, and the price is what it takes of you.',
+      } as Record<string, string>,
+    },
+    /** datavism.org's page (2026-12-25): a ride through Underground Berlin, then some of its
+     *  stations; numbers and claims are the stations' own words, checked there against sources */
+    datavism: {
+      hero: 'A ride through Underground Berlin: the map, then the mosaics at Kottbusser Tor, Alexanderplatz and Yorckstraße',
+      gallery: 'The map and some of its stations',
+      shots: {
+        city: 'The city view: the same lines over the real stops, out to the airport, 19 km from Alexanderplatz.',
+        'kottbusser-tor': 'Kottbusser Tor: 30 cameras film the square. Software decides when an officer looks.',
+        alexanderplatz: 'Alexanderplatz: in late 2023 a scanner in a store here turned irises into codes. This iris is made of tiles, and it follows you.',
+        tauentzienstrasse: 'Tauentzienstraße: 17.3 million people walked through a curtain of laser light in 2025. The dog does not count.',
+        hauptbahnhof: 'Hauptbahnhof: €9.61 buys a thousand contacts on the advertising screens in Berlin’s stations.',
+        mollstrasse: 'Mollstraße: 3.6 billion phone locations from Germany were handed out as a free sample. The trace is invented.',
+        yorckstrasse: 'Yorckstraße: about 200 windows count back, with traffic counters that a cycling club lends out for free.',
       } as Record<string, string>,
     },
   },

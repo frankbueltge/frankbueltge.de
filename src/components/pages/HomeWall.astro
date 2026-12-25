@@ -180,7 +180,9 @@ const itemList = {
                   </video>
                 )}
                 {c.id === 'datavism' && (
-                  <img class="wall-zoom" src={MEDIA.datavism.front} alt="" width={MEDIA.frontSize.width} height={MEDIA.frontSize.height} loading="lazy" decoding="async" />
+                  <video muted loop playsinline preload="none" poster={MEDIA.datavism.poster} width={MEDIA.datavism.width} height={MEDIA.datavism.height}>
+                    <source src={MEDIA.datavism.ride} type="video/mp4" />
+                  </video>
                 )}
                 <div class="wall-osd"><span class="wall-num">{c.n}</span><span class="wall-bug" data-wall-bug>{c.bug}</span></div>
                 <i class="wall-sweep"></i>

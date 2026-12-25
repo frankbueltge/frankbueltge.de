@@ -223,7 +223,7 @@
 }
 .wall-ch[data-ch='datavism'],
 .wall-you-list li[data-for='datavism'] {
-  --tint: #5fe486;
+  --tint: #ff5a45;
   --ar: 16 / 10;
 }
 .wall-ch[data-ch='you'] {
@@ -392,19 +392,6 @@
 @keyframes wall-pan {
   to {
     transform: translateY(calc(-100% + 100cqh));
-  }
-}
-.wall-zoom {
-  transform-origin: 30% 30%;
-  animation: wall-zoom 18s ease-in-out infinite alternate;
-  animation-play-state: paused;
-}
-.wall-ch.is-on .wall-zoom {
-  animation-play-state: running;
-}
-@keyframes wall-zoom {
-  to {
-    transform: scale(1.12);
   }
 }
 .wall-reel {
@@ -837,7 +824,7 @@
   --ar: 16 / 10;
 }
 .pr[data-ch='datavism'] {
-  --tint: #5fe486;
+  --tint: #ff5a45;
   --ar: 16 / 10;
 }
 /* The room takes the colour of the channel it shows, as it does on the wall. */
@@ -851,7 +838,7 @@
   --room: #23dde3;
 }
 .room:has(> .pr[data-ch='datavism']) {
-  --room: #5fe486;
+  --room: #ff5a45;
 }
 .pr-top {
   display: flex;
@@ -889,6 +876,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* a web page is cut at the bottom, never through its headline */
+.pr[data-ch='datavism'] .pr-hero > video {
+  object-position: top;
 }
 .pr-head {
   display: grid;
@@ -1200,7 +1191,6 @@
     transition: none;
   }
   .wall-pan,
-  .wall-zoom,
   .wall-crawl,
   .wall-ch.is-on .wall-bug::before,
   .wall-ch.is-on .wall-sweep {
