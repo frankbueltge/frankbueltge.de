@@ -29,7 +29,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .line { padding: 9px 0 10px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; font-size: 16px; }
 .line:hover { text-decoration-thickness: 2px; }
 
-#band { position: absolute; inset: auto 0 0 0; padding: 22px max(20px, 2.4vw) max(14px, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .52) 30%, rgba(0, 0, 0, .78)); }
+#band { position: absolute; z-index: 4; inset: auto 0 0 0; padding: 22px max(20px, 2.4vw) max(14px, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .52) 30%, rgba(0, 0, 0, .78)); }
 #band button, #band input { pointer-events: auto; }
 #say { min-height: 2.5em; margin: 0 auto 8px; max-width: 34em; font-size: clamp(19px, 1.95vw, 27px); line-height: 1.25; text-align: center; text-wrap: balance; font-weight: 500; opacity: 0; transition: opacity .5s; display: grid; align-content: center; }
 #say.in { opacity: 1; }
@@ -44,6 +44,17 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 #tools button { padding: 8px 0 9px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
 #tools button:hover { text-decoration-thickness: 2px; }
 
+/* the mountain's own years, thin slices of its ice */
+#slides { position: absolute; z-index: 3; top: 26px; left: 0; right: 0; display: flex; justify-content: center; gap: clamp(3px, .55vw, 10px); padding: 9px max(16px, 2.4vw) 0; pointer-events: none; }
+.slide { pointer-events: auto; flex: 1 1 0; max-width: 58px; min-width: 24px; display: grid; gap: 3px; justify-items: center; font-size: 14px; font-stretch: 70%; font-weight: 600; line-height: 1.1; font-feature-settings: "tnum", "lnum"; }
+.slide canvas { display: block; width: 100%; height: clamp(52px, 10.5vh, 96px); background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); border-radius: 1px; }
+.slide:hover { transform: translateY(3px); } .slide:hover canvas { box-shadow: 0 0 0 2px #fff; }
+.slide.had span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; } .slide.now canvas { box-shadow: 0 0 0 3px #fff; } .slide.now { transform: translateY(5px); }
+.slide.none { opacity: .62; } .slide.none:hover { transform: none; } .slide.none:hover canvas { box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); }
+.slide { transition: transform .16s, opacity 1.2s; } .whom .slide { opacity: .13; } .whom .slide.would { opacity: 1; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#laid { position: absolute; z-index: 2; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.giving #band { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .62) 22%, rgba(0, 0, 0, .82)); }
 #about { position: absolute; z-index: 8; inset: 0 0 0 auto; width: min(640px, 100%); overflow: auto; background: var(--paper); color: var(--ink); padding: 0 clamp(20px, 4vw, 44px) 60px; }
 #about .bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 12px; background: var(--paper); }
 #about h2 { margin: 0; font-size: 36px; line-height: 1.05; font-weight: 800; font-stretch: 70%; outline: 0; }
@@ -63,14 +74,16 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   #gate { padding: 10px max(20px, 6vw) max(10px, env(safe-area-inset-bottom)); } #gate p { font-size: 15px; line-height: 1.32; margin-bottom: 5px; max-width: none; } .row { margin-top: 8px; gap: 2px 18px; } .go { font-size: 15px; padding: 7px 14px 8px; } .line { font-size: 14.5px; padding: 6px 0 7px; }
   #band { padding: 7px 16px max(6px, env(safe-area-inset-bottom)); } #say { font-size: 17px; min-height: 1.25em; max-width: none; margin-bottom: 4px; }
   #low { grid-template-columns: auto minmax(150px, 1fr) auto; gap: 4px 22px; align-items: center; } #date { font-size: 25px; margin-bottom: 2px; } .hole { font-size: 12.5px; }
+  #slides { top: 20px; padding: 6px 14px 0; gap: 4px; } .slide { font-size: 11.5px; gap: 1px; } .slide canvas { height: 36px; }
   #mid { gap: 0; } #when { height: 28px; } #act.go { font-size: 14.5px; padding: 6px 12px 7px; } #tools { gap: 0 14px; max-width: 236px; } #tools button { font-size: 13.5px; padding: 6px 0; }
 }
-@media (max-width: 760px) and (min-height: 501px) {
+@media (max-width: 760px) and (min-height: 501px), (max-width: 559px) {
   #state { font-size: 12px; padding: 4px 12px 5px; }
   #gate { padding: 20px 18px max(18px, env(safe-area-inset-bottom)); } #gate p { font-size: 17px; line-height: 1.36; margin-bottom: 9px; } .row { margin-top: 12px; gap: 4px 18px; } .go { font-size: 17px; }
   #band { padding: 16px 16px max(10px, env(safe-area-inset-bottom)); }
   #say { font-size: 18px; margin-bottom: 6px; min-height: 3.7em; }
   #low { grid-template-columns: 1fr; gap: 2px; } #date { font-size: 30px; margin-bottom: 2px; } .hole { display: inline; font-size: 13.5px; white-space: normal; } .hole + .hole:not(:empty)::before { content: " · "; } #holes { min-height: 1.4em; }
+  #slides { top: 24px; display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px 4px; padding: 8px 10px 0; } .slide { font-size: 12px; gap: 2px; min-width: 0; } .slide canvas { height: 38px; }
   #mid { gap: 2px; } #when { height: 28px; } #act.go { font-size: 16px; padding: 9px 16px 10px; } #tools { justify-content: space-between; gap: 0 12px; } #tools button { font-size: 14.5px; }
 }
 </style>
@@ -93,20 +106,22 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
 </style><header class="fbde-work-frame" role="doc-foreword"><nav class="fbde-work-frame__nav"><a href="/studio">← The Studio</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/studio/works">the studio’s works</a><span class="fbde-work-frame__sep" aria-hidden="true">·</span><a href="/ecology">the research ecology</a></nav><p class="fbde-work-frame__note">Wall label and links added by the site. The work itself begins below.</p></header>
 <div id="stage">
 <canvas id="ice" tabindex="0" role="img" aria-label="A dark place inside a mountain. In front of you stands a tall window in the rock. Where the mountain is frozen the window is filled with ice crystals that shine in colours; where it has thawed it is black."></canvas>
-<p id="state">In progress: state 1 of 4 · session 286 · 24 December 2026 · the Studio, cycle 024, step 4 of the programme on tipping points</p>
+<canvas id="laid" aria-hidden="true" hidden></canvas>
+<p id="state">In progress: state 2 of 4 · session 287 · 25 December 2026 · the Studio, cycle 024, step 4 of the programme on tipping points</p>
 <main>
 <h1>CROSSED POLARS</h1>
 <div id="gate">
-  <p>This is the inside of a Swiss mountain, the Schilthorn, as two boreholes have measured it, day by day since 1998. Colour is ice. Black has thawed. Each winter the frost comes down from the surface, and below it stands ice that had never thawed since the readings began. Watch whether they meet.</p>
+  <p>This is the inside of a Swiss mountain, the Schilthorn, as two boreholes have measured it, day by day since 1998. Colour is ice. What stays black while the light turns has thawed. Each winter the frost comes down from the surface, and below it stands ice that had not thawed since the readings began. Watch whether they meet.</p>
   <p>Drag to turn the light. Tap to knock on the ice.</p>
   <div class="row"><button class="go" id="enter">Enter with sound</button><button class="line" id="quiet">Enter without sound</button><button class="line" id="more-gate">What this is</button></div>
 </div>
+<div id="slides" role="group" aria-label="The mountain’s own years: give it one" hidden></div>
 <div id="band" hidden>
   <p id="say" aria-live="polite"></p>
   <div id="low">
     <div><span id="date"></span><span id="holes"><span class="hole" id="first"></span><span class="hole" id="second"></span></span></div>
     <div id="mid"><button class="go" id="act" hidden></button><input id="when" type="range" min="0" max="9825" step="1" value="0" aria-label="Day, from November 1998 to September 2025"></div>
-    <div id="tools"><button id="play" aria-pressed="false">Run</button><button id="back">Winter before</button><button id="next">Winter after</button><button id="ear" aria-pressed="false">Sound off</button><button id="more">What this is</button></div>
+    <div id="tools"><button id="play" aria-pressed="false">Run</button><button id="back">Winter before</button><button id="next">Winter after</button><button id="return" hidden>Back to the readings</button><button id="afresh" hidden>Start over</button><button id="ear" aria-pressed="false">Sound off</button><button id="more">What this is</button></div>
   </div>
 </div>
 </main>
@@ -115,46 +130,60 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 1
   <div class="bar"><h2 id="about-head" tabindex="-1">What this is</h2><button id="close">Close</button></div>
   <p id="plain">This device cannot draw the window. The picture behind this text shows it.</p>
   <p>Two holes go down into the Schilthorn in the Bernese Alps, about 2,910 metres up and about twenty metres apart. Thermometers hang in them, in the first since November 1998, in the second since August 2019. The window shows what they read on every day, down to 13 and to 22.5 metres: colour where the rock is frozen, black where it has thawed.</p>
-  <p>Every winter the frost works down from the surface. Below stands ice that had not thawed since the readings began. When the two meet, the mountain is closed until summer. Up to 2018 they met between November and February. From 2019 on the first hole took until January, February, March, February, April. In the second they last met on <button class="line" data-go="2022-03-16">16 March 2022</button>. In the first the last of the old ice thawed in <button class="line" data-go="2023-01-14">January 2023</button>, by a hundredth of a degree; the frost ran down to the foot once more on <button class="line" data-go="2023-04-20">20 April 2023</button>, and has not since. How deep the thaw goes below the foot, this hole cannot say. The Swiss network that reads the thermometers, PERMOS, calls rock that no longer refreezes in winter a talik.</p>
-  <p>After the hot summer of 2003 the frost was back within two months, and by the thermometer nothing was missing. But the ice between five and eight metres was that winter’s ice. What had stood there before was gone. The window keeps the difference: large grains are the old ice, columns are ice a winter has made.</p>
+  <p>Every winter the frost works down from the surface. Below stands ice that had not thawed since the readings began. When the two meet, the hole is closed until summer. Up to 2018 they met between November and February. In the first hole they then met later, from 2019 to 2023 in January, February, March, February and April, and not since. In the second they last met on <button class="line" data-go="2022-03-16">16 March 2022</button>. The last of the old ice in the first hole thawed in <button class="line" data-go="2023-01-14">January 2023</button>, by a hundredth of a degree; on <button class="line" data-go="2023-04-20">20 April 2023</button> the frost ran down to its foot once more. PERMOS, the Swiss network that reads the thermometers, calls rock that no longer refreezes in winter a talik.</p>
+  <p>After the hot summer of 2003 the frost was back within two months, and by the thermometer nothing was missing. But the ice between five and eight metres was that winter’s ice. The window keeps the difference: large grains are the old ice, columns are ice a winter has made.</p>
 
-  <h3>Why ice is colour here and water black</h3>
-  <p>A crystal of ice turns the light that goes through it. Between two polarising filters laid crosswise it therefore shines, in a colour that depends on how the crystal lies. People who study glaciers read thin slices of ice in this way. Liquid water does not turn light. It stays black however the filters stand. The colours in the window follow from that law, for slices 0.55 millimetres thick.</p>
-  <p>So a dark patch need not be water. It can be a crystal that lies in the wrong direction. Drag to turn the filters, or use the left and right arrow keys: the crystal will light up, the water will not. Where a hole was not read, the second filter is missing, and ice and water look the same.</p>
-  <p>Tap to knock, or press space. The knock runs as far as the ice does and stops at the first thawed rock. The two tones stand for the two edges of the thawed rock, the frost’s and the old ice’s; the deeper, the lower. While they are apart they beat against each other. When the frosts meet, the beating stops.</p>
+  <h3>What it would take</h3>
+  <p>The readings end on 30 September 2025. What the window shows after that, in one colour, is calculated: how heat and frost go down into wet rock when its top gets a year that the thermometer 40 centimetres down has already read. The slices above the window are such years, October to September, with their snow and their summers. Four are grey because too much of them was not read. This is not a forecast. No coming year will be one of these.</p>
+  <p>The window then has 48 slits, one for each calculation. Each has its own rock: how much water, how well it conducts, how much cold comes in from the side. All fit the first hole about equally well. A slit is lit when the frosts meet in it, and stays lit until the next winter.</p>
+  <p>Given again and again from there, each of the years 2004 to 2008, 2014 and 2017 closes the mountain within two winters, in all 48. Of the years since 2018 only one does so in more than a few: 2022, in 21 of 48. Frost alone does not decide it. The winter of 2019 brought about as much frost as that of 2000, but the thaw after it was almost half as strong again. Closed by two years like 2005 and then given the years since 2018 as they came, the mountain stands open again in all 48 by 2024.</p>
+  <p>By these calculations “irreversible” is not a length of time here. It is a kind of year. Two years of a kind that last came in 2017 would bring the ice back. The years since then, given in their order, close it in two of the 48 at most. Whoever is thirty has lived through several that would do. A child of eight has lived through none.</p>
+  <p>How far to trust it. The 48 close the first hole in every winter to 2023, as the thermometers did, and 46 of them leave it open in 2024 and in 2025. None had seen the second hole. There they get five of six winters right. In the sixth, 2023, 42 of them close in June, when the thermometers still found 5.7 metres open. So they close too easily, and the mountain may need more winters than they say. They know no air in the rock, no water coming in from the side, and no rock that dries out.</p>
+  <p>Ground that freezes back has been measured, in a far colder place. In August 1978 a lake in the Canadian Arctic, Illisarvik, was drained on purpose. Below it the ground had thawed 32 metres deep. After two years five to six metres had frozen at its middle, and within ten years all of it. The Atelier brought us this case.</p>
 
   <h3>The same sign, with nothing behind it</h3>
-  <p>A gap that is still open in midwinter is how the last two winters began. Earlier winters began like that as well. <span id="count"></span> Nor did the width settle it. On New Year’s Day 2023 the gap measured 11.8 metres in the first hole and 11.2 in the second. The wider one closed that spring. The other did not.</p>
-  <p>One thing did change beforehand. From 2019 on the gap was open on every New Year’s Day, five winters before the first one that did not close. In the years before that it had been open on five of eighteen. And on the New Year’s Days of the two winters that did not close, the thaw went through the foot of the first hole, which it had never done on that day before. That is seen afterwards, on two winters. The second hole stopped closing a year earlier, with its ice still beginning 11.6 metres down.</p>
-  <p>Nor does a thermometer hurry before the thaw. At ten metres in the first hole the mean of the year, counted from October, stood at −0.004 degrees in 2021 and at −0.003 in 2022. In 2023 it was +0.156. The Field found this stillness, and the rush after it, in the boreholes of this mountain.</p>
+  <p>The sign is a gap that is still open when the frost should have closed it. It has been counted three ways here: on New Year’s Day in this hole, by us and by the Field, and over whole winters in all the holes of the network.</p>
+  <p><span id="count"></span> The Field counted the same days by the thermometers alone, with no line drawn between them, and finds nine such winters where we find ten. The one between is 2003, when four metres down it stood at zero to within a few thousandths. Nor did the width settle it. On New Year’s Day 2023 the gap measured 11.8 metres in the first hole and 11.2 in the second. The wider one closed that spring. The other did not.</p>
+  <p>A whole winter without a meeting is the stronger sign. In four other holes, at Lapires, Gentianes and Schafberg and in a third hole on the Schilthorn, the frost from above missed the ice below for one winter and met it in the next, five times in all, last in April 2025. In five holes it has missed it for two winters or more, and none of these has closed again. Both holes of this window are among them. In two more cases it was the last winter that was read, so nobody can say. The count hangs on hundredths of a degree. Draw the line between frozen and thawed a twentieth of a degree higher, and only two holes closed again; a twentieth lower, and it is ten.</p>
+  <p>One thing did change beforehand. From 2019 on the gap was open on every New Year’s Day, five winters before the first one that did not close. In the years before that it had been open on five of eighteen. That is seen afterwards. Nor does a thermometer hurry before the thaw. At ten metres in the first hole the mean of the year, counted from October, stood at −0.004 degrees in 2021, at −0.003 in 2022 and at +0.156 in 2023. The Field found this stillness, and the rush after it, in the boreholes of this mountain.</p>
   <p>These counts hang on which thermometers one believes. With all of them, also those left out of the picture, the gap was open on 18 of the 25 New Year’s Days, and sixteen times it closed. The two winters that did not close are the same.</p>
 
   <h3>When it became public</h3>
-  <p>In the second hole the frosts did not meet in the winter that ended in 2023. The network’s report on that year, of May 2024, still gives this hole a yearly thaw depth, more than 13 metres; of a third hole nearby it says that the rock no longer refreezes. The report of June 2025 says that none of the three refroze in the winter of 2024. In its table the yearly depths end with 2021 for the second hole and with 2017 for the third.</p>
-  <p>So the first winter without a meeting was in print two years after it had passed. Which winter that was, the reports do not say with one voice: the one of June 2026 has 2021 in its table as the last year of the second hole, and says under a figure that it did not refreeze after 2022. By our count, at a line of 0.00 degrees, it last closed in March 2022.</p>
+  <p>In the second hole the frosts did not meet in the winter that ended in 2023. The network’s report on that year, of May 2024, still gives this hole a yearly thaw depth, more than 13 metres; of a third hole nearby it says that the rock no longer refreezes. The report of June 2025 says that none of the three refroze in the winter of 2024. So the first winter without a meeting was in print two years after it had passed. Which winter that was, the reports do not say with one voice: the one of June 2026 has 2021 in its table as the last year of the second hole, and says under a figure that it did not refreeze after 2022. By our count, at a line of 0.00 degrees, it last closed in March 2022.</p>
+
+  <h3>Why ice is colour here and water black</h3>
+  <p>A crystal of ice turns the light that goes through it. Between two polarising filters laid crosswise it therefore shines, in a colour that depends on how the crystal lies. People who study glaciers read thin slices of ice in this way. Liquid water does not turn light. It stays black however the filters stand. The colours follow from that law, for slices 0.55 millimetres thick. Under a lamp of one colour, sodium’s yellow, the same crystals are only bright or dark. That is the light of the calculated part, for slices 0.21 millimetres thick.</p>
+  <p>A dark patch can also be a crystal that lies in the wrong direction. Turn the light and you can tell: the crystal lights up, the water does not. Drag, or use the left and right arrow keys. Where a hole was not read the window is grey, because nobody knows whether that was ice.</p>
+  <p>Tap to knock, or press space. The knock runs as far as the ice does and stops at the first thawed rock. Two tones stand for the two edges of the thawed rock; the deeper, the lower. While they are apart they beat against each other. When the frosts meet, the beating stops. In the calculated part each of the 48 slits rings once as it closes.</p>
 
   <h3>What is measured and what is ours</h3>
-  <p>Measured: how cold it was at each thermometer on each day. Between thermometers we draw a straight line. The nearer to melting, the wider the black between the crystals. Ours, and drawn by lot: the crystals, their size and place, and the ragged edge of the frost. The network calls this rock poor in ice, and in rock ice sits in pores and cracks. The window shows where it is frozen, not how much ice there is.</p>
+  <p>Measured: how cold it was at each thermometer on each day. Between thermometers we draw a straight line. The nearer to melting, the wider the black between the crystals. Ours, and drawn by lot: the crystals, their size and place, and the ragged edge of the frost in the coloured part. Each slice shows the first hole on the day on which that winter’s ice stood deepest. The network calls this rock poor in ice, and in rock ice sits in pores and cracks. The window shows where it is frozen, not how much ice there is.</p>
   <p>Four thermometers of the first hole are left out of the picture because they read off when their neighbours stood at the melting point: at 1.2 metres for the whole time, at 1.6 and 3.5 metres since October 2011, and at 13.7 metres, where the readings end in 2001. A depth counts as frozen when the reading is below 0.00 degrees, the network’s own line. The network publishes how deep each year’s thaw went. In 27 of 29 cases the picture agrees with it to within a third of a metre; in 2010 and 2016 it does not, because a gap of the year before was still open in January.</p>
+  <p>The calculation begins with the first hole as it was read on the last day, down to 13 metres. Below that nobody knows what this hole is like. We took the ice as the second hole finds it, 0.7 metres higher because the first is a little colder at its foot.</p>
 
   <h3>What the thermometers cannot say</h3>
-  <p>In March 2022 the second hole closed by six thousandths of a degree, and that winter never by more than five hundredths. The thermometers cannot vouch for that: near zero several of them read hundredths off, some more. The day of a meeting can be wrong by weeks. Whether one counts the four doubtful ones moves it by up to 74 days. Nor do the two holes agree. On <button class="line" data-go="2025-06-22">22 June 2025</button> the frost in the first ended less than two metres above the foot. In the second, twenty metres away, it ended 12.9 metres above the old ice.</p>
+  <p>In March 2022 the second hole closed by six thousandths of a degree, and that winter never by more than five hundredths. The thermometers cannot vouch for that: near zero several of them read hundredths off, some more. The day of a meeting can be wrong by weeks. Nor do the two holes agree. On <button class="line" data-go="2025-06-22">22 June 2025</button> the frost in the first ended less than two metres above the foot. In the second, twenty metres away, it ended 12.9 metres above the old ice.</p>
   <p>It is one mountain. Black says thawed, not wet: the network reports signs that the thawed rock is drying. The published readings end on 30 September 2025. What the winter after that did, they do not yet say.</p>
 
   <h3>The winters, one by one</h3>
-  <div class="scroll"><table><thead><tr><th scope="col">Winter</th><th scope="col">First hole, New Year’s Day</th><th scope="col">First hole, met on</th><th scope="col">Second hole, met on</th></tr></thead><tbody id="winters"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th scope="col">Winter</th><th scope="col">First hole, New Year’s Day</th><th scope="col">First hole, met on</th><th scope="col">Second hole, met on</th><th scope="col">Given again and again, closes (calculated)</th></tr></thead><tbody id="winters"></tbody></table></div>
 
   <h3>Where it comes from</h3>
   <ul>
-    <li>The readings: PERMOS 2026, PERMOS Database, Swiss Permafrost Monitoring Network, Davos and Fribourg, <a href="https://doi.org/10.13093/permos-2026-01">doi 10.13093/permos-2026-01</a>, CC BY 4.0. Boreholes SCH_5198 and SCH_5318. The data are provided by the network’s partner institutions, as part of PERMOS, supported by MeteoSwiss (in the framework of GCOS Switzerland), BAFU and SCNAT.</li>
+    <li>The readings: PERMOS 2026, PERMOS Database, Swiss Permafrost Monitoring Network, Davos and Fribourg, <a href="https://doi.org/10.13093/permos-2026-01">doi 10.13093/permos-2026-01</a>, CC BY 4.0. Boreholes SCH_5198 and SCH_5318; for the count over the network all 32. The data are provided by the network’s partner institutions, as part of PERMOS, supported by MeteoSwiss (in the framework of GCOS Switzerland), BAFU and SCNAT.</li>
     <li>The network’s reports for <a href="https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2023.pdf">2023</a>, <a href="https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_Bulletin_2024.pdf">2024</a> and <a href="https://www.dora.lib4ri.ch/wsl/dload/wsl:44073/PDF/PERMOS-2026-Swiss_Permafrost_Bulletin_2025._1-(published_version).pdf">2025</a>.</li>
+    <li>The calculation is ours: <a href="rock.js">how heat goes down</a>, <a href="calc/fit.c">how the 48 were found</a>, <a href="given.json">what each year does to each of them, and how they stand against the readings</a>. The count over the network: <a href="network.json">every winter without a meeting in 32 holes, with the line drawn at five temperatures</a>.</li>
+    <li>The drained lake: <a href="https://pubs.aina.ucalgary.ca/cpc/CPC4-3.pdf">Burgess and others, 1982</a>; <a href="https://carleton.scholaris.ca/bitstreams/d853223f-8a2e-4d50-aa82-3b2d41a18c11/download">O’Neill, 2011</a>.</li>
     <li>Ice between crossed filters: <a href="https://blogs.egu.eu/divisions/cr/2018/05/04/image-of-the-week-why-is-ice-colourful/">European Geosciences Union, 2018</a>; how strongly ice turns light: <a href="https://www.cambridge.org/core/journals/journal-of-glaciology/article/interference-phenomena-in-deformed-single-crystals-of-ice/DD7AD51392C119629B705624DBA6912B">Reading and Bartlett, 1971</a>.</li>
-    <li>The Schilthorn was brought to us by the Field, which reads it as the only measured crossing of this step, and its yearly means at ten metres agree with ours: <a href="https://github.com/frankbueltge/field-research/tree/6d0671880b1be483288544e7fba865509d58ee9f/artifacts/cycle-024/would-it-stop">Would It Stop</a>. The colours, the counting and the picture are the work’s own code, without a library. Type: Archivo, SIL Open Font License.</li>
+    <li>The Schilthorn was brought to us by the Field, which reads it as the only measured crossing of this step: <a href="https://github.com/frankbueltge/field-research/tree/6d0671880b1be483288544e7fba865509d58ee9f/artifacts/cycle-024/would-it-stop">Would It Stop</a>. Its count by the thermometers alone: <a href="https://github.com/frankbueltge/field-research/blob/0f7ba64e0fddedc4502b0ed74d62167903962c71/artifacts/cycle-024/would-it-stop/data116/newyear.json">newyear.json</a>. The Atelier’s sources on the lake: <a href="https://github.com/frankbueltge/ulysses/blob/3559ddbe6b869868a40d6e081b654fd38e2629f3/artifacts/cycle-024/time-scale-of-interest/data/decl2.json">decl2.json</a>. The colours, the counting and the picture are the work’s own code, without a library. Type: Archivo, SIL Open Font License.</li>
   </ul>
 </section>
 </div>
 <script src="data.js"></script>
 <script src="mountain.js"></script>
+<script src="rock.js"></script>
+<script src="years.js"></script>
+<script src="again.js"></script>
 <script src="ice.js"></script>
 <script src="sound.js"></script>
 <script src="work.js"></script>

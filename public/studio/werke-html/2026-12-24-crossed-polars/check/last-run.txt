@@ -7,7 +7,7 @@ ok   and "before May" holds for all ten  [2001-01-16 2003-01-07 2011-02-12 2013-
 ok   New Year’s Day 2023, two gaps with ice below them: the wider closed, the other did not, nor since  [1 January 2023. The gap measures 11.8 metres in the first hole, 11.2 in the second. One of the two will close. The wider one closed. The other did not, nor in any winter since.]
 ok   with every thermometer: 18 of 25, sixteen closed, the same two did not
 ok   open on every New Year’s Day from 2019 on, on five of eighteen before
-ok   the doubtful thermometers: four, and up to 74 days  [74]
+ok   the doubtful thermometers: four, and they move a day of meeting by weeks  [up to 74 days]
 ok   the last meetings named on the picture  [16 March 2022, 20 April 2023]
 ok   January 2019, February 2020, March 2021
 ok   the foot of the first hole: thawed first in January 2023, by a hundredth of a degree, and on two New Year’s Days  [{"first_thawed":"2023-01-14","until":"2023-03-22","warmest":0.012} 2023/24,2024/25]
@@ -16,7 +16,7 @@ ok   thaw depths named: almost five metres in 2000, eight and a half in 2003 (th
 ok   the picture against the network’s thaw depths: 27 of 29 within a third of a metre  [left2010 0.46, left2016 1.58]
 ok   March 2022: closed by six thousandths of a degree, never by more than five hundredths  [-0.0060 -0.048]
 ok   22 June 2025: less than two metres above the foot, and 12.9 above the ice  [1.9 12.9]
-ok   the last day: fifteen metres in the second hole, and the foot of the first thawed  [{"state":"open","gap":15.199999809265137,"frost":0,"ice":15.6} foot 0.071]
+ok   the last day: more than fifteen metres thawed in the second hole, all thirteen in the first  [{"state":"open","gap":15.199999809265137,"frost":0,"ice":15.6} foot 0.071]
 ok   winter 2024: the frost stops after about a metre in the second hole  [1.2]
 ok   ten metres down, the yearly means of our days against the Field’s, all full years of both holes: within two thousandths of a degree  [20 years, 0.0014]
 ok   the stillness before the thaw: 2021, 2022, 2023 as the Field has them  [-0.0044 -0.0026 0.1561]
@@ -24,16 +24,31 @@ ok   2003: the ice between five and eight metres was old in August and that wint
 ok   the table lists 27 winters with the days of summary.json, and says "by" where the day before was not read  [by: 2002,2012]
 ok   colour from the path difference: none at 0, near white at 250, violet at 551 (the old microscopists’ sensitive tint), blue at 650 nanometres  [{"zero":[0,0,0],"white":[0.8955605030059814,0.9886949062347412,0.9648357629776001],"tint":[0.13452261686325073,0,0.46758535504341125],"blue":[0,0.3384160101413727,1.014459252357483]}]
 ok   thawed rock stays black at every angle of the filters  [brightest 1 of 255]
-ok   ice shines at every angle, and one patch of it goes dark and comes back  [84 73 88 135 150 149 131 86]
-ok   the place goes dark as the ice goes  [68.0 22.2]
+ok   ice shines at every angle, and one patch of it goes dark and comes back  [83 73 87 135 150 149 131 86]
+ok   the place goes dark as the ice goes  [66.8 21.9]
 ok   a knock runs to the foot of the hole when the frosts have met  [{"from":0.1,"ends":"rock","reach":12.9,"to":13}]
 ok   and stops at the first thawed rock when they have not  [[{"from":0.1,"ends":"water","reach":2.8,"to":2.9},{"from":6,"ends":"thawed","reach":0}]]
 ok   nothing clips when all of it sounds at once  [0.89, a knock 0.47]
 ok   a knock on ice falls from high to low  [2717 809 323 99 Hz]
 ok   the deeper the edge, the lower its tone  [210 100 58]
-ok   at 1100: the first ten seconds pass without a word  [11.5 s]
-ok   at 1100: every sentence is said, in 203 s  [12]
+ok   the page’s own calculation gives what given.json has: 2005 twice, then the years since 2018, and those years alone  [7 48 48 48 45 30 35 10 0 0 | 1 1 2 0 2 0 0 0]
+ok   in the text: which years close it within two winters in all 48, and that of the later ones only 2022 does in more than a few  [2004,2005,2006,2007,2008,2014,2017 | 1 4 2 0 21 0 0 1]
+ok   given in their order the years since 2018 close it in two at most, and after two years like 2005 it is open again in all 48 by 2024
+ok   the last year that closes it in every calculation is 2017  [2000 2001 2004 2005 2006 2007 2008 2014 2017]
+ok   2019 against 2000: about as much frost, a thaw almost half as strong again  [327,472 | 320,677]
+ok   against the readings: the first hole in every winter to 2023, 46 of 48 open after it; five of six in the second, and 2023 wrong in 42  [2020 48, 2021 48, 2022 48, 2023 42, 2024 0, 2025 1]
+ok   the fifth column of the table  [2099 not given, 2013 in 44 of 48, 2014 after 2 winters at most, 2015 in 1 of 48, 2016 in 46 of 48, 2017 after 2 winters at most, 2018 in 1 of 48, 2019 in 4 of 48, 2020 in 2 of 48, 2021 in none of 48, 2022 in 21 of 48, 2023 in none of 48, 2024 in none of 48, 2025 in 1 of 48]
+ok   the network: five single winters taken back in four holes, last in April 2025; five holes with two or more, none closed since; two that ended with the readings; two holes or ten with the line moved  [LAP_1108 GEN_0102 SCH_5000 SBE_0190 | SCH_5200 8, SCH_5198 2, MUR_0299 10, TSA_0117 5, SCH_5318 3]
+ok   22 years to press and four grey ones, all below the line on top  [[[8,114.29295665634675],[8,114.23877708978328],[8,114.36609907120743],[8,114.22020123839009]]]
+ok   one slit is lit for each calculation in which 2005 closed, seven, more than twice as bright as the others  [39 against 96]
+ok   calculated ice has one colour, thawed rock stays black in it, and the rock around keeps none  [[32558,0,1,5]]
+ok   "Start over" and "Back to the readings" do so  [give,0,false,free,true,true,0,Give it a winter]
+ok   48 bells within a second and a half and the tone of a meeting do not clip  [0.69]
+ok   at 1100: the first ten seconds pass without a word  [10.75 s]
+ok   at 1100: every sentence is said, in 176.5 s  [12]
 ok   at 1100: then the New Year’s Days, the count, and the two holes side by side  [1 January 2023. The gap measures 11.8 metres in the first hole, 11.2 in the second. One of the two will close.  The wider one closed. The other did not, nor in any winter since.]
+ok   at 1100: then the mountain gets its years: 2024, three times 2005, the years since 2018  [0 0 46 48 48 48 47 34 37 14 0 0 | The readings end here. What comes now is calculated, so the light has one colour. | Above hang the mountain’s own years, each a winter and the summer after it. Press one to give it back. | 2024. The frost came down 3.2 metres. 12.5 metres below it stayed thawed. | 2005. The frost came down 7.8 metres. 9.6 metres below it stayed thawed. | The window is 48 calculations, one to a slit. 2005 closed 46 of them. | Closed in all 48, after four of its years. | The years since 2018, as they came. | The years since 2018, once more. Open again, in all 48 calculations. | By this calculation the last year that would close it ended in September 2017. A child of eight has not lived through one.]
+ok   at 1100: at the last sentence only the slices of the years that close it in all 48 stay lit  [2000,2001,2004,2005,2006,2007,2008,2014,2017]
 ok   at 1100: no sentence stands on the ice
 ok   at 1100: nothing hangs over the edge
 ok   at 1100: every handle is tall enough for a finger  [[]]
@@ -46,9 +61,11 @@ ok   at 1100: no other host is asked
 ok   at 1100: no error
 ok   at 390: the title is in the page for those who do not see it
 ok   at 390: the page says it is in progress
-ok   at 390: the first ten seconds pass without a word  [11.5 s]
-ok   at 390: every sentence is said, in 203 s  [12]
+ok   at 390: the first ten seconds pass without a word  [10.75 s]
+ok   at 390: every sentence is said, in 176.5 s  [12]
 ok   at 390: then the New Year’s Days, the count, and the two holes side by side  [1 January 2023. The gap measures 11.8 metres in the first hole, 11.2 in the second. One of the two will close.  The wider one closed. The other did not, nor in any winter since.]
+ok   at 390: then the mountain gets its years: 2024, three times 2005, the years since 2018  [0 0 46 48 48 48 47 34 37 14 0 0 | The readings end here. What comes now is calculated, so the light has one colour. | Above hang the mountain’s own years, each a winter and the summer after it. Press one to give it back. | 2024. The frost came down 3.2 metres. 12.5 metres below it stayed thawed. | 2005. The frost came down 7.8 metres. 9.6 metres below it stayed thawed. | The window is 48 calculations, one to a slit. 2005 closed 46 of them. | Closed in all 48, after four of its years. | The years since 2018, as they came. | The years since 2018, once more. Open again, in all 48 calculations. | By this calculation the last year that would close it ended in September 2017. A child of eight has not lived through one.]
+ok   at 390: at the last sentence only the slices of the years that close it in all 48 stay lit  [2000,2001,2004,2005,2006,2007,2008,2014,2017]
 ok   at 390: no sentence stands on the ice
 ok   at 390: nothing hangs over the edge
 ok   at 390: every handle is tall enough for a finger  [[]]
@@ -59,10 +76,14 @@ ok   at 390: Escape closes it and gives the focus back
 ok   at 390: "Winter before" goes to a winter’s day and says what it was  [16 March 2022. They met.]
 ok   at 390: no other host is asked
 ok   at 390: no error
-ok   at 844 by 390: every word and handle in view, at the gate and at every sentence
+ok   at 844 by 390: the slices hang above the window, and the giving speaks below it  [{"on":[],"act":"Now the years since 2018, as they came","top":true,"wide":true}]
+ok   at 844 by 390: every word and handle in view, at the gate, at every sentence and while giving
 ok   at 844 by 390: no sentence stands on the ice
-ok   at 820 by 1180: every word and handle in view, at the gate and at every sentence
+ok   at 820 by 1180: the slices hang above the window, and the giving speaks below it  [{"on":[],"act":"Now the years since 2018, as they came","top":true,"wide":true}]
+ok   at 820 by 1180: every word and handle in view, at the gate, at every sentence and while giving
 ok   at 820 by 1180: no sentence stands on the ice
-ok   at 1920 by 1080: every word and handle in view, at the gate and at every sentence
+ok   at 1920 by 1080: the slices hang above the window, and the giving speaks below it  [{"on":[],"act":"Now the years since 2018, as they came","top":true,"wide":true}]
+ok   at 1920 by 1080: every word and handle in view, at the gate, at every sentence and while giving
 ok   at 1920 by 1080: no sentence stands on the ice
-67 hold, 0 do not
+ok   with less movement asked for: the light does not turn by itself, no slice flies, the year is the same  [{"turned":false,"still":true,"n":7}]
+88 hold, 0 do not

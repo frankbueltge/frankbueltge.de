@@ -3,7 +3,8 @@
    begins; the deeper, the lower: 210 Hz at one metre, falling with the root of the depth. As the frosts come near each other the tones come near each other and beat; when the
    frosts meet the beating stops and one tone is left. In a winter that does not close it does not stop.
    A knock on ice is a call that falls from high to low, as a stone does on a frozen lake: in a plate of ice the high notes travel faster, so
-   at a distance r the pitch goes as (r / t)². The further the ice carries it, the longer the call. Water ends it. */
+   at a distance r the pitch goes as (r / t)². The further the ice carries it, the longer the call. Water ends it.
+   In the calculated part each of the 48 calculations rings once when it closes; all together they are the tone of a meeting. */
 (function () {
 'use strict';
 const pitch = m => 210 / Math.sqrt(Math.max(.25, m));
@@ -28,6 +29,8 @@ function Sound(ctx) {
     /* ice that sets: one crack for each crystal */
     crack(pan, depth, soft) { const t = now() + rnd() * .05, f = 2400 + rnd() * 4600; burst(t, f, 5 + rnd() * 9, .018 + rnd() * .05, (soft ? .05 : .11) * (.5 + rnd()), pan); if (rnd() < .3) ping(t, f * .5, .09 + rnd() * .2, .012, pan); },
     drip(pan) { const t = now() + rnd() * .1, f = 700 + rnd() * 900; const o = ctx.createOscillator(), g = ctx.createGain(), s = ctx.createStereoPanner(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.9, t + .06); s.pan.value = pan; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05 + rnd() * .04, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11); o.connect(g); g.connect(s); s.connect(bus); o.start(t); o.stop(t + .14); },
+    /* one of the 48 calculations closes: a small bell, the deeper the lower */
+    note(depth, pan) { const t = now() + rnd() * .03, f = pitch(Math.max(1, depth)) * 4; ping(t, f, 1.7, .040, pan); ping(t, f * 2.76, .8, .012, pan); },
     /* the frosts have met at a depth: the two tones land on one, and the mountain sounds */
     met(depth, pan) { const t = now(), f = pitch(depth); [[.5, .09, 5.5], [1, .19, 5], [1.5, .07, 3.6], [2, .11, 3.2], [3, .06, 2.4], [4.02, .03, 1.6]].forEach(([k, g, l]) => ping(t, f * k, l, g, pan * .4)); burst(t, 160, .8, .4, .3, pan); },
     /* r: how far the ice carried it, metres; ends: 'water', 'rock' or 'thawed' (knocked on thawed rock) */

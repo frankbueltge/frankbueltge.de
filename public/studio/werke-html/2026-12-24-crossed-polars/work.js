@@ -1,8 +1,8 @@
-/* CROSSED POLARS, the visit: the clock over the readings, the camera, the visitor's two hands (turn, knock), the words. Apache-2.0. */
+/* CROSSED POLARS, the visit: the clock over the readings, the camera, the visitor's hands (turn, knock, give the mountain a year), the words. Apache-2.0. */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id), stage = $('stage'), canvas = $('ice');
-const M = window.Mountain(window.MOUNTAIN), L = M.left, R = M.right, day = M.dayOf, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t;
+const M = window.Mountain(window.MOUNTAIN), A = window.Again(window.Rock, window.YEARS_AGAIN), mid = window.Again.mid, L = M.left, R = M.right, day = M.dayOf, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t;
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const iso = d => M.date(d).toISOString().slice(0, 10), MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const long = d => { const t = M.date(d); return t.getUTCDate() + ' ' + MONTH[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); };
@@ -23,39 +23,42 @@ const m1 = x => (Math.round(x * 10) / 10).toFixed(1);
 /* the words, and the days on which the clock stands still for them */
 const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 const HALTS = [
-  { d: FIRST, s: 4.4, t: long(FIRST) + '. The two have met. The mountain is closed.', met: L },
+  { d: FIRST, s: 4.4, t: long(FIRST) + '. The two have met. The hole is closed until summer.', met: L },
   { d: day('2000-10-14'), s: 3.6, t: 'October 2000. The summer has thawed almost five metres again. The frost starts over.' },
   { d: day('2003-10-26'), s: 3.6, t: 'After the summer of 2003 the thaw stands at eight and a half metres.' },
   { d: BACK + 6, s: 4.2, t: 'The frost came back. The old ice did not.' },
   { d: SECOND + 26, s: 3.8, t: 'Since August 2019 a second hole has been read, about twenty metres away and deeper.' },
   { d: L.closes(2021), s: 3.8, t: 'In the first hole they met in January 2019, in February 2020, in March 2021.', met: L },
-  { d: LAST_R, s: 5.2, t: long(LAST_R) + '. In the second hole they meet, by a few thousandths of a degree. They have not met there since.', met: R },
+  { d: LAST_R, s: 5.4, t: 'March 2022. In the second hole they meet, by less than the thermometers can vouch for. They have not met there since.', met: R },
   { d: GONE, s: 4.2, t: 'January 2023. In the first hole the last of the old ice has thawed.' },
   { d: LAST_L, s: 5, t: long(LAST_L) + '. The first hole freezes to its foot once more. It has not since.', met: L },
   { d: day('2024-03-20'), s: 4.4, t: 'Winter 2024. In the second hole the frost stops after about a metre.' },
   { d: day('2025-06-22'), s: 4.8, t: 'June 2025. In the first hole the frost ends less than two metres above the foot. In the second it ends almost thirteen metres above the ice.' },
-  { d: END, s: 1e9, t: long(END) + ', the last published reading. Fifteen metres have thawed in the second hole. The first is too short to tell.' }];
+  { d: END, s: 1e9, t: long(END) + ', the last published reading. The second hole has thawed more than fifteen metres deep. The first ends at thirteen, and all of it has thawed.' }];
 
 /* seconds for each winter: how long the freezing takes on the screen, and the summer after it */
-const PACE = { 1999: [3, 2], 2000: [11, 3.2], 2001: [4, 2], 2002: [2.2, 1.6], 2003: [2.6, 5], 2004: [4, 2.4], 2009: [2, 1.6], 2015: [1.8, 3], 2016: [2.4, 2], 2017: [2, 1.8], 2018: [2, 2], 2019: [2.8, 2.6], 2020: [4.6, 3], 2021: [4.8, 3], 2022: [5.4, 4], 2023: [7.5, 4.6], 2024: [7.5, 5], 2025: [7.5, 5] };
-const speed = d => { const y = M.winterOf(d), a = day((y - 1) + '-10-01'), c = L.closes(y) || day(y + '-06-01'), b = day(y + '-09-30'), p = PACE[y] || [1.5, 1.3], mid = clamp(c + 4, a + 30, b - 40); return d < mid ? (mid - a) / p[0] : (b - mid) / p[1]; };
+const PACE = { 1999: [3, 2], 2000: [9.9, 2.4], 2001: [3.4, 1.6], 2002: [1.8, 1.3], 2003: [2, 4.6], 2004: [4, 2], 2009: [1.5, 1.2], 2015: [1.4, 2.2], 2016: [1.7, 1.4], 2017: [1.4, 1.3], 2018: [1.5, 1.6], 2019: [2.8, 2.6], 2020: [4.6, 3], 2021: [4.8, 3], 2022: [5, 3], 2023: [6.5, 3], 2024: [5.5, 2.6], 2025: [5.5, 3] };
+const speed = d => { const y = M.winterOf(d), a = day((y - 1) + '-10-01'), c = L.closes(y) || day(y + '-06-01'), b = day(y + '-09-30'), p = PACE[y] || [1.15, .95], mid = clamp(c + 4, a + 30, b - 40); return d < mid ? (mid - a) / p[0] : (b - mid) / p[1]; };
 
-const S = { phase: 'gate', d: START, v: 0, run: false, halt: null, haltLeft: 0, done: new Set(), angle: .32, spin: 0, melt: 0, gate: 1, cam: null, pulses: [], ny: -1, nyWait: 0, sound: null, ear: false, last: 0, frame: 0, manual: false, wasGap: [null, null], said: '', knocks: 0 };
+const S = { phase: 'gate', d: START, v: 0, run: false, halt: null, haltLeft: 0, done: new Set(), angle: .32, spin: 0, melt: 0, gate: 1, cam: null, pulses: [], ny: -1, nyWait: 0, sound: null, ear: false, last: 0, frame: 0, manual: false, wasGap: [null, null], said: '', knocks: 0, calc: 0, next: 0 };
 
 /* the place: how wide the window is, how far one stands off */
-let W = 12, MU = 1.6, H = 1, w = 1, dpr = 1, floorPx = 0, topPx = 0, sill = 0;
+let W = 12, MU = 1.6, CW = 30, H = 1, w = 1, dpr = 1, floorPx = 0, topPx = 0, sill = 0;
 function size() {
   const r = stage.getBoundingClientRect(); w = Math.max(280, r.width); H = Math.max(300, r.height); const tall = w / H < .8;
   dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4.6e6 / (w * H))); const cw = Math.round(w * dpr), ch = Math.round(H * dpr);
   if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
   topPx = $('state').offsetHeight; sill = tall ? clamp(H * .30, 214, 268) : H < 500 ? 122 : clamp(H * .235, 158, 214); floorPx = H - sill;
   const ppm = (floorPx - topPx) / 24.1, share = mix(.93, .60, ease(.7, 1.5, w / H)); MU = tall ? 1 : 1.6; W = clamp((share * w / ppm - MU) / 2, 3.2, 16);
-  title(); fit();
+  title(); hang(); fit();
 }
 /* a long sentence raises the floor, so that words never stand on the ice */
-function fit() { if (!$('band').hidden) floorPx = H - Math.max(sill, $('band').offsetHeight); }
+function fit() { if (!$('band').hidden) floorPx = H - (S.phase === 'give' ? $('band').offsetHeight : Math.max(sill, $('band').offsetHeight)); }
+/* the calculated window: one for both holes, as wide as the page allows, under the slices */
+const headPx = () => S.phase === 'give' && !$('slides').hidden ? $('slides').offsetHeight + 6 : 0;
 function want() {
-  const tall = w / H < .8, both = ease(SECOND - 12, SECOND + 60, S.d), one = -(W + MU) / 2; let deep = 9.6;
+  const tall = w / H < .8; if (S.phase === 'give') { const hp = headPx(), ppm = Math.max(5, (floorPx - topPx - hp) / 23.6); CW = clamp((tall ? .94 : H < 500 ? .90 : .84) * w / ppm, 10, 60); return { cx: 0, ppm, floor: floorPx, top: -((topPx + hp) / ppm) - .5 }; }
+  const both = ease(SECOND - 12, SECOND + 60, S.d), one = -(W + MU) / 2; let deep = 9.6;
   deep = mix(deep, 11.2, ease(day('2003-06-01'), day('2003-10-01'), S.d)); deep = mix(deep, 13.7, ease(day('2015-05-01'), day('2015-10-01'), S.d)); deep = mix(deep, 23.5, both);
   const lift = .55, space = floorPx - topPx; let ppm = space / (deep + lift); if (both < 1) ppm = Math.min(ppm, mix((tall ? .97 : .80) * w / W, 1e9, both)); 
   const gate = S.phase === 'gate' ? 1 : 0; const fl = gate ? gateFloor() : floorPx; if (gate) ppm = Math.min((fl - topPx) / 8.2, (tall ? .97 : .80) * w / W);
@@ -66,48 +69,68 @@ const gateFloor = () => clamp(H - $('gate').offsetHeight - 6, H * .42, H * .8);
 const cv = document.createElement('canvas');
 function title() {
   if (!I) return; const k = Math.min(1, 1600 / w), tw = Math.round(w * k), th = Math.round(H * k); cv.width = tw; cv.height = th; const x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, tw, th); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  const f = px => '900 extra-condensed ' + px + 'px Archivo, "Arial Narrow", sans-serif'; const tall = w / H < .8, lines = tall ? ['CROSSED', 'POLARS'] : ['CROSSED POLARS']; x.font = f(200); const widest = Math.max(...lines.map(t => x.measureText(t).width)); const px = 200 * Math.min((tall ? .90 : .84) * tw / widest, th * (tall ? .16 : .30) / 145); x.font = f(px); try { x.letterSpacing = (px * .012) + 'px'; } catch (e) { /* older browsers set it solid */ }
+  const f = px => '900 extra-condensed ' + px + 'px Archivo, "Arial Narrow", sans-serif'; const tall = w / H < .8, lines = tall ? ['CROSSED', 'POLARS'] : ['CROSSED POLARS']; x.font = f(200); const widest = Math.max(...lines.map(t => x.measureText(t).width)); const pane = Math.min((gateFloor() - topPx) / 8.2, (tall ? .97 : .80) * w / W) * W * k;     // the letters stand inside the window, as the ice does
+  const px = 200 * Math.min((tall ? .90 : .84) * tw / widest, .94 * pane / widest, th * (tall ? .16 : .30) / 145); x.font = f(px); try { x.letterSpacing = (px * .012) + 'px'; } catch (e) { /* older browsers set it solid */ }
   const y0 = topPx * k + (tall ? .052 : .060) * th + px * .74; lines.forEach((t, i) => x.fillText(t, tw / 2, y0 + i * px * .84)); I.mask(cv);
 }
 const paneX = k => (k ? 1 : -1) * (W + MU) / 2;
 const open = () => ease(SECOND, SECOND + 24, S.d);
 
 /* a knock: how far the ice carries it from where one knocks, up and down */
-function knock(k, z) {
+function knock(k, z, x) {
+  if (S.phase === 'give') return knockCalc(z, x || 0);
   const h = k ? R : L, i = Math.floor(S.d) - h.first; if (i < 0 || i >= h.days) return null; const a = h.at(S.d); if (a.state !== 'open' && a.state !== 'closed') return null;
   const row = i * h.Z, c = clamp(Math.round(z * 10), 0, h.Z - 1), pan = (k ? .35 : -.35) * open(); const solid = q => h.T[row + q] < 0; S.knocks++;
   if (!solid(c)) { if (S.sound) S.sound.knock(0, 'thawed', pan); S.pulses.push({ k, z: c / 10, up: 0, down: 0, t: 0, dead: true }); return { from: c / 10, ends: 'thawed', reach: 0 }; }
   let b = c, u = c; while (b < h.Z - 1 && solid(b + 1)) b++; while (u > 0 && solid(u - 1)) u--; const ends = b >= h.Z - 1 ? 'rock' : 'water', reach = (b - c) / 10;
   if (S.sound) S.sound.knock(Math.max(reach, .3), ends, pan); S.pulses.push({ k, z: c / 10, up: u / 10, down: b / 10, t: 0, ends }); return { from: c / 10, ends, reach, to: b / 10 };
 }
+function knockCalc(z, x) {
+  const c = clamp(Math.round((x / CW + .5) * (A.P - 1)), 0, A.P - 1), r = clamp(Math.round(z * 10), 0, 225), solid = q => A.T[c * A.ROWS + q] < 0, pan = c / (A.P - 1) * 1.2 - .6; S.knocks++;
+  if (!solid(r)) { if (S.sound) S.sound.knock(0, 'thawed', pan); return { ends: 'thawed', reach: 0, c }; } let b = r; while (b < 225 && solid(b + 1)) b++; const ends = b >= 225 ? 'rock' : 'water', reach = (b - r) / 10;
+  if (S.sound) S.sound.knock(Math.max(reach, .3), ends, pan); GV.strokes.push({ c, z: r / 10, t: 0 }); return { ends, reach, c };
+}
 function rings() {
   I.state.fill(0, 512 * 4); for (const p of S.pulses) { if (p.dead) continue; const r = p.t * 11, fade = Math.exp(-p.t * .55);
     for (let z = Math.floor(p.up * 10); z <= Math.ceil(p.down * 10); z++) { const q = Math.abs(z / 10 - p.z), g = Math.exp(-(((q - r) / .62) ** 2)) + .30 * Math.exp(-Math.max(0, r - q) * .9) * (r > q ? 1 : 0); const c = ((p.k + 2) * 256 + z) * 4; I.state[c] = Math.max(I.state[c], g * fade); } }
 }
-function sky() { const t = M.date(S.d), n = (Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5, s = .5 - .5 * Math.cos((n - 10) / 365.25 * 2 * Math.PI); return [mix(.050, .25, s), mix(.072, .245, s), mix(.112, .225, s)]; }
+function sky() {
+  const give = S.phase === 'give', t = give ? new Date(Date.UTC(2001, 8, 30) + A.k * 864e5) : M.date(S.d), n = (Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5, s = .5 - .5 * Math.cos((n - 10) / 365.25 * 2 * Math.PI);
+  return give ? [mix(.018, .062, s), mix(.019, .063, s), mix(.021, .064, s)] : [mix(.050, .25, s), mix(.072, .245, s), mix(.112, .225, s)];
+}
 function draw() {
-  if (!I) return; M.fill(I.state, clamp(S.d, 0, END)); rings(); const c = S.cam, y = M.winterOf(S.d) - 1998;
-  I.draw({ W, M: MU, open: open(), angle: S.angle, year: y, melt: S.melt, gate: S.gate, sky: sky(), cx: c.cx, top: c.top, ppm: c.ppm * dpr, floor: c.floor * dpr });
+  if (!I) return; M.fill(I.state, clamp(S.d, 0, END)); rings(); const c = S.cam, q = ease(0, 1, S.calc), o = open(), sum = S.phase === 'give' || S.calc > .5; if (sum) fillCalc();
+  const panes = [{ x: mix(-(W + MU) / 2, 0, q), w: mix(W, CW, q), foot: mix(13, 22.5, q), open: 1 }, { x: mix((W + MU) / 2, W + MU / 2, q), w: W * o * (1 - q), foot: 22.5, open: o * (1 - q) }];
+  I.draw({ panes, sum, calc: GV.buf, one: sum ? ease(.12, .8, S.calc) : 0, expo: S.phase === 'give' ? 1 : S.calc > 0 ? Math.abs(2 * S.calc - 1) : 1, angle: S.angle, year: sum ? 27 + A.n : M.winterOf(S.d) - 1998, melt: S.melt, gate: S.gate, sky: sky(), cx: c.cx, top: c.top, ppm: c.ppm * dpr, floor: c.floor * dpr }); placeLaid();
+}
+/* the calculation's picture: for each of the 48 and every ten centimetres how cold, which year's ice, how fresh, and the stroke that runs through it; its last row holds how brightly the slit is lit */
+function fillCalc() {
+  const B = GV.buf, n = A.ROWS, f = A.year ? GV.acc : 1; for (let c = 0; c < A.P; c++) { for (let r = 0; r < n; r++) { const j = c * n + r, p = j * 4, y = A.ice[j]; B[p] = A.was[j] + (A.T[j] - A.was[j]) * f; B[p + 1] = y > 0 ? 27 + y : y; B[p + 2] = y > 0 ? Math.exp(-(A.day - A.since[j]) / 9) : 0; B[p + 3] = 0; } B[(c * n + n - 1) * 4 + 3] = GV.lit[c]; }
+  for (const k of GV.strokes) { if (k.t < 0) continue; const R0 = k.t * 11, fade = Math.exp(-k.t * .7); for (let r = 0; r < n - 1; r++) { const j = k.c * n + r; if (A.T[j] >= 0) continue; const q = Math.abs(r / 10 - k.z), g = Math.exp(-(((q - R0) / .62) ** 2)) + (R0 > q ? .28 * Math.exp(-(R0 - q) * .9) : 0), p = j * 4 + 3; B[p] = Math.max(B[p], g * fade); } }
 }
 
 /* one line for each hole */
-const lineFor = (h, name) => { const a = h.at(S.d); return a.state === 'no hole yet' ? '' : a.state === 'not read' ? name + ' not read' : a.state === 'closed' ? name + ' closed' : name + (footOpen(h, S.d) ? ' open to its foot' : ' open by ' + m1(a.gap) + ' m'); };
+const lineFor = (h, name) => { const a = h.at(S.d); return a.state === 'no hole yet' ? '' : a.state === 'not read' ? name + ' not read' : a.state === 'closed' ? name + ' closed' : name + (footOpen(h, S.d) ? ' thawed to its foot' : ', gap of ' + m1(a.gap) + ' m'); };
 function words() {
+  if (S.phase === 'give') { giveWords(); return; }
   $('date').textContent = long(S.d); $('when').value = Math.floor(S.d); $('when').setAttribute('aria-valuetext', long(S.d));
   $('first').textContent = lineFor(L, 'First hole'); $('second').textContent = S.d >= SECOND ? lineFor(R, 'Second hole') : '';
 }
 function say(t) { if (S.said === t) return; S.said = t; const e = $('say'); if (!t) { e.classList.remove('in'); return; } e.textContent = t; e.classList.add('in'); fit(); }
 function tones() {
-  if (!S.sound) return; const k = S.d >= SECOND ? 1 : 0, h = k ? R : L, a = h.at(S.d), live = S.run || S.halt || S.phase === 'end' || S.phase === 'told'; if (S.phase === 'gate') return;
+  if (!S.sound) return; if (S.phase === 'give') { const e = A.edges(); if (A.year) S.sound.edges(e[0], e[1], e[1] ? .9 : 0); else S.sound.edges(0, e[1], e[1] > 0 ? .3 : 0); return; } const k = S.d >= SECOND ? 1 : 0, h = k ? R : L, a = h.at(S.d), live = S.run || S.halt || S.phase === 'end' || S.phase === 'told'; if (S.phase === 'gate') return;
   if (a.state === 'open' && a.frost > 0 && live) S.sound.edges(a.frost, a.ice || h.bottom, 1); else S.sound.edges(0, a.state === 'open' && live ? (a.ice || h.bottom) : 0, .45);
 }
 
 let crackDebt = 0, dripDebt = 0, before = [null, null];
+function sprinkle(dt) {
+  crackDebt = Math.min(crackDebt, 40); let n = Math.min(crackDebt, Math.max(dt * 34, Math.random() < crackDebt ? 1 : 0)); while (n >= 1 || Math.random() < n) { S.sound && S.sound.crack(Math.random() * 1.6 - .8, 0, false); crackDebt--; n--; if (n <= 0) break; }
+  dripDebt = Math.min(dripDebt, 9); if (dripDebt > 0 && Math.random() < dt * 9) { S.sound && S.sound.drip(Math.random() * 1.4 - .7); dripDebt--; }
+}
 function weather(dt) {
   if (!S.sound || !(S.run || S.phase === 'told')) return; [L, R].forEach((h, k) => { const a = h.at(S.d), f = a.state === 'closed' ? h.bottom : a.state === 'open' ? a.frost : null; const p = before[k]; before[k] = { f, gap: a.gap, state: a.state }; if (!p || f == null || p.f == null) return;
     if (a.gap < p.gap) crackDebt += (p.gap - a.gap) * 16; if (a.gap > p.gap) dripDebt += (a.gap - p.gap) * 3.2; });
-  crackDebt = Math.min(crackDebt, 40); let n = Math.min(crackDebt, Math.max(dt * 34, Math.random() < crackDebt ? 1 : 0)); while (n >= 1 || Math.random() < n) { S.sound.crack(Math.random() * 1.6 - .8, 0, false); crackDebt--; n--; if (n <= 0) break; }
-  dripDebt = Math.min(dripDebt, 9); if (dripDebt > 0 && Math.random() < dt * 9) { S.sound.drip(Math.random() * 1.4 - .7); dripDebt--; }
+  sprinkle(dt);
 }
 
 function step(dt) {
@@ -120,7 +143,7 @@ function step(dt) {
     for (const h of HALTS) if (!S.done.has(h) && S.d <= h.d && to >= h.d) { to = h.d; S.done.add(h); S.halt = h; S.haltLeft = h.s; S.v = 0; say(h.t); if (h.met) meet(h.met, h.d); break; }
     S.d = Math.min(to, END); if (S.d >= END) ended();
   }
-  if (S.phase === 'years') years(dt); if (S.phase === 'told') told(dt);
+  if (S.phase === 'years') years(dt); if (S.phase === 'told') told(dt); if (S.phase === 'give') giving(dt); else if (S.calc > 0) S.calc = Math.max(0, S.calc - dt / 1.2);
   S.spin *= Math.exp(-dt * 2.6); S.angle += (S.spin + (still || S.drag ? 0 : .030)) * dt;
   for (const p of S.pulses) p.t += dt; S.pulses = S.pulses.filter(p => p.t < 4.5);
   const c = want(); if (!S.cam) S.cam = c; const q = 1 - Math.exp(-dt * 1.7); for (const n in c) S.cam[n] += (c[n] - S.cam[n]) * q;
@@ -129,14 +152,81 @@ function step(dt) {
 /* the two have met: from the depth where the last thawed rock froze a stroke runs through the ice, up and down, and the tone lands there */
 function meeting(h, d) { const a = h.at(d - 1); return a.state === 'open' ? (a.frost || a.ice || 2) : 3; }
 function meet(h, d) { const z = meeting(h, d), k = h === R ? 1 : 0; S.pulses.push({ k, z, up: 0, down: h.bottom, t: 0, ends: 'rock' }); if (S.sound) S.sound.met(z, (k ? .35 : -.35) * open()); }
-function ended() { S.phase = 'end'; S.run = false; $('play').textContent = 'Run'; $('play').setAttribute('aria-pressed', 'false'); act('Knock on every New Year’s Day'); }
+function ended() { S.phase = 'end'; S.run = false; $('play').textContent = 'Run'; $('play').setAttribute('aria-pressed', 'false'); act('Give it a winter'); S.next = 0; }
+
+/* The mountain gets its own years again. Each slice above it is one of them, a winter and the summer after it, and shows the first hole on the day on which that
+   winter's ice stood deepest, in its colours, for it was read. What the mountain does with a year is calculated, and lit in one colour. */
+const GV = { buf: new Float32Array(A.P * A.ROWS * 4), lit: new Float32Array(A.P), show: null, next: 0, strokes: [], queue: [], acc: 0, rate: 0, slow: 0, wait: 0, row: false, once: false, gap: 0, pend: null }, SINCE = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+function deepest(y) { const c = L.closes(y), a = day((y - 1) + '-10-01'), b = Math.min(END, day(y + '-06-30')); if (c != null) { let e = c; while (e < b && L.at(e + 1).state === 'closed') e++; return Math.round((c + e) / 2); } let best = 99, on = a; for (let d = a; d <= b; d++) { const g = L.at(d); if (g.state === 'open' && g.gap < best) { best = g.gap; on = d; } } return on; }
+(function slides() { for (let y = 2000; y <= 2025; y++) { const read = A.YEARS.some(v => v.y === y), b = document.createElement(read ? 'button' : 'div'); b.className = read ? 'slide' : 'slide none'; b.dataset.y = y; if (read) { b.setAttribute('aria-label', 'Give it ' + y); b.addEventListener('click', () => give(y)); } b.append(document.createElement('canvas')); const t = document.createElement('span'); t.textContent = y; b.append(t); if (!read) { const u = document.createElement('i'); u.className = 'unseen'; u.textContent = ', not read well enough to give'; b.append(u); } $('slides').append(b); } })();
+/* the first hole as it was read in one winter, drawn a × h pixels large at so many pixels to the metre; a year too little read is grey, as everywhere here */
+function winterIce(cv, y, a, h, ppm, cx, top) {
+  M.fill(I.state, deepest(y)); I.state.fill(0, 512 * 4); if (!A.YEARS.some(v => v.y === y)) for (let i = 0; i < 256; i++) I.state[i * 4 + 2] = 0; cv.width = a; cv.height = h;
+  I.draw({ panes: [{ x: 0, w: 3 * a / ppm + 9, foot: 13.6, open: 1 }, { x: 0, w: 0, foot: 1, open: 0 }], box: [a, h], angle: .32, year: y - 1998, melt: 1, gate: 0, sky: [.05, .05, .05], cx, top, ppm, floor: 1e6 }); cv.getContext('2d').drawImage(canvas, 0, canvas.height - h, a, h, 0, 0, a, h);
+}
+function paintSlides() {
+  if (!I) return; for (const b of $('slides').children) { const cv = b.firstChild, y = +b.dataset.y, r = cv.getBoundingClientRect(), a = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr)); if (cv.width === a && cv.height === h && cv.dataset.done) continue;
+    winterIce(cv, y, a, h, h / 12.4, (y % 7) * .4 - 1.2, .42); cv.dataset.done = 1; }
+}
+/* a year is first laid on the mountain as it was read, in its colours, at the depth where it was; then it sinks in and the calculation starts */
+function lay(y) {
+  if (!I || !S.cam) return; const c = S.cam, a = Math.min(canvas.width, Math.round(CW * c.ppm * dpr)), h = Math.min(canvas.height, Math.round(13 * c.ppm * dpr)), r = slideOf(y).firstChild.getBoundingClientRect(), t = stage.getBoundingClientRect(), quick = GV.row || GV.queue.length > 0;
+  winterIce($('laid'), y, a, h, c.ppm * dpr, 0, 0); GV.show = { y, t: 0, w: a / dpr, h: h / dpr, from: [r.left - t.left, r.top - t.top, r.width, r.height], grow: still ? 0 : quick ? .38 : .55, stay: quick ? .28 : A.n ? .8 : 1.5, sink: quick ? .45 : .7 }; $('laid').hidden = false; placeLaid();
+}
+function placeLaid() {
+  const g = GV.show, e = $('laid'); if (!g) { if (!e.hidden) e.hidden = true; return; } const c = S.cam, x = w / 2 - c.cx * c.ppm - g.w / 2, y = -c.top * c.ppm, q = g.grow ? ease(0, g.grow, g.t) : 1, out = ease(g.grow + g.stay, g.grow + g.stay + g.sink, g.t), f = g.from;
+  e.style.width = g.w + 'px'; e.style.height = g.h + 'px'; e.style.opacity = (still ? Math.min(1, g.t / .3) : 1) * (1 - out); e.style.transform = `translate(${mix(f[0], x, q)}px, ${mix(f[1], y, q) + (still ? 0 : out * 26)}px) scale(${mix(f[2] / g.w, 1, q)}, ${mix(f[3] / g.h, 1, q)})`;
+}
+function startGiving() {
+  setRun(false); S.phase = 'give'; S.d = END; S.halt = null; S.pulses = []; A.start(); Object.assign(GV, { strokes: [], queue: [], acc: 0, rate: 0, slow: 0, wait: 0, row: false, once: false, all: false, told: false, pend: null, show: null, next: 0, rest: 0 }); GV.lit.fill(0); act(''); tools(true); say('The readings end here. What comes now is calculated, so the light has one colour.'); words(); marks();
+}
+function giving(dt) {
+  for (const k of GV.strokes) k.t += dt; GV.strokes = GV.strokes.filter(k => k.t < 4);
+  if (S.calc < 1) { S.calc = Math.min(1, S.calc + dt / (still ? 1.2 : 3.4)); if (S.calc >= 1) { $('slides').hidden = false; paintSlides(); GV.wait = 1.6; GV.pend = () => say('Above hang the mountain’s own years, each a winter and the summer after it. Press one to give it back.'); } return; }
+  if (GV.wait > 0) { GV.wait -= dt; if (GV.wait <= 0 && GV.pend) { const p = GV.pend; GV.pend = null; p(); } }
+  for (let c = 0; c < A.P; c++) GV.lit[c] += (A.hit[c] - GV.lit[c]) * Math.min(1, dt * (A.hit[c] ? 10 : 3));
+  if (GV.show) { GV.show.t += dt; if (GV.show.t > GV.show.grow + GV.show.stay + GV.show.sink) GV.show = null; }
+  if (!A.year && !GV.next) { if (!GV.queue.length || GV.rest > 0 && (GV.rest -= dt) > 0) return; GV.next = GV.queue.shift(); lay(GV.next); marks(); if (!GV.row) say(''); }
+  if (GV.next) { if (GV.show && GV.show.t < GV.show.grow + GV.show.stay) return; A.give(GV.next); GV.next = 0; GV.acc = 0; GV.gap = mid(A.gap); marks(); }
+  GV.slow = Math.max(0, GV.slow - dt); const r = GV.row ? 125 : GV.queue.length ? 170 : 76; GV.rate += ((GV.slow > 0 ? r * .26 : r) - GV.rate) * Math.min(1, dt * 7); GV.acc += dt * GV.rate;
+  while (GV.acc >= 1 && A.year) { GV.acc -= 1; for (const m of A.step()) { GV.strokes.push({ c: m.c, z: m.z, t: 0 }); GV.slow = GV.row ? .16 : .6; if (S.sound) S.sound.note(m.z, m.c / (A.P - 1) * 1.5 - .75); }
+    if (!GV.all && A.shut() === A.P) { GV.all = true; if (S.sound) S.sound.met(mid(A.mid), 0); if (!GV.row) for (let c = 0; c < A.P; c++) GV.strokes.push({ c, z: A.mid[c], t: -Math.abs(c - A.P / 2) * .012 }); } else if (GV.all && A.shut() < A.P / 2) GV.all = false;
+    const g = mid(A.gap); if (S.sound && S.ear) { if (g < GV.gap) crackDebt += (GV.gap - g) * 14; if (g > GV.gap) dripDebt += (g - GV.gap) * 2.6; } GV.gap = g; }
+  sprinkle(dt); if (!A.year) yearDone();
+}
+function yearDone() {
+  const y = A.given[A.given.length - 1], n = A.count(), nm = k => (NUM[k] || String(k)).toLowerCase(); marks(); GV.rest = .15;
+  if (GV.row) { if (GV.queue.length) return; GV.row = false; say(n ? `The years since 2018, once more. It closed last in ${n} of ${A.P} calculations.` : `The years since 2018, once more. Open again, in all ${A.P} calculations.`);
+    GV.wait = 6; GV.pend = () => { whom(true); say('By this calculation the last year that would close it ended in September 2017. A child of eight has not lived through one.'); act('Could one have told?'); S.next = 1; }; return; }
+  if (GV.queue.length) return;
+  if (n === A.P && !GV.once) { GV.once = true; say(A.n === 1 ? `Closed in all ${A.P}, by a single winter.` : `Closed in all ${A.P}, after ${nm(A.n)} of its years.`); GV.wait = 3.4; GV.pend = () => { act('Now the years since 2018, as they came'); S.next = 4; }; return; }
+  if (n === A.P) say(`Closed again, in all ${A.P}.`); else if (n) { say(GV.told ? `${y} closed it in ${n} of ${A.P}.` : `The window is ${A.P} calculations, one to a slit. ${y} closed ${n === 1 ? 'one' : n} of them.`); GV.told = true; }
+  else { const f = mid(A.deep), o = mid(A.min); say(`${y}. The frost came down ${m1(f)} metres. ${m1(o)} metres below it stayed thawed.${A.n >= 3 && !GV.once && A.given.every(v => v >= 2010) ? ' Try an older year.' : ''}`); }
+  if (A.n >= 5 && !GV.once && !S.act) { act('Could one have told?'); S.next = 1; }
+}
+function give(y) { if (S.phase !== 'give' || S.calc < 1 || GV.row) return; GV.pend = null; GV.wait = 0; GV.queue.push(y); whom(false); act(''); words(); }
+const slideOf = y => $('slides').querySelector(`[data-y="${y}"]`);
+/* which year the mountain is having, and how often it has had each */
+function marks() { const now = GV.next || (A.year ? A.given[A.given.length - 1] : 0); for (const b of $('slides').querySelectorAll('button')) { const y = +b.dataset.y, n = A.given.filter(v => v === y).length; b.classList.toggle('now', y === now); b.classList.toggle('had', n > 0); b.setAttribute('aria-label', 'Give it ' + y + (n ? `, given ${n === 1 ? 'once' : n + ' times'}` : '')); } }
+function theYearsSince() { act(''); GV.pend = null; GV.wait = 0; GV.row = true; GV.queue = SINCE.slice(); say('The years since 2018, as they came.'); }
+/* only the years that would close it in every calculation stay lit */
+function whom(on) { stage.classList.toggle('whom', on); for (const b of $('slides').children) { const v = window.YEARS_AGAIN.closes[b.dataset.y]; b.classList.toggle('would', !!v && v[0] === A.P); } }
+const hang = () => { $('slides').style.top = topPx + 'px'; };
+function tools(on) { for (const i of ['play', 'back', 'next', 'when']) $(i).hidden = on; for (const i of ['return', 'afresh']) $(i).hidden = !on; $('slides').hidden = true; GV.show = null; $('laid').hidden = true; stage.classList.toggle('giving', on); whom(false); fit(); }
+function giveWords() {
+  if (GV.next) { $('date').textContent = 'The winter of ' + GV.next; $('first').textContent = 'as the first hole was read on ' + long(deepest(GV.next)); $('second').textContent = ''; return; }
+  const n = A.n, t = new Date(Date.UTC(2001, 9, 1) + Math.max(0, Math.floor(A.k)) * 864e5), y = A.given[n - 1], shut = A.count(), g = mid(A.gap);
+  $('date').textContent = !n ? 'After the readings' : A.year ? `Year ${n}, ${t.getUTCDate()} ${MONTH[t.getUTCMonth()]}` : n === 1 ? 'After one year' : `After ${(NUM[n] || String(n)).toLowerCase()} years`;
+  $('first').textContent = !n ? 'Nothing given yet' : A.year ? `${y} again` : (n > 3 ? '… ' : '') + A.given.slice(-3).join(', ');
+  $('second').textContent = !n ? '' : shut ? `Closed in ${shut} of ${A.P}` + (A.year ? '' : shut === A.P ? `, then thawed ${m1(A.edges()[1])} m` : '') : A.year ? `Gap of ${m1(g)} m` : `Closed in none of the ${A.P}`;
+}
 
 /* every New Year's Day on which the first hole was read, one knock each */
-function startYears() { S.phase = 'years'; S.ny = -1; S.nyWait = .2; S.halt = null; say(''); act(''); if (S.sound) S.sound.edges(0, 0, 0); }
+function startYears() { setRun(false); tools(false); S.phase = 'years'; S.ny = -1; S.nyWait = .2; S.halt = null; say(''); act(''); if (S.sound) S.sound.edges(0, 0, 0); }
 function years(dt) {
   S.nyWait -= dt; if (S.nyWait > 0) return; S.ny++;
   if (S.ny < NY.length) { const n = NY[S.ny]; S.d = n.d; if (!S.ny) S.cam = want(); S.pulses = []; knock(0, .1); S.nyWait = S.ny < 3 ? 1.75 : S.ny > NY.length - 4 ? 1.9 : 1.05; return; }
-  S.phase = 'free'; S.d = day('2025-01-01'); say(verdict()[0]); act('Could one have told?'); S.next = 1;
+  S.phase = 'free'; S.d = day('2025-01-01'); say(verdict()[0]); act('Does the width tell?'); S.next = 2;
 }
 /* one New Year's Day and two gaps, twenty metres apart: the clock runs on to April, the wider one closes, the other does not */
 function told(dt) {
@@ -146,7 +236,7 @@ function told(dt) {
   if (S.told === 1) { S.d = PAIR; before = [null, null]; S.pulses = []; knock(0, .1); knock(1, .1); say(v[1]); S.toldWait = 6.5; }
   else if (S.told === 2) say('');
   else if (S.told === 3) { meet(L, LAST_L); say(v[2]); S.toldWait = 4; }
-  else { S.phase = 'free'; act('Go through the years again'); S.next = 2; }
+  else { S.phase = 'free'; act('Go through the years again'); S.next = 3; }
 }
 function verdict() {
   const o = NY.filter(n => n.state === 'open'), c = o.filter(n => n.closed != null), never = o.filter(n => n.closed == null), a = L.at(PAIR), b = R.at(PAIR);
@@ -158,10 +248,10 @@ function verdict() {
 /* the moving picture */
 let raf = 0; function loop(t) { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - (S.last || t)) / 1000); S.last = t; step(dt); draw(); if ((S.frame++ & 1) === 0 && S.phase !== 'gate') words(); }
 function go() { if (!raf && !S.manual) { S.last = 0; raf = requestAnimationFrame(loop); } }
-const act = t => { $('act').hidden = !t; if (t) $('act').textContent = t; fit(); };
-function setRun(on) { if (on && S.d >= END) { S.d = START; S.done.clear(); S.phase = 'run'; act(''); } if (on && S.phase !== 'run') { S.phase = 'run'; act(''); S.done = new Set(HALTS.filter(h => h.d < S.d)); } S.run = on; $('play').textContent = on ? 'Stop' : 'Run'; $('play').setAttribute('aria-pressed', String(on)); if (on) { S.halt = null; say(''); } }
+const act = t => { S.act = t; $('act').hidden = !t; if (t) $('act').textContent = t; fit(); };
+function setRun(on) { if (on) tools(false); if (on && S.d >= END) { S.d = START; S.done.clear(); S.phase = 'run'; act(''); } if (on && S.phase !== 'run') { S.phase = 'run'; act(''); S.done = new Set(HALTS.filter(h => h.d < S.d)); } S.run = on; $('play').textContent = on ? 'Stop' : 'Run'; $('play').setAttribute('aria-pressed', String(on)); if (on) { S.halt = null; say(''); } }
 function jump(d) { S.d = clamp(d, 0, END); S.v = 0; S.halt = null; before = [null, null]; S.done = new Set(HALTS.filter(h => h.d < S.d)); if (S.phase === 'years' || S.phase === 'told') S.phase = 'free'; words(); if (S.phase === 'end' && S.d < END) S.phase = 'free'; }
-function look(d) { setRun(false); S.phase = 'free'; act('Knock on every New Year’s Day'); S.next = 0; jump(d); }
+function look(d) { setRun(false); tools(false); S.phase = 'free'; act('Give it a winter'); S.next = 0; jump(d); }
 function winter(dir) {                                             // the day a winter closed, or the day its gap was smallest
   let y = M.winterOf(S.d) + dir; y = clamp(y, 1999, 2025); let c = L.closes(y); if (y >= 2022 && R.closes(y) != null) c = R.closes(y);
   let t; if (c == null) { const h = y >= 2020 ? R : L; let best = 99; for (let d = day((y - 1) + '-12-01'); d <= Math.min(END, day(y + '-06-30')); d++) { const a = h.at(d); if (a.state === 'open' && a.gap < best) { best = a.gap; c = d; } } t = c == null ? '' : `${long(c)}. The nearest they came that winter: ${m1(best)} metres apart.`; } else t = long(c) + (c > GONE ? '. The first hole froze to its foot.' : '. They met.');
@@ -176,16 +266,17 @@ function ear() { $('ear').textContent = S.ear ? 'Sound on' : 'Sound off'; $('ear
 $('enter').addEventListener('click', () => enter(true)); $('quiet').addEventListener('click', () => enter(false));
 $('play').addEventListener('click', () => setRun(!S.run)); $('back').addEventListener('click', () => winter(-1)); $('next').addEventListener('click', () => winter(1));
 $('when').addEventListener('input', e => { look(+e.target.value); say(''); });
-$('act').addEventListener('click', () => { if (S.phase === 'free' && S.next === 1) { S.phase = 'told'; S.told = 0; S.toldWait = .1; act(''); } else if (S.next === 2) { S.next = 0; S.d = START; S.done.clear(); setRun(true); act(''); } else startYears(); });
+$('act').addEventListener('click', () => { const n = S.next; if (n === 4) theYearsSince(); else if (n === 3) { S.next = 0; S.d = START; S.done.clear(); setRun(true); act(''); } else if (n === 2) { S.phase = 'told'; S.told = 0; S.toldWait = .1; act(''); } else if (n === 1) startYears(); else startGiving(); });
+$('return').addEventListener('click', () => { look(END); say(''); }); $('afresh').addEventListener('click', () => { const c = S.calc; startGiving(); S.calc = Math.min(c, .999); });
 $('ear').addEventListener('click', async () => { if (!S.sound) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const ctx = new C(); S.sound = window.CrossedSound(ctx); if (ctx.state === 'suspended') await ctx.resume(); } S.ear = !S.ear; S.sound.on(S.ear, .1); ear(); });
 
 /* the hands */
 let hold = null; const at = e => { const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, c = S.cam; return { x: c.cx + (x - w / 2) / c.ppm, z: c.top + y / c.ppm }; };
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); hold = { x: e.clientX, y: e.clientY, t: performance.now(), far: 0, lx: e.clientX, lt: performance.now() }; S.drag = true; S.spin = 0; });
 canvas.addEventListener('pointermove', e => { if (!hold) return; const dx = e.clientX - hold.lx, n = performance.now(); hold.far = Math.max(hold.far, Math.hypot(e.clientX - hold.x, e.clientY - hold.y)); if (hold.far > 6) { S.angle += dx * .0052; S.spin = mix(S.spin, dx * .0052 / Math.max(.008, (n - hold.lt) / 1000), .4); } hold.lx = e.clientX; hold.lt = n; });
-const up = e => { if (!hold) return; const tap = hold.far <= 6 && performance.now() - hold.t < 600; S.drag = false; if (performance.now() - hold.lt > 90) S.spin = 0; S.spin = clamp(S.spin, -4, 4); hold = null; if (tap && e.type === 'pointerup' && S.phase !== 'gate') { const p = at(e), k = S.d >= SECOND && p.x > 0 ? 1 : 0; knock(k, clamp(p.z, .1, 23)); } };
+const up = e => { if (!hold) return; const tap = hold.far <= 6 && performance.now() - hold.t < 600; S.drag = false; if (performance.now() - hold.lt > 90) S.spin = 0; S.spin = clamp(S.spin, -4, 4); hold = null; if (tap && e.type === 'pointerup' && S.phase !== 'gate') { const p = at(e), k = S.d >= SECOND && p.x > 0 ? 1 : 0; knock(k, clamp(p.z, .1, 23), p.x); } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-canvas.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { S.angle += (e.key === 'ArrowLeft' ? -1 : 1) * .11; e.preventDefault(); } else if ((e.key === ' ' || e.key === 'Enter') && S.phase !== 'gate') { knock(0, .1); if (S.d >= SECOND) setTimeout(() => knock(1, .1), 420); e.preventDefault(); } });
+canvas.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { S.angle += (e.key === 'ArrowLeft' ? -1 : 1) * .11; e.preventDefault(); } else if ((e.key === ' ' || e.key === 'Enter') && S.phase !== 'gate') { knock(0, .1); if (S.d >= SECOND && S.phase !== 'give') setTimeout(() => knock(1, .1), 420); e.preventDefault(); } });
 stage.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('about').hidden) about(false); });
 
 /* the text */
@@ -193,16 +284,17 @@ let came = null; function about(on) { const a = $('about'); if (on) { came = doc
 $('more').addEventListener('click', () => about(true)); $('more-gate').addEventListener('click', () => about(true)); $('close').addEventListener('click', () => about(false));
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { about(false); if (S.phase === 'gate') enter(false); look(day(b.dataset.go)); say(''); }));
 (function table() {
+  const again = y => { const v = window.YEARS_AGAIN.closes[y]; return !v ? 'not given' : v[0] === A.P ? `after ${v[1]} winters at most` : v[0] ? `in ${v[0]} of ${A.P}` : `in none of ${A.P}`; };
   const b = $('winters'), row = (c, h) => c === undefined ? 'not read' : c === null ? 'did not meet' : (h.at(c - 1).state === 'not read' ? 'by ' : '') + long(c);
-  for (const n of WINTERS) { const tr = document.createElement('tr'), ny = NY.find(x => x.y === n.y); [`${n.y - 1}/${String(n.y).slice(2)}`, ny ? (ny.state === 'open' ? (footOpen(L, ny.d) ? 'open to its foot, ' : 'open, ') + m1(ny.gap) + ' m' : 'closed') : 'not read', row(n.left, L), n.y < 2020 ? '' : row(n.right, R)].forEach((t, i) => { const c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.append(c); }); b.append(tr); }
+  for (const n of WINTERS) { const tr = document.createElement('tr'), ny = NY.find(x => x.y === n.y); [`${n.y - 1}/${String(n.y).slice(2)}`, ny ? (ny.state === 'open' ? (footOpen(L, ny.d) ? 'open to its foot, ' : 'open, ') + m1(ny.gap) + ' m' : 'closed') : 'not read', row(n.left, L), n.y < 2020 ? '' : row(n.right, R), again(n.y)].forEach((t, i) => { const c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.append(c); }); b.append(tr); }
   $('count').textContent = verdict()[0];
 })();
 
-window.addEventListener('resize', () => { size(); S.cam = want(); if (S.manual) draw(); });
+window.addEventListener('resize', () => { size(); S.cam = want(); if (!$('slides').hidden) paintSlides(); if (S.manual) draw(); });
 const bar = () => { const t = stage.getBoundingClientRect().top + scrollY; document.documentElement.style.setProperty('--above', Math.max(0, Math.round(t)) + 'px'); };
 function begin() { bar(); size(); S.cam = want(); if (!I) { stage.classList.add('flat'); about(true); return; } draw(); go(); }
 /* for check.mjs: stop the clock and set it by hand */
-window.POLARS = { S, M, NY, WINTERS, HALTS, verdict, knock, long, day, iso, get I() { return I; }, geometry: () => ({ W, MU, w, H, dpr, floorPx, topPx, cam: Object.assign({}, S.cam), paneX: [paneX(0), paneX(1)] }),
+window.POLARS = { S, M, A, GV, NY, give, startGiving, theYearsSince, look, deepest, WINTERS, HALTS, verdict, knock, long, day, iso, get I() { return I; }, geometry: () => ({ W, MU, CW, w, H, dpr, floorPx, topPx, cam: Object.assign({}, S.cam), paneX: [paneX(0), paneX(1)] }),
   hold() { S.manual = true; cancelAnimationFrame(raf); raf = 0; }, set(d, o) { this.hold(); S.d = d; S.halt = null; Object.assign(S, o || {}); S.cam = want(); draw(); words(); }, tick(dt) { step(dt); draw(); words(); }, pass(s) { for (let t = 0; t < s; t += 1 / 30) step(1 / 30); words(); }, startYears, want, draw, enter, ended, setRun };
 if (document.fonts && document.fonts.load) Promise.race([Promise.all([document.fonts.load('900 extra-condensed 100px Archivo', 'CROSSED POLARS'), document.fonts.load('400 16px Archivo')]), new Promise(r => setTimeout(r, 2500))]).then(begin, begin); else begin();
 })();

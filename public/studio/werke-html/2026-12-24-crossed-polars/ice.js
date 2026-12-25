@@ -7,6 +7,10 @@
    eye's colour matching functions (the fits of Wyman, Sloan and Shirley 2013). Liquid water does not turn light: it stays
    black at every α.
    What is measured: where there is ice and where not, and which winter's ice it is (the state texture, made in work.js).
+   What is calculated is lit by one colour only, sodium light of 589 nm: a crystal is then bright or dark and has no colour. The slice is
+   thinner there, 0.21 mm, so that no crystal is dark at every angle. The window is then 48 slits side by side, one for each calculation
+   (again.js). A slit stands in a low light until the frosts meet in its calculation; then it is lit from top to foot, until the next
+   winter begins. The rock around keeps no colour: the lamp is on the ice.
    What is drawn by lot: the crystals, their places, sizes and axes, and the raggedness of the frost's edge. */
 (function () {
 'use strict';
@@ -42,7 +46,8 @@ void main(){ vec2 u=gl_FragCoord.xy/uN; float e=1./uN; float h=hgt(u),x=hgt(u+ve
 const MAIN = HEAD + `
 uniform vec2 uRes; uniform vec4 uCam; uniform vec4 uGeo; uniform vec2 uBottom; uniform vec4 uReg;
 uniform float uAng,uYear,uMelt,uGate,uExpo; uniform vec3 uSky; uniform int uLit;
-uniform sampler2D uState,uSlate,uLut,uMask,uLight;
+uniform float uOne,uSum; uniform vec2 uOpen;                        // one colour or all; the readings or the calculation; how far each window stands open
+uniform sampler2D uState,uSlate,uLut,uMask,uLight,uCalc;
 float slow(vec2 p){ return texture(uSlate,p).a; }
 struct Cell{ ivec2 id; float e; vec2 c; };              // which, how far from its border, and the way to its middle
 Cell cell(vec2 q,int s){ ivec2 b=ivec2(floor(q)),w=b; vec2 f=q-vec2(b),m=vec2(0.); float a=9.,c=9.;
@@ -50,48 +55,58 @@ Cell cell(vec2 q,int s){ ivec2 b=ivec2(floor(q)),w=b; vec2 f=q-vec2(b),m=vec2(0.
     if(d<a){ c=a; a=d; w=b+o; m=r; } else if(d<c) c=d; }
   return Cell(w,sqrt(c)-sqrt(a),m); }
 /* the mountain at one depth: temperature, whose ice (-1 thawed, 0 never thawed since the readings began, n the nth winter), read or not, how fresh */
-vec4 st(float z,int k){ float t=clamp(z*10.,0.,250.); int i=int(t); float f=t-float(i); vec4 a=texelFetch(uState,ivec2(i,k),0),b=texelFetch(uState,ivec2(i+1,k),0);
+int one=0;                                                          // which of the 48 calculations this place belongs to
+vec4 calc(float x,float z){ float t=clamp(z*10.,0.,249.); int i=int(t); float T=mix(texelFetch(uCalc,ivec2(i,one),0).x,texelFetch(uCalc,ivec2(i+1,one),0).x,t-float(i));
+  float q=slow(vec2(z,x)*.33+.37)-.5; vec4 r=texelFetch(uCalc,ivec2(clamp(t+q*16.,0.,249.),one),0);                 // whose ice: from the neighbourhood, so that no border is a ruled line
+  return vec4(T,T>=0.?-1.:r.y<-.5?uYear:r.y,1.,r.z); }
+float calcRing(float z){ return texelFetch(uCalc,ivec2(clamp(z*10.,0.,249.),one),0).w; }
+vec4 st(float x,float z,int k){ if(uSum>.5&&k==0) return calc(x,z); float t=clamp(z*10.,0.,250.); int i=int(t); float f=t-float(i); vec4 a=texelFetch(uState,ivec2(i,k),0),b=texelFetch(uState,ivec2(i+1,k),0);
   vec4 r=f<.5?a:b; r.x=mix(a.x,b.x,f); return r; }
 float ring(float z,int k){ float t=clamp(z*10.,0.,250.); int i=int(t); return mix(texelFetch(uState,ivec2(i,k+2),0).x,texelFetch(uState,ivec2(i+1,k+2),0).x,t-float(i)); }
-float vein(float T){ return .030+.50*exp(T/.07); }                 // the nearer to melting, the wider the water between the crystals
+float vein(float T,float hit){ return (.030+(uSum>.5?.38:.50)*exp(T/.07))*(1.-.62*clamp(hit,0.,1.)); }     // the nearer to melting, the wider the water between the crystals; a stroke draws them together
 vec3 crystal(vec3 h,float e,float g,vec2 p,float hit){
   float c=2.*h.x-1.,s2=1.-c*c;                                     // an axis, every direction as likely as any other
   float phi=h.y*PI+.55*(slow(p*.071+h.yz)-.5);                     // a crystal under load is bent a little
   float rim=smoothstep(g,g+.16,e);
   float gam=770.*s2*(.94+.12*h.z)*(.30+.70*rim)*(.97+.06*slow(p*.19+h.xz))+hit*460.;
   float b=sin(2.*(phi-uAng)); b=mix(b*b,1.,clamp(hit*.8,0.,.85));
-  return texture(uLut,vec2(clamp(gam/1200.,0.,1.),.5)).rgb*b*(1.+hit*.9); }
+  vec3 all=texture(uLut,vec2(clamp(gam/1200.,0.,1.),.5)).rgb; if(uOne<.001) return all*b*(1.+hit*.9);
+  float q=sin(PI*(gam-hit*460.)*.383/589.); return mix(all,vec3(1.,.50,.040)*(q*q*1.60+hit*.55),uOne)*b*(1.+hit*.9); }
 /* colour that comes through the ice at p (metres: across, down) in hole k */
 vec3 through(vec2 p,int k,float px){
   float K=float(k), wob=((slow(vec2(p.x*.050,.31+K*.23))-.5)*1.5+(slow(vec2(p.x*.31,.83+K*.11))-.5)*.35)*smoothstep(.0,1.6,p.y);   // no front in rock is level
-  vec2 at=p; p.y+=wob; vec4 d=st(p.y,k);
+  bool sum=uSum>.5&&k==0; float lamp=1.;
+  if(sum){ wob=0.; float u=clamp((p.x-uGeo.x)/uGeo.y+.5,0.,.99999)*48.,s=uGeo.y/48.,e=min(fract(u),1.-fract(u))*s,g=.065*s+.45*px; one=int(u);   // one slit for each calculation, its edges its own
+    lamp=mix(.17,1.32,texelFetch(uCalc,ivec2(250,one),0).w)*smoothstep(g,g+px*1.3,e); }
+  vec2 at=p; p.y+=wob; vec4 d=st(p.x,p.y,k);
   vec2 w=vec2(slow(p*.047+vec2(.13,.71)*float(k+1)),slow(p*.047+vec2(.57,.29)*float(k+1)))-.5;
   vec2 fine=vec2(slow(p*.21),slow(p*.21+.4))-.5;
   // the old ice: large grains, grown into one another; a grain goes as a whole, when the thaw has reached its middle
-  Cell o=cell(p*vec2(.98,.86)+w*2.6+fine*.75,11+k); vec3 ho=h3(o.id,31+k); float zc=p.y+o.c.y/.86; vec4 so=st(max(zc,.0),k);
+  Cell o=cell(p*vec2(.98,.86)+w*2.6+fine*.75,11+k); vec3 ho=h3(o.id,31+k); float zc=p.y+o.c.y/.86; vec4 so=st(p.x+o.c.x/.98,max(zc,.0),k);
   // this winter's ice, or an earlier one's: columns that grew down from the cold, their middles first
   float y=d.y>.5?d.y:uYear; int Y=int(y); float lean=(h3(ivec2(Y,3),5).x-.5)*.34;
-  Cell n=cell(vec2(p.x*2.35+p.y*lean,p.y*.30)+w*vec2(1.5,.2)+fine*vec2(.42,.05),100+Y*4+k); vec3 hn=h3(n.id,200+Y*4+k); float tip=max(0.,.60-n.e); vec4 sn=st(p.y+(hn.z-.5)*.8+tip*1.15,k),sa=st(max(p.y+(hn.x-.5)*.6-tip*.9,.02),k);
-  float hit=ring(at.y,k);
+  Cell n=cell(vec2(p.x*2.35+p.y*lean,p.y*.30)+w*vec2(1.5,.2)+fine*vec2(.42,.05),100+Y*4+k); vec3 hn=h3(n.id,200+Y*4+k); float tip=max(0.,.60-n.e); float xn=p.x+n.c.x/2.35; vec4 sn=st(xn,p.y+(hn.z-.5)*.8+tip*1.15,k),sa=st(xn,max(p.y+(hn.x-.5)*.6-tip*.9,.02),k);
+  float hit=sum?calcRing(at.y):ring(at.y,k);
   if(d.z<.5){                                                      // nobody read: the second filter is missing, ice and water look alike
     float e=min(o.e,1.); return vec3(.115,.120,.128)*(.72+.28*smoothstep(.0,.09,e))*(.8+.5*slow(p*.09)); }
   float aa=px*1.6; vec3 c=vec3(0.);
-  if(so.y>-.5&&so.y<.5){ float g=vein(min(mix(so.x,d.x,.4),0.)); c=crystal(ho,o.e,g,p,hit)*smoothstep(g-aa,g+aa,o.e); }
-  else if(sn.y>-.5&&d.y>-.5&&(sa.y>-.5||p.y<.35)){ float g=vein(min(max(sn.x,d.x),0.)); c=crystal(hn,n.e,g,p,hit)*smoothstep(g-aa*1.6,g+aa*1.6,n.e)*(1.+1.4*sn.w); }
-  return c*(.86+.28*slow(p*.031)); }
+  if(so.y>-.5&&so.y<.5){ float g=vein(min(mix(so.x,d.x,.4),0.),hit); c=crystal(ho,o.e,g,p,hit)*smoothstep(g-aa,g+aa,o.e); }
+  else if(sn.y>-.5&&d.y>-.5&&(sa.y>-.5||p.y<.35)){ float g=vein(min(max(sn.x,d.x),0.),hit); c=crystal(hn,n.e,g,p,hit)*smoothstep(g-aa*1.6,g+aa*1.6,n.e)*(1.+1.4*sn.w); }
+  return c*(.86+.28*slow(p*.031))*lamp; }
 float edge(vec2 p,float s){ return (slow(vec2(p.y*.09,s))-.5)*.60+(slow(vec2(p.y*.41,s+.3))-.5)*.30; }
 /* how far p lies outside pane k (negative: inside) */
-float outside(vec2 p,int k){ float hw=.5*uGeo.x*(k==0?1.:uGeo.w); float cx=k==0?uGeo.y:uGeo.z; float s=p.x-cx;
-  float a=abs(s)-hw-edge(p,s<0.?.11+.2*float(k):.63+.2*float(k))*min(1.,hw); float b=p.y-(k==0?uBottom.x:uBottom.y)-edge(p.yx*vec2(1.,1.),.37)*.8; return max(a,b); }
+float outside(vec2 p,int k){ float hw=.5*(k==0?uGeo.y:uGeo.w); float cx=k==0?uGeo.x:uGeo.z; float s=p.x-cx;
+  float a=abs(s)-hw-edge(p,s<0.?.11+.2*float(k):.63+.2*float(k))*min(1.,hw)*(k==0?1.-.9*uSum:1.); float b=p.y-(k==0?uBottom.x:uBottom.y)-edge(p.yx*vec2(1.,1.),.37)*.8; return max(a,b); }
+vec3 grey(vec3 c,float a){ return mix(c,vec3(dot(c,vec3(.30,.55,.15))),a*uOne); }                  // the calculated part: colour in the ice alone
 vec2 lightUv(vec2 p){ return (p-uReg.xy)/uReg.zw; }
 vec3 slate(vec2 p,float px){
   mat2 R=mat2(.962,.272,-.272,.962); vec2 q=R*p; vec4 a=texture(uSlate,q*.052),b=texture(uSlate,q*.171+.31);
   vec3 N=normalize(vec3((a.yz-.5)*2.3+(b.yz-.5)*1.7,.62)); float al=(.05+.22*a.x*a.x+.10*b.x)*(.75+.5*b.a);
   vec3 L=vec3(0.);
-  for(int k=0;k<2;k++){ float op=k==0?1.:uGeo.w; if(op<.01) continue; float hw=.5*uGeo.x*op,cx=k==0?uGeo.y:uGeo.z; float bt=k==0?uBottom.x:uBottom.y;
+  for(int k=0;k<2;k++){ float op=k==0?uOpen.x:uOpen.y; if(op<.01) continue; float hw=.5*(k==0?uGeo.y:uGeo.w),cx=k==0?uGeo.x:uGeo.z; float bt=k==0?uBottom.x:uBottom.y;
     vec2 c=vec2(clamp(p.x,cx-hw,cx+hw),clamp(p.y,.1,bt)); vec2 v=c-p; float s=length(v); vec2 dir=v/max(s,.001);
     vec2 inn=vec2(cx+(c.x-cx)*max(0.,1.-(.7+s*.45)/max(hw,.1)),min(c.y,bt-.6));
-    vec4 l=textureLod(uLight,lightUv(inn),clamp(2.7+log2(1.+s*1.25),0.,6.5)); vec3 E=l.rgb/max(l.a,.06);
+    vec4 l=textureLod(uLight,lightUv(inn),clamp(2.7+log2(1.+s*1.25),0.,6.5)); vec3 E=grey(l.rgb,.88)/max(l.a,.06);
     float f=1./(1.+.42*s+.10*s*s); vec3 ld=normalize(vec3(dir,.42)); float df=max(dot(N,ld),0.); vec3 hv=normalize(ld+vec3(0.,0.,1.)); float sp=pow(max(dot(N,hv),0.),46.);
     L+=E*f*op*(al*df*7.5+sp*(.6+1.2*b.x))*smoothstep(-.1,1.1,p.y); }
   L+=uSky*exp(-max(p.y,0.)*.9)*al*1.7*max(dot(N,normalize(vec3(.2,-1.,.4))),0.);
@@ -100,26 +115,26 @@ vec3 slate(vec2 p,float px){
 vec3 tone(vec3 c){ c*=uExpo; c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); c=clamp(c,0.,1.); return mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); }
 void main(){
   if(uLit==1){ vec2 p=uReg.xy+gl_FragCoord.xy/uRes*uReg.zw; float a=0.; vec3 c=vec3(0.);
-    for(int k=0;k<2;k++){ if(k==1&&uGeo.w<.01) continue; if(outside(p,k)<0.){ c=through(p,k,.05); a=1.; } } O=vec4(c,a); return; }
+    for(int k=0;k<2;k++){ if(k==1&&uOpen.y<.01) continue; if(outside(p,k)<0.){ c=through(p,k,.05); a=1.; } } O=vec4(c,a); return; }
   vec2 s=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y); float px=1./uCam.z; vec2 p=vec2(uCam.x+(s.x-.5*uRes.x)*px,uCam.y+s.y*px); vec3 col;
   float floorZ=uCam.y+uCam.w*px;
   if(p.y>floorZ){                                                  // the wet floor of the place
     float d=p.y-floorZ; vec2 m=vec2(p.x+(slow(p*vec2(.12,.7))-.5)*d*.35,floorZ-d*1.15);
     vec4 l=textureLod(uLight,lightUv(m),clamp(1.6+log2(1.+d*2.2),0.,5.)); vec4 g=texture(uSlate,p*vec2(.05,.16));
     vec4 l2=textureLod(uLight,lightUv(vec2(p.x,floorZ-1.2)),5.);
-    col=l.rgb*.34*exp(-d*uCam.z/uRes.y*7.)*(.45+1.1*g.x)+l2.rgb*.020*g.x; col*=smoothstep(0.,.10,d)*.9+.1;
+    col=grey(l.rgb,.55)*.34*exp(-d*uCam.z/uRes.y*7.)*(.45+1.1*g.x)+grey(l2.rgb,.88)*.020*g.x; col*=smoothstep(0.,.10,d)*.9+.1;
   } else {
     float skin=(slow(vec2(p.x*.021,.77))-.5)*.75+(slow(vec2(p.x*.13,.23))-.5)*.22;         // the surface of the mountain
     if(p.y<skin){ float a=clamp((skin-p.y)/1.2,0.,1.); col=uSky*(.45+.75*a); }
-    else { float a=outside(p,0),b=uGeo.w<.01?9.:outside(p,1); int k=a<b?0:1; float o=min(a,b);
+    else { float a=outside(p,0),b=uOpen.y<.01?9.:outside(p,1); int k=a<b?0:1; float o=min(a,b);
       vec3 r=slate(p,px); vec3 i=o<px*2.?through(p,k,px):vec3(0.);
       float m=smoothstep(px*.8,-px*.8,o); float lip=smoothstep(.42,0.,-o);                  // the pane sits a little way in
       col=mix(r,i*(1.-.55*lip*lip),m)*smoothstep(-.02,.10,p.y-skin); }
-    vec4 gl=textureLod(uLight,lightUv(p),5.2); col+=gl.rgb*.030;
+    vec4 gl=textureLod(uLight,lightUv(p),5.2); col+=grey(gl.rgb,.70)*.030;
   }
   if(uGate>.001){ float mk=texture(uMask,vec2(s.x,s.y)/uRes).r; float gm=textureLod(uMask,s/uRes,5.).r;
     vec2 q=p*uCam.z/uRes.y*13.; Cell c=cell(q*vec2(1.05,.8)+(vec2(slow(q*.05),slow(q*.05+.5))-.5)*2.4,7); vec3 h=h3(c.id,8); float g=mix(.03,1.25,uMelt);
-    vec3 t=crystal(vec3(.5+(h.x-.5)*.86,h.yz),c.e,g,q,0.)*smoothstep(g-.03,g+.03,c.e)+vec3(.018,.022,.028)*(1.-uMelt);
+    vec3 t=crystal(vec3(.5+(h.x-.5)*.86,h.yz),c.e,g,q,0.)*smoothstep(g-.03,g+.03,c.e)+vec3(.075,.090,.112)*(1.-uMelt);
     col=mix(col*(1.-.55*gm*(1.-uMelt)),t*1.12,mk*uGate*(1.-smoothstep(.75,1.,uMelt))); }
   col+=(h3(ivec2(gl_FragCoord.xy),3).x-.5)*.0035;
   O=vec4(tone(max(col,0.)),1.); }`;
@@ -158,27 +173,31 @@ function Ice(canvas) {
   gl.viewport(0, 0, N, N); gl.useProgram(slateP.p); gl.uniform1f(slateP.u.uN, N); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindTexture(gl.TEXTURE_2D, slateT); gl.generateMipmap(gl.TEXTURE_2D);
   const lutT = tex(601, 1, gl.RGBA16F, gl.RGBA, gl.FLOAT, lut(601, 1200), gl.LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE);
   const stateT = tex(256, 4, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST, gl.NEAREST, gl.CLAMP_TO_EDGE);
+  const calcT = tex(251, 48, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST, gl.NEAREST, gl.CLAMP_TO_EDGE);
   const maskT = tex(1, 1, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4), gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE);
   const lightT = floats ? tex(L, L, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE) : tex(L, L, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, lightT, 0);
   gl.generateMipmap(gl.TEXTURE_2D);
   const main = prog(MAIN), u = main.u;
   gl.useProgram(main.p);
-  [['uState', stateT], ['uSlate', slateT], ['uLut', lutT], ['uMask', maskT], ['uLight', lightT]].forEach(([n, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[n], i); });
+  [['uState', stateT], ['uSlate', slateT], ['uLut', lutT], ['uMask', maskT], ['uLight', lightT], ['uCalc', calcT]].forEach(([n, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[n], i); });
   return {
     gl, state: new Float32Array(256 * 4 * 4),
     mask(cv) { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, maskT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.generateMipmap(gl.TEXTURE_2D); },
+    /* v.panes: for each window its middle, its width and its foot, in metres, and how far it stands open; v.sum: the first window shows the
+       calculation, v.calc 48 x 251 values; v.box: draw only so wide and so high, in the lower left corner of the canvas, for the slices above the mountain */
     draw(v) {
-      gl.useProgram(main.p);
+      const [a, b] = v.panes, box = v.box || [canvas.width, canvas.height]; gl.useProgram(main.p);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, stateT); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 4, gl.RGBA, gl.FLOAT, this.state);
-      const reg = [-(v.W + v.M / 2 + 1), -.5, 2 * (v.W + v.M / 2 + 1), 24.5];
-      gl.uniform4f(u.uGeo, v.W, -(v.W + v.M) / 2, (v.W + v.M) / 2, v.open); gl.uniform2f(u.uBottom, 13, 22.5); gl.uniform4f(u.uReg, ...reg);
-      gl.uniform1f(u.uAng, v.angle); gl.uniform1f(u.uYear, v.year); gl.uniform1f(u.uMelt, v.melt); gl.uniform1f(u.uGate, v.gate); gl.uniform1f(u.uExpo, v.expo || 1.0); gl.uniform3f(u.uSky, ...v.sky);
+      if (v.sum) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, calcT); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 251, 48, gl.RGBA, gl.FLOAT, v.calc); }
+      const left = Math.min(a.x - a.w / 2, b.x - b.w / 2) - 1.2, right = Math.max(a.x + a.w / 2, b.x + b.w / 2) + 1.2, reg = [left, -.5, right - left, 24.5];
+      gl.uniform4f(u.uGeo, a.x, a.w, b.x, b.w); gl.uniform2f(u.uBottom, a.foot, b.foot); gl.uniform2f(u.uOpen, a.open, b.open); gl.uniform4f(u.uReg, ...reg); gl.uniform1f(u.uOne, v.one || 0); gl.uniform1f(u.uSum, v.sum ? 1 : 0);
+      gl.uniform1f(u.uAng, v.angle); gl.uniform1f(u.uYear, v.year); gl.uniform1f(u.uMelt, v.melt); gl.uniform1f(u.uGate, v.gate); gl.uniform1f(u.uExpo, v.expo == null ? 1 : v.expo); gl.uniform3f(u.uSky, ...v.sky);
       // first the light the ice sends into the place, small and blurred
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, L, L); gl.uniform1i(u.uLit, 1); gl.uniform2f(u.uRes, L, L); gl.uniform4f(u.uCam, 0, 0, 10, 0);
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, null); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindTexture(gl.TEXTURE_2D, lightT); gl.generateMipmap(gl.TEXTURE_2D);
       // then the place
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1i(u.uLit, 0); gl.uniform2f(u.uRes, canvas.width, canvas.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, box[0], box[1]); gl.uniform1i(u.uLit, 0); gl.uniform2f(u.uRes, box[0], box[1]);
       gl.uniform4f(u.uCam, v.cx, v.top, v.ppm, v.floor); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };
