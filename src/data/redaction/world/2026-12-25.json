@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-25",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-25T05:40:19Z",
+    "counts": {
+      "botwall": 14,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 285,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 1
+    },
+    "decided": 285,
+    "excluded_unverifiable": 15,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0133
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0133
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-23",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-24T05:37:16Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 4595,
+      "replaced": 3886,
+      "trivial": 633,
+      "update": 444
+    },
+    "day": "2026-12-24",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Nikal",
+          "Ke",
+          "Bhaga"
+        ],
+        "after": "Chor Nikal Ke Bhaga 2 Review: Yami Gautam And Sunny Kaushal Pull Out All Stops 'Mid-Sea' While Spearheading This Must-Watch Thriller!",
+        "before": "Chor Nikalke Bhaaga 2 Review: Yami Gautam And Sunny Kaushal Pull Out All Stops 'Mid-Sea' While Spearheading This Must-Watch Thriller!",
+        "detected": "2026-12-24T11:18:52Z",
+        "domain": "freepressjournal.in",
+        "removed": [
+          "Nikalke",
+          "Bhaaga"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.freepressjournal.in/entertainment/chor-nikalke-bhaaga-2-review-yami-gautam-and-sunny-kaushal-pull-out-all-stops-mid-sea-while-spearheading-this-must-watch-thriller",
+        "weight": 10,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Year",
+          "Ender",
+          "Janaya"
+        ],
+        "after": "Year Ender 2026: From Jailer 2, Janaya Nayagan to DC, a look at the biggest hits, flops and Tamil films that surprised audiences",
+        "before": "Kollywood 2026: From Jailer 2, Jana Nayagan to DC, a look at the biggest hits, flops and Tamil films that surprised audiences",
+        "detected": "2026-12-24T05:18:05Z",
+        "domain": "moneycontrol.com",
+        "removed": [
+          "Kollywood",
+          "Jana"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.moneycontrol.com/entertainment/kollywood-2026-from-jailer-2-janaya-nayagan-to-dc-a-look-at-the-biggest-hits-flops-and-tamil-films-that-surprised-audiences-article-14105330.html",
+        "weight": 10,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Yechan",
+          "C"
+        ],
+        "after": "Yechan C.: 'Humko bachcha sulane ka ek jadui tareeka mila hai': 'Korean Bihari' YouTuber Yechan C. Lee's unusual trick to get his crying baby to sleep in just 3 minutes goes viral",
+        "before": "Podaegi Baby Carrier: 'Humko bachcha sulane ka ek jadui tareeka mila hai': 'Korean Bihari' YouTuber Yechan C. Lee's unusual trick to get his crying baby to sleep in just 3 minutes goes viral",
+        "detected": "2026-12-24T03:47:54Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Podaegi",
+          "Carrier",
+          "baby"
+        ],
+        "similarity": 0.938,
+        "url": "https://timesofindia.indiatimes.com/etimes/trending/korean-bihari-youtuber-yechan-c-lees-unusual-trick-to-get-his-crying-baby-to-sleep-in-just-3-minutes-goes-viral/articleshow/136958610.cms",
+        "weight": 9,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 12996,
+      "PAGE_TEXTCHANGE": 118199,
+      "PAGE_TITLECHANGE": 45734,
+      "UNCHANGED_CONTENT": 703190
+    },
+    "title_changes_en": 9558,
+    "trace": [
+      {
+        "bytes_billed": 24117248,
+        "created": "1798176975831",
+        "job_id": "world_gdg_counts_20261224",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 222298112,
+        "created": "1798176981380",
+        "job_id": "world_gdg_titles_20261224",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-25T05:40:19Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-24.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
