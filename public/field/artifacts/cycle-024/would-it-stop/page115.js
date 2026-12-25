@@ -14,6 +14,7 @@
     show(chosen);
     return { show, made };
   }
+  window.DRAW = { $, el, put, path, buttons, narrow, f, r0, minus };   // used again by page116.js
 
   // ---------- the plain answer and the numbers in the text ----------
   const M = D.made_records, S = D.signs, A = D.afterwards, caseOf = (sheet, stop, doubling) => D.stop[sheet].cases.find((c) => c.stop === stop && c.doubling === doubling);

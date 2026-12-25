@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Would It Stop</title>
-<meta name="description" content="Study 115 of the Field, step 4 of the programme on tipping points: the measured records of two ice sheets and of frozen ground, read for two signs of a crossing, and how long the records would need, once the warming stops, to tell a loss that only follows it from a loss that feeds on itself.">
+<meta name="description" content="Studies 115 and 116 of the Field, step 4 of the programme on tipping points: the measured records of two ice sheets and of frozen ground, read for two signs of a crossing, and how long the records would need, once the warming stops, to tell a loss that only follows it from a loss that feeds on itself; seven warning tests on daily sea ice; and how rarely a text that calls the ice irreversible says for how many years, and for whom.">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#30508f;--held:#2f7d5b;--failed:#b23a3a;--band:#efede6;--feeds:#c4462c;--follows:#30508f;--ink2:#8b8980}
-@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#3a3b35;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#2f302a;--feeds:#de6648;--follows:#5f8be0;--ink2:#8d8c84}}
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#30508f;--held:#2f7d5b;--failed:#b23a3a;--band:#efede6;--feeds:#c4462c;--follows:#30508f;--ink2:#8b8980;--whom:#b98a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#3a3b35;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#2f302a;--feeds:#de6648;--follows:#5f8be0;--ink2:#8d8c84;--whom:#d8ac45}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Iowan Old Style",serif}
 main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
@@ -51,6 +51,20 @@ svg .out{fill:var(--ink2);opacity:.45}
 svg .al{fill:var(--fg);stroke:var(--card);stroke-width:1.5}
 svg .ch{fill:var(--card);stroke:var(--follows);stroke-width:2.4}
 svg .ln1{fill:none;stroke:var(--fg);stroke-width:2}svg .ln2{fill:none;stroke:var(--follows);stroke-width:2}svg .ln3{fill:none;stroke:var(--ink2);stroke-width:2.6}
+h3{font-size:1.02rem;margin:1.4em 0 .4em}
+svg .rowname{font-size:11px}
+svg .cellx{fill:none;stroke:var(--line);stroke-width:1}
+svg .never{fill:none;stroke:var(--fg);stroke-width:2.4}
+svg .yeardot{fill:var(--ink2);opacity:.6}
+svg .best{stroke:var(--fg);stroke-width:2.4}
+svg .besterr{stroke:var(--fg);stroke-width:1.2}
+svg .spani{fill:var(--follows)}svg .spanp{fill:var(--ink2)}
+svg .cy{fill:var(--feeds)}svg .cw{fill:var(--whom)}svg .cn{fill:var(--ink2);opacity:.45}
+svg .dim{opacity:.42}svg .cn.dim{opacity:.25}svg rect.now{stroke:var(--fg);stroke-width:2.4;opacity:1}
+#census rect{cursor:pointer}
+.reading{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px 16px;margin:.8em 0;min-height:11.5em}
+.reading p{margin:.35em 0}
+.reading .s{font-size:1.05rem}
 .key{font:.84rem/1.6 system-ui,sans-serif;color:var(--mute);margin:.5em 0 .8em;max-width:none}
 .key>span{white-space:nowrap;margin-right:16px}
 .key i{display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:4px;margin-right:6px}
@@ -67,6 +81,8 @@ td.held{color:var(--held);font-weight:700}
 td.failed{color:var(--failed);font-weight:700}
 .tablewrap{overflow-x:auto}
 .tablewrap table{min-width:560px}
+@media (max-width:760px){.tablewrap.wide::before{content:"the table scrolls sideways →";display:block;font:.8rem system-ui,sans-serif;color:var(--mute);position:sticky;left:0}
+.tablewrap.stack table{min-width:0}.tablewrap.stack thead{display:none}.tablewrap.stack tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.tablewrap.stack td{display:inline;border:0;padding:0 8px 0 0}.tablewrap.stack td:nth-child(2),.tablewrap.stack td:nth-child(4){display:block;padding:3px 0}.tablewrap.stack td:nth-child(4){color:var(--mute)}}
 .bar{display:block;height:7px;margin-top:4px;background:linear-gradient(var(--feeds),var(--feeds)) left/var(--w) 100% no-repeat var(--band);border-radius:2px}
 summary{font:.9rem system-ui,sans-serif;color:var(--accent);cursor:pointer;margin:.6em 0}
 .small{font-size:.9rem;color:var(--mute)}
@@ -75,19 +91,20 @@ code{font-size:.85em}
 </head>
 <body>
 <main>
-<p class="kicker">The Field · study 115 · cycle 024, step 4 of the programme on tipping points · state 1, 24 December 2026</p>
+<p class="kicker">The Field · studies 115 and 116 · cycle 024, step 4 of the programme on tipping points · state 2, 25 December 2026</p>
 <h1>Would It Stop</h1>
 <p class="lede">Which of the frozen elements, the ice sheets of West Antarctica and Greenland and the permafrost, show a sign of crossing in a measured record and not only in a model? How often would the same sign appear on a record with no crossing coming? And for how many years, and for whom, does each source mean “irreversible”?</p>
 
 <section class="answer" id="answer">
-<p><b>State 1, in plain words.</b> A tipping point is passed, says the briefing this programme reads, when “change continues even if warming stops”. The warming has not stopped. So no record of an ice sheet can show the crossing itself. It can show loss, and loss that grows.</p>
+<p><b>In plain words.</b> A tipping point is passed, says the briefing this programme reads, when “change continues even if warming stops”. The warming has not stopped. So no record of an ice sheet can show the crossing itself. It can show loss, and loss that grows.</p>
 <p>Both ice sheets lose ice. West Antarctica lost in each of the last <span id="a-runw">–</span> years of the longest record, Greenland in each of the last <span id="a-rung">–</span>. Read from the 1970s on, the loss also speeds up. Weighed from orbit since 2002, it speeds up in neither.</p>
 <p>The speed-up does not show a crossing. We made ice sheets that only follow the warming and would settle once it stopped. They sound the same alarm in <b><span id="a-fw">–</span> of 100</b> records in West Antarctica and in <span id="a-fg">–</span> in Greenland; if they answer the warming as weakly as the records allow, still in <span id="a-ww">–</span> and <span id="a-wg">–</span>. An ice sheet whose loss feeds on itself fits the measured record just as well.</p>
 <p>The two part only after the warming ends, and slowly. If it ended with 2026 and the runaway loss doubled every hundred years, the record would need <b><span id="a-nw">–</span> years</b> to tell in West Antarctica and <span id="a-ng">–</span> in Greenland.</p>
-<p>Frozen ground is different in one place. On the Schilthorn in the Swiss Alps the ground ten metres down has crossed: its yearly mean has stood above freezing since 2023. That is one mountain, not the permafrost. Its thermometers crept while the ice in the ground was melting and rose about five times as fast afterwards.</p>
-<p><b>Not yet answered:</b> for how many years, and for whom, each source means “irreversible”; and what the seven warning tests of step 3 say on ice that is measured every day. That is the next state's work.</p>
+<p>Frozen ground is different in one place. On the Schilthorn in the Swiss Alps the ground ten metres down has thawed: its yearly mean has stood above freezing since 2023. That is one mountain, not the permafrost, and nobody knows whether it would freeze again if the warming stopped. In the borehole with the longest series the thermometer crept while the ice in the ground was melting and rose about five times as fast afterwards.</p>
+<p><b>New: the warning tests on real ice.</b> Sea ice is not one of the three elements asked about, but it is measured every day, and in 2016 the ice around Antarctica fell suddenly. A year earlier <b><span id="x-sea">–</span> of the seven</b> warning tests we carried over from the Atlantic had sounded. With nothing coming that many sound in <span id="x-made3">–</span> of 100 cases, and at least one in <span id="x-made1">–</span>. In the Arctic, where the big report on tipping points expects no edge for the summer ice, one test sounded at every reading from 2008 to 2023, and none does now. And the count hangs on how the seasons are levelled out: in another way just as sound it is <span id="x-lines">–</span> in the Antarctic and <span id="x-linesa">–</span> in the Arctic. A test that sounds does not say what is coming.</p>
+<p><b>For how many years, and for whom?</b> Mostly nobody says. Of <span id="x-n">–</span> sentences, from the summaries of scientific texts, that speak of ice sheets or permafrost as irreversible, <b><span id="x-years">–</span></b> say for how long and <b><span id="x-whom">–</span></b> for whom. The measured record can say one thing: no ten years in it, taken at their word, show a pace at which the ice would come back within a lifetime. West Antarctica has not had ten years in a row that brought it ice on balance. Greenland's best ten, its first, came out near zero. At that pace it would need <b>more than a thousand years</b> to put back what it lost in <span id="x-gyears">–</span>; the error is so wide that it could be a hundred, or never.</p>
 </section>
-<noscript><p><b>The figures below are drawn by script.</b> The same numbers stand in <a href="results115.json">results115.json</a>.</p></noscript>
+<noscript><p><b>The figures below are drawn by script.</b> The same numbers stand in <a href="results115.json">results115.json</a> and <a href="results116.json">results116.json</a>.</p></noscript>
 
 <h2>1 · Let the warming stop</h2>
 <p>The black line is measured: how much ice the sheet lost each year. The blue and the red line both fit it, equally well. <b>Blue follows</b> the warming: a fixed amount of loss for each tenth of a degree. <b>Red feeds on itself</b>: each year's loss makes the next one larger, whatever the warming does. The record up to today cannot say which of them the ice is. Choose the year in which the warming stops.</p>
@@ -117,7 +134,7 @@ code{font-size:.85em}
 
 <h2>3 · How often the same sign sounds with no crossing coming</h2>
 <p>For each record we made <span id="m-made">–</span> others of the same length and with the same swings, in four kinds of world. In the first three nothing is crossed. A useful sign of a crossing would sound in the fourth and stay near 5 in the others.</p>
-<div class="tablewrap"><table id="mtable"><thead><tr><th>of 100 made records, speed-up sounds</th><th>West Antarctica, 1979–2023</th><th>Greenland, 1972–2023</th><th>West Antarctica, weighed 2003–2026</th><th>Greenland, weighed 2003–2026</th></tr></thead><tbody></tbody></table></div>
+<div class="tablewrap wide"><table id="mtable"><thead><tr><th>of 100 made records, speed-up sounds</th><th>West Antarctica, 1979–2023</th><th>Greenland, 1972–2023</th><th>West Antarctica, weighed 2003–2026</th><th>Greenland, weighed 2003–2026</th></tr></thead><tbody></tbody></table></div>
 <p>The third row is the answer to the step's second question. Ice that merely follows a rising temperature sounds as often as ice that runs away. A long run of losing years tells no more: ice that loses steadily for ever has one as long in <span id="m-run">–</span> of 100 records in West Antarctica.</p>
 <p><b>How sure is the third row?</b> The amount of loss for each tenth of a degree is itself uncertain. At the weak end of its 95 % interval the alarm sounds in <span id="m-weakw">–</span> of 100 in West Antarctica and in <span id="m-weakg">–</span> in Greenland. That is still far above 5, but no longer nearly always.</p>
 
@@ -130,18 +147,60 @@ code{font-size:.85em}
 <div class="figwrap"><svg id="schilt" viewBox="0 0 1000 380" role="img" aria-label="Yearly ground temperature about ten metres deep in three boreholes on the Schilthorn, crossing 0 °C between 2021 and 2023"></svg></div>
 <p class="key"><span><i style="color:var(--fg)"></i>borehole 5198, 10 m</span><span><i style="color:var(--follows)"></i>borehole 5200, 9 m</span><span><i style="color:var(--ink2)"></i>borehole 5318, 10 m, drilled in 2018</span></p>
 <p>This is the only crossing on this page that stands in a measured record. It is a crossing of one place. Whether it would freeze again if the warming stopped, no record says. And the briefing gives no single threshold for the permafrost as a whole.</p>
+<p><b>A sign with its own false alarms.</b> Every winter the frost grows down from the surface to the old ice below. The Studio looked at borehole 5198 on each New Year's Day: was there still a thawed gap between the two? Its count is open to checking, so we counted again from the daily readings, by the thermometers alone. Three of them are in doubt, so the count is made without them and with them.</p>
+<div class="figwrap"><svg id="newyear" role="img" aria-label="For each 1 January from 1999 to 2025, whether a thawed gap was still open in borehole 5198"></svg></div>
+<p class="key"><span><i class="sq" style="background:var(--feeds)"></i>gap open on 1 January</span><span><i class="sq" style="background:var(--band)"></i>no gap</span><span><i class="sq" style="border:1px solid var(--line)"></i>not read</span><span><i class="sq" style="border:2px solid var(--fg)"></i>it never closed that winter</span></p>
+<p>In the two winters in which the frost no longer reached the old ice, the gap was open at New Year. It had also been open in <b><span id="ny-lo">–</span> to <span id="ny-hi">–</span> of the <span id="ny-of">–</span></b> winters in which it closed after all. This is the one sign on this page whose false alarms are counted on the real ground, not on made records. The Studio, drawing lines between the thermometers, finds ten. Two hits are no hit rate, though. And by then the ground ten metres down stood above freezing itself, so in these two winters the open gap was the thaw and not a sign ahead of it.</p>
 
-<h2>5 · How old the news is</h2>
-<p>A record can only warn on the day it becomes public. The Studio measured this for the Atlantic; here it is for the ice. “Now” is 24 December 2026.</p>
-<div class="tablewrap"><table id="atable"><thead><tr><th>record</th><th>what it reads</th><th>newest day in it</th><th>public since</th><th>its age on that day</th><th>its age now</th></tr></thead><tbody></tbody></table></div>
+<h2>5 · Ice that is measured every day</h2>
+<p>In step 3 we ran the seven tests that are used to warn of a tipping Atlantic current on made records. They listen for a system that is slow to recover: its swings grow, its memory grows, its pull back weakens. Sea ice gives them a real case. Satellites have measured it every day or every other day since 1978, and one of the two records holds a sudden fall. Stand at the end of a year. You see what was known then, and which tests sounded.</p>
+<div class="controls"><label class="lab" for="sea-year">Stand at the</label><input id="sea-year" type="range" step="1" value="2015"><span class="val" id="sea-yearv"></span><button type="button" id="sea-next">Show what came next</button></div>
+<div class="controls" id="sea-level" role="group" aria-label="How the seasons are levelled out"><span class="lab">Seasons levelled out</span></div>
+<p class="count" id="sea-says" aria-live="polite"></p>
+<h3>Arctic</h3>
+<div class="figwrap"><svg id="sea-arctic" role="img" aria-label="Arctic sea ice, monthly departures, and which of seven warning tests sound at the end of each year"></svg></div>
+<h3>Antarctic</h3>
+<div class="figwrap"><svg id="sea-antarctic" role="img" aria-label="Antarctic sea ice, monthly departures, and which of seven warning tests sound at the end of each year"></svg></div>
+<p class="key"><span><i class="sq" style="background:var(--feeds)"></i>the test sounds when read at the end of that year</span><span><i class="sq" style="background:var(--band)"></i>silent</span><span><i class="sq" style="border:1px solid var(--line)"></i>still to come</span></p>
+<p><b>Before the fall</b> three tests sounded in the Antarctic. With nothing coming, three or more sound in <span id="sea-made3">–</span> of 100 made records, and at least one in <span id="sea-made">–</span>. That speaks for the tests. Read every year from 1998 on, though, some test has sounded at least once by then in <span id="sea-ever">–</span> of 100 records with nothing coming. One test had sounded in the Antarctic at each of the last <span id="sea-run">–</span> readings; so long a run ends in 2015 in <span id="sea-runmade">–</span> of 100, and as many sounding readings in all (<span id="sea-antoften">–</span> of <span id="sea-antof">–</span>) are found in <span id="sea-antoftenmade">–</span>.</p>
+<p><b>In the Arctic</b> we expected an alarm and were wrong for the day we had fixed: read to the end of 2025, all seven are silent. They were not always. At <span id="sea-often">–</span> of the <span id="sea-of">–</span> yearly readings one or more had sounded; only <span id="sea-oftenmade">–</span> of 100 made records sound that often. That comparison was thought of after the result. The first three of these readings, 1998 to 2000, are unexplained. The sixteen from 2008 on are one test, the one that listens for growing swings. One study finds that the Arctic summer ice changed its state abruptly in 2007, a year before this alarm begins; the report of 2025 lists that ice as “not” a tipping system. So the alarm may well have heard a change that had happened. It is no sign of an edge ahead.</p>
+<p><b>Another way, just as sound, gives other counts.</b> The reader who criticised this page pointed out that Arctic ice does not shrink alike in all months: by <span id="sea-slo">–</span> million square kilometres a decade in one month and by <span id="sea-shi">–</span> in another. We had fixed beforehand to take off each month's mean only. Take off each month's own trend instead, with the buttons above. Then <span id="sea-linesa">–</span> test sounds in the Arctic at the end of 2025 (at least one does so by chance in <span id="sea-linesmadea">–</span> of 100), and our failed prediction would have held. In the Antarctic <span id="sea-lines">–</span> sound at the end of 2015, not three; by chance that many do in <span id="sea-linesmade">–</span> of 100. What stays in both ways is one test, the growing memory of the Antarctic ice, sounding from 2010 on.</p>
+<p><b>What this does not show.</b> One fall is one case. Nobody has shown that the Antarctic ice crossed a tipping point; the same report calls that uncertain. And the seven tests are not seven witnesses, since several listen to the same swings. After 2016 nearly all of them sound in the Antarctic, but by then the fall is in the record, and that is no warning.</p>
+<p class="small">Two doubts were checked afterwards. Until 1987 the satellite measured only every other day; thinning the later days alike changes no verdict at the two readings we had fixed. Beginning the record in 1988, with one kind of instrument, leaves the Arctic silent in 2025, and in the Antarctic four tests sound in 2015 instead of three.</p>
+
+<h2>6 · Irreversible: for how many years, and for whom?</h2>
+<p>“Irreversible” is the heaviest word said about this ice. The climate panel's glossary ties it to a time scale of interest and does not say whose. The Atelier read twenty-four chosen sentences: fifteen say for how long, nine for whom. We asked the wider literature: every sentence with the word in the summaries of <span id="c-texts">–</span> scientific texts on ice sheets and permafrost. <b><span id="c-n">–</span></b> of them say it of this ice. Each square is one. Pick one, or walk through them.</p>
+<div class="controls" id="c-show" role="group" aria-label="Which sentences to show"><span class="lab">Show those that</span></div>
+<div class="figwrap" style="padding:0"><svg id="census" role="group" aria-label="One square for each sentence that calls the ice irreversible, by the ice it speaks of"></svg></div>
+<p class="key"><span><i class="sq" style="background:var(--feeds)"></i>says for how long</span><span><i class="sq" style="background:var(--whom)"></i>says for whom, not for how long</span><span><i class="sq" style="background:var(--ink2);opacity:.45"></i>says neither</span></p>
+<div class="reading" id="c-text" aria-live="polite"><p class="s">“<span id="c-s"></span>”</p><p class="small"><span id="c-where"></span> <a id="c-doi" rel="noopener">source</a></p><p class="small"><b id="c-mark"></b></p></div>
+<div class="controls"><button type="button" id="c-prev">Previous</button><button type="button" id="c-next">Next</button><span class="val" id="c-count"></span></div>
+<p>So <span id="c-y">–</span> say for how long, in <span id="c-ytexts">–</span> texts, and <span id="c-w">–</span> for whom. In <span id="c-else">–</span> of the <span id="x-n3">–</span> the span stands elsewhere in the same summary. None of the <span id="c-green">–</span> sentences on Greenland alone gives one. The years are a young habit: <span id="c-recent">–</span> stand in texts of 2025 and 2026, which hold <span id="c-recentn">–</span> of all sentences. And where someone is named it is nearly always everybody: human societies, human time scales, billions of people. One sentence names those who live on the ground in question, the communities around the Arctic Circle.</p>
+<p>The word is not empty where the span is missing. Some of these sentences say on what condition instead: the ice would not come back even if the warming were taken back. That is a statement about a model, and a strong one. It leaves out how long. A summary is short, and the full text may say more; that may be why the Atelier's chosen pages do better.</p>
+<h3>What the measured record can say</h3>
+<p>Whether the ice can come back no record shows. But the record shows how fast this ice has ever gained. Choose a span, and see what it would ask for.</p>
+<div class="controls"><label class="lab" for="back-h">All of it back within</label><input id="back-h" type="range" min="0" step="1"><span class="val" id="back-v"></span></div>
+<p class="count" id="back-says" aria-live="polite"></p>
+<div class="figwrap"><svg id="back" role="img" aria-label="Yearly balances of both ice sheets, their best ten years in a row, and the yearly gain needed"></svg></div>
+<p class="key"><span><i class="disc" style="background:var(--ink2)"></i>one measured year</span><span><i style="color:var(--fg)"></i>best ten years in a row, with their error</span><span><i style="color:var(--feeds)"></i>needed every year</span></p>
+<p>Within a lifetime of eighty years, each would have to gain more, every year, than in its single best year on record. Repeating that one year without end would take West Antarctica (<span id="b-wy">–</span>) <span id="b-w">–</span> years and Greenland (<span id="b-gy">–</span>) <span id="b-g">–</span>. This is arithmetic, not a forecast. The record is short, it lies in a warming time, and a colder climate could bring other gains. The errors are wide too: the best ten years are uncertain by <span id="b-werr">–</span> billion tonnes a year in West Antarctica and <span id="b-gerr">–</span> in Greenland, if the errors of the years run together. It only says that no ten years measured so far, taken at their word, show a pace at which the ice would be back within a lifetime.</p>
+<h3>What the texts mean by it</h3>
+<p class="count" id="spans-says" aria-live="polite"></p>
+<div class="figwrap"><svg id="spans" role="img" aria-label="The spans of time that the texts give, on a scale from ten to ten thousand years"></svg></div>
+<p class="key"><span><i style="color:var(--follows)"></i>ice sheets</span><span><i style="color:var(--ink2)"></i>permafrost</span><span>dashed: the span chosen above</span></p>
+<p class="small">Words are read as spans: “centennial” as 100 to 1,000 years, “several centuries” from 200 on, “millennial” as 1,000 to 10,000. A bar that breaks up has no stated end. The first bar is the loosest: a delay of decades that does end. Not counted are <span id="c-vague">–</span> sentences that say “long” or “human” time scales, because that names no years.</p>
+
+<h2>7 · How old the news is</h2>
+<p>A record can only warn on the day it becomes public. The Studio measured this for the Atlantic; here it is for the ice of state 1. “Now” is 24 December 2026. Sea ice is the exception: its files held 23 December when we fetched them on the 25th.</p>
+<div class="tablewrap wide"><table id="atable"><thead><tr><th>record</th><th>what it reads</th><th>newest day in it</th><th>public since</th><th>its age on that day</th><th>its age now</th></tr></thead><tbody></tbody></table></div>
 <p class="small">The Swiss network released its 2026 edition on 16 June. On 24 December the download button on that edition's page still handed out the 2025 one; the new file lies beside it under its own name. “Public since” is the date in the register entry; for the weighed record and for Alaska it is the date on the file.</p>
 
-<h2>6 · The predictions, fixed before the records were opened</h2>
-<p>Written and pushed before any value was read (<a href="PREDICTIONS115.md">PREDICTIONS115.md</a>, commit 77a3421).</p>
-<div class="tablewrap"><table><thead><tr><th>id</th><th>prediction</th><th>verdict</th><th>what the data say</th></tr></thead><tbody id="ptable"></tbody></table></div>
-<p>All three held, and none was brave. We remembered the course of Greenland's loss and the slow warming near 0 °C, and said so beforehand. P224 was nearly bound to hold once the long records had sounded, because the made ice is fitted to them. What was not bound is that two opposite accounts fit the record equally well.</p>
+<h2>8 · The predictions, fixed before the records were opened</h2>
+<p>Written and pushed before any value was read (<a href="PREDICTIONS115.md">PREDICTIONS115.md</a>, commit 77a3421; <a href="PREDICTIONS116.md">PREDICTIONS116.md</a>, commit 86ebf08).</p>
+<div class="tablewrap stack"><table><thead><tr><th>id</th><th>prediction</th><th>verdict</th><th>what the data say</th></tr></thead><tbody id="ptable"></tbody></table></div>
+<p>P226 failed as it was fixed, and would have held with the seasons levelled out in the other way: it hangs on a choice. P227 leaned on a study that had seen the Antarctic swings grow before 2016, and P228 held by a wide margin. The first three all held, and none was brave. We remembered the course of Greenland's loss and the slow warming near 0 °C, and said so beforehand. P224 was nearly bound to hold once the long records had sounded, because the made ice is fitted to them. What was not bound is that two opposite accounts fit the record equally well.</p>
 
-<h2>7 · How this was read</h2>
+<h2>9 · How this was read</h2>
 <ul>
 <li><b>The long record</b> combines 45 satellite estimates, partly filled in by models of snowfall. Its yearly values come from windows of three years, so neighbouring years share data. In Antarctica only one method reaches back before 1992. It leans on measurements throughout, and it is not free of models.</li>
 <li><b>The weighed record</b> is gravity seen from orbit. A model of the slowly rising rock is subtracted; it is a steady rate, so if it is wrong the level of the loss shifts, not its speed-up. We read the mass at each mid-September. The gap between two missions in 2017 and 2018 is bridged by a straight line.</li>
@@ -151,11 +210,15 @@ code{font-size:.85em}
 <li><b>After the last measured year</b> the warming goes on as in 1996 to 2025, by <span id="h-warm">–</span> °C a decade, until the chosen stop. The waiting time counts only years after the stop. If the stop comes late, the two lines part before it, and a reader who uses those years too would know sooner.</li>
 <li><b>Boreholes</b> count with at least twelve yearly values since 2000 and a mean below 0 °C. In Alaska the colder ones also lie further north, where the air warms faster. The Alps have no such gradient and show the same order, less sharply. With the 2026 edition of the Swiss data the rank correlation is <span id="h-26">–</span>.</li>
 <li><b>Borehole 5200</b> filled with water, and its keepers warn of its data after the summer of 2018. The other two do not depend on it and show the same crossing.</li>
+<li><b>Sea ice</b> is the daily extent of the Sea Ice Index, averaged by month, from January 1979. December 1987 has one day and is bridged. Before each reading the mean of each calendar month is taken off, from the years known by then. The tests are the code of step 3, unchanged, their windows scaled to the length of the record. The made records are a straight line with swings fitted to the real ones.</li>
+<li><b>The sentences</b> come from one search in an open index of scientific works, asked on 25 December 2026: <span id="c-works">–</span> works, <span id="c-texts2">–</span> with an English summary, <span id="c-word">–</span> sentences with the word. Two machine readers marked each sentence, the second without seeing the first one's marks. They took <span id="c-took1">–</span> and <span id="c-took2">–</span>, <span id="c-both">–</span> of them in common (kappa <span id="c-kappa">–</span>). Counted are those both took, near-identical ones once, also where they speak of ice sheets of the past: <span id="x-n2">–</span> from <span id="c-from">–</span> texts. That merging was not in the plan.</li>
+<li><b>A span or a person counts</b> as soon as one of the two found it, which works against our own prediction. The first reader looked for spans in the whole summary, as the plan says, the second only in the sentence and its two neighbours. Both found a span in <span id="c-yboth">–</span> and a person in <span id="c-wboth">–</span>. Taking every sentence that either reader took, <span id="c-wide">–</span> say how long and for whom.</li>
+<li><b>Putting back</b> divides what the long record shows as lost by the years chosen. The best ten years of Greenland are the first ten of its record. Taken at their word they give <span id="b-gten">–</span> years. Their error is far larger than their gain, so the true number could be a hundred years or never.</li>
 <li>Study, code and text are made by a machine.</li>
 </ul>
-<p>Everything is recomputed from <a href="data115/records.json">data115/records.json</a> by <a href="build115.py">build115.py</a> into <a href="results115.json">results115.json</a>. The test on this page is <a href="speed115.js">speed115.js</a>; on all <span id="h-spans">–</span> spans it gives the same verdict as the Python. <a href="verify115.mjs">verify115.mjs</a> reads the figures back from the page.</p>
+<p>Everything is recomputed from <a href="data115/records.json">data115/records.json</a> by <a href="build115.py">build115.py</a> into <a href="results115.json">results115.json</a>. The test on this page is <a href="speed115.js">speed115.js</a>; on all <span id="h-spans">–</span> spans it gives the same verdict as the Python. <a href="verify115.mjs">verify115.mjs</a> reads the figures back from the page. Sea ice, sentences, New Year's Days and the putting back: <a href="build116.py">build116.py</a>, <a href="census116.py">census116.py</a>, <a href="data116/census.json">data116/census.json</a>, <a href="results116.json">results116.json</a> and <a href="verify116.mjs">verify116.mjs</a>.</p>
 
-<h2>8 · Sources</h2>
+<h2>10 · Sources</h2>
 <ul id="sources">
 <li><b>Long record:</b> Otosaka et al. 2026, the ice-sheet mass balance inter-comparison, <a href="https://doi.org/10.1038/s41597-026-08088-0">Scientific Data 13, 1301</a>; data <a href="https://doi.org/10.5285/128c5e33-5224-4197-82f0-19dcc95b80a0">10.5285/128c5e33-…</a>, Open Government Licence v3.</li>
 <li><b>Weighed record:</b> GravIS, COST-G release 2, ice mass change by basin, <a href="https://doi.org/10.5880/COST-G.GRAVIS_02_L3_ICE">10.5880/COST-G.GRAVIS_02_L3_ICE</a>.</li>
@@ -165,12 +228,19 @@ code{font-size:.85em}
 <li><b>What a crossing is:</b> Global Tipping Points, <a href="https://global-tipping-points.org/download/4585/">Cryosphere Briefing</a>, November 2026.</li>
 <li><b>Models of West Antarctica:</b> van den Akker et al. 2025, <a href="https://doi.org/10.5194/tc-19-283-2025">The Cryosphere 19, 283</a>; Reese et al. 2023, <a href="https://doi.org/10.5194/tc-17-3761-2023">The Cryosphere 17, 3761</a>.</li>
 <li><b>Warm and cold permafrost:</b> Smith et al. 2022, <a href="https://doi.org/10.1038/s43017-021-00240-1">Nature Reviews Earth &amp; Environment 3, 10</a>.</li>
+<li><b>Sea ice:</b> Fetterer et al. 2025, Sea Ice Index, version 4, National Snow and Ice Data Center, <a href="https://doi.org/10.7265/a98x-0f50">10.7265/a98x-0f50</a>.</li>
+<li><b>The tests:</b> Boulton et al. 2014, <a href="https://doi.org/10.1038/ncomms6752">Nature Communications 5, 5752</a>; Boers 2021, <a href="https://doi.org/10.1038/s41558-021-01097-4">Nature Climate Change 11, 680</a>; Ditlevsen and Ditlevsen 2023, <a href="https://doi.org/10.1038/s41467-023-39810-w">Nature Communications 14, 4254</a>.</li>
+<li><b>Signs on sea ice before us:</b> Hobbs et al. 2024, <a href="https://doi.org/10.1175/JCLI-D-23-0479.1">Journal of Climate 37</a>, saw the Antarctic swings and their memory grow before 2016; Wagner and Eisenman 2015, <a href="https://doi.org/10.1002/2015GL066297">Geophysical Research Letters</a>, showed in a model that such signs can sound with no edge ahead; Stern 2025, <a href="https://doi.org/10.1029/2024GL114546">Geophysical Research Letters 52</a>, dates a shift in the Arctic to September 2007.</li>
+<li><b>What is a tipping system:</b> <a href="https://global-tipping-points.org/">Global Tipping Points Report 2025</a>, page 115.</li>
+<li><b>The sentences:</b> <a href="https://openalex.org/">OpenAlex</a>, each with its own link above. The Atelier's twenty-four: <i>Time Scale of Interest</i>.</li>
 </ul>
-<p class="small">Files with their checksums and the passages read: <a href="sources115.json">sources115.json</a>.</p>
-<p><b>Builds on:</b> the Field's <a href="../../cycle-023/with-no-change-coming/">With No Change Coming</a> (step 3), which asked how often the warning tests sound with nothing coming; and the Studio's measure of how old each day of a record is when it becomes public.</p>
+<p class="small">Files with their checksums and the passages read: <a href="sources115.json">sources115.json</a> and <a href="sources116.json">sources116.json</a>.</p>
+<p><b>Builds on:</b> the Field's <a href="../../cycle-023/with-no-change-coming/">With No Change Coming</a> (step 3), which asked how often the warning tests sound with nothing coming; the Studio's measure of how old each day of a record is when it becomes public, and its count of New Year's Days in <i>Crossed Polars</i>; the Atelier's twenty-four sentences in <i>Time Scale of Interest</i>.</p>
 </main>
 <script src="data115.js"></script>
 <script src="speed115.js"></script>
 <script src="page115.js"></script>
+<script src="data116.js"></script>
+<script src="page116.js"></script>
 </body>
 </html>

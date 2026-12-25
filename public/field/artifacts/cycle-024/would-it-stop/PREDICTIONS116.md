@@ -53,3 +53,24 @@ sudden fall there is. P228 asks the step's last clause of the literature itself,
 
 **Beside them, no prediction:** what the measured records of the two ice sheets say of "for how many years": the gain a year it would take to put
 back within 10, 100, 1,000 years what the long record shows as lost, against the best ten years in a row that record holds.
+
+---
+
+*Added 2026-12-25, after the results. Nothing above has been changed.*
+
+**The clock.** The header says 00:20 UTC; the commit that pushed this file (86ebf08) is dated 00:18 UTC. The commit is right.
+
+**Verdicts** (`results116.json`).
+
+- **P226 failed.** Arctic, January 1979 to December 2025: 0 of 7 sound. Nearest: B23 variance, p = 0.063. It hangs on a choice. Read at the end of
+  2023 one test would have sounded, as at every reading since 2008; with a straight line taken off each calendar month instead of its mean, one sounds in 2025.
+- **P227 held.** Antarctic, to December 2015: 3 of 7 (B23 variance p = 0.047, B23 autocorrelation p = 0.022, DD23 variance 2.5 standard errors above its
+  baseline). On made records with nothing coming at least one sounds in 17.9 %, three or more in 4.5 %. With each month's own line taken off: 2 of 7, and two or more in 9.6 %.
+- **P228 held.** Of 259 sentences from 221 texts 18 (6.9 %) say for how long and 10 (3.9 %) for whom.
+
+**Departures from the plan.** Near-identical sentences (likeness of 0.9 or more) were counted once. A second reader marked every sentence without seeing the first marks;
+counted are the sentences both took, and a span or a person as soon as one of them found it. Two sentences the second reader marked ("long", "human" time scales) name no
+number and no unit of time and are not counted as spans, by the rule above.
+
+**Not predicted, computed after the results were seen:** how often and in what runs the yearly readings sounded, against made records read every year; the record thinned to every
+other day and the record begun in 1988; each month's own line, asked for by the critique; the New Year's Days of one Swiss borehole, counted by the Studio before us.

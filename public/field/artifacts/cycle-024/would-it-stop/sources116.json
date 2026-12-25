@@ -1,0 +1,101 @@
+{
+ "read_utc": "2026-12-25",
+ "data": [
+  {
+   "key": "seaice",
+   "work": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. and Stafford, T. 2025, Sea Ice Index, Version 4, National Snow and Ice Data Center",
+   "doi": "10.7265/a98x-0f50",
+   "files": {
+    "N_seaice_extent_daily_v4.0.csv": {
+     "bytes": 1925145,
+     "sha256": "e7feba064ffbc2df56cd26b701ec389fccab3f0a85fa6525baa5aa8a8e7b2d72"
+    },
+    "S_seaice_extent_daily_v4.0.csv": {
+     "bytes": 1845014,
+     "sha256": "be92d32380fafe67739c1899587ca3958d5636f1bb5588b866421f0e78e1023a"
+    }
+   },
+   "committed": "data116/seaice.json: monthly means of the days present, and the same with every other day left out after July 1987"
+  },
+  {
+   "key": "openalex",
+   "work": "OpenAlex, search of titles and abstracts",
+   "url": "https://api.openalex.org/works",
+   "search": "title_and_abstract.search:(irreversible OR irreversibly OR irreversibility) AND (\"ice sheet\" OR permafrost)",
+   "asked": "2026-12-25",
+   "works": 573,
+   "file": {
+    "bytes": 5756733,
+    "sha256": "986784e066461416e27542eb54e1d080bcc15fd9fd84e24ebc5750a7f1998f8a"
+   },
+   "committed": "data116/census.json: the sentences either reader took, one or a few to a text, with their links; no abstracts",
+   "note": "the index changes daily; a later search will return other works"
+  },
+  {
+   "key": "permos2026",
+   "work": "PERMOS 2026, PERMOS Database, Swiss Permafrost Monitoring Network, Davos and Fribourg",
+   "doi": "10.13093/permos-2026-01",
+   "licence": "CC BY 4.0",
+   "files": {
+    "PERMOS-DOI-2026-1.zip": {
+     "bytes": 42747545,
+     "sha256": "d2bf670ba57cc792dde7f0cc0cf4a8178b80169aac1a48e3143b7cbbc2dc88d6"
+    }
+   },
+   "committed": "data116/newyear.json: the thermometers of SCH_5198 on each 1 January, and the first day on which none read 0 °C or more"
+  }
+ ],
+ "siblings": [
+  {
+   "practice": "The Atelier",
+   "work": "The Time Scale of Interest",
+   "dataset": "ulysses/artifacts/cycle-024/time-scale-of-interest/data/decl.json",
+   "what": "24 chosen sentences: 15 say for how long, 9 for whom",
+   "relay": "ho-2026-12-24-atelier-9"
+  },
+  {
+   "practice": "The Studio",
+   "work": "Crossed Polars",
+   "dataset": "studio/works/2026-12-24-crossed-polars/summary.json",
+   "what": "New Year's Days of borehole SCH_5198: 12 of 25 with the gap open, ten of them closed by 20 April; with all thermometers 18 of 25",
+   "relay": "ho-2026-12-24-studio-10"
+  }
+ ],
+ "passages": [
+  {
+   "work": "Global Tipping Points Report 2025, page 115",
+   "url": "https://global-tipping-points.org/",
+   "says": "maintains its assessment of Arctic summer sea ice and Barents Sea ice as not tipping systems. Arctic winter sea ice is assessed as uncertain regarding tipping point behavior"
+  },
+  {
+   "work": "Hobbs et al. 2024, Journal of Climate 37",
+   "doi": "10.1175/JCLI-D-23-0479.1",
+   "read": "abstract",
+   "says": "statistically significant at the 90% level before 2016"
+  },
+  {
+   "work": "Wagner and Eisenman 2015, Geophysical Research Letters",
+   "doi": "10.1002/2015GL066297",
+   "read": "abstract",
+   "says": "in a model, rising autocorrelation of shrinking Arctic summer ice with no edge ahead (our words)"
+  },
+  {
+   "work": "Williamson, Bathiany and Lenton 2016, Earth System Dynamics 7, 313",
+   "doi": "10.5194/esd-7-313-2016",
+   "read": "abstract",
+   "says": "We do not find evidence of it"
+  },
+  {
+   "work": "Bathiany et al. 2016, The Cryosphere 10, 1631",
+   "doi": "10.5194/tc-10-1631-2016",
+   "read": "abstract",
+   "says": "such tests of little use for Arctic sea ice (our words)"
+  },
+  {
+   "work": "Stern 2025, Geophysical Research Letters 52, e2024GL114546",
+   "doi": "10.1029/2024GL114546",
+   "read": "abstract",
+   "says": "a regime shift in the September Arctic sea-ice extent (SIE) occurred in 2007"
+  }
+ ]
+}
