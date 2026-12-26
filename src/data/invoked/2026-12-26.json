@@ -1,0 +1,3547 @@
+{
+ "generated_at": "2026-12-26T12:34:21+00:00",
+ "date": "2026-12-26",
+ "method": {
+  "version": "v1.1",
+  "since": "2026-08-15",
+  "field": "GDELT GKG 2.1 column 16, V2.1ENHANCEDDATES",
+  "resolution_codes": {
+   "1": "year_only",
+   "2": "month_year",
+   "3": "full_date",
+   "4": "month_day_no_year"
+  },
+  "rules": {
+   "a_year_window": "year-resolution mentions only, 1800..current year",
+   "b_self_reference": "drop dates equal to the article's own publication date +/- 2 days",
+   "c_per_article_dedup": "identical dates counted once per article",
+   "d_stoplist": "empty in v1 — the 2026-08-14 false-positive review found no systematic offender"
+  },
+  "stoplist_years": [],
+  "year_window": [
+   1800,
+   "current year"
+  ],
+  "register_size": 20,
+  "register_min_days": 30,
+  "standout": "the published finding is the year that most exceeds the median of the +/-5 years around it, scored as excess over that baseline in units of its square root (floor 30 mentions, and at least 2.0x the neighbourhood). Years within 5 of the observed range's edges are not eligible, because beyond the inherited ceiling every year is structurally zero and the edge would always look surprising. Not the most-invoked year: that is the ceiling, not a finding. Not a plain ratio either: that crowns the thinnest neighbourhood.",
+  "inherited_ceiling": "GDELT's extractor emits no year >= 2015 (measured as a clean cliff on 2026-08-14 and re-measured nightly as max_year_observed). The instrument's scope is the press's memory of 1800-2014; recent-decade invocation is not available from this field and is not substituted from another population.",
+  "why": "beside the standout year the file publishes the evidence for it, all measured from the same rows: GDELT theme codes, extracted persons and organisations, the headlines of the invoking articles, and the anniversary arithmetic (the year's most-invoked exact date against the record's own date). The event is never named here — the receipts are shown and the naming is the reader's.",
+  "stream": "GDELT English-monitored GKG 2.1 (translation stream not fetched — disclosed on the page)"
+ },
+ "headline": {
+  "year": 1920,
+  "mentions": 342,
+  "per_1000_articles": 7.241,
+  "neighbourhood_median": 32.0,
+  "times_its_neighbourhood": 10.69,
+  "surprise": 54.8,
+  "top_country_share": 0.841,
+  "invoked_by": [
+   {
+    "fips": "UK",
+    "name": "United Kingdom",
+    "mentions": 276
+   },
+   {
+    "fips": "US",
+    "name": "United States",
+    "mentions": 22
+   },
+   {
+    "fips": "GH",
+    "name": "Ghana",
+    "mentions": 18
+   },
+   {
+    "fips": "AS",
+    "name": "Australia",
+    "mentions": 3
+   }
+  ],
+  "why": {
+   "articles": 342,
+   "top_exact_dates": [
+    {
+     "date": "1920-05-15",
+     "mentions": 1
+    },
+    {
+     "date": "1920-09-07",
+     "mentions": 1
+    },
+    {
+     "date": "1920-12-25",
+     "mentions": 1
+    }
+   ],
+   "anniversary": {
+    "date": "1920-05-15",
+    "mentions": 1,
+    "matches_today": false,
+    "today": "2026-12-26"
+   },
+   "themes": [
+    {
+     "code": "TAX_ETHNICITY_SCOTTISH",
+     "articles": 271,
+     "share": 0.792,
+     "lift": 37.4
+    },
+    {
+     "code": "TAX_WORLDMAMMALS_REINDEER",
+     "articles": 155,
+     "share": 0.453,
+     "lift": 35.7
+    },
+    {
+     "code": "NATURAL_DISASTER_FLOODING",
+     "articles": 283,
+     "share": 0.827,
+     "lift": 18.8
+    },
+    {
+     "code": "CRISISLEX_C06_WATER_SANITATION",
+     "articles": 284,
+     "share": 0.83,
+     "lift": 11.1
+    },
+    {
+     "code": "WB_137_WATER",
+     "articles": 289,
+     "share": 0.845,
+     "lift": 7.6
+    },
+    {
+     "code": "NATURAL_DISASTER",
+     "articles": 297,
+     "share": 0.868,
+     "lift": 6.6
+    },
+    {
+     "code": "MARITIME_INCIDENT",
+     "articles": 156,
+     "share": 0.456,
+     "lift": 6.6
+    },
+    {
+     "code": "NATURAL_DISASTER_HEAVY_RAIN",
+     "articles": 38,
+     "share": 0.111,
+     "lift": 6.1
+    }
+   ],
+   "persons": [
+    {
+     "name": "castle espie",
+     "articles": 296
+    },
+    {
+     "name": "maja smiejkowska",
+     "articles": 234
+    },
+    {
+     "name": "joe giddens",
+     "articles": 144
+    },
+    {
+     "name": "merv hughes",
+     "articles": 3
+    },
+    {
+     "name": "manoj prabhakar",
+     "articles": 3
+    },
+    {
+     "name": "clive rice",
+     "articles": 3
+    }
+   ],
+   "organisations": [
+    {
+     "name": "co down",
+     "articles": 273
+    },
+    {
+     "name": "serpentine swimming club",
+     "articles": 251
+    },
+    {
+     "name": "boat club",
+     "articles": 157
+    },
+    {
+     "name": "members of the serpentine swimming club",
+     "articles": 57
+    },
+    {
+     "name": "royal national lifeboat institution",
+     "articles": 20
+    },
+    {
+     "name": "google",
+     "articles": 5
+    }
+   ],
+   "headlines": [
+    {
+     "domain": "richmondandtwickenhamtimes.co.uk",
+     "title": "New UK record minimum temperature reached on Christmas Day",
+     "url": "https://www.richmondandtwickenhamtimes.co.uk/news/national/26847390.new-uk-record-minimum-temperature-reached-christmas-day/"
+    },
+    {
+     "domain": "bournemouthecho.co.uk",
+     "title": "New UK record minimum temperature reached on Christmas Day",
+     "url": "https://www.bournemouthecho.co.uk/news/national/26847390.new-uk-record-minimum-temperature-reached-christmas-day/"
+    },
+    {
+     "domain": "dissexpress.co.uk",
+     "title": "New UK record minimum temperature reached on Christmas Day",
+     "url": "https://www.dissexpress.co.uk/national/new-uk-record-minimum-temperature-reached-on-christmas-day-175903/"
+    },
+    {
+     "domain": "dunmowbroadcast.co.uk",
+     "title": "New UK record minimum temperature reached on Christmas Day",
+     "url": "https://www.dunmowbroadcast.co.uk/news/national/26847390.new-uk-record-minimum-temperature-reached-christmas-day/"
+    },
+    {
+     "domain": "thenorthernecho.co.uk",
+     "title": "New UK record minimum temperature reached on Christmas Day",
+     "url": "https://www.thenorthernecho.co.uk/news/national/26847390.new-uk-record-minimum-temperature-reached-christmas-day/"
+    }
+   ]
+  }
+ },
+ "most_invoked": {
+  "year": 2014,
+  "mentions": 776,
+  "per_1000_articles": 16.429
+ },
+ "years": [
+  {
+   "year": 1802,
+   "mentions": 1
+  },
+  {
+   "year": 1803,
+   "mentions": 7
+  },
+  {
+   "year": 1804,
+   "mentions": 3
+  },
+  {
+   "year": 1805,
+   "mentions": 2
+  },
+  {
+   "year": 1806,
+   "mentions": 4
+  },
+  {
+   "year": 1807,
+   "mentions": 1
+  },
+  {
+   "year": 1808,
+   "mentions": 3
+  },
+  {
+   "year": 1809,
+   "mentions": 7
+  },
+  {
+   "year": 1810,
+   "mentions": 5
+  },
+  {
+   "year": 1811,
+   "mentions": 6
+  },
+  {
+   "year": 1812,
+   "mentions": 18
+  },
+  {
+   "year": 1813,
+   "mentions": 9
+  },
+  {
+   "year": 1814,
+   "mentions": 2
+  },
+  {
+   "year": 1815,
+   "mentions": 1
+  },
+  {
+   "year": 1816,
+   "mentions": 19
+  },
+  {
+   "year": 1817,
+   "mentions": 5
+  },
+  {
+   "year": 1818,
+   "mentions": 19
+  },
+  {
+   "year": 1819,
+   "mentions": 4
+  },
+  {
+   "year": 1820,
+   "mentions": 1
+  },
+  {
+   "year": 1821,
+   "mentions": 8
+  },
+  {
+   "year": 1822,
+   "mentions": 23
+  },
+  {
+   "year": 1823,
+   "mentions": 10
+  },
+  {
+   "year": 1824,
+   "mentions": 5
+  },
+  {
+   "year": 1825,
+   "mentions": 2
+  },
+  {
+   "year": 1826,
+   "mentions": 7
+  },
+  {
+   "year": 1827,
+   "mentions": 2
+  },
+  {
+   "year": 1828,
+   "mentions": 3
+  },
+  {
+   "year": 1829,
+   "mentions": 3
+  },
+  {
+   "year": 1830,
+   "mentions": 6
+  },
+  {
+   "year": 1831,
+   "mentions": 7
+  },
+  {
+   "year": 1832,
+   "mentions": 9
+  },
+  {
+   "year": 1833,
+   "mentions": 5
+  },
+  {
+   "year": 1834,
+   "mentions": 5
+  },
+  {
+   "year": 1835,
+   "mentions": 8
+  },
+  {
+   "year": 1836,
+   "mentions": 8
+  },
+  {
+   "year": 1837,
+   "mentions": 4
+  },
+  {
+   "year": 1838,
+   "mentions": 4
+  },
+  {
+   "year": 1839,
+   "mentions": 5
+  },
+  {
+   "year": 1840,
+   "mentions": 13
+  },
+  {
+   "year": 1841,
+   "mentions": 4
+  },
+  {
+   "year": 1842,
+   "mentions": 2
+  },
+  {
+   "year": 1843,
+   "mentions": 35
+  },
+  {
+   "year": 1844,
+   "mentions": 5
+  },
+  {
+   "year": 1845,
+   "mentions": 11
+  },
+  {
+   "year": 1846,
+   "mentions": 18
+  },
+  {
+   "year": 1847,
+   "mentions": 7
+  },
+  {
+   "year": 1848,
+   "mentions": 5
+  },
+  {
+   "year": 1849,
+   "mentions": 2
+  },
+  {
+   "year": 1850,
+   "mentions": 8
+  },
+  {
+   "year": 1851,
+   "mentions": 15
+  },
+  {
+   "year": 1852,
+   "mentions": 5
+  },
+  {
+   "year": 1853,
+   "mentions": 3
+  },
+  {
+   "year": 1854,
+   "mentions": 4
+  },
+  {
+   "year": 1855,
+   "mentions": 7
+  },
+  {
+   "year": 1856,
+   "mentions": 8
+  },
+  {
+   "year": 1857,
+   "mentions": 36
+  },
+  {
+   "year": 1858,
+   "mentions": 101
+  },
+  {
+   "year": 1859,
+   "mentions": 7
+  },
+  {
+   "year": 1860,
+   "mentions": 10
+  },
+  {
+   "year": 1861,
+   "mentions": 17
+  },
+  {
+   "year": 1862,
+   "mentions": 12
+  },
+  {
+   "year": 1863,
+   "mentions": 25
+  },
+  {
+   "year": 1864,
+   "mentions": 44
+  },
+  {
+   "year": 1865,
+   "mentions": 17
+  },
+  {
+   "year": 1866,
+   "mentions": 4
+  },
+  {
+   "year": 1867,
+   "mentions": 17
+  },
+  {
+   "year": 1868,
+   "mentions": 7
+  },
+  {
+   "year": 1869,
+   "mentions": 25
+  },
+  {
+   "year": 1870,
+   "mentions": 12
+  },
+  {
+   "year": 1871,
+   "mentions": 111
+  },
+  {
+   "year": 1872,
+   "mentions": 20
+  },
+  {
+   "year": 1873,
+   "mentions": 3
+  },
+  {
+   "year": 1874,
+   "mentions": 18
+  },
+  {
+   "year": 1875,
+   "mentions": 12
+  },
+  {
+   "year": 1876,
+   "mentions": 13
+  },
+  {
+   "year": 1877,
+   "mentions": 32
+  },
+  {
+   "year": 1878,
+   "mentions": 22
+  },
+  {
+   "year": 1879,
+   "mentions": 11
+  },
+  {
+   "year": 1880,
+   "mentions": 8
+  },
+  {
+   "year": 1881,
+   "mentions": 26
+  },
+  {
+   "year": 1882,
+   "mentions": 32
+  },
+  {
+   "year": 1883,
+   "mentions": 7
+  },
+  {
+   "year": 1884,
+   "mentions": 9
+  },
+  {
+   "year": 1885,
+   "mentions": 7
+  },
+  {
+   "year": 1886,
+   "mentions": 15
+  },
+  {
+   "year": 1887,
+   "mentions": 15
+  },
+  {
+   "year": 1888,
+   "mentions": 32
+  },
+  {
+   "year": 1889,
+   "mentions": 8
+  },
+  {
+   "year": 1890,
+   "mentions": 21
+  },
+  {
+   "year": 1891,
+   "mentions": 19
+  },
+  {
+   "year": 1892,
+   "mentions": 15
+  },
+  {
+   "year": 1893,
+   "mentions": 15
+  },
+  {
+   "year": 1894,
+   "mentions": 11
+  },
+  {
+   "year": 1895,
+   "mentions": 15
+  },
+  {
+   "year": 1896,
+   "mentions": 12
+  },
+  {
+   "year": 1897,
+   "mentions": 19
+  },
+  {
+   "year": 1898,
+   "mentions": 11
+  },
+  {
+   "year": 1899,
+   "mentions": 22
+  },
+  {
+   "year": 1900,
+   "mentions": 143
+  },
+  {
+   "year": 1901,
+   "mentions": 29
+  },
+  {
+   "year": 1902,
+   "mentions": 60
+  },
+  {
+   "year": 1903,
+   "mentions": 15
+  },
+  {
+   "year": 1904,
+   "mentions": 15
+  },
+  {
+   "year": 1905,
+   "mentions": 43
+  },
+  {
+   "year": 1906,
+   "mentions": 32
+  },
+  {
+   "year": 1907,
+   "mentions": 17
+  },
+  {
+   "year": 1908,
+   "mentions": 51
+  },
+  {
+   "year": 1909,
+   "mentions": 32
+  },
+  {
+   "year": 1910,
+   "mentions": 24
+  },
+  {
+   "year": 1911,
+   "mentions": 20
+  },
+  {
+   "year": 1912,
+   "mentions": 27
+  },
+  {
+   "year": 1913,
+   "mentions": 35
+  },
+  {
+   "year": 1914,
+   "mentions": 36
+  },
+  {
+   "year": 1915,
+   "mentions": 32
+  },
+  {
+   "year": 1916,
+   "mentions": 39
+  },
+  {
+   "year": 1917,
+   "mentions": 32
+  },
+  {
+   "year": 1918,
+   "mentions": 33
+  },
+  {
+   "year": 1919,
+   "mentions": 47
+  },
+  {
+   "year": 1920,
+   "mentions": 342
+  },
+  {
+   "year": 1921,
+   "mentions": 24
+  },
+  {
+   "year": 1922,
+   "mentions": 20
+  },
+  {
+   "year": 1923,
+   "mentions": 23
+  },
+  {
+   "year": 1924,
+   "mentions": 31
+  },
+  {
+   "year": 1925,
+   "mentions": 48
+  },
+  {
+   "year": 1926,
+   "mentions": 59
+  },
+  {
+   "year": 1927,
+   "mentions": 42
+  },
+  {
+   "year": 1928,
+   "mentions": 63
+  },
+  {
+   "year": 1929,
+   "mentions": 38
+  },
+  {
+   "year": 1930,
+   "mentions": 81
+  },
+  {
+   "year": 1931,
+   "mentions": 63
+  },
+  {
+   "year": 1932,
+   "mentions": 264
+  },
+  {
+   "year": 1933,
+   "mentions": 81
+  },
+  {
+   "year": 1934,
+   "mentions": 30
+  },
+  {
+   "year": 1935,
+   "mentions": 65
+  },
+  {
+   "year": 1936,
+   "mentions": 64
+  },
+  {
+   "year": 1937,
+   "mentions": 32
+  },
+  {
+   "year": 1938,
+   "mentions": 27
+  },
+  {
+   "year": 1939,
+   "mentions": 112
+  },
+  {
+   "year": 1940,
+   "mentions": 84
+  },
+  {
+   "year": 1941,
+   "mentions": 88
+  },
+  {
+   "year": 1942,
+   "mentions": 68
+  },
+  {
+   "year": 1943,
+   "mentions": 36
+  },
+  {
+   "year": 1944,
+   "mentions": 42
+  },
+  {
+   "year": 1945,
+   "mentions": 81
+  },
+  {
+   "year": 1946,
+   "mentions": 197
+  },
+  {
+   "year": 1947,
+   "mentions": 246
+  },
+  {
+   "year": 1948,
+   "mentions": 104
+  },
+  {
+   "year": 1949,
+   "mentions": 82
+  },
+  {
+   "year": 1950,
+   "mentions": 74
+  },
+  {
+   "year": 1951,
+   "mentions": 120
+  },
+  {
+   "year": 1952,
+   "mentions": 88
+  },
+  {
+   "year": 1953,
+   "mentions": 37
+  },
+  {
+   "year": 1954,
+   "mentions": 85
+  },
+  {
+   "year": 1955,
+   "mentions": 85
+  },
+  {
+   "year": 1956,
+   "mentions": 83
+  },
+  {
+   "year": 1957,
+   "mentions": 97
+  },
+  {
+   "year": 1958,
+   "mentions": 217
+  },
+  {
+   "year": 1959,
+   "mentions": 135
+  },
+  {
+   "year": 1960,
+   "mentions": 106
+  },
+  {
+   "year": 1961,
+   "mentions": 84
+  },
+  {
+   "year": 1962,
+   "mentions": 75
+  },
+  {
+   "year": 1963,
+   "mentions": 110
+  },
+  {
+   "year": 1964,
+   "mentions": 178
+  },
+  {
+   "year": 1965,
+   "mentions": 142
+  },
+  {
+   "year": 1966,
+   "mentions": 294
+  },
+  {
+   "year": 1967,
+   "mentions": 203
+  },
+  {
+   "year": 1968,
+   "mentions": 162
+  },
+  {
+   "year": 1969,
+   "mentions": 146
+  },
+  {
+   "year": 1970,
+   "mentions": 291
+  },
+  {
+   "year": 1971,
+   "mentions": 311
+  },
+  {
+   "year": 1972,
+   "mentions": 208
+  },
+  {
+   "year": 1973,
+   "mentions": 389
+  },
+  {
+   "year": 1974,
+   "mentions": 223
+  },
+  {
+   "year": 1975,
+   "mentions": 288
+  },
+  {
+   "year": 1976,
+   "mentions": 333
+  },
+  {
+   "year": 1977,
+   "mentions": 116
+  },
+  {
+   "year": 1978,
+   "mentions": 133
+  },
+  {
+   "year": 1979,
+   "mentions": 152
+  },
+  {
+   "year": 1980,
+   "mentions": 192
+  },
+  {
+   "year": 1981,
+   "mentions": 171
+  },
+  {
+   "year": 1982,
+   "mentions": 213
+  },
+  {
+   "year": 1983,
+   "mentions": 144
+  },
+  {
+   "year": 1984,
+   "mentions": 547
+  },
+  {
+   "year": 1985,
+   "mentions": 194
+  },
+  {
+   "year": 1986,
+   "mentions": 319
+  },
+  {
+   "year": 1987,
+   "mentions": 192
+  },
+  {
+   "year": 1988,
+   "mentions": 239
+  },
+  {
+   "year": 1989,
+   "mentions": 197
+  },
+  {
+   "year": 1990,
+   "mentions": 330
+  },
+  {
+   "year": 1991,
+   "mentions": 412
+  },
+  {
+   "year": 1992,
+   "mentions": 437
+  },
+  {
+   "year": 1993,
+   "mentions": 229
+  },
+  {
+   "year": 1994,
+   "mentions": 243
+  },
+  {
+   "year": 1995,
+   "mentions": 268
+  },
+  {
+   "year": 1996,
+   "mentions": 278
+  },
+  {
+   "year": 1997,
+   "mentions": 354
+  },
+  {
+   "year": 1998,
+   "mentions": 245
+  },
+  {
+   "year": 1999,
+   "mentions": 530
+  },
+  {
+   "year": 2000,
+   "mentions": 549
+  },
+  {
+   "year": 2001,
+   "mentions": 305
+  },
+  {
+   "year": 2002,
+   "mentions": 246
+  },
+  {
+   "year": 2003,
+   "mentions": 275
+  },
+  {
+   "year": 2004,
+   "mentions": 563
+  },
+  {
+   "year": 2005,
+   "mentions": 558
+  },
+  {
+   "year": 2006,
+   "mentions": 387
+  },
+  {
+   "year": 2007,
+   "mentions": 502
+  },
+  {
+   "year": 2008,
+   "mentions": 478
+  },
+  {
+   "year": 2009,
+   "mentions": 434
+  },
+  {
+   "year": 2010,
+   "mentions": 392
+  },
+  {
+   "year": 2011,
+   "mentions": 632
+  },
+  {
+   "year": 2012,
+   "mentions": 477
+  },
+  {
+   "year": 2013,
+   "mentions": 530
+  },
+  {
+   "year": 2014,
+   "mentions": 776
+  }
+ ],
+ "top_years": [
+  {
+   "year": 2014,
+   "mentions": 776,
+   "per_1000_articles": 16.429,
+   "share": 0.0347,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 302
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 95
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 68
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 47
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 21
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 19
+    }
+   ]
+  },
+  {
+   "year": 2011,
+   "mentions": 632,
+   "per_1000_articles": 13.38,
+   "share": 0.0282,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 240
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 181
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 35
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 14
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 11
+    },
+    {
+     "fips": "EG",
+     "name": "Egypt",
+     "mentions": 9
+    }
+   ]
+  },
+  {
+   "year": 2004,
+   "mentions": 563,
+   "per_1000_articles": 11.92,
+   "share": 0.0251,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 272
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 37
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 37
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 32
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 25
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 12
+    }
+   ]
+  },
+  {
+   "year": 2005,
+   "mentions": 558,
+   "per_1000_articles": 11.814,
+   "share": 0.0249,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 274
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 82
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 56
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 20
+    },
+    {
+     "fips": "CE",
+     "name": "Sri Lanka",
+     "mentions": 16
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 10
+    }
+   ]
+  },
+  {
+   "year": 2000,
+   "mentions": 549,
+   "per_1000_articles": 11.623,
+   "share": 0.0245,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 310
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 95
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 35
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 15
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 10
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 1984,
+   "mentions": 547,
+   "per_1000_articles": 11.581,
+   "share": 0.0244,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 250
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 175
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 33
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 10
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 5
+    },
+    {
+     "fips": "EG",
+     "name": "Egypt",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 1999,
+   "mentions": 530,
+   "per_1000_articles": 11.221,
+   "share": 0.0237,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 267
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 115
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 25
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 14
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 7
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 6
+    }
+   ]
+  },
+  {
+   "year": 2013,
+   "mentions": 530,
+   "per_1000_articles": 11.221,
+   "share": 0.0237,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 230
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 93
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 52
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 15
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 13
+    },
+    {
+     "fips": "GM",
+     "name": "Germany",
+     "mentions": 12
+    }
+   ]
+  },
+  {
+   "year": 2007,
+   "mentions": 502,
+   "per_1000_articles": 10.628,
+   "share": 0.0224,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 175
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 94
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 59
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 29
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 8
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 7
+    }
+   ]
+  },
+  {
+   "year": 2008,
+   "mentions": 478,
+   "per_1000_articles": 10.12,
+   "share": 0.0213,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 240
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 64
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 30
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 16
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 14
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 10
+    }
+   ]
+  },
+  {
+   "year": 2012,
+   "mentions": 477,
+   "per_1000_articles": 10.099,
+   "share": 0.0213,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 164
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 103
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 29
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 27
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 12
+    },
+    {
+     "fips": "EG",
+     "name": "Egypt",
+     "mentions": 11
+    }
+   ]
+  },
+  {
+   "year": 1992,
+   "mentions": 437,
+   "per_1000_articles": 9.252,
+   "share": 0.0195,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 169
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 135
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 45
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 6
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 6
+    },
+    {
+     "fips": "AJ",
+     "name": "Azerbaijan",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 2009,
+   "mentions": 434,
+   "per_1000_articles": 9.188,
+   "share": 0.0194,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 192
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 91
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 28
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 11
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 8
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 7
+    }
+   ]
+  },
+  {
+   "year": 1991,
+   "mentions": 412,
+   "per_1000_articles": 8.723,
+   "share": 0.0184,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 180
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 92
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 36
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 17
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 14
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 9
+    }
+   ]
+  },
+  {
+   "year": 2010,
+   "mentions": 392,
+   "per_1000_articles": 8.299,
+   "share": 0.0175,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 162
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 48
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 39
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 23
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 20
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 10
+    }
+   ]
+  },
+  {
+   "year": 1973,
+   "mentions": 389,
+   "per_1000_articles": 8.236,
+   "share": 0.0174,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 170
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 124
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 32
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 5
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 4
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 2006,
+   "mentions": 387,
+   "per_1000_articles": 8.193,
+   "share": 0.0173,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 206
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 48
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 23
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 10
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 7
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 1997,
+   "mentions": 354,
+   "per_1000_articles": 7.495,
+   "share": 0.0158,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 175
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 26
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 20
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 11
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 10
+    },
+    {
+     "fips": "PK",
+     "name": "Pakistan",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 1920,
+   "mentions": 342,
+   "per_1000_articles": 7.241,
+   "share": 0.0153,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 276
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 22
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 18
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 3
+    }
+   ]
+  },
+  {
+   "year": 1976,
+   "mentions": 333,
+   "per_1000_articles": 7.05,
+   "share": 0.0149,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 131
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 128
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 20
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 5
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 4
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "mentions": 330,
+   "per_1000_articles": 6.987,
+   "share": 0.0147,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 190
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 21
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 21
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 5
+    },
+    {
+     "fips": "CH",
+     "name": "China",
+     "mentions": 5
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1986,
+   "mentions": 319,
+   "per_1000_articles": 6.754,
+   "share": 0.0142,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 213
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 23
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 14
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 6
+    },
+    {
+     "fips": "EG",
+     "name": "Egypt",
+     "mentions": 5
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1971,
+   "mentions": 311,
+   "per_1000_articles": 6.584,
+   "share": 0.0139,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 109
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 103
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 32
+    },
+    {
+     "fips": "BG",
+     "name": "Bangladesh",
+     "mentions": 12
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 7
+    },
+    {
+     "fips": "PK",
+     "name": "Pakistan",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 2001,
+   "mentions": 305,
+   "per_1000_articles": 6.457,
+   "share": 0.0136,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 124
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 40
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 33
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 18
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 18
+    },
+    {
+     "fips": "RP",
+     "name": "Philippines",
+     "mentions": 5
+    }
+   ]
+  },
+  {
+   "year": 1966,
+   "mentions": 294,
+   "per_1000_articles": 6.224,
+   "share": 0.0131,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 114
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 99
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 16
+    },
+    {
+     "fips": "PK",
+     "name": "Pakistan",
+     "mentions": 6
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 4
+    },
+    {
+     "fips": "CH",
+     "name": "China",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1970,
+   "mentions": 291,
+   "per_1000_articles": 6.161,
+   "share": 0.013,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 180
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 16
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 12
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 10
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 8
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 7
+    }
+   ]
+  },
+  {
+   "year": 1975,
+   "mentions": 288,
+   "per_1000_articles": 6.097,
+   "share": 0.0129,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 172
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 51
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 17
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 8
+    },
+    {
+     "fips": "EG",
+     "name": "Egypt",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1996,
+   "mentions": 278,
+   "per_1000_articles": 5.886,
+   "share": 0.0124,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 126
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 39
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 24
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 17
+    },
+    {
+     "fips": "BG",
+     "name": "Bangladesh",
+     "mentions": 6
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 6
+    }
+   ]
+  },
+  {
+   "year": 2003,
+   "mentions": 275,
+   "per_1000_articles": 5.822,
+   "share": 0.0123,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 113
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 38
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 26
+    },
+    {
+     "fips": "NI",
+     "name": "Nigeria",
+     "mentions": 11
+    },
+    {
+     "fips": "EG",
+     "name": "Egypt",
+     "mentions": 10
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 10
+    }
+   ]
+  },
+  {
+   "year": 1995,
+   "mentions": 268,
+   "per_1000_articles": 5.674,
+   "share": 0.012,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 123
+    },
+    {
+     "fips": "CH",
+     "name": "China",
+     "mentions": 50
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 35
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 7
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 5
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1932,
+   "mentions": 264,
+   "per_1000_articles": 5.589,
+   "share": 0.0118,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 163
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 37
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 14
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 13
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 4
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 3
+    }
+   ]
+  },
+  {
+   "year": 1947,
+   "mentions": 246,
+   "per_1000_articles": 5.208,
+   "share": 0.011,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 184
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 21
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 8
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 3
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 3
+    },
+    {
+     "fips": "PK",
+     "name": "Pakistan",
+     "mentions": 3
+    }
+   ]
+  },
+  {
+   "year": 2002,
+   "mentions": 246,
+   "per_1000_articles": 5.208,
+   "share": 0.011,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 119
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 22
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 17
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 14
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 9
+    },
+    {
+     "fips": "SP",
+     "name": "Spain",
+     "mentions": 8
+    }
+   ]
+  },
+  {
+   "year": 1998,
+   "mentions": 245,
+   "per_1000_articles": 5.187,
+   "share": 0.0109,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 135
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 22
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 18
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 9
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 6
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1994,
+   "mentions": 243,
+   "per_1000_articles": 5.145,
+   "share": 0.0109,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 73
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 25
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 14
+    },
+    {
+     "fips": "IS",
+     "name": "Israel",
+     "mentions": 6
+    },
+    {
+     "fips": "AJ",
+     "name": "Azerbaijan",
+     "mentions": 4
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 3
+    }
+   ]
+  },
+  {
+   "year": 1988,
+   "mentions": 239,
+   "per_1000_articles": 5.06,
+   "share": 0.0107,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 155
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 19
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 12
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 9
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 6
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 4
+    }
+   ]
+  },
+  {
+   "year": 1993,
+   "mentions": 229,
+   "per_1000_articles": 4.848,
+   "share": 0.0102,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 110
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 28
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 28
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 9
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 8
+    }
+   ]
+  },
+  {
+   "year": 1974,
+   "mentions": 223,
+   "per_1000_articles": 4.721,
+   "share": 0.01,
+   "invoked_by": [
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 145
+    },
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 19
+    },
+    {
+     "fips": "IS",
+     "name": "Israel",
+     "mentions": 6
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 4
+    },
+    {
+     "fips": "BG",
+     "name": "Bangladesh",
+     "mentions": 3
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 3
+    }
+   ]
+  },
+  {
+   "year": 1958,
+   "mentions": 217,
+   "per_1000_articles": 4.594,
+   "share": 0.0097,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 155
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 25
+    },
+    {
+     "fips": "GH",
+     "name": "Ghana",
+     "mentions": 5
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 4
+    },
+    {
+     "fips": "CA",
+     "name": "Canada",
+     "mentions": 4
+    },
+    {
+     "fips": "EI",
+     "name": "Ireland",
+     "mentions": 3
+    }
+   ]
+  },
+  {
+   "year": 1982,
+   "mentions": 213,
+   "per_1000_articles": 4.51,
+   "share": 0.0095,
+   "invoked_by": [
+    {
+     "fips": "UK",
+     "name": "United Kingdom",
+     "mentions": 115
+    },
+    {
+     "fips": "US",
+     "name": "United States",
+     "mentions": 60
+    },
+    {
+     "fips": "IN",
+     "name": "India",
+     "mentions": 4
+    },
+    {
+     "fips": "AS",
+     "name": "Australia",
+     "mentions": 3
+    }
+   ]
+  }
+ ],
+ "age_profile": [
+  {
+   "from": 0,
+   "to": 10,
+   "mentions": 0,
+   "share": 0.0
+  },
+  {
+   "from": 11,
+   "to": 25,
+   "mentions": 6555,
+   "share": 0.2928
+  },
+  {
+   "from": 26,
+   "to": 50,
+   "mentions": 7017,
+   "share": 0.3134
+  },
+  {
+   "from": 51,
+   "to": 100,
+   "mentions": 6280,
+   "share": 0.2805
+  },
+  {
+   "from": 101,
+   "to": 200,
+   "mentions": 2373,
+   "share": 0.106
+  },
+  {
+   "from": 201,
+   "to": null,
+   "mentions": 165,
+   "share": 0.0074
+  }
+ ],
+ "exact_dates_top": [
+  {
+   "date": "1970-01-16",
+   "mentions": 65
+  },
+  {
+   "date": "1984-04-01",
+   "mentions": 65
+  },
+  {
+   "date": "1984-12-17",
+   "mentions": 65
+  },
+  {
+   "date": "2004-12-17",
+   "mentions": 57
+  },
+  {
+   "date": "2005-04-15",
+   "mentions": 57
+  },
+  {
+   "date": "2004-12-26",
+   "mentions": 37
+  },
+  {
+   "date": "1966-12-26",
+   "mentions": 30
+  },
+  {
+   "date": "1882-01-05",
+   "mentions": 21
+  },
+  {
+   "date": "1936-11-02",
+   "mentions": 21
+  },
+  {
+   "date": "1940-03-13",
+   "mentions": 21
+  },
+  {
+   "date": "1940-07-31",
+   "mentions": 21
+  },
+  {
+   "date": "1966-11-01",
+   "mentions": 17
+  },
+  {
+   "date": "2011-12-09",
+   "mentions": 14
+  },
+  {
+   "date": "2009-01-01",
+   "mentions": 11
+  },
+  {
+   "date": "1964-12-26",
+   "mentions": 10
+  },
+  {
+   "date": "1968-01-05",
+   "mentions": 10
+  },
+  {
+   "date": "1971-12-25",
+   "mentions": 10
+  },
+  {
+   "date": "1881-02-02",
+   "mentions": 8
+  },
+  {
+   "date": "1924-12-25",
+   "mentions": 8
+  },
+  {
+   "date": "1991-12-25",
+   "mentions": 8
+  },
+  {
+   "date": "1972-12-08",
+   "mentions": 6
+  },
+  {
+   "date": "1947-08-15",
+   "mentions": 5
+  },
+  {
+   "date": "1965-12-09",
+   "mentions": 5
+  },
+  {
+   "date": "1968-12-27",
+   "mentions": 5
+  },
+  {
+   "date": "1970-02-26",
+   "mentions": 5
+  },
+  {
+   "date": "2006-12-25",
+   "mentions": 5
+  },
+  {
+   "date": "2013-04-05",
+   "mentions": 5
+  },
+  {
+   "date": "1863-01-03",
+   "mentions": 4
+  },
+  {
+   "date": "1941-12-07",
+   "mentions": 4
+  },
+  {
+   "date": "1947-08-11",
+   "mentions": 4
+  },
+  {
+   "date": "1973-01-01",
+   "mentions": 4
+  },
+  {
+   "date": "1996-06-01",
+   "mentions": 4
+  },
+  {
+   "date": "2000-04-14",
+   "mentions": 4
+  },
+  {
+   "date": "2012-07-01",
+   "mentions": 4
+  },
+  {
+   "date": "2014-04-24",
+   "mentions": 4
+  },
+  {
+   "date": "1891-12-24",
+   "mentions": 3
+  },
+  {
+   "date": "1931-04-07",
+   "mentions": 3
+  },
+  {
+   "date": "1947-08-14",
+   "mentions": 3
+  },
+  {
+   "date": "1951-04-06",
+   "mentions": 3
+  },
+  {
+   "date": "1953-04-06",
+   "mentions": 3
+  },
+  {
+   "date": "1961-03-06",
+   "mentions": 3
+  },
+  {
+   "date": "1963-11-22",
+   "mentions": 3
+  },
+  {
+   "date": "1970-08-09",
+   "mentions": 3
+  },
+  {
+   "date": "1987-10-16",
+   "mentions": 3
+  },
+  {
+   "date": "1988-06-23",
+   "mentions": 3
+  },
+  {
+   "date": "1989-10-13",
+   "mentions": 3
+  },
+  {
+   "date": "1991-12-26",
+   "mentions": 3
+  },
+  {
+   "date": "1996-12-26",
+   "mentions": 3
+  },
+  {
+   "date": "1999-10-17",
+   "mentions": 3
+  },
+  {
+   "date": "2001-01-01",
+   "mentions": 3
+  },
+  {
+   "date": "2009-03-09",
+   "mentions": 3
+  },
+  {
+   "date": "2009-07-02",
+   "mentions": 3
+  },
+  {
+   "date": "2014-04-14",
+   "mentions": 3
+  },
+  {
+   "date": "2014-07-01",
+   "mentions": 3
+  },
+  {
+   "date": "1843-12-19",
+   "mentions": 2
+  },
+  {
+   "date": "1861-04-12",
+   "mentions": 2
+  },
+  {
+   "date": "1876-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "1909-12-13",
+   "mentions": 2
+  },
+  {
+   "date": "1913-07-03",
+   "mentions": 2
+  },
+  {
+   "date": "1926-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "1927-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "1930-05-31",
+   "mentions": 2
+  },
+  {
+   "date": "1939-12-11",
+   "mentions": 2
+  },
+  {
+   "date": "1941-04-09",
+   "mentions": 2
+  },
+  {
+   "date": "1944-12-16",
+   "mentions": 2
+  },
+  {
+   "date": "1945-10-02",
+   "mentions": 2
+  },
+  {
+   "date": "1946-12-20",
+   "mentions": 2
+  },
+  {
+   "date": "1952-01-30",
+   "mentions": 2
+  },
+  {
+   "date": "1959-03-20",
+   "mentions": 2
+  },
+  {
+   "date": "1960-04-06",
+   "mentions": 2
+  },
+  {
+   "date": "1960-05-05",
+   "mentions": 2
+  },
+  {
+   "date": "1960-09-05",
+   "mentions": 2
+  },
+  {
+   "date": "1960-10-05",
+   "mentions": 2
+  },
+  {
+   "date": "1960-11-05",
+   "mentions": 2
+  },
+  {
+   "date": "1960-12-05",
+   "mentions": 2
+  },
+  {
+   "date": "1960-12-06",
+   "mentions": 2
+  },
+  {
+   "date": "1961-01-05",
+   "mentions": 2
+  },
+  {
+   "date": "1961-02-05",
+   "mentions": 2
+  },
+  {
+   "date": "1961-03-05",
+   "mentions": 2
+  },
+  {
+   "date": "1968-04-29",
+   "mentions": 2
+  },
+  {
+   "date": "1968-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "1971-03-02",
+   "mentions": 2
+  },
+  {
+   "date": "1975-10-11",
+   "mentions": 2
+  },
+  {
+   "date": "1979-04-29",
+   "mentions": 2
+  },
+  {
+   "date": "1981-11-01",
+   "mentions": 2
+  },
+  {
+   "date": "1981-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "1981-12-26",
+   "mentions": 2
+  },
+  {
+   "date": "1982-02-16",
+   "mentions": 2
+  },
+  {
+   "date": "1982-12-01",
+   "mentions": 2
+  },
+  {
+   "date": "1982-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "1985-03-03",
+   "mentions": 2
+  },
+  {
+   "date": "1986-10-20",
+   "mentions": 2
+  },
+  {
+   "date": "1991-12-01",
+   "mentions": 2
+  },
+  {
+   "date": "1992-05-19",
+   "mentions": 2
+  },
+  {
+   "date": "1995-01-05",
+   "mentions": 2
+  },
+  {
+   "date": "1995-12-15",
+   "mentions": 2
+  },
+  {
+   "date": "1996-10-20",
+   "mentions": 2
+  },
+  {
+   "date": "1998-02-20",
+   "mentions": 2
+  },
+  {
+   "date": "1999-02-24",
+   "mentions": 2
+  },
+  {
+   "date": "1999-12-31",
+   "mentions": 2
+  },
+  {
+   "date": "2000-03-10",
+   "mentions": 2
+  },
+  {
+   "date": "2001-09-11",
+   "mentions": 2
+  },
+  {
+   "date": "2003-03-05",
+   "mentions": 2
+  },
+  {
+   "date": "2004-08-15",
+   "mentions": 2
+  },
+  {
+   "date": "2005-12-05",
+   "mentions": 2
+  },
+  {
+   "date": "2005-12-22",
+   "mentions": 2
+  },
+  {
+   "date": "2005-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "2006-04-21",
+   "mentions": 2
+  },
+  {
+   "date": "2006-10-10",
+   "mentions": 2
+  },
+  {
+   "date": "2006-10-17",
+   "mentions": 2
+  },
+  {
+   "date": "2006-10-18",
+   "mentions": 2
+  },
+  {
+   "date": "2008-06-15",
+   "mentions": 2
+  },
+  {
+   "date": "2009-01-24",
+   "mentions": 2
+  },
+  {
+   "date": "2009-06-29",
+   "mentions": 2
+  },
+  {
+   "date": "2010-12-25",
+   "mentions": 2
+  },
+  {
+   "date": "2011-04-30",
+   "mentions": 2
+  },
+  {
+   "date": "2011-06-10",
+   "mentions": 2
+  },
+  {
+   "date": "2011-07-05",
+   "mentions": 2
+  },
+  {
+   "date": "2011-12-02",
+   "mentions": 2
+  },
+  {
+   "date": "2012-03-02",
+   "mentions": 2
+  },
+  {
+   "date": "2012-04-16",
+   "mentions": 2
+  },
+  {
+   "date": "2012-08-01",
+   "mentions": 2
+  },
+  {
+   "date": "2012-10-14",
+   "mentions": 2
+  },
+  {
+   "date": "2013-05-22",
+   "mentions": 2
+  },
+  {
+   "date": "2013-12-24",
+   "mentions": 2
+  },
+  {
+   "date": "2014-02-11",
+   "mentions": 2
+  },
+  {
+   "date": "2014-12-12",
+   "mentions": 2
+  },
+  {
+   "date": "1803-04-05",
+   "mentions": 1
+  },
+  {
+   "date": "1804-01-01",
+   "mentions": 1
+  },
+  {
+   "date": "1811-05-11",
+   "mentions": 1
+  },
+  {
+   "date": "1818-12-24",
+   "mentions": 1
+  },
+  {
+   "date": "1821-05-20",
+   "mentions": 1
+  },
+  {
+   "date": "1823-12-23",
+   "mentions": 1
+  },
+  {
+   "date": "1824-05-07",
+   "mentions": 1
+  },
+  {
+   "date": "1844-10-22",
+   "mentions": 1
+  },
+  {
+   "date": "1845-02-03",
+   "mentions": 1
+  },
+  {
+   "date": "1845-05-19",
+   "mentions": 1
+  },
+  {
+   "date": "1851-12-22",
+   "mentions": 1
+  },
+  {
+   "date": "1856-12-23",
+   "mentions": 1
+  },
+  {
+   "date": "1861-08-08",
+   "mentions": 1
+  },
+  {
+   "date": "1861-08-10",
+   "mentions": 1
+  },
+  {
+   "date": "1861-12-25",
+   "mentions": 1
+  },
+  {
+   "date": "1861-12-29",
+   "mentions": 1
+  },
+  {
+   "date": "1862-12-26",
+   "mentions": 1
+  },
+  {
+   "date": "1870-06-26",
+   "mentions": 1
+  },
+  {
+   "date": "1873-12-08",
+   "mentions": 1
+  },
+  {
+   "date": "1874-01-17",
+   "mentions": 1
+  },
+  {
+   "date": "1876-12-01",
+   "mentions": 1
+  },
+  {
+   "date": "1879-12-28",
+   "mentions": 1
+  },
+  {
+   "date": "1879-12-31",
+   "mentions": 1
+  },
+  {
+   "date": "1880-08-01",
+   "mentions": 1
+  },
+  {
+   "date": "1881-12-25",
+   "mentions": 1
+  },
+  {
+   "date": "1882-09-23",
+   "mentions": 1
+  },
+  {
+   "date": "1886-06-13",
+   "mentions": 1
+  },
+  {
+   "date": "1886-10-28",
+   "mentions": 1
+  },
+  {
+   "date": "1888-01-01",
+   "mentions": 1
+  },
+  {
+   "date": "1889-04-16",
+   "mentions": 1
+  },
+  {
+   "date": "1890-01-01",
+   "mentions": 1
+  },
+  {
+   "date": "1890-09-06",
+   "mentions": 1
+  },
+  {
+   "date": "1893-02-10",
+   "mentions": 1
+  },
+  {
+   "date": "1893-12-26",
+   "mentions": 1
+  },
+  {
+   "date": "1894-12-22",
+   "mentions": 1
+  },
+  {
+   "date": "1895-12-24",
+   "mentions": 1
+  },
+  {
+   "date": "1896-07-21",
+   "mentions": 1
+  },
+  {
+   "date": "1896-11-25",
+   "mentions": 1
+  },
+  {
+   "date": "1901-01-17",
+   "mentions": 1
+  },
+  {
+   "date": "1901-02-27",
+   "mentions": 1
+  },
+  {
+   "date": "1901-12-26",
+   "mentions": 1
+  },
+  {
+   "date": "1901-12-27",
+   "mentions": 1
+  },
+  {
+   "date": "1901-12-30",
+   "mentions": 1
+  },
+  {
+   "date": "1903-12-17",
+   "mentions": 1
+  },
+  {
+   "date": "1905-02-23",
+   "mentions": 1
+  },
+  {
+   "date": "1905-05-23",
+   "mentions": 1
+  },
+  {
+   "date": "1907-12-25",
+   "mentions": 1
+  },
+  {
+   "date": "1908-03-27",
+   "mentions": 1
+  },
+  {
+   "date": "1908-04-07",
+   "mentions": 1
+  },
+  {
+   "date": "1910-08-01",
+   "mentions": 1
+  },
+  {
+   "date": "1911-12-27",
+   "mentions": 1
+  },
+  {
+   "date": "1912-12-24",
+   "mentions": 1
+  },
+  {
+   "date": "1912-12-25",
+   "mentions": 1
+  },
+  {
+   "date": "1913-01-13",
+   "mentions": 1
+  },
+  {
+   "date": "1913-11-24",
+   "mentions": 1
+  },
+  {
+   "date": "1914-11-28",
+   "mentions": 1
+  },
+  {
+   "date": "1914-12-17",
+   "mentions": 1
+  },
+  {
+   "date": "1914-12-23",
+   "mentions": 1
+  },
+  {
+   "date": "1915-05-24",
+   "mentions": 1
+  },
+  {
+   "date": "1915-08-14",
+   "mentions": 1
+  },
+  {
+   "date": "1915-12-25",
+   "mentions": 1
+  },
+  {
+   "date": "1916-04-24",
+   "mentions": 1
+  },
+  {
+   "date": "1916-07-01",
+   "mentions": 1
+  },
+  {
+   "date": "1916-11-20",
+   "mentions": 1
+  },
+  {
+   "date": "1916-12-26",
+   "mentions": 1
+  },
+  {
+   "date": "1917-05-11",
+   "mentions": 1
+  },
+  {
+   "date": "1917-12-06",
+   "mentions": 1
+  },
+  {
+   "date": "1917-12-23",
+   "mentions": 1
+  },
+  {
+   "date": "1917-12-27",
+   "mentions": 1
+  },
+  {
+   "date": "1917-12-30",
+   "mentions": 1
+  },
+  {
+   "date": "1918-12-24",
+   "mentions": 1
+  },
+  {
+   "date": "1920-05-15",
+   "mentions": 1
+  },
+  {
+   "date": "1920-09-07",
+   "mentions": 1
+  }
+ ],
+ "tracked_events": {
+  "founded": "2026-09-14",
+  "founding_day_excluded": false,
+  "events": [
+   {
+    "date": "2001-09-11",
+    "mentions": 2,
+    "age_years": 25
+   },
+   {
+    "date": "2005-04-15",
+    "mentions": 57,
+    "age_years": 21
+   },
+   {
+    "date": "2004-12-17",
+    "mentions": 57,
+    "age_years": 22
+   },
+   {
+    "date": "1996-09-07",
+    "mentions": 0,
+    "age_years": 30
+   },
+   {
+    "date": "1946-01-19",
+    "mentions": 0,
+    "age_years": 80
+   },
+   {
+    "date": "1966-05-30",
+    "mentions": 0,
+    "age_years": 60
+   },
+   {
+    "date": "1979-09-07",
+    "mentions": 0,
+    "age_years": 47
+   },
+   {
+    "date": "1934-03-25",
+    "mentions": 0,
+    "age_years": 92
+   },
+   {
+    "date": "1946-04-19",
+    "mentions": 0,
+    "age_years": 80
+   },
+   {
+    "date": "1881-02-02",
+    "mentions": 8,
+    "age_years": 145
+   },
+   {
+    "date": "1947-08-15",
+    "mentions": 5,
+    "age_years": 79
+   },
+   {
+    "date": "2001-08-25",
+    "mentions": 0,
+    "age_years": 25
+   },
+   {
+    "date": "1997-08-31",
+    "mentions": 1,
+    "age_years": 29
+   },
+   {
+    "date": "1988-12-21",
+    "mentions": 0,
+    "age_years": 38
+   },
+   {
+    "date": "2010-08-24",
+    "mentions": 0,
+    "age_years": 16
+   },
+   {
+    "date": "2006-09-01",
+    "mentions": 0,
+    "age_years": 20
+   },
+   {
+    "date": "1991-01-21",
+    "mentions": 0,
+    "age_years": 35
+   },
+   {
+    "date": "2006-10-24",
+    "mentions": 0,
+    "age_years": 20
+   },
+   {
+    "date": "1942-03-12",
+    "mentions": 0,
+    "age_years": 84
+   },
+   {
+    "date": "2014-06-29",
+    "mentions": 0,
+    "age_years": 12
+   }
+  ]
+ },
+ "law_test": {
+  "status": "not_built",
+  "since": "2026-10-17",
+  "hypothesis": "Candia et al. 2019, biexponential decay of collective attention",
+  "reason": "the 20 tracked events are 12 to 145 years old and Candia's curve is a function of an item's age in years, while the 103 days since the register was founded have moved each of them by 0.28 of a year, so a fit to this series would read the news cycle, anniversaries and the register's own selection effect as decay; fitting one day's age profile instead stays rejected, because it mixes how many datable events each year produced with how fast they fade, and the extractor's inherited ceiling (no year >= 2015) removes the young ages where the curve's fast phase lives"
+ },
+ "stats": {
+  "mentions_raw": 50767,
+  "articles_scanned": 47233,
+  "articles_with_dates": 18065,
+  "articles_with_dates_share": 0.3825,
+  "articles_country_mapped": 16318,
+  "mentions_kept": 22390,
+  "mentions_removed": {
+   "a_no_year_resolution": 23326,
+   "c_per_article_dedup": 5051
+  },
+  "resolutions": {
+   "full_date": 1762,
+   "month_day_no_year": 23326,
+   "month_year": 1145,
+   "year_only": 24534
+  },
+  "max_year_observed": 2014,
+  "slots_expected": 96,
+  "slots_fetched": 96,
+  "slots_missing": [],
+  "window": "20261225123000 .. 20261226121500 UTC"
+ },
+ "source": {
+  "name": "GDELT Project — GKG 2.1 raw files (V2.1ENHANCEDDATES) + sourcesbycountry lookup",
+  "url": "https://www.gdeltproject.org/",
+  "license": "Open with attribution (citation + link)",
+  "retrieved_utc": "2026-12-26T12:34:21+00:00"
+ }
+}
