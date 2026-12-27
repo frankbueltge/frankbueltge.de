@@ -234,21 +234,25 @@ function nav(
   const cfg = NAMING.worksRegister.standaloneFrame
   const back = cfg.backPrefix
   const site = `<a href="${cfg.site.href}">${esc(cfg.site.label)}</a>`
+  // Every strip also leads to the research house's own front page, under the word the site's bar uses for it
+  // (2026-12-27): the practices, Machine Attention, n-1 and the nightly line all stand inside that house.
+  const research = `<a href="${NAMING.nav.research.href}">${esc(NAMING.nav.research.label)}</a>`
   let parts: string[]
   if (p) {
     parts = [
       `<a href="${p.href}">${back} ${esc(p.name)}</a>`,
       `<a href="${p.roomHref}">${esc(p.roomLabel)}</a>`,
       `<a href="${ecology.href}">${esc(ecology.label)}</a>`,
+      research,
     ]
   } else if (house) {
     // A link to the page one is already standing on is not an exit: the house's own front
-    // door gets the site link alone, every page beneath it gets the house first.
+    // door leads to the house it stands in, every page beneath it gets the front door first.
     parts = atHouseIndex
-      ? [`<a href="${cfg.site.href}">${back} ${esc(cfg.site.label)}</a>`]
-      : [`<a href="${house.href}">${back} ${esc(house.label)}</a>`, site]
+      ? [`<a href="${NAMING.nav.research.href}">${back} ${esc(NAMING.nav.research.label)}</a>`, site]
+      : [`<a href="${house.href}">${back} ${esc(house.label)}</a>`, research, site]
   } else {
-    parts = [`<a href="${ecology.href}">${back} ${esc(ecology.label)}</a>`]
+    parts = [`<a href="${ecology.href}">${back} ${esc(ecology.label)}</a>`, research]
   }
   return `<nav class="${FRAME_MARKER}__nav">${parts.join(sep)}</nav>`
 }

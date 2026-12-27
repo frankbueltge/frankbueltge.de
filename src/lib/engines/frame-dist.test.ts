@@ -98,3 +98,33 @@ describe('the Field’s and the Atelier’s artifact pages get the way back too 
     expect(read('field/artifacts/cycle-013/who-holds')).toBe(again)
   })
 })
+
+describe('the strips of the houses mirrored whole are brought up to date (2026-12-27)', () => {
+  const put = (path: string, html: string): string => {
+    dist ??= mkdtempSync(join(tmpdir(), 'frame-dist-'))
+    const file = join(dist, path)
+    mkdirSync(join(file, '..'), { recursive: true })
+    writeFileSync(file, html)
+    return file
+  }
+  const old = (ns: string, opts = {}): string => frameStandaloneWork(DOC, ns, null, opts).replaceAll('<a href="/research">', '<a href="/was">')
+
+  it('gives a page the links of today, and each house’s front door its own', () => {
+    const inner = put('attention/instruments/dark-ocean/index.html', old('attention'))
+    const door = put('n-1/index.html', old('n-1', { atHouseIndex: true }))
+    const report = frameDist(dist!)
+    expect(report).toEqual({ pages: 2, reframed: 2, failed: [] })
+    expect(readFileSync(inner, 'utf8')).toBe(frameStandaloneWork(DOC, 'attention'))
+    expect(readFileSync(door, 'utf8')).toBe(frameStandaloneWork(DOC, 'n-1', null, { atHouseIndex: true }))
+    expect(frameDist(dist!).reframed).toBe(0)
+  })
+
+  it('never adds a strip: a page left bare stays bare, and the site’s own page keeps its head', () => {
+    const bare = put('arch/works/one/index.html', DOC)
+    const own = `<!doctype html><html lang="en" data-skin="mono"><body><p class="${FRAME_MARKER}">told about</p></body></html>`
+    const rendered = put('error-as-method/index.html', own)
+    expect(frameDist(dist!)).toEqual({ pages: 0, reframed: 0, failed: [] })
+    expect(readFileSync(bare, 'utf8')).toBe(DOC)
+    expect(readFileSync(rendered, 'utf8')).toBe(own)
+  })
+})

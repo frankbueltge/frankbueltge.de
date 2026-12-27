@@ -17,9 +17,10 @@
 // of `npm run build` by scripts/engines/frame-dist.ts, which never fails the build over it.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative, sep } from 'node:path'
+import { NAMING } from '@/config/naming'
 import { teaserFor } from './teaser'
-import { frameStandaloneWork } from './work-frame'
+import { FRAME_MARKER, frameStandaloneWork } from './work-frame'
 
 /** The mirrors that hold standalone works as <ns>/werke-html/<slug>/index.html — the same four
  *  work-frame.test.ts walks and scripts/engines/reframe-works.ts frames. */
@@ -104,7 +105,37 @@ export function frameDist(
       }
     }
   }
+  // Since 2026-12-27: the houses that are mirrored whole (Machine Attention, n-1, the nightly line). Their strip is
+  // written into the mirror by each house's own integrate (scripts/engines/reframe-works.ts), so a strip whose links
+  // changed reached a visitor house by house, a night later. Here a strip is only brought up to date and never added:
+  // a page that carries none was left bare on purpose (Arch's works), and one the site renders itself has its own head.
+  for (const [ns, house] of Object.entries(NAMING.worksRegister.standaloneFrame.houses)) {
+    const root = join(dist, ns)
+    for (const file of htmlUnder(root)) {
+      const page = relative(root, file).split(sep).join('/')
+      try {
+        const before = readFileSync(file, 'utf8')
+        if (!before.includes(FRAME_MARKER) || /<html\b[^>]*\bdata-skin=/i.test(before)) continue
+        report.pages++
+        const after = frameStandaloneWork(before, ns, null, { atHouseIndex: house.self === `/${ns}/${page}` })
+        if (after !== before) {
+          writeFileSync(file, after)
+          report.reframed++
+        }
+      } catch (e) {
+        report.failed.push(`${ns}/${page}: ${(e as Error).message}`)
+      }
+    }
+  }
   return report
+}
+
+function htmlUnder(dir: string): string[] {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name)
+    return entry.isDirectory() ? htmlUnder(path) : entry.name.endsWith('.html') ? [path] : []
+  })
 }
 
 /** The practices whose published artifacts stand as pages under <ns>/artifacts/. */
