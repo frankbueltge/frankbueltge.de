@@ -435,3 +435,26 @@ describe('the living globe records the emphasis rule it actually draws', () => {
     }
   })
 })
+
+describe('the desk of Ducking wears the globe’s ember, on surfaces of its own', () => {
+  const css = readFileSync(ROOT + 'src/styles/ducking.css', 'utf8')
+  const token = (name: string): string => new RegExp(`--du-${name}: (#[0-9a-f]{6});`).exec(css)![1]!
+  const plate = ['plate-top', 'plate', 'plate-low'].map(token)
+  const glass = ['glass-top', 'glass-low'].map(token)
+
+  it('takes both steps from the record, by surface instead of by theme', () => {
+    const ember = paletteById('globe-voices').slots.at(-1)!
+    expect([token('front-plate'), token('front-glass')]).toEqual([ember.light, ember.dark])
+  })
+
+  it('can be seen on every tone it lies on', () => {
+    for (const tone of plate) expect(wcagContrast(token('front-plate'), tone), tone).toBeGreaterThanOrEqual(3)
+    for (const tone of [...glass, token('unlit')]) expect(wcagContrast(token('front-glass'), tone), tone).toBeGreaterThanOrEqual(3)
+  })
+
+  it('keeps every figure and name in ink that can be read, and none in the hue', () => {
+    for (const tone of plate) for (const ink of ['ink', 'engraved']) expect(wcagContrast(token(ink), tone), `${ink} on ${tone}`).toBeGreaterThanOrEqual(4.5)
+    for (const tone of glass) for (const ink of ['words', 'quiet']) expect(wcagContrast(token(ink), tone), `${ink} on ${tone}`).toBeGreaterThanOrEqual(4.5)
+    expect(css).not.toMatch(/[^-]color: var\(--du-front/)
+  })
+})
