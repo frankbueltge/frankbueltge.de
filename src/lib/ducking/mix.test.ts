@@ -316,11 +316,13 @@ describe('the geometry', () => {
     expect(loudest([1, 1, 1, 1, 1].map((ink, c) => ({ c, ink }))).map((one) => one.c)).toEqual([0, 1, 2, 3])
   })
 
-  it('pales the crowd by how loud it is and by how far the ear is drawn from it, and never to nothing', () => {
+  it('pales the crowd by how loud it is and by how far the ear is drawn from it, and clears the glass once it is pulled back', () => {
     expect(crowdInk(1, 0)).toBe(1)
     expect(crowdInk(1, 1)).toBeCloseTo(0.12, 10)
     expect(crowdInk(toPosition(0.4), 1)).toBeLessThan(0.08)
     expect(crowdInk(toPosition(0.4), 1)).toBeGreaterThan(0)
+    expect(crowdInk(toPosition(0.1), 0)).toBeGreaterThan(0)
+    expect(crowdInk(toPosition(0.01), 0)).toBe(0)
   })
 
   it('draws the lane to its own peak, and nothing from one day', () => {

@@ -280,6 +280,8 @@
 }
 
 .du-line {
+  /* Its full height, whatever the glass has: glass.ts measures it. */
+  flex: none;
   margin: 0;
   color: #fff;
   opacity: var(--du-ink-a, 0);
@@ -314,31 +316,31 @@
   font: 500 var(--du-type, 18px) / 1.2 var(--font-sans);
   letter-spacing: -0.008em;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--du-rows, 5);
+  -webkit-line-clamp: var(--du-rows, none);
 }
 
-/* Two hands, two sentences: each keeps its share of the glass, with its name run in. */
-.du-view[data-many] .du-line {
+/* Two hands, two sentences, or one that needs the whole glass: the name runs into the sentence (glass.ts). */
+.du-view[data-run-in] .du-line {
   display: -webkit-box;
   overflow: hidden;
   font: 500 var(--du-type, 14px) / 1.2 var(--font-sans);
   text-wrap: wrap;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--du-rows, 3);
+  -webkit-line-clamp: var(--du-rows, none);
 }
 
-.du-view[data-many] .du-line[hidden] {
+.du-view[data-run-in] .du-line[hidden] {
   display: none;
 }
 
-.du-view[data-many] .du-who {
+.du-view[data-run-in] .du-who {
   display: inline;
   margin-right: 0.55em;
   font-size: 1em;
   line-height: inherit;
 }
 
-.du-view[data-many] .du-said {
+.du-view[data-run-in] .du-said {
   display: inline;
 }
 

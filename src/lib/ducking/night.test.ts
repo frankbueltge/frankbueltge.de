@@ -4,7 +4,7 @@
 // It must never ask for the newest day: a deploy runs every test, so a night that failed would hold back the
 // whole site; the page prints how old its recordings are, and the workflow opens an issue. And it asks only for
 // what scripts/ducking/night.py guarantees, never for a length or a count that the day's news decides.
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { countTest } from '@/lib/reading/attention'
@@ -35,6 +35,13 @@ describe('a night', () => {
     const levels = [night.week, night.whole, night.crowd].map((f) => f.level)
     // a rare peak is rounded off after levelling, so they are not equal to the last digit
     expect(Math.max(...levels) - Math.min(...levels)).toBeLessThan(0.5)
+  })
+
+  it('and every recording of the desk is signed the way each player opens it', () => {
+    // scripts/ducking/voices.py, sign(): one WebKit turned away the very same sound under ffmpeg's own signature.
+    const all = readdirSync(join(process.cwd(), 'public/ducking'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.m4a'))
+    expect(all.length).toBeGreaterThan(3)
+    for (const f of all) expect(readFileSync(join(process.cwd(), 'public/ducking', f)).toString('latin1', 4, 28), f).toBe('ftypM4A \0\0\0\0M4A mp42isom')
   })
 })
 

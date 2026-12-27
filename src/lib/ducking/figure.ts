@@ -67,7 +67,10 @@ export const loudest = <T extends { ink: number }>(said: readonly T[], most = SE
 
 /** What stays of the crowd's words when the ear is drawn from them entirely: enough to know that it is still talking. */
 const CROWD_LEFT = 0.12
-export const crowdInk = (position: number, focus: number): number => inkOf(position) * (1 - (1 - CROWD_LEFT) * focus)
+/** The ink at which they are gone: the crowd pulled back to about one percent leaves the glass to what it covered. */
+const CROWD_GONE = 0.1
+export const crowdInk = (position: number, focus: number): number =>
+  (Math.max(0, inkOf(position) - CROWD_GONE) / (1 - CROWD_GONE)) * (1 - (1 - CROWD_LEFT) * focus)
 
 /** Where an entry of the crowd stands along its row of the glass: 0 at the left edge, 1 at the right, always the same for
  *  the same words. Every voice has a row of its own, so no two can print over each other. */
@@ -78,12 +81,13 @@ export function driftOf(text: string): number {
 }
 
 /** Width of a character of the house grotesque and height of a line, both in the size of the type, and what is lost where
- *  lines break before the edge. Measured on the readings of a round: src/lib/ducking/mix.test.ts holds the longest. */
+ *  lines break before the edge. */
 const GLYPH = 0.56
 export const LEADING = 1.2
 const RAGGED = 0.86
 
-/** The size of type, in pixels, at which a sentence fills a box and stays in it. */
+/** The size of type, in pixels, at which a sentence should fill a box. A guess from its length, a pixel or two out: what is
+ *  shown is measured in the browser and taken down from here (src/components/ducking/glass.ts). */
 export function typeSize(characters: number, width: number, height: number, least = 13, most = 44): number {
   const fit = Math.sqrt((Math.max(0, width) * Math.max(0, height)) / (Math.max(1, characters) * GLYPH * LEADING)) * RAGGED
   return Math.floor(Math.min(most, Math.max(least, fit)))

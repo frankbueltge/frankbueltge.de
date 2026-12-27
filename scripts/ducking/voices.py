@@ -127,6 +127,16 @@ def levelled(x):
     return x
 
 
+def sign(recording):
+    """Signs a recording the way every player opens it. The first box of the file names the formats it claims to be. One WebKit
+    (26.5, found 2026-12-27) opens what Apple's encoder writes there and answers "Decoding failed" to what ffmpeg does, with
+    the same sound behind both. The box keeps its length, so nothing after it moves."""
+    data = recording.read_bytes()
+    size = int.from_bytes(data[:4], 'big')
+    if data[4:8] == b'ftyp' and size >= 28:
+        recording.write_bytes(data[:4] + b'ftypM4A \0\0\0\0M4A mp42' + b'isom' * ((size - 24) // 4) + data[size:])
+
+
 def encode(pcm, out, kbps):
     with tempfile.TemporaryDirectory() as tmp:
         wav = Path(tmp) / 'x.wav'
@@ -135,6 +145,7 @@ def encode(pcm, out, kbps):
             subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', str(kbps * 1000), '-q', '127', str(wav), str(out)], check=True)
         else:
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(wav), '-c:a', 'aac', '-b:a', f'{kbps}k', str(out)], check=True)
+    sign(Path(out))
 
 
 def lang_of(voice):

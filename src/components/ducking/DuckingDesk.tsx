@@ -14,10 +14,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Play, Square, Volume2, VolumeX } from 'lucide-react'
 import { reducedMotion, setVars } from '@/lib/dataviz/runtime'
-import { CLAIM_MS, crowdInk, digitsOf, driftOf, INK_FLOOR, intentOf, ladderOf, lanePath, LEADING, litOf, loudest, middleOf, positionAlong, SCALE, sentenceInk, typeSize } from '@/lib/ducking/figure'
+import { CLAIM_MS, crowdInk, digitsOf, driftOf, INK_FLOOR, intentOf, ladderOf, lanePath, litOf, loudest, middleOf, positionAlong, SCALE, sentenceInk } from '@/lib/ducking/figure'
 import { captionOf, crowdCutoff, dayInWords, fmtShare, focusOf, PLAY_CAPTION, printOf, releaseNote, runAt, solve, standing, toGain, toPosition, toShare, weekdayOf, type Fresh, type RunId } from '@/lib/ducking/mix'
 import { afterglow, cueAt, cueEnvelope, cueOrNext, lastCue, newestAt, nextCue, type Cue, type NightBook, type RunFile, type VoiceBook } from '@/lib/ducking/voices'
 import type { DeskRun } from '@/lib/ducking/desk-data'
+import { setType, type Room } from './glass'
 import { Desk } from './sound'
 
 export interface DeskChannel {
@@ -84,11 +85,6 @@ const HOLD_NOTE_MS = 500
 const LANE = { width: 1000, height: 40 } as const
 /** How close the crowd may stand, 0 to 1. */
 const REST_NEAR = 0.2
-/** Type on the glass: never smaller than this, and never taller than this part of the glass. */
-const TYPE_LEAST = 13
-const TYPE_MOST = 0.25
-/** The line above a sentence that says whose it is, in pixels. */
-const WHO_LINE = 20
 /** How strongly the crowd's first words stand on the glass before a recording says what is read when. */
 const FIRST_WORDS = 0.85
 
@@ -262,7 +258,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     /** which way the faders run, how long a cap is along them, and the room for a sentence on the glass */
     let axis: 'x' | 'y' = 'x'
     let cap = 0
-    let room = { width: 0, height: 0 }
+    let room: Room = { width: 0, height: 0 }
     const measure = () => {
       axis = getComputedStyle(desk).getPropertyValue('--du-axis').trim() === 'y' ? 'y' : 'x'
       const first = one('.du-cap')
@@ -332,24 +328,20 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
           else if (!falling || e.said[c] === null) e.said[c] = cueOrNext(file.cues, (t + e.phase[c]!) % file.period)?.text ?? ''
           if (e.said[c] !== null) on.push({ c, who: channel.name, text: e.said[c]!, ink })
         })
-        on = loudest(on)
+        // Under a hand the glass is for what is held; without one, for what is still falling, or for what the crowd left room for.
+        const held = on.filter(({ c }) => e.held[c] !== null)
+        on = held.length > 0 ? held : loudest(on)
       }
       const key = `${on.map((line) => line.who + line.text).join('|')}${room.width}×${room.height}`
       if (key !== fitted) {
         fitted = key
-        const many = on.length > 1
-        // Alone, a sentence has its name above it; beside another, the name runs into it and saves the line.
-        const height = many ? room.height / on.length - 3 : room.height - WHO_LINE
-        const most = Math.max(TYPE_LEAST, room.height * TYPE_MOST)
-        const size = Math.min(most, ...on.map((line) => typeSize(line.text.length + (many ? line.who.length + 3 : 0), room.width, height, TYPE_LEAST, most)))
-        setVars(view, { '--du-type': `${size.toFixed(0)}px`, '--du-rows': String(Math.max(1, Math.floor(height / (size * LEADING)))) })
-        view.toggleAttribute('data-many', many)
         lines.forEach((line, c) => {
           const now = on.find((entry) => entry.c === c)
           if ((now?.who ?? '') !== shownWho[c]) line.children[0]!.textContent = shownWho[c] = now?.who ?? ''
           if ((now?.text ?? '') !== shownText[c]) line.children[1]!.textContent = shownText[c] = now?.text ?? ''
           line.hidden = !now
         })
+        setType(view, on.map(({ c }) => lines[c]!), on.reduce((sum, { who, text }) => sum + text.length + (on.length > 1 ? who.length + 3 : 0), 0), room)
       }
       for (const line of on) setVars(lines[line.c]!, { '--du-ink-a': line.ink.toFixed(3) })
     }
