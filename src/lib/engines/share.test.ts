@@ -164,7 +164,12 @@ describe('the way back', () => {
     expect(html.indexOf(`class="${BACK_MARKER}"`)).toBeLessThan(html.indexOf('<h1>'))
     expect(html).toContain('<a href="/">← frankbueltge.de</a>')
     expect(html).toContain('<a href="/field">The Field</a>')
-    expect(html).toContain('link added by the site')
+    expect(html).toContain('links added by the site')
+  })
+
+  it('goes from the outside in: the site, the research house, the practice (2026-12-27)', () => {
+    const hrefs = [...backStrip(FIELD).matchAll(/<a href="([^"]+)">/g)].map((m) => m[1])
+    expect(hrefs).toEqual(['/', '/research', '/field'])
   })
 
   it('is replaced, never stacked', () => {

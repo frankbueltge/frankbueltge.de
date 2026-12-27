@@ -52,7 +52,7 @@ export const SHARE = {
     site: { label: 'frankbueltge.de', href: '/' },
     prefix: '←',
     /** the strip says that it is the site's, as the work frame does (work-frame.ts) */
-    note: 'link added by the site',
+    note: 'links added by the site',
     aria: 'Back to the site',
   },
 

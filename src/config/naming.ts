@@ -1195,6 +1195,11 @@ export const NAMING = {
         { id: 'post', name: 'Post office', href: '/post', line: 'what the practices lay out for the world' },
       ] as ({ id: string; card: string; line: string } | { id: string; name: string; href: string; line: string })[],
     },
+    /** The way back to the research house's own front page, shown beside the name on every page inside the house
+     *  (2026-12-27, Frank's request, wording private): the name leads to the front page of every project, and a
+     *  reader of an experiment had no visible way to the page it belongs to (src/lib/nav/research.ts). One word,
+     *  because the house's title is a sentence; the same word on the strips the practices' own pages carry. */
+    research: { label: 'Research', href: '/research' },
     points: [
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },

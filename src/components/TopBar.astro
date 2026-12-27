@@ -41,11 +41,17 @@
 // order (the research house among them, at /research), and beside them the parts inside the
 // research house. Lab moved from the row of points into that second list; the points are About
 // and Contact. Both lists are derived (src/lib/wall/wall.ts: projectEntries, insideEntries).
+//
+// 2026-12-27 — the way back to the research house (Frank's request, wording private). On every page inside it
+// (src/lib/nav/research.ts) a second link stands beside the name and leads to /research: the name leads to the wall of
+// every project, and the house's own front page was only to be found in the folded menu. On a phone it takes the role's
+// line, so the bar grows by nothing; the role stays in the markup.
 import '@fontsource-variable/schibsted-grotesk/wght.css'
 import '@fontsource-variable/literata/opsz.css'
 import { t } from '@/i18n/ui'
 import type { Locale } from '@/lib/site'
 import { NAMING } from '@/config/naming'
+import { inResearch } from '@/lib/nav/research'
 import { insideEntries, projectEntries } from '@/lib/wall/wall'
 
 const locale = (Astro.currentLocale ?? 'en') as Locale
@@ -74,11 +80,17 @@ const mark = (href: string) => (onPath(href) ? 'on' : undefined)
 const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
 ---
 
-<header transition:persist="site-topbar" class="site-bar">
+<header transition:persist="site-topbar" class="site-bar" data-research={inResearch(here) ? '' : undefined}>
   <div class="site-bar-row">
-    <a href="/" data-nav-point="/" class="site-bar-name">
-      <span>{person}</span><span class="site-bar-sep" aria-hidden="true"> · </span><span class="site-bar-role">{role}</span>
-    </a>
+    <div class="site-bar-id">
+      <a href="/" data-nav-point="/" class="site-bar-name">
+        <span>{person}</span><span class="site-bar-sep" aria-hidden="true"> · </span><span class="site-bar-role">{role}</span>
+      </a>
+      {/* always in the markup, shown on the pages inside the research house: the bar is carried over from page to page */}
+      <a href={NAV.research.href} data-nav-point={NAV.research.href} data-current={mark(NAV.research.href)} class="site-bar-house">
+        <span class="site-bar-back" aria-hidden="true">←</span>{NAV.research.label}
+      </a>
+    </div>
 
     {/* —— a desk: the four points in a row, Projects as a framed sheet under its word —— */}
     <nav class="site-nav" aria-label={NAV.aria.site}>
@@ -200,9 +212,51 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
     margin-inline: auto;
     padding-inline: var(--bar-gutter);
   }
+  .site-bar-id {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+  }
   .site-bar-name {
     text-transform: uppercase;
     white-space: nowrap;
+  }
+  /* The way back to the research house: a second place in the bar, set off from the name by a hairline, because the
+     two lead to different front pages. */
+  .site-bar-house {
+    display: none;
+  }
+  .site-bar[data-research] .site-bar-house {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    margin-left: 16px;
+    padding-left: 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .site-bar-house::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    bottom: 11px;
+    width: 1px;
+    background: var(--color-line);
+  }
+  .site-bar-name:hover,
+  .site-bar-house:hover {
+    color: var(--color-fg-muted);
+  }
+  /* on the house's own front page it is the place, not the way: no arrow, and the rule the other points carry */
+  .site-bar-house[data-current] .site-bar-back {
+    display: none;
+  }
+  .site-bar-house[data-current]::after {
+    margin-left: 16px;
   }
 
   /* —— the four points —— */
@@ -229,7 +283,8 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
   }
   /* The page the reader is on: a hairline of ink sitting on the bar's own bottom rule. A bar
      of capitals marks position with a rule, never with a hue. */
-  .site-point[data-current]::after {
+  .site-point[data-current]::after,
+  .site-bar-house[data-current]::after {
     content: '';
     position: absolute;
     left: 0;
@@ -391,6 +446,36 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
       font-weight: 500;
       color: var(--color-fg-muted);
     }
+    /* Inside the research house the bar's two lines are two links, each half the bar high, so a thumb can tell them
+       apart: the name above, the way back in the role's place. */
+    .site-bar-id {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .site-bar[data-research] .site-bar-role {
+      display: none;
+    }
+    .site-bar[data-research] .site-bar-name,
+    .site-bar[data-research] .site-bar-house {
+      height: 28px;
+      margin: 0;
+      padding: 0 20px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .site-bar[data-research] .site-bar-name {
+      justify-content: flex-end;
+      padding-bottom: 1px;
+    }
+    .site-bar[data-research] .site-bar-house {
+      align-items: flex-start;
+      padding-top: 2px;
+    }
+    .site-bar-house::before,
+    .site-bar-house[data-current]::after {
+      display: none;
+    }
     .site-theme {
       margin-left: auto;
       width: 36px;
@@ -506,6 +591,8 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
   //     only where there IS a resting pointer ((hover: hover)); on a touch screen the native
   //     <details> toggle is the whole behaviour;
   //   · re-derive the current-page mark after a navigation.
+  import { inResearch } from '@/lib/nav/research'
+
   const all = () => [...document.querySelectorAll<HTMLDetailsElement>('[data-menu], [data-nav-drop]')]
   const hovers = window.matchMedia('(hover: hover) and (pointer: fine)')
 
@@ -537,6 +624,7 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
     // The bar is persisted across page transitions, so its server-rendered current-page mark
     // belongs to the page the reader arrived on, not the one they are reading. Re-derive it.
     const here = location.pathname.replace(/\/+$/, '') || '/'
+    document.querySelector('.site-bar')?.toggleAttribute('data-research', inResearch(here))
     for (const link of document.querySelectorAll<HTMLElement>('[data-nav-point]')) {
       const href = link.dataset.navPoint || ''
       const current = href === '/' ? here === '/' : here === href || here.startsWith(`${href}/`)
@@ -564,6 +652,9 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
   }
 
   wireNav()
+  // Right after the swap as well: page-load waits for every script of the new page, and until then the bar would
+  // still speak of the page before.
+  document.addEventListener('astro:after-swap', wireNav)
   document.addEventListener('astro:page-load', wireNav)
   // The theme toggle is wired centrally in Base.astro (single source of truth).
 </script>

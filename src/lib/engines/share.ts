@@ -23,6 +23,7 @@
 // The constraints of the practices' Content-Security-Policy hold here as in the frame: inline
 // <style> and plain links, no `style=` attribute, no script, no request to any other host.
 
+import { NAMING } from '@/config/naming'
 import { SHARE } from '@/config/share-wording'
 import { bodyStartAt, headInsertAt } from './html-places'
 import { FRAME_MARKER } from './work-frame'
@@ -324,7 +325,8 @@ export function stripBack(html: string): string {
   return html.replace(new RegExp(`${BACK_OPEN}[\\s\\S]*?${BACK_CLOSE}`, 'g'), '')
 }
 
-/** The strip itself: `← frankbueltge.de · The Field`, and the note that says whose it is. */
+/** The strip itself: `← frankbueltge.de · Research · The Field`, from the outside in, and the note that says whose
+ *  it is. The step in the middle is the research house's own front page (2026-12-27). */
 export function backStrip(practice: { label: string; href: string }): string {
   const S = SHARE.back
   const sep = `<span class="${B}__sep" aria-hidden="true">·</span>`
@@ -332,6 +334,7 @@ export function backStrip(practice: { label: string; href: string }): string {
     `${BACK_OPEN}${BACK_STYLE}` +
     `<nav class="${B}" aria-label="${escAttr(S.aria)}">` +
     `<a href="${escAttr(S.site.href)}">${S.prefix} ${escText(S.site.label)}</a>${sep}` +
+    `<a href="${escAttr(NAMING.nav.research.href)}">${escText(NAMING.nav.research.label)}</a>${sep}` +
     `<a href="${escAttr(practice.href)}">${escText(practice.label)}</a>` +
     `<span class="${B}__note">${escText(S.note)}</span>` +
     `</nav>${BACK_CLOSE}`

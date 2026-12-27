@@ -179,6 +179,31 @@ describe('the frame carries the wall text and the way back', () => {
   })
 })
 
+describe('every strip leads to the research house’s own front page (2026-12-27)', () => {
+  const RESEARCH = '<a href="/research">'
+  const strips = (html: string): string[] => [...html.matchAll(/<nav class="fbde-work-frame__nav">([\s\S]*?)<\/nav>/g)].map((m) => m[1]!)
+
+  it('for a practice, a house beside the ecology, its front door, and a namespace nobody registered', () => {
+    for (const [ns, opts] of [['studio', {}], ['field', {}], ['atelier', {}], ['attention', {}], ['n-1', { atHouseIndex: true }], ['plenum', {}]] as const) {
+      const both = strips(frameStandaloneWork('<body><p>work</p></body>', ns, null, opts))
+      expect(both, ns).toHaveLength(2)
+      for (const strip of both) expect(strip, ns).toContain(RESEARCH)
+    }
+  })
+
+  it('keeps the nearest way back first: the practice, the house, and from a house’s front door the research house', () => {
+    const first = (ns: string, opts = {}): string => strips(frameStandaloneWork('<body></body>', ns, null, opts))[0]!.match(/<a href="([^"]+)">←/)![1]!
+    expect(first('studio')).toBe('/studio')
+    expect(first('attention')).toBe('/machine-attention')
+    expect(first('n-1')).toBe('/n-1')
+    expect(first('n-1', { atHouseIndex: true })).toBe('/research')
+  })
+
+  it('still leads out to the site from a house that is no practice', () => {
+    for (const opts of [{}, { atHouseIndex: true }]) expect(strips(frameStandaloneWork('<body></body>', 'n-1', null, opts))[0]).toContain('<a href="/">')
+  })
+})
+
 describe('the frame refuses to invent what the record does not have', () => {
   // The class name also appears in the frame's stylesheet, so the guard is the ELEMENT.
   const wallEl = `class="${FRAME_MARKER}__wall"`
