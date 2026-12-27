@@ -53,8 +53,9 @@ KNEE = 0.7            # a rare plosive above this is rounded off towards PEAK: a
 REST_PERIOD = 150.0   # seconds before everything else repeats
 REST_MARGIN = 0.3     # audio kept on both sides of the loop, so encoder padding never falls inside it
 # AAC bitrates, in kbps. A voice is mono speech at 24 kHz; the crowd and the record carry more at once.
-# Lowered on 2026-11-02 from 48 and 72, when the desk grew from eleven channels to thirteen and a round no
-# longer fitted the six megabytes a phone is asked to load (src/lib/ducking/voices.test.ts).
+# Lowered on 2026-11-02 from 48 and 72, when the desk grew from eleven channels to thirteen. What a round weighs is
+# measured and reported by its workflow. Until 2026-12-27 a limit of six megabytes was a test, and it kept every
+# round after cycle 015 off the site for five weeks.
 VOICE_KBPS = 40
 MIX_KBPS = 64
 REST_WEEK = 7

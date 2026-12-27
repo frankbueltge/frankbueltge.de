@@ -9,8 +9,12 @@ name: Briefing round
 # What can stop it, on purpose:
 #   · the file breaks a rule (src/lib/briefing/briefing.ts), among them that a second session must
 #     have checked it: nothing is written, the old rounds stay up, the run is red;
-#   · a test turns red on the new rounds: nothing is committed, the same.
-# The page says when its words are behind a newer briefing (roundBehind), so a red run is visible there.
+#   · a test turns red on a new round: that round is not committed, the same.
+#
+# Third Reading and Ducking are two jobs since 2026-12-27. As one, a red test on the size of Ducking's
+# recordings kept eight briefings off both pages and off the watchlist, from 2026-11-19 on, and the only
+# sign of it was a red run nobody opened. So each lands on its own now, the size of a recording is
+# reported and stops nothing, and a run that fails opens one standing issue, which the next good run closes.
 #
 # It costs nothing: the voices are Kokoro-82M, open weights, on the runner's CPU. The first run after
 # the cache expires downloads about 350 MB from the model's own release.
@@ -25,16 +29,19 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: briefing-round
   cancel-in-progress: false
 
 jobs:
-  round:
+  reading:
+    name: Third Reading and the watchlist
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,11 +51,57 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Derive the rounds from the newest briefing
+      - name: Derive the round from the newest briefing
         id: derive
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: npx tsx scripts/briefing/derive.ts
+        run: npx tsx scripts/briefing/derive.ts --part reading
+      - name: Hold the site to the new round
+        if: steps.derive.outputs.round != ''
+        run: |
+          # What a round touches, not the whole suite: a timing flake elsewhere must not hold a briefing back.
+          if ! npx vitest run src/lib/reading src/lib/briefing src/lib/experiments src/data; then
+            echo "::error::The new round of Third Reading turns a test red (named above). It is not committed, and the old one stays up."
+            exit 1
+          fi
+      - name: Commit
+        if: steps.derive.outputs.round != ''
+        env:
+          ROUND: ${{ steps.derive.outputs.round }}
+        run: |
+          git config user.name "Gegenmessung"
+          git config user.email "gegenmessung@frankbueltge.de"
+          git add src/data/reading src/data/trending/watchlist.json src/lib/reading/rounds.ts
+          git commit -m "briefing: Third Reading's round of $ROUND, and the watchlist"
+          # Against push races (parallel cron and repository commits): rebase and retry.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed."; exit 0
+            fi
+            echo "Push attempt $i failed, retrying …"; sleep 5
+          done
+          echo "::error::Push failed after 5 attempts"; exit 1
+
+  desk:
+    name: Ducking
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Derive the round from the newest briefing
+        id: derive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/briefing/derive.ts --part ducking
       - uses: actions/setup-python@v5
         if: steps.derive.outputs.round != ''
         with:
@@ -79,14 +132,16 @@ jobs:
         run: |
           KOKORO_MODEL=~/.cache/kokoro/kokoro-v1.0.onnx KOKORO_VOICES=~/.cache/kokoro/voices-v1.0.bin \
             python scripts/ducking/voices.py "$ROUND"
-          # The page plays one round; older recordings live on in the history.
-          find public/ducking -mindepth 1 -maxdepth 1 -type d ! -name "$ROUND" -exec rm -rf {} +
-      - name: Hold the site to the new rounds
+          # The page plays one round; older recordings live on in the history. Only folders of rounds go.
+          find public/ducking -mindepth 1 -maxdepth 1 -type d -name 'after-cycle-*' ! -name "$ROUND" -exec rm -rf {} +
+          # Measured and reported, never a barrier (docs/decision-log.md, 2026-10-05).
+          BYTES=$(cat public/ducking/"$ROUND"/*.m4a | wc -c)
+          echo "The recordings of $ROUND weigh $((BYTES / 1000)) kB in all." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Hold the site to the new round
         if: steps.derive.outputs.round != ''
         run: |
-          # What a round touches, not the whole suite: a timing flake elsewhere must not hold a briefing back.
-          if ! npx vitest run src/lib/ducking src/lib/reading src/lib/briefing src/lib/experiments src/data; then
-            echo "::error::The new rounds turn a test red (named above). Nothing is committed, and the old rounds stay up."
+          if ! npx vitest run src/lib/ducking src/lib/briefing src/lib/experiments src/data; then
+            echo "::error::The new round of Ducking turns a test red (named above). It is not committed, and the old one stays up."
             exit 1
           fi
       - name: Commit
@@ -96,9 +151,8 @@ jobs:
         run: |
           git config user.name "Gegenmessung"
           git config user.email "gegenmessung@frankbueltge.de"
-          git add public/ducking src/data/ducking src/data/reading src/data/trending/watchlist.json src/lib/reading/rounds.ts
-          git commit -m "briefing: the rounds of $ROUND"
-          # Against push races (parallel cron and repository commits): rebase and retry.
+          git add public/ducking src/data/ducking
+          git commit -m "briefing: Ducking's round of $ROUND"
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash origin main && git push origin HEAD:main; then
               echo "Pushed."; exit 0
@@ -106,3 +160,49 @@ jobs:
             echo "Push attempt $i failed, retrying …"; sleep 5
           done
           echo "::error::Push failed after 5 attempts"; exit 1
+
+  alarm:
+    name: One standing issue while a round is missing
+    needs: [reading, desk]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          READING: ${{ needs.reading.result }}
+          DESK: ${{ needs.desk.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="Briefing round — the newest briefing has not reached the site"
+          NUM=$(gh issue list --repo "$REPO" --state open --search "$TITLE in:title" \
+                  --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+
+          if [ "$READING" = success ] && [ "$DESK" = success ]; then
+            if [ -n "$NUM" ]; then
+              gh issue close "$NUM" --repo "$REPO" --comment "Both rounds stand on the newest briefing again: $RUN"
+            fi
+            exit 0
+          fi
+
+          {
+            echo "A page keeps its old round until this is fixed, and says less than the ecology knows."
+            echo
+            echo "| page | last run |"
+            echo "|---|---|"
+            echo "| Third Reading and the watchlist | $READING |"
+            echo "| Ducking | $DESK |"
+            echo
+            echo "The run names the rule or the test that stopped it: $RUN"
+            echo
+            echo "This issue is kept up to date by \`.github/workflows/briefing-round.yml\` and closes itself with the next good run."
+          } > body.md
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --repo "$REPO" --body-file body.md
+          else
+            gh issue create --repo "$REPO" --title "$TITLE" --body-file body.md
+          fi

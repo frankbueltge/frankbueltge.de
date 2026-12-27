@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { roundProblems, type Round as ReadingRound } from '@/lib/reading/round'
 import type { Round as DuckingRound } from '@/lib/ducking/round'
 import { attentionWord, briefingProblems, QUIET_FROM, type Briefing, type BriefingMatter } from './briefing'
-import { ATTENTION_DAYS, DESK_VOICES, toDuckingRound, toReadingRound, withMatters, type WatchEntry } from './derive'
+import { ATTENTION_DAYS, DESK_VOICES, leadOf, toDuckingRound, toReadingRound, withMatters, type WatchEntry } from './derive'
 import { FIELD_IDS, type FieldId, type MapLine } from './map'
 import round011 from '@/data/ducking/rounds/after-cycle-011.json'
 
@@ -178,11 +178,38 @@ describe('what the site makes of a briefing', () => {
     const r = toDuckingRound(briefing(), url, duckingTemplate)
     expect(r.channels.map((c) => c.id)).toEqual(FIELD_IDS)
     expect(new Set(r.channels.map((c) => c.voice)).size).toBe(FIELD_IDS.length)
-    expect(r.channels[0]!.lines.map((l) => l.text)).toEqual(['A figure of 1,200.', 'A count of 1,200 by 3 May.', 'A sentence with no figure in it.'])
     expect(r.channels.at(-1)!.lines).toHaveLength(1) // a field with no matter still reads where it stands
     expect(r.channels[0]!.sources[0]!.label).toBe('The agency')
     expect(r.checked).toBe('2026-11-07')
     expect(r.rest.seed).toBe(12)
+  })
+
+  it('reads the map, then the first line of each matter and none of its later ones', () => {
+    const b = briefing()
+    b.matters[0]!.lines[0] = { text: 'A count of 1,300 by 3 May.', say: 'A count of thirteen hundred by the third of May.' }
+    b.matters[1]!.field = b.matters[0]!.field
+    b.matters[1]!.lines[0] = { text: 'A first line with no figure.' }
+    const [first] = toDuckingRound(b, url, duckingTemplate).channels
+    expect(first!.lines.map((l) => l.text)).toEqual(['A figure of 1,200.', 'A count of 1,300 by 3 May.', 'A first line with no figure.'])
+    expect(first!.lines[1]!.say).toBe('A count of thirteen hundred by the third of May.')
+  })
+
+  it('does not read a matter the map has told already, and names no source for it', () => {
+    const b = briefing()
+    b.matters[0]!.sources.push({ label: 'The matter alone', url: 'https://example.org/matter', kind: 'primary' })
+    const [first] = toDuckingRound(b, url, duckingTemplate).channels // both lead with 1,200
+    expect(first!.lines.map((l) => l.text)).toEqual(['A figure of 1,200.'])
+    expect(first!.sources.map((s) => s.label)).toEqual(['The agency'])
+  })
+
+  it('knows a line by the figure it leads with, and by its date only where it holds no figure', () => {
+    expect(leadOf('For 2023, UNCTAD counts 3.7 billion people in 51 developing countries.')).toBe('3.7')
+    expect(leadOf('The 2026 humanitarian appeals were 48.5% funded on 24 December.')).toBe('48.5')
+    expect(leadOf('WHO estimates 634,000 deaths from malaria in 2025, about 6,000 more than in 2024.')).toBe('634,000')
+    expect(leadOf('On 21 December 2026 the IPC projected Famine in three areas before the end of March 2027.')).toBe('21 December 2026')
+    expect(leadOf('From 18 to 21 December 2026 the ERA5 series stood 1.64 above it.')).toBe('1.64')
+    expect(leadOf('For the 16th year in a row it fell, in 38 countries.')).toBe('38')
+    expect(leadOf('It says the actual figures are likely to be higher.')).toBeNull()
   })
 
   it('gives every field a voice of its own, and the eleven the voices they had', () => {
