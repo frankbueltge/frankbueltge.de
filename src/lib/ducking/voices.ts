@@ -1,16 +1,18 @@
-// src/lib/ducking/voices.ts — the book of a round's recordings: which sentence is spoken when (2026-11-01).
+// src/lib/ducking/voices.ts — what the desk says, and when: the books beside its recordings (2026-11-01).
 //
-// scripts/ducking/voices.py writes public/ducking/<round>/voices.json next to the recordings. The
-// desk reads it to know what each channel is saying at this moment, because a channel's words are
-// shown as well as heard. Pure, so a test can hold it to the round.
+// Two scripts write two kinds of book. scripts/ducking/voices.py records the readings of a round once, when a briefing
+// arrives (public/ducking/<round>/voices.json). scripts/ducking/night.py records what belongs to the ledger, the crowd
+// and the two runs through the days, every night (public/ducking/night/<day>/night.json). The desk reads both to know
+// what each channel is saying at this moment, because a channel's words are shown as well as heard. Pure, so a test can
+// hold them to the round and to the ledger.
 
 export interface Cue {
-  /** start, seconds into the loop */
+  /** start, seconds into the recording */
   t: number
   /** duration, seconds */
   d: number
   text: string
-  /** which of the rest's voices speaks it */
+  /** which of the crowd's voices speaks it */
   v?: number
 }
 
@@ -25,45 +27,62 @@ export interface VoiceFile {
   cues: Cue[]
 }
 
-export interface RestFile extends VoiceFile {
-  /** seconds of audio kept before and after the loop */
-  margin: number
-  from: string
-  to: string
-  voices: number
-  /** what became of the week's distinct labels that name no matter */
-  sample: { labels: number; long: number; stopped: number; unreadable: number; spoken: number }
-}
-
-/** One headline of the record, spoken by the voice of channel `c`. */
-export interface RecordCue extends Cue {
-  c: number
-}
-
-/** The last weeks of the ledger as one recording: real headlines, each on about the day it was counted. */
-export interface RecordFile {
-  file: string
-  /** the first and last day it covers */
-  from: string
-  to: string
-  /** seconds a day takes to play */
-  day: number
-  level: number
-  cues: RecordCue[]
-  /** of the signals that named a field in those days: how many could be read aloud, how many were */
-  sample: { signals: number; readable: number; spoken: number }
-}
-
+/** The readings of a round, by channel. */
 export interface VoiceBook {
   round: string
   model: string
   channels: Record<string, VoiceFile>
-  rest: RestFile
-  record: RecordFile
+}
+
+export interface CrowdFile extends VoiceFile {
+  /** seconds of audio kept before and after the loop */
+  margin: number
+  /** the week whose entries it reads */
+  from: string
+  to: string
+  voices: number
+  /** what became of the week's distinct labels that name no field */
+  sample: { labels: number; long: number; stopped: number; unreadable: number; spoken: number }
+}
+
+/** One entry of a chart that named a field, spoken by the field's voice in a run. */
+export interface RunCue extends Cue {
+  /** the channel's id */
+  c: string
+  /** a day it was counted on */
+  on: string
+}
+
+/** A run through the days as one recording: entries of the charts that named a field, each on a day it was counted. */
+export interface RunFile {
+  file: string
+  /** the first and last day it covers, and how many they are */
+  from: string
+  to: string
+  days: number
+  /** the second each day begins at, and how long the whole run takes */
+  at: number[]
+  seconds: number
+  level: number
+  cues: RunCue[]
+  /** of the signals that named a field in those days: how many entries could be read aloud, how many were */
+  sample: { signals: number; readable: number; spoken: number }
+}
+
+export interface NightBook {
+  $contract: 'ducking-night/1'
+  /** the newest day of the ledger when it was recorded */
+  day: string
+  /** the round whose terms counted it */
+  round: string
+  model: string
+  week: RunFile
+  whole: RunFile
+  crowd: CrowdFile
 }
 
 /** The cue spoken at a moment of a loop, or null in a pause. Cues are in order. */
-export function cueAt(cues: readonly Cue[], t: number): Cue | null {
+export function cueAt<Q extends Cue>(cues: readonly Q[], t: number): Q | null {
   let lo = 0
   let hi = cues.length - 1
   while (lo <= hi) {

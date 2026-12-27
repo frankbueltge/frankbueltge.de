@@ -1,14 +1,13 @@
-// The recordings are rendered by hand, once per round, so nothing else ties them to the round's
-// words. This does: a line changed without a new render turns red here, instead of a page that
-// shows one sentence while a voice says another.
+// Nothing else ties the readings to the round's words: a line changed without a new render turns red
+// here, instead of a page that shows one sentence while a voice says another. What belongs to the
+// ledger, the crowd and the runs, is held to its own rules in night.test.ts.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { countTest, namer } from '@/lib/reading/attention'
 import { FIELD_IDS } from '@/lib/briefing/map'
 import { CURRENT_ROUND as round, roundBehind } from './round'
-import { cueAt, cueEnvelope, cueOrNext, placeOf, type VoiceBook } from './voices'
+import { cueAt, cueEnvelope, cueOrNext, type VoiceBook } from './voices'
 
 const dir = join(process.cwd(), 'public/ducking', round.id)
 const book = JSON.parse(readFileSync(join(dir, 'voices.json'), 'utf8')) as VoiceBook
@@ -48,40 +47,6 @@ describe('the channels', () => {
   })
 })
 
-describe('the record', () => {
-  const { record } = book
-
-  it('is there, and ends on the day of the round', () => {
-    expect(existsSync(join(dir, record.file))).toBe(true)
-    expect(record.to).toBe(round.briefing.written)
-    expect(record.cues.length).toBeGreaterThan(20)
-  })
-
-  it('reads headlines that name their field, on channels of the desk', () => {
-    for (const q of record.cues) {
-      const channel = round.channels[q.c]!
-      expect(namer(channel.terms)(q.text), q.text).toBe(true)
-      expect(namer(channel.exclude ?? [])(q.text), q.text).toBe(false)
-      if (channel.requires) expect(namer(channel.requires)(q.text), q.text).toBe(true)
-    }
-  })
-
-  it('reads each headline once, and no voice over itself', () => {
-    expect(new Set(record.cues.map((q) => q.text)).size).toBe(record.cues.length)
-    for (const c of round.channels.keys()) {
-      const own = record.cues.filter((q) => q.c === c)
-      for (let i = 1; i < own.length; i++) expect(own[i]!.t).toBeGreaterThanOrEqual(own[i - 1]!.t + own[i - 1]!.d)
-    }
-  })
-
-  it('counts what it could read, and says so', () => {
-    const { signals, readable, spoken } = record.sample
-    expect(spoken).toBe(record.cues.length)
-    expect(readable).toBeGreaterThanOrEqual(spoken)
-    expect(signals).toBeGreaterThanOrEqual(readable)
-  })
-})
-
 describe('what the voices leave out', () => {
   // Since 2026-11-08 nothing is left out for what it says (docs/decision-log.md). The rule lives in the
   // render script and is read from there, so that it cannot change without this test seeing it.
@@ -89,9 +54,13 @@ describe('what the voices leave out', () => {
   const source = /^UNSAYABLE = re\.compile\(r'([^']+)', re\.I\)$/m.exec(script)?.[1]
   const unsayable = new RegExp(source ?? '(?!)', 'i')
 
-  it('is one rule in the script, for the crowd and the record alike', () => {
+  it('is one rule in one script, for the crowd and the runs alike', () => {
     expect(source).toBeDefined()
     expect(script.match(/^\w+\s*=\s*re\.compile\(/gm)).toEqual(['UNSAYABLE = re.compile('])
+    // the script of the night takes that rule and adds none of its own
+    const night = readFileSync(join(process.cwd(), 'scripts/ducking/night.py'), 'utf8')
+    expect(night).toContain('voices.UNSAYABLE.search')
+    expect(night.match(/^\w+\s*=\s*re\.compile\(/gm)).toBeNull()
   })
 
   it('reads the charts’ words as they stand, whatever they say', () => {
@@ -154,7 +123,7 @@ describe('the recordings', () => {
   })
 
   it('levels every channel to the same power, so a fader means the same on each', () => {
-    const levels = [...Object.values(book.channels), book.rest].map((f) => f.level)
+    const levels = Object.values(book.channels).map((f) => f.level)
     expect(Math.max(...levels) - Math.min(...levels)).toBeLessThan(0.1)
   })
 
@@ -166,7 +135,7 @@ describe('the recordings', () => {
   })
 
   it('keeps cues in order and inside the loop', () => {
-    for (const file of [...Object.values(book.channels), book.rest]) {
+    for (const file of Object.values(book.channels)) {
       for (const q of file.cues) {
         expect(q.t).toBeGreaterThanOrEqual(0)
         expect(q.t).toBeLessThan(file.period)
@@ -174,28 +143,6 @@ describe('the recordings', () => {
       const starts = file.cues.map((q) => q.t)
       expect(starts).toEqual([...starts].sort((a, b) => a - b))
     }
-  })
-
-  it('reads everything else in several voices, from the week the round ends', () => {
-    expect(book.rest.voices).toBe(round.rest.voices.length)
-    expect(book.rest.to).toBe(round.briefing.written)
-    expect(new Set(book.rest.cues.map((q) => q.v)).size).toBe(round.rest.voices.length)
-    expect(existsSync(join(dir, book.rest.file))).toBe(true)
-  })
-
-  it('accounts for every label of the sample', () => {
-    const { labels, long, stopped, unreadable, spoken } = book.rest.sample
-    expect(spoken).toBe(book.rest.cues.length)
-    expect(spoken).toBeLessThanOrEqual(labels - long - stopped - unreadable)
-  })
-
-  it('leaves a field out of everything else', () => {
-    // The rule itself, not five words of one week: nothing read here names a field of the round, by the
-    // same test the count uses. Until 2026-11-13 this looked for fixed words, 'chatgpt' among them; since
-    // 2026-11-02 the AI field takes a mention of AI only beside a harm, so a product name belongs here,
-    // and one in the sample kept the round after cycle 013 from landing for three days.
-    const fields = round.channels.map((c) => countTest(c))
-    for (const q of book.rest.cues) expect(fields.some((names) => names(q.text)), q.text).toBe(false)
   })
 })
 
@@ -223,16 +170,5 @@ describe('reading the book', () => {
     expect(cueEnvelope(cues[0]!, 1)).toBe(0)
     expect(cueEnvelope(cues[0]!, 2)).toBe(1)
     expect(cueEnvelope(cues[0]!, 3)).toBeCloseTo(0, 5)
-  })
-
-  it('places a label the same way every time, inside the screen', () => {
-    for (const cue of book.rest.cues) {
-      const [x, y] = placeOf(cue)
-      expect(x).toBeGreaterThanOrEqual(0)
-      expect(x).toBeLessThan(1)
-      expect(y).toBeGreaterThanOrEqual(0)
-      expect(y).toBeLessThan(1)
-    }
-    expect(placeOf(cues[0]!)).toEqual(placeOf(cues[0]!))
   })
 })

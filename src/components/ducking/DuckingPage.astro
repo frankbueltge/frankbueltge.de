@@ -12,7 +12,7 @@ import DuckingDesk from './DuckingDesk'
 import cycle from '@/data/ecology/cycle.json'
 import { readDesk } from '@/lib/ducking/desk-data'
 import { roundBehind, type CycleState } from '@/lib/ducking/round'
-import { fmtCount, fmtShare, toDb, WINDOW_DAYS } from '@/lib/ducking/mix'
+import { fmtCount, fmtShare, freshness, toDb, WINDOW_DAYS } from '@/lib/ducking/mix'
 import '@/styles/experiment-sheet.css'
 import '@/styles/ducking.css'
 
@@ -20,7 +20,7 @@ const REPO = 'https://github.com/frankbueltge/frankbueltge.de'
 const link = 'underline decoration-line underline-offset-4 hover:decoration-fg'
 
 const desk = readDesk()
-const { round, week, whole, latest, sources, shares, totals, ledger, attention, receiptsShown, book } = desk
+const { round, week, whole, latest, sources, shares, totals, ledger, attention, receiptsShown, night, runs } = desk
 const fields = round.channels.length
 const ai = week.counts[round.channels.findIndex((c) => c.id === 'ai')]! / week.total
 const behind = roundBehind(round.id, cycle as CycleState)
@@ -61,6 +61,10 @@ const rows = round.channels.map((channel, c) => {
       shares={shares}
       totals={totals}
       windowDays={WINDOW_DAYS}
+      night={night.day}
+      week={runs.week}
+      whole={runs.whole}
+      fresh={freshness(latest, night.day, round.briefing.written, behind)}
     />
     <noscript>
       <p class="mt-4 text-sm text-fg-muted">The desk needs JavaScript to move and to sound. The record and every reading are below.</p>
@@ -86,11 +90,13 @@ const rows = round.channels.map((channel, c) => {
       put it. Nothing on this desk stays where you leave it.
     </p>
     <p class="mt-3 leading-relaxed text-fg-muted">
-      Press play and the desk runs back through the record, {book.record.day} seconds a day from {book.record.from}. The faders move
-      as the weeks moved them, and the record speaks: real headlines that named a field, each on about the day it was counted, read
-      by that field’s voice. A field gets as many of them as its share of those weeks gave it, so you hear it by how often it speaks.
-      The crowd is held back for this, because under it you could not hear anything change. It is the one thing on this desk that a
-      machine holds for you, and it lets go when the record ends or when your hand touches a fader.
+      Press play and the last week runs back, day by day. Each fader goes to its channel’s share of that one day, and the week
+      speaks: entries of the web’s charts that named a field, one at a time, each on a day it was counted, read by that field’s
+      voice. Most are headlines; some are questions from a prediction market or titles of encyclopedia pages. A field gets as
+      many of them as its share of the week gave it, so you hear it by how often it speaks. The second button does
+      the same for every day since {ledger.days[0]}, in about a minute and a half. The crowd is held back for this, because under
+      it you could not hear anything change. It is the one thing on this desk that a machine holds for you, and it lets go when
+      the run ends or when your hand touches a fader.
     </p>
   </section>
 
@@ -149,8 +155,8 @@ const rows = round.channels.map((channel, c) => {
       Every voice here is synthetic, made with an open model on one machine. Each reads where its field stands, from the map, then
       the first line of each of the briefing’s matters in that field that the map has not told already; the
       <a class={link} href={round.briefing.url}>briefing</a> says more. Every figure was checked against its source on {round.checked}, and where the briefing
-      was out of date or wrong, the voice says what the source says. The faders move every day; the words stay until the next round
-      is recorded.
+      was out of date or wrong, the voice says what the source says. The faders, the crowd and what play reads are renewed every
+      night. A reading stays until the next briefing has been checked and recorded.
       {behind && <b class="text-fg">The ecology has written a newer briefing since. These are still the words of {round.briefing.written}.</b>}
     </p>
     {

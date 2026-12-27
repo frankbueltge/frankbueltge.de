@@ -132,7 +132,7 @@
   display: none;
 }
 
-/* The record speaks in headlines, sometimes three at once: smaller, so that they fit the screen. */
+/* A run speaks in headlines, sometimes two at once: smaller, so that they fit the screen. */
 .du-desk[data-playing] .du-line {
   font-size: clamp(14px, 1.9vw, 21px);
 }
@@ -353,6 +353,12 @@
   fill: var(--du-tick);
 }
 
+/* What "last week" covers of the record. */
+.du-lane-week {
+  stroke: var(--du-muted);
+  stroke-width: 2;
+}
+
 .du-head {
   stroke: var(--du-ink);
   stroke-width: 1.5;
@@ -383,6 +389,20 @@
   .du-count {
     display: none;
   }
+}
+
+.du-fresh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+  margin: 0.35rem 0.75rem 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--du-muted);
+}
+
+.du-fresh [data-late] {
+  color: var(--du-ink);
 }
 
 .du-spent {

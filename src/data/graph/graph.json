@@ -4,7 +4,7 @@
     "sources": [
       {
         "file": "src/data/werke.ts",
-        "sha256": "3ddc9ecd871a52a3"
+        "sha256": "cf57571957c075a5"
       },
       {
         "file": "docs/audits/2026-08-09-usp-audit.md",
@@ -12,7 +12,7 @@
       },
       {
         "file": "docs/decision-log.md",
-        "sha256": "af3b98517f4d2cb9"
+        "sha256": "2398a7dbc7c0fae5"
       },
       {
         "file": "src/data/post/ledger.json",
@@ -57,10 +57,10 @@
       }
     ],
     "counts": {
-      "nodes": 681,
-      "edges": 598,
+      "nodes": 682,
+      "edges": 599,
       "nodesByKind": {
-        "decision": 206,
+        "decision": 207,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
@@ -75,7 +75,7 @@
         "made-by": 254,
         "neighbor-of": 163,
         "participates": 17,
-        "touches": 144
+        "touches": 145
       }
     }
   },
@@ -2138,6 +2138,16 @@
       "source": {
         "file": "docs/decision-log.md",
         "quote": "The works and the ledger's days are back in the search index"
+      }
+    },
+    {
+      "id": "decision:2026-12-27-1",
+      "kind": "decision",
+      "label": "Ducking plays the last week, or every day so far",
+      "date": "2026-12-27",
+      "source": {
+        "file": "docs/decision-log.md",
+        "quote": "Ducking plays the last week, or every day so far"
       }
     },
     {
@@ -14300,6 +14310,15 @@
       "source": {
         "file": "docs/decision-log.md",
         "quote": "scripts/ill-tempered-week/itw/progression.py"
+      }
+    },
+    {
+      "kind": "touches",
+      "from": "decision:2026-12-27-1",
+      "to": "work:ducking",
+      "source": {
+        "file": "docs/decision-log.md",
+        "quote": "scripts/ducking/night.py"
       }
     }
   ]

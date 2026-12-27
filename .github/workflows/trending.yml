@@ -176,3 +176,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run ill-tempered-week.yml --repo "$GITHUB_REPOSITORY" --ref main
+      # Ducking's crowd and headlines come from the ledger's newest week, so they are recorded right after it
+      # (2026-12-27), on the same terms: the run deploys itself, a start that fails does not fail the ledger, and the
+      # night's own cron is the fallback.
+      - name: Start Ducking's night
+        if: success() && steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ducking-night.yml --repo "$GITHUB_REPOSITORY" --ref main

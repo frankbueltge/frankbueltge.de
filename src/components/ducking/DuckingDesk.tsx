@@ -9,12 +9,13 @@
  *  key keeps being pressed, and a moment longer. No style attribute anywhere (CSP): caps move by SVG
  *  attribute, and the screen by setVars. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
+import { Play, Square, Volume2, VolumeX } from 'lucide-react'
 import { reducedMotion, setVars } from '@/lib/dataviz/runtime'
 import { capY, FADER, INK_BESIDE_A_HAND, inkOf, INK_FLOOR, lanePath, positionAt, SCALE, scaleY } from '@/lib/ducking/figure'
-import { captionOf, crowdCutoff, fmtShare, focusOf, PLAY_CAPTION, shareAt, solve, standing, toGain, toPosition, toShare } from '@/lib/ducking/mix'
-import { cueAt, cueEnvelope, cueOrNext, placeOf, type Cue, type RecordCue, type VoiceBook } from '@/lib/ducking/voices'
-import { Desk, type Loaded } from './sound'
+import { captionOf, crowdCutoff, fmtShare, focusOf, PLAY_CAPTION, runAt, solve, standing, toGain, toPosition, toShare, weekdayOf, type Fresh, type RunId } from '@/lib/ducking/mix'
+import { cueAt, cueEnvelope, cueOrNext, placeOf, type Cue, type NightBook, type RunCue, type RunFile, type VoiceBook } from '@/lib/ducking/voices'
+import type { DeskRun } from '@/lib/ducking/desk-data'
+import { Desk } from './sound'
 
 export interface DeskChannel {
   id: string
@@ -32,6 +33,32 @@ export interface DuckingDeskProps {
   /** day → signals in the trailing window */
   totals: number[]
   windowDays: number
+  /** the day the crowd and the two runs were recorded */
+  night: string
+  /** the last week a day at a time, with each day's own shares and signals */
+  week: DeskRun & { shares: number[][]; totals: number[] }
+  /** every day since the first, moving the faders through `shares` */
+  whole: DeskRun
+  /** how old the faders, the crowd and the voices are */
+  fresh: Fresh[]
+}
+
+interface Books {
+  voices: VoiceBook
+  night: NightBook
+}
+
+/** A run through the days while it is going. */
+interface Running {
+  id: RunId
+  book: RunFile
+  /** the place of its first day in the record, and its rows of shares */
+  from: number
+  rows: readonly (readonly number[])[]
+  /** what each channel's voice reads in it */
+  tracks: RunCue[][]
+  /** seconds into it */
+  t: number
 }
 
 /** A full sweep of the fader, for a released one: slow enough to watch it being taken away. */
@@ -40,10 +67,10 @@ const CATCH_PER_SECOND = 7
 /** A key press holds for this long, so a keyboard can do what a hand does. */
 const KEY_HOLD_MS = 1600
 const KEY_STEP = 0.03
-/** Seconds a day takes to play, until the book says how long its record gives a day. */
-const DAY_SECONDS = 2
-/** What the crowd keeps of its level while the record sounds. */
+/** What the crowd keeps of its level while a run sounds. */
 const PLAY_CROWD = 0.14
+/** How many readings are fetched at the same time. */
+const AT_ONCE = 3
 /** How long a note under the screen stays. */
 const NOTE_MS = 4800
 /** A grip shorter than this was a touch, not a hold. */
@@ -59,17 +86,19 @@ const clock = (ms: number): string => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+const read = <T,>(url: string): Promise<T> => fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url}: ${r.status}`))))
 
-export default function DuckingDesk({ round, channels, days, shares, totals, windowDays }: DuckingDeskProps) {
+export default function DuckingDesk({ round, channels, days, shares, totals, windowDays, night, week, whole, fresh }: DuckingDeskProps) {
   const count = channels.length
   const rest = count - 1
   const last = days.length - 1
   const restingPositions = useMemo(() => shares[last]!.map(toPosition), [shares, last])
 
   const [sound, setSound] = useState<'off' | 'loading' | 'on' | 'failed'>('off')
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState<RunId | null>(null)
+  /** the run that was asked for and is still being fetched */
+  const [asked, setAsked] = useState<RunId | null>(null)
   const [day, setDay] = useState(last)
-  const [from, setFrom] = useState(0)
   const [spent, setSpent] = useState<{ id: string; strip: string; time: string }[]>([])
 
   // All of the moving state lives outside React: it changes every frame.
@@ -81,26 +110,75 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     keyTimers: new Array<number>(count).fill(0),
     grips: channels.map(() => new Map<number, number>()),
     phase: channels.map(() => Math.random() * 600),
+    /** the day the desk stands on; while it plays, how far through the record the run has come */
     head: last,
-    playing: false,
-    book: null as VoiceBook | null,
+    books: null as Promise<Books> | null,
+    book: null as Books | null,
     desk: null as Desk | null,
-    /** the day the record starts */
-    from: 0,
-    recording: null as AudioBuffer | null,
-    /** when the record's start sounded on the audio clock; null while it is not sounding */
+    seated: new Array<boolean>(count).fill(false),
+    /** the run a visitor asked for last: a slow download must not start an older one */
+    asked: null as RunId | null,
+    run: null as Running | null,
+    /** when the run's start sounded on the audio clock; null while it plays without sound */
     clock: null as number | null,
     note: 0,
   })
 
+  const seat = useCallback(
+    (desk: Desk, c: number, buffer: AudioBuffer, period: number, margin = 0) => {
+      const e = engine.current
+      const end = Math.min(buffer.duration, margin + period)
+      // Read now, after the download, or the words on the screen run ahead of the voice.
+      const at = (performance.now() / 1000 + e.phase[c]!) % (end - margin)
+      desk.seat(c, { buffer, from: margin, to: end, at: margin + at })
+      e.seated[c] = true
+    },
+    [],
+  )
+
+  /** Fetches the readings, a few at a time, the one under a hand first. Not while a run plays, which does not need them. */
+  const seatReadings = useCallback(
+    async (desk: Desk) => {
+      const e = engine.current
+      const { voices } = await e.books!
+      const left = new Set(channels.keys())
+      left.delete(rest)
+      for (const c of left) if (e.seated[c]) left.delete(c)
+      const next = async (): Promise<void> => {
+        const c = e.held.findIndex((h, i) => h !== null && left.has(i))
+        const one = c >= 0 ? c : left.values().next().value
+        if (one === undefined || e.desk !== desk || e.run || e.asked) return
+        left.delete(one)
+        const file = voices.channels[channels[one]!.id]
+        try {
+          if (file) {
+            const buffer = await desk.decode(`/ducking/${round}/${file.file}`)
+            if (e.desk === desk && !e.seated[one]) seat(desk, one, buffer, file.period)
+          }
+        } catch {
+          // This one stays silent; its words still show, and the others are not held up by it.
+        }
+        return next()
+      }
+      await Promise.all(Array.from({ length: AT_ONCE }, next))
+    },
+    [channels, rest, round, seat],
+  )
+
+  /** However a run ends, the desk is back at the newest week: its readings are of now, not of a day in the past. */
   const stopPlay = useCallback(() => {
     const e = engine.current
-    e.playing = false
-    e.head = Math.round(e.head)
+    e.asked = null
+    setAsked(null)
+    if (e.run) {
+      e.run = null
+      e.head = last
+      setPlaying(null)
+    }
     e.clock = null
     e.desk?.stopRecord()
-    setPlaying(false)
-  }, [])
+    if (e.desk) void seatReadings(e.desk)
+  }, [last, seatReadings])
 
   useEffect(() => {
     const e = engine.current
@@ -114,6 +192,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     const words = [...box.querySelectorAll<HTMLElement>('[data-word]')]
     const noteEl = box.querySelector<HTMLElement>('[data-note]')!
     const dateEl = box.querySelector<HTMLElement>('[data-date]')!
+    const spanEl = box.querySelector<HTMLElement>('[data-span]')!
     const hintEl = box.querySelector<HTMLElement>('[data-hint]')!
     const captionEl = box.querySelector<HTMLElement>('[data-caption]')!
     const scrub = box.querySelector<HTMLInputElement>('[data-scrub]')!
@@ -124,11 +203,11 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     const shownPrint: string[] = prints.map(() => '')
     const shownMeter: number[] = meters.map(() => 0)
     const shownWord: (Cue | null)[] = words.map(() => null)
-    const restTracks: Cue[][] = []
-    const recordTracks: RecordCue[][] = []
+    const crowdTracks: Cue[][] = []
     let rafId = 0
     let lastFrame = performance.now()
     let shownDay = last
+    let shownRun: RunId | null = null
     let shownSpent = ''
     let shownCaption = ''
     let touched = false
@@ -139,32 +218,25 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     })
     watcher.observe(box)
 
-    fetch(`/ducking/${round}/voices.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((book: VoiceBook) => {
-        e.book = book
-        for (const cue of book.rest.cues) (restTracks[cue.v ?? 0] ??= []).push(cue)
-        for (const cue of book.record.cues) (recordTracks[cue.c] ??= []).push(cue)
-        e.from = Math.max(0, days.findIndex((d) => d >= book.record.from))
-        setFrom(e.from)
+    e.books = Promise.all([read<VoiceBook>(`/ducking/${round}/voices.json`), read<NightBook>(`/ducking/night/${night}/night.json`)]).then(([voices, book]) => ({ voices, night: book }))
+    e.books
+      .then((books) => {
+        e.book = books
+        for (const cue of books.night.crowd.cues) (crowdTracks[cue.v ?? 0] ??= []).push(cue)
       })
       .catch(() => setSound('failed'))
 
-    /** Seconds into the record at the day the head stands on. */
-    const recordAt = (book: VoiceBook): number => (e.head - e.from) * book.record.day
-
-    const paintRecord = (book: VoiceBook) => {
-      const at = recordAt(book)
+    const paintRun = (run: Running) => {
       channels.forEach((channel, c) => {
         const line = lines[c]
         if (c === rest || !line) return
-        const cue = cueAt(recordTracks[c] ?? [], at)
+        const cue = cueAt(run.tracks[c] ?? [], run.t)
         const text = cue ? `${channel.strip} · ${cue.text}` : ''
         if (text !== shownLine[c]) {
           shownLine[c] = text
           line.textContent = text
         }
-        if (cue) setVars(line, { '--du-ink-a': cueEnvelope(cue, at).toFixed(3) })
+        if (cue) setVars(line, { '--du-ink-a': cueEnvelope(cue, run.t).toFixed(3) })
       })
     }
 
@@ -173,14 +245,14 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       const book = e.book
       if (!book) return
       const aHand = e.held.some((h, c) => h !== null && c !== rest)
-      if (e.playing) paintRecord(book)
+      if (e.run) paintRun(e.run)
       else channels.forEach((channel, c) => {
         if (c === rest) return
-        const file = book.channels[channel.id]
+        const file = book.voices.channels[channel.id]
         const line = lines[c]
         if (!file || !line) return
         // Only what a hand has raised is written out: at rest the screen belongs to the crowd.
-        const raised = Math.max(0, inkOf(e.pos[c]!) - inkOf(toPosition(shareAt(shares, e.head)[c]!)))
+        const raised = Math.max(0, inkOf(e.pos[c]!) - inkOf(toPosition(shares[e.head]![c]!)))
         const ink = raised * (aHand && e.held[c] === null ? INK_BESIDE_A_HAND : 1)
         if (ink < INK_FLOOR) {
           if (shownLine[c] !== '') {
@@ -197,11 +269,11 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         setVars(line, { '--du-ink-a': ink.toFixed(3) })
       })
       if (still) return
-      const ink = inkOf(e.pos[rest]!) * (e.playing ? INK_BESIDE_A_HAND : 1)
+      const ink = inkOf(e.pos[rest]!) * (e.run ? INK_BESIDE_A_HAND : 1)
       words.forEach((word, v) => {
-        const cues = restTracks[v]
+        const cues = crowdTracks[v]
         if (!cues) return
-        const at = (t + e.phase[rest]!) % book.rest.period
+        const at = (t + e.phase[rest]!) % book.night.crowd.period
         const cue = cueAt(cues, at)
         if (cue !== shownWord[v]) {
           shownWord[v] = cue
@@ -215,21 +287,22 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       })
     }
 
-    const paintDesk = () => {
+    const paintDesk = (reached: number | null) => {
       // The faders glide between days; what is printed is always a real day of the record.
-      const exact = solve(shares[Math.round(e.head)]!, e.held)
+      const run = e.run
+      const exact = solve(run && reached !== null ? run.rows[reached]! : shares[e.head]!, e.held)
       for (let c = 0; c < count; c++) {
         caps[c]!.setAttribute('transform', `translate(0 ${capY(e.pos[c]!)})`)
         strips[c]!.toggleAttribute('data-held', e.held[c] !== null)
-        const print = fmtShare(e.held[c] !== null || e.playing ? exact[c]! : standing(e.pos[c]!, exact[c]!))
+        const print = fmtShare(e.held[c] !== null || run ? exact[c]! : standing(e.pos[c]!, exact[c]!))
         if (print !== shownPrint[c]) {
           shownPrint[c] = print
           prints[c]!.textContent = print
           sliders[c]!.setAttribute('aria-valuenow', String(Math.round(e.pos[c]! * 100)))
           sliders[c]!.setAttribute('aria-valuetext', `${channels[c]!.strip}: ${print}`)
         }
-        // The record is one recording, so while it sounds a channel's meter reads whether its voice is speaking.
-        const speaking = e.clock !== null && c !== rest && e.book ? (cueAt(recordTracks[c] ?? [], recordAt(e.book)) ? 0.08 : 0) : null
+        // A run is one recording, so while it sounds a channel's meter reads whether its voice is speaking.
+        const speaking = e.clock !== null && c !== rest && run ? (cueAt(run.tracks[c] ?? [], run.t) ? 0.08 : 0) : null
         const level = e.desk && !still ? Math.min(1, (speaking ?? e.desk.level(c)) * METER_GAIN) : 0
         const height = Math.round(level ** 0.5 * (FADER.height - 8))
         if (height !== shownMeter[c]) {
@@ -239,15 +312,18 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         }
       }
       const holding = channels.flatMap((channel, c) => (c !== rest && e.held[c] !== null ? [{ strip: channel.strip, share: exact[c]! }] : []))
-      const caption = e.playing ? PLAY_CAPTION : captionOf(holding, e.held[rest] !== null, exact[rest]!)
+      const caption = run ? PLAY_CAPTION[run.id] : captionOf(holding, e.held[rest] !== null, exact[rest]!)
       if (caption !== shownCaption) {
         shownCaption = caption
         captionEl.textContent = caption
       }
-      const at = Math.round(e.head)
-      if (at !== shownDay) {
+      const at = Math.floor(e.head)
+      if (at !== shownDay || (run?.id ?? null) !== shownRun) {
         shownDay = at
+        shownRun = run?.id ?? null
         dateEl.textContent = days[at]!
+        // The last week plays a day at a time; everything else on this desk is the week up to a day.
+        spanEl.textContent = shownRun === 'week' ? weekdayOf(days[at]!) : 'week to'
         setDay(at)
       }
       scrub.valueAsNumber = e.head
@@ -264,21 +340,14 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         rafId = requestAnimationFrame(frame)
         return
       }
-      if (e.playing) {
-        const seconds = e.book?.record.day ?? DAY_SECONDS
-        if (e.clock !== null && e.desk) {
-          e.head = e.from + (e.desk.now - e.clock) / seconds
-          // Days the record does not hold yet play on without it, and the crowd comes back for them.
-          if (e.recording && e.desk.now - e.clock >= e.recording.duration) e.clock = null
-        } else {
-          e.head += dt / seconds
-        }
-        if (e.head >= last) {
-          e.head = last
-          stopPlay()
-        }
+      if (e.run) {
+        const run = e.run
+        run.t = e.clock !== null && e.desk ? e.desk.now - e.clock : run.t + dt
+        if (run.t >= run.book.seconds) stopPlay()
       }
-      const mix = solve(shareAt(shares, e.head), e.held)
+      const stand = e.run ? runAt(e.run.rows, e.run.t, e.run.book.at, e.run.book.seconds) : null
+      if (e.run && stand) e.head = Math.min(last, e.run.from + stand.d + stand.through * 0.999)
+      const mix = solve(stand ? stand.shares : shares[e.head]!, e.held)
       const near = new Array<number>(count)
       for (let c = 0; c < count; c++) {
         const goal = toPosition(mix[c]!)
@@ -296,7 +365,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         const gains = e.pos.map((p, c) => toGain(standing(p, mix[c]!)) * (hearing ? (c === rest ? PLAY_CROWD : 0) : 1))
         e.desk.set(gains, near, crowdCutoff(hearing ? 1 : focus))
       }
-      paintDesk()
+      paintDesk(stand ? stand.d : null)
       paintScreen(now)
       if (e.note && now > e.note) {
         e.note = 0
@@ -329,8 +398,8 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         ev.preventDefault()
         // One fader, one finger: a second one would fight the first for the cap.
         if (e.grips[c]!.size > 0) return
-        // A hand on the desk ends the record: the two would pull one fader two ways.
-        if (e.playing) stopPlay()
+        // A hand on the desk ends a run: the two would pull one fader two ways.
+        if (e.run || e.asked) stopPlay()
         slider.setPointerCapture(ev.pointerId)
         const y = readY(ev.clientY)
         const middle = capY(e.pos[c]!) + FADER.capHeight / 2
@@ -354,7 +423,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         if (e.grips[c]!.delete(ev.pointerId) && e.grips[c]!.size === 0) {
           e.held[c] = null
           if (performance.now() - since > HOLD_NOTE_MS) {
-            say(`${channels[c]!.strip} falls back to ${fmtShare(shares[Math.round(e.head)]![c]!)}`)
+            say(`${channels[c]!.strip} falls back to ${fmtShare(shares[e.head]![c]!)}`)
           }
         }
       }
@@ -362,7 +431,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         const step = { ArrowUp: KEY_STEP, ArrowDown: -KEY_STEP, PageUp: KEY_STEP * 5, PageDown: -KEY_STEP * 5 }[ev.key]
         if (!step) return
         ev.preventDefault()
-        if (e.playing) stopPlay()
+        if (e.run || e.asked) stopPlay()
         e.held[c] = toShare(Math.min(1, Math.max(0, e.pos[c]! + step)))
         window.clearTimeout(e.keyTimers[c])
         e.keyTimers[c] = window.setTimeout(() => {
@@ -399,83 +468,114 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       e.desk?.close()
       e.desk = null
     }
-  }, [channels, count, days, last, rest, round, shares, stopPlay])
+  }, [channels, count, days, last, night, rest, round, shares, stopPlay])
 
-  const toggleSound = async () => {
+  const closeSound = (state: 'off' | 'failed') => {
+    const e = engine.current
+    e.desk?.close()
+    e.desk = null
+    e.clock = null
+    e.seated.fill(false)
+    setSound(state)
+  }
+
+  /** Opens the desk and fetches the crowd, which is what it sounds like at rest; the readings follow. Called inside a
+   *  click, or a phone keeps it silent. */
+  const openSound = (): Desk => {
+    const e = engine.current
+    const desk = new Desk(channels.map((_, c) => (c === rest ? { pan: 0, muffled: true } : { pan: -0.62 + (1.24 * c) / Math.max(1, rest - 1) })))
+    e.desk = desk
+    setSound('loading')
+    void (async () => {
+      try {
+        const { crowd } = (await e.books!).night
+        const buffer = await desk.decode(`/ducking/night/${night}/${crowd.file}`)
+        if (e.desk !== desk) return
+        seat(desk, rest, buffer, crowd.period, crowd.margin)
+        setSound('on')
+        void seatReadings(desk)
+      } catch {
+        if (e.desk === desk) closeSound('failed')
+      }
+    })()
+    return desk
+  }
+
+  /** Lays a run's recording under it, from wherever the run has come to. */
+  const soundRun = (desk: Desk, run: Running, buffer: AudioBuffer) => {
+    const e = engine.current
+    if (e.run === run && e.desk === desk) e.clock = desk.playRecord(buffer, run.t)
+  }
+
+  const toggleSound = () => {
     const e = engine.current
     if (e.desk) {
-      e.desk.close()
-      e.desk = null
-      e.recording = null
-      e.clock = null
-      setSound('off')
+      closeSound('off')
       return
     }
-    const book = e.book
-    if (!book) return
-    setSound('loading')
-    const desk = new Desk()
+    const desk = openSound()
+    const run = e.run
+    if (run) void desk.decode(`/ducking/night/${night}/${run.book.file}`).then((buffer) => soundRun(desk, run, buffer), () => undefined)
+  }
+
+  /** Plays a run from its first day. Pressing play is asking to hear it, so it turns the sound on. */
+  const togglePlay = async (id: RunId) => {
+    const e = engine.current
+    const ending = e.run?.id === id || e.asked === id
+    if (e.run || e.asked) stopPlay()
+    if (ending) return
+    e.asked = id
+    setAsked(id)
+    const desk = e.desk ?? openSound()
+    let books: Books
+    let buffer: AudioBuffer | null = null
     try {
-      const base = `/ducking/${round}`
-      const voices = channels.map((channel, c) => (c === rest ? book.rest : book.channels[channel.id]!))
-      const [recording, ...buffers] = await Promise.all([book.record, ...voices].map((v) => desk.decode(`${base}/${v.file}`)))
-      // Read after the downloads, or the words on the screen run ahead of the voices.
-      const t = performance.now() / 1000
-      const loaded: Loaded[] = buffers.map((buffer, c) => {
-        const margin = c === rest ? book.rest.margin : 0
-        const period = voices[c]!.period
-        const end = Math.min(buffer.duration, margin + period)
-        const at = (t + e.phase[c]!) % (end - margin)
-        return { buffer, from: margin, to: end, at: margin + at, pan: c === rest ? 0 : -0.62 + (1.24 * c) / Math.max(1, rest - 1), muffled: c === rest }
-      })
-      desk.start(loaded)
-      e.desk = desk
-      e.recording = recording!
-      if (e.playing) soundRecord()
-      setSound('on')
+      books = await e.books!
+      // Without its recording a run still moves the faders and shows its words.
+      buffer = await desk.decode(`/ducking/night/${night}/${books.night[id].file}`).catch(() => null)
     } catch {
-      desk.close()
-      setSound('failed')
-    }
-  }
-
-  const soundRecord = () => {
-    const e = engine.current
-    if (!e.desk || !e.recording || !e.book) return
-    const at = (e.head - e.from) * e.book.record.day
-    if (at < e.recording.duration) e.clock = e.desk.playRecord(e.recording, at)
-  }
-
-  const togglePlay = () => {
-    const e = engine.current
-    if (e.playing) {
       stopPlay()
       return
     }
-    if (e.head >= last || e.head < e.from) e.head = e.from
-    e.playing = true
-    setPlaying(true)
-    soundRecord()
+    if (e.asked !== id) return
+    const place = id === 'week' ? week : whole
+    const tracks = channels.map((channel) => books.night[id].cues.filter((q) => q.c === channel.id))
+    const rows = id === 'week' ? week.shares : shares.slice(place.from, place.from + place.days)
+    const run: Running = { id, book: books.night[id], from: place.from, rows, tracks, t: 0 }
+    e.asked = null
+    e.run = run
+    setAsked(null)
+    setPlaying(id)
+    if (buffer) soundRun(desk, run, buffer)
   }
 
   const onScrub = (value: number) => {
     const e = engine.current
-    if (e.playing) stopPlay()
+    if (e.run || e.asked) stopPlay()
     e.head = value
   }
 
   const lane = useMemo(() => lanePath(shares.map((row) => 1 - row[rest]!), LANE.width, LANE.height), [shares, rest])
+  const weekX = (week.from / last) * LANE.width
+  const signals = playing === 'week' ? week.totals[day - week.from] : totals[day]
+  const runs: { id: RunId; label: string; says: string }[] = [
+    { id: 'week', label: 'Last week', says: 'Play the last week, day by day' },
+    { id: 'whole', label: `All ${whole.days} days`, says: `Play all ${whole.days} days of the record` },
+  ]
 
   return (
-    <div ref={root} className="du-desk" data-sound={sound} data-playing={playing ? '' : undefined}>
+    <div ref={root} className="du-desk" data-sound={sound} data-playing={playing ?? undefined}>
       <div className="du-bar">
         <button type="button" className="du-key" data-primary={sound === 'off' ? '' : undefined} onClick={toggleSound} disabled={sound === 'loading' || sound === 'failed'}>
           {sound === 'on' ? <VolumeX aria-hidden="true" size={15} /> : <Volume2 aria-hidden="true" size={15} />}
           {sound === 'off' ? 'Sound on' : sound === 'loading' ? 'Loading' : sound === 'on' ? 'Sound off' : 'No sound'}
         </button>
         <p className="du-date">
-          <span className="du-faint">week to</span> <span data-date>{days[last]}</span>
-          <span className="du-faint du-count"> · {totals[day]?.toLocaleString('en-GB')} signals</span>
+          <span className="du-faint" data-span>
+            week to
+          </span>{' '}
+          <span data-date>{days[last]}</span>
+          <span className="du-faint du-count"> · {signals?.toLocaleString('en-GB')} signals</span>
         </p>
       </div>
 
@@ -541,13 +641,16 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       </div>
 
       <div className="du-transport">
-        <button type="button" className="du-key" onClick={togglePlay} aria-label={playing ? 'Stop the record' : `Play the last ${days.length - from} days of the record`}>
-          {playing ? <Pause aria-hidden="true" size={15} /> : <Play aria-hidden="true" size={15} />}
-          {days.length - from} days
-        </button>
+        {runs.map(({ id, label, says }) => (
+          <button key={id} type="button" className="du-key" onClick={() => void togglePlay(id)} aria-label={playing === id ? 'Stop' : says} aria-busy={asked === id}>
+            {playing === id ? <Square aria-hidden="true" size={13} /> : <Play aria-hidden="true" size={13} />}
+            {asked === id ? 'Loading' : label}
+          </button>
+        ))}
         <div className="du-record">
           <svg viewBox={`0 0 ${LANE.width} ${LANE.height}`} preserveAspectRatio="none" aria-hidden="true">
             <path className="du-lane" d={lane} />
+            <line className="du-lane-week" x1={weekX} x2={LANE.width} y1={LANE.height - 1} y2={LANE.height - 1} vectorEffect="non-scaling-stroke" />
             <line className="du-head" data-head x1={LANE.width} x2={LANE.width} y1={0} y2={LANE.height} vectorEffect="non-scaling-stroke" />
           </svg>
           <input
@@ -564,6 +667,14 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
           />
         </div>
       </div>
+
+      <p className="du-fresh">
+        {fresh.map(({ part, says, late }) => (
+          <span key={part} data-late={late ? '' : undefined}>
+            {part}: {says}
+          </span>
+        ))}
+      </p>
 
       <p className="du-spent" aria-live="off">
         {spent.length > 0 ? `You have held: ${spent.map((s) => `${s.strip} ${s.time}`).join(' · ')}` : ' '}
