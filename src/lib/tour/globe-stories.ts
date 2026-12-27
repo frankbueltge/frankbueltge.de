@@ -22,7 +22,8 @@
 // balance/consensus/redaction layers' own frames for a country's or an institution's mark), so a
 // story cannot point at a mark the globe does not draw, and a moved seat or a recomputed centroid
 // moves the camera with it. What IS typed is the quotes — and those are exactly what the harness
-// checks against the bytes.
+// checks against the bytes. The two owner codes in the sky story are read as well (`ownerLine`):
+// their file is rewritten every night, by a source that may respell them.
 //
 // THE THREE STORIES THAT WAITED. The plan named six from the start; G2 shipped the three that
 // needed no layer G3 had not yet built (the ghost fleet, the sky, the protocol), and left Balance,
@@ -49,6 +50,7 @@ import type { LayerRecord } from '@/lib/globe/layers/types'
 import { centroidOfIso3 } from '@/lib/globe/crosswalk'
 import { redactionSeatFor, seatPoint } from '@/lib/globe/seats'
 import type { WorldData } from '@/lib/redaction/world'
+import type { SatSnapshot } from '@/lib/ueberflug/types'
 import type { Scene, Tour } from './types'
 
 /** The DOM id the room's island registers under, and the figure every scene of every story below
@@ -79,6 +81,14 @@ const METHOD = 'src/components/pages/MethodenblattGlobe.astro'
  *  layer itself rather than typed: the pipeline refreshes those elements every night, so a day
  *  written into this file would be wrong by morning and the story would look at an empty sphere. */
 const SKY_DAY = skyLayer.instant?.day ?? skyLayer.asOf
+
+/** The owner line of one satellite, as the fleet file spells it tonight — read for the same reason
+ *  as SKY_DAY. On 2026-12-24 the second source shortened its codes (USGS/GSFC to USGS, DLR2/EASF to
+ *  DLR2); the scene's sentence stayed true, but the codes typed here turned every refresh away. */
+const ownerLine = (name: string): string => {
+  const row = readJson<SatSnapshot>(ELEMENTS).satellites.find((satellite) => satellite.name === name)
+  return `"owner": ${JSON.stringify(row?.gcat.owner ?? null)}`
+}
 
 /** the three nights the balance story walks, oldest first — a Romania headline over Europe, a
  *  later night whose Brazil row carries a wide gap, and the newest night this story was written
@@ -412,11 +422,11 @@ const skyScenes: Scene[] = [
     ...w.sky.scenes.named,
     quotes: [
       { text: '"name": "LANDSAT 9"', source: ELEMENTS, locator: 'satellites[] — a name in the fleet' },
-      { text: '"owner": "USGS/GSFC"', source: ELEMENTS, locator: 'satellites[].gcat — who the second source names for it' },
+      { text: ownerLine('LANDSAT 9'), source: ELEMENTS, locator: 'satellites[].gcat — who the second source names for it' },
       { text: '"name": "TERRASAR-X"', source: ELEMENTS, locator: 'satellites[] — one of the pair' },
       { text: '"name": "TANDEM-X"', source: ELEMENTS, locator: 'satellites[] — and the other' },
       {
-        text: '"owner": "DLR2/EASF"',
+        text: ownerLine('TERRASAR-X'),
         source: ELEMENTS,
         locator: 'satellites[].gcat — the owner both rows of that pair carry',
       },
