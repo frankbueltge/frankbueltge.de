@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { TrendingDay } from '@/lib/trending/types'
 import { capY, FADER, inkOf, INK_FLOOR, lanePath, positionAt, scaleY, SCALE } from './figure'
-import { captionOf, countLedger, crowdCutoff, fmtCount, fmtShare, focusOf, shareAt, solve, spanOf, standing, toDb, toGain, toPosition, toShare, trailingShares } from './mix'
+import { captionOf, countLedger, crowdCutoff, daysBetween, fmtCount, fmtShare, focusOf, freshness, GLIDE_SECONDS, PLAY_CAPTION, runAt, solve, spanOf, standing, toDb, toGain, toPosition, toShare, trailingShares, weekdayOf } from './mix'
 
 const signal = (label: string, links: string[] = []) => ({
   source: 'x',
@@ -65,6 +65,14 @@ describe('the shares', () => {
     const shares = trailingShares(ledger, 7)
     expect(shares[1]).toEqual([0.01, 0.01, 0.98])
     for (const row of shares) expect(row.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12)
+  })
+
+  it('takes a window of one day for a day on its own', () => {
+    expect(trailingShares(ledger, 1)).toEqual([
+      [0.01, 0, 0.99],
+      [0.01, 0.02, 0.97],
+      [0, 0, 1],
+    ])
   })
 })
 
@@ -158,26 +166,42 @@ describe('the caption', () => {
     expect(captionOf([ebola, { strip: 'COP31', share: 0.1 }], false, 0.3)).toBe('You are holding EBOLA and COP31. The crowd gives way to 30.0 %.')
   })
 
+  it('says which days are playing, in no more than two lines of a phone', () => {
+    expect(PLAY_CAPTION.week).toContain('last week')
+    for (const line of Object.values(PLAY_CAPTION)) expect(line.length).toBeLessThanOrEqual(96)
+  })
+
   it('says where the room goes when the crowd itself is held', () => {
     expect(captionOf([], true, 0.03)).toContain('what was already loud')
   })
 })
 
 describe('a fader in motion', () => {
-  const shares = [
+  const rows = [
     [0.1, 0.9],
     [0.3, 0.7],
+    [0.2, 0.8],
   ]
 
-  it('glides between two real days, and stands on them at whole days', () => {
-    expect(shareAt(shares, 0)).toEqual([0.1, 0.9])
-    expect(shareAt(shares, 1)).toEqual([0.3, 0.7])
-    expect(shareAt(shares, 0.5)[0]).toBeCloseTo(0.2, 10)
+  it('glides into a day and then rests on it', () => {
+    const day = 8
+    expect(runAt(rows, 0, day)).toEqual({ d: 0, shares: [0.1, 0.9] })
+    expect(runAt(rows, day, day)).toEqual({ d: 1, shares: [0.1, 0.9] })
+    expect(runAt(rows, day + GLIDE_SECONDS / 2, day).shares[0]).toBeCloseTo(0.2, 10)
+    for (const t of [day + GLIDE_SECONDS, day + 5, 2 * day - 0.001]) {
+      expect(runAt(rows, t, day).d).toBe(1)
+      expect(runAt(rows, t, day).shares[0]).toBeCloseTo(0.3, 10)
+    }
   })
 
-  it('stays on the record outside it', () => {
-    expect(shareAt(shares, 9)).toEqual([0.3, 0.7])
-    expect(shareAt(shares, -1)).toEqual([0.1, 0.9])
+  it('has arrived at the end of a day that is shorter than the glide', () => {
+    const day = GLIDE_SECONDS / 2
+    expect(runAt(rows, day * 1.5, day).shares[0]).toBeCloseTo(0.2, 10)
+    expect(runAt(rows, day * 1.999999, day).shares[0]).toBeCloseTo(0.3, 5)
+  })
+
+  it('stays on the last day while the last headline is still being read', () => {
+    expect(runAt(rows, 99, 8)).toEqual({ d: 2, shares: [0.2, 0.8] })
   })
 
   it('reads where it stands until it has arrived', () => {
@@ -229,5 +253,34 @@ describe('the geometry', () => {
   it('draws the lane to its own peak, and nothing from one day', () => {
     expect(lanePath([0], 100, 10)).toBe('')
     expect(lanePath([0, 1], 100, 10)).toBe('M0 10 L0.0 10.0 L100.0 2.0 L100 10Z')
+  })
+})
+
+describe('the calendar', () => {
+  it('names the weekday of a UTC day', () => {
+    expect(weekdayOf('2026-12-27')).toBe('Sunday')
+    expect(weekdayOf('2026-12-21')).toBe('Monday')
+  })
+
+  it('counts whole days, over a month and a year', () => {
+    expect(daysBetween('2026-12-24', '2026-12-27')).toBe(3)
+    expect(daysBetween('2026-12-30', '2027-01-02')).toBe(3)
+    expect(daysBetween('2026-12-27', '2026-12-27')).toBe(0)
+  })
+})
+
+describe('how old each part is', () => {
+  it('dates the faders, the crowd and the voices one by one', () => {
+    const parts = freshness('2026-12-27', '2026-12-27', '2026-12-24', false)
+    expect(parts.map((p) => p.says)).toEqual(['the week to 2026-12-27', 'recorded 2026-12-27', 'the briefing of 2026-12-24'])
+    expect(parts.some((p) => p.late)).toBe(false)
+  })
+
+  it('allows the crowd the hours between the ledger and its recording, and no more', () => {
+    expect(freshness('2026-12-27', '2026-12-26', '2026-12-24', false)[1]!.late).toBe(false)
+    expect(freshness('2026-12-27', '2026-11-16', '2026-11-16', true).slice(1)).toEqual([
+      { part: 'Crowd and headlines', says: 'recorded 2026-11-16, 41 days behind the faders', late: true },
+      { part: 'Voices', says: 'the briefing of 2026-11-16, and a newer one is out', late: true },
+    ])
   })
 })

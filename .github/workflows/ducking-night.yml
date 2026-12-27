@@ -1,0 +1,174 @@
+name: Ducking night
+
+# What Ducking says that belongs to the ledger, recorded every night (docs/design/2026-11-01-ducking.md): the crowd,
+# from the newest week of Common Ground, and the two runs through the days, the last week and the whole record. The
+# readings belong to a briefing and are recorded when one arrives (briefing-round.yml).
+#
+# Until 2026-12-27 the crowd and one run over eight weeks came with a briefing too. When rounds stopped landing on
+# 2026-11-19 the crowd went on reading a week of November under faders of December.
+#
+# WHEN IT RUNS. Right after the ledger: trending.yml starts this workflow once it has pushed a day file. That start comes
+# from the built-in token, which GitHub gives no workflow_run event, so such a run starts the deploy itself (the last
+# step), the pattern of the integrates (PR #1049). The cron is the fallback, and GitHub starts it hours late; a scheduled
+# run, or one a person started, reaches deploy-cf.yml through workflow_run. A night whose newest day is recorded already
+# does nothing.
+#
+# WHEN IT FAILS. The page keeps the night before and prints its date, no other page waits for it, and one standing issue
+# says so until the next good run closes it.
+#
+# It costs nothing: the voices are Kokoro-82M, open weights, on the runner's CPU, from the cache briefing-round.yml fills.
+
+on:
+  schedule:
+    - cron: '10 10 * * *' # fallback; trending.yml starts the run as soon as a day file is pushed
+  workflow_dispatch:
+    inputs:
+      again:
+        description: "Record the newest day again although it is recorded already."
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ducking-night
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Record the crowd and the two runs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      # to start the deploy of a run that trending.yml started (the last step)
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so git pull --rebase works in the commit step
+          ref: main # the day file was pushed moments ago, after the commit this run may have been started on
+      - name: Is the newest day recorded already?
+        id: plan
+        env:
+          AGAIN: ${{ inputs.again }}
+        run: |
+          DAY=$(basename "$(ls src/data/trending/20*.json | tail -1)" .json)
+          if [ -f "public/ducking/night/$DAY/night.json" ] && [ "$AGAIN" != true ]; then
+            echo "$DAY is recorded already."
+          else
+            echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.day != ''
+        with:
+          python-version: '3.12'
+      - name: Install the voices
+        if: steps.plan.outputs.day != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet kokoro-onnx==0.6.1 soundfile==0.14.0
+      - name: Restore the model
+        id: model
+        if: steps.plan.outputs.day != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Download the model
+        if: steps.plan.outputs.day != '' && steps.model.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/kokoro
+          BASE=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -sSfL -o ~/.cache/kokoro/kokoro-v1.0.onnx "$BASE/kokoro-v1.0.onnx"
+          curl -sSfL -o ~/.cache/kokoro/voices-v1.0.bin "$BASE/voices-v1.0.bin"
+      - name: Record the night
+        if: steps.plan.outputs.day != ''
+        run: |
+          set -o pipefail
+          KOKORO_MODEL=~/.cache/kokoro/kokoro-v1.0.onnx KOKORO_VOICES=~/.cache/kokoro/voices-v1.0.bin \
+            python scripts/ducking/night.py --again | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.day != ''
+        with:
+          node-version: 22
+          cache: npm
+      # deploy-cf.yml runs the whole suite before it deploys, so a night that turned a test red would hold back every
+      # deploy of the site. What a night touches is tested here, before anything is committed.
+      - name: Hold the site to the night
+        if: steps.plan.outputs.day != ''
+        run: |
+          npm ci --no-audit --no-fund
+          if ! npx vitest run src/lib/ducking src/lib/experiments src/data/werke.test.ts; then
+            echo "::error::The new night turns a test red (named above). It is not committed, and the one before stays up."
+            exit 1
+          fi
+      - name: Commit
+        id: commit
+        if: steps.plan.outputs.day != ''
+        env:
+          DAY: ${{ steps.plan.outputs.day }}
+        run: |
+          git config user.name "Gegenmessung"
+          git config user.email "gegenmessung@frankbueltge.de"
+          git add public/ducking/night
+          if git diff --cached --quiet; then
+            echo "Nothing new recorded."; exit 0
+          fi
+          git commit -m "ducking: the night of $DAY"
+          # Against push races with the nightly commits: rebase and retry.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              echo "Pushed."; exit 0
+            fi
+            echo "Push attempt $i failed, retrying …"; sleep 5
+          done
+          echo "::error::Push failed after 5 attempts"; exit 1
+      - name: Deploy the night (when another workflow started this run)
+        if: success() && steps.commit.outputs.pushed == 'true' && github.triggering_actor == 'github-actions[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-cf.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  alarm:
+    name: One standing issue while a night is missing
+    needs: [record]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RESULT: ${{ needs.record.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="Ducking night — the newest day is not recorded"
+          NUM=$(gh issue list --repo "$REPO" --state open --search "$TITLE in:title" \
+                  --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+
+          if [ "$RESULT" = success ]; then
+            if [ -n "$NUM" ]; then
+              gh issue close "$NUM" --repo "$REPO" --comment "The newest day is recorded again: $RUN"
+            fi
+            exit 0
+          fi
+
+          {
+            echo "Ducking's crowd and its headlines are older than its faders until this is fixed. The page prints the date of each."
+            echo
+            echo "The run names what stopped it: $RUN"
+            echo
+            echo "This issue is kept up to date by \`.github/workflows/ducking-night.yml\` and closes itself with the next good run."
+          } > body.md
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --repo "$REPO" --body-file body.md
+          else
+            gh issue create --repo "$REPO" --title "$TITLE" --body-file body.md
+          fi

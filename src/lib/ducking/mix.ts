@@ -123,14 +123,20 @@ export function toShare(position: number): number {
   return 0
 }
 
-/** Between two days of the record: the shares a fader glides through while the record plays. These
- *  are the path of the motion, not measurements; the desk prints the nearest real day instead. */
-export function shareAt(shares: readonly (readonly number[])[], at: number): number[] {
-  const last = shares.length - 1
-  const i = Math.max(0, Math.min(Math.floor(at), last))
-  const j = Math.min(i + 1, last)
-  const f = Math.max(0, at - i)
-  return shares[i]!.map((v, c) => v + (shares[j]![c]! - v) * f)
+/** The two ways the desk plays: the last week, a day at a time, and every day since the record began. */
+export type RunId = 'week' | 'whole'
+
+/** Seconds the faders take from one day to the next while the desk plays. A day shorter than this is all glide. */
+export const GLIDE_SECONDS = 1.2
+
+/** Where a run through the days stands after `t` seconds: the day it has reached, and the shares its faders glide
+ *  through on their way from the day before, until they rest on this one. What lies between two days is the path of
+ *  the motion, not a measurement; the desk prints the day's own share. */
+export function runAt(rows: readonly (readonly number[])[], t: number, day: number): { d: number; shares: number[] } {
+  const d = Math.min(rows.length - 1, Math.max(0, Math.floor(t / day)))
+  const f = Math.min(1, Math.max(0, t - d * day) / Math.min(day, GLIDE_SECONDS))
+  const from = rows[Math.max(0, d - 1)]!
+  return { d, shares: rows[d]!.map((v, c) => from[c]! + (v - from[c]!) * f) }
 }
 
 /** Closer than this, in fader travel, a moving fader has arrived. */
@@ -150,10 +156,13 @@ export function focusOf(positions: readonly number[]): number {
 /** The crowd's lowpass for a focus, in Hz. */
 export const crowdCutoff = (focus: number): number => CROWD_OPEN_HZ * (CROWD_SHUT_HZ / CROWD_OPEN_HZ) ** focus
 
-/** The line above the screen: what the crowd is, and what a hand is doing to it. */
-/** What stands above the screen while the record plays. */
-export const PLAY_CAPTION = 'The record, day by day: what named a field, read aloud. The crowd is held back so that you can hear it.'
+/** What stands above the screen while the desk plays. Two lines on a phone, so that nothing below it jumps. */
+export const PLAY_CAPTION: Record<RunId, string> = {
+  week: 'The last week, day by day: headlines that named a field, read aloud, with the crowd held back.',
+  whole: 'Every day so far: headlines that named a field, read aloud, with the crowd held back.',
+}
 
+/** The line above the screen: what the crowd is, and what a hand is doing to it. */
 export function captionOf(holding: readonly { strip: string; share: number }[], crowdHeld: boolean, crowd: number): string {
   const share = fmtShare(crowd)
   if (crowdHeld) return `You are holding the crowd at ${share}. The room goes to what was already loud.`
@@ -196,3 +205,29 @@ export function fmtShare(share: number): string {
 
 /** A count that may hold halves, without a trailing ".0". */
 export const fmtCount = (n: number): string => (Number.isInteger(n) ? n.toLocaleString('en-GB') : n.toFixed(1))
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+/** The weekday of a ledger day. The days are UTC days, whatever the reader's clock says. */
+export const weekdayOf = (iso: string): string => WEEKDAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()]!
+
+/** Whole days from one ledger day to another. */
+export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
+
+export interface Fresh {
+  part: string
+  says: string
+  late: boolean
+}
+
+/** How old each part of the desk is, printed on it since 2026-12-27: until then a crowd of mid-November went on reading
+ *  under faders of December, and nothing on the desk said so. The three are renewed on their own clocks, so they are
+ *  dated one by one, and what has fallen behind says by how much. */
+export function freshness(latest: string, night: string, briefing: string, superseded: boolean): Fresh[] {
+  const behind = daysBetween(night, latest)
+  return [
+    { part: 'Faders', says: `the week to ${latest}`, late: false },
+    { part: 'Crowd and headlines', says: behind > 1 ? `recorded ${night}, ${behind} days behind the faders` : `recorded ${night}`, late: behind > 1 },
+    { part: 'Voices', says: superseded ? `the briefing of ${briefing}, and a newer one is out` : `the briefing of ${briefing}`, late: superseded },
+  ]
+}

@@ -8,7 +8,10 @@
 // is what makes a voice seem to walk towards you as its fader comes up. It is generated here so no
 // recording of anybody's room ships with the page. And a filter on the crowd, which closes as a hand
 // raises a matter, the way a room blurs when you listen closely to one person. There is no other
-// sound: no motor, no noise. The record is one recording of its own, laid over the desk while it plays.
+// sound: no motor, no noise. A run through the days is one recording of its own, laid over the desk while it plays.
+//
+// The desk opens empty and its recordings are seated as they arrive (2026-12-27): the crowd first, because it is what
+// the desk sounds like at rest, then the readings. Until then a click waited for all of them, some five megabytes.
 
 const ROOM_SECONDS = 1.7
 /** How much of a channel reaches the room, far away and close up. Dry takes the rest of the power,
@@ -22,10 +25,12 @@ const SMOOTHING = 0.035
 /** Below this a change of gain or room is not sent: a desk at rest asks nothing of the audio thread. */
 const MOVED = 0.002
 const RECORD_FADE = 0.12
-/** A little of the room around the record, so that it stands in the same place as the voices. */
+/** A little of the room around a run, so that it stands in the same place as the voices. */
 const RECORD_WET = 0.16
 
 interface Strip {
+  /** where its recording goes in */
+  input: AudioNode
   gain: GainNode
   dry: GainNode
   wet: GainNode
@@ -36,17 +41,20 @@ interface Strip {
   sentWet: number
 }
 
+export interface Seat {
+  /** −1 left … 1 right */
+  pan: number
+  /** heard through the filter that closes as a hand raises a field */
+  muffled?: boolean
+}
+
 export interface Loaded {
   buffer: AudioBuffer
   /** seconds into the buffer the loop starts and ends */
   from: number
   to: number
-  /** seconds into the reading this channel is at when sound starts */
+  /** seconds into the buffer this channel is at right now */
   at: number
-  /** −1 left … 1 right */
-  pan: number
-  /** heard through the filter that closes as a hand raises a field */
-  muffled?: boolean
 }
 
 function room(ctx: AudioContext): AudioBuffer {
@@ -72,11 +80,12 @@ export class Desk {
   private readonly sources: AudioBufferSourceNode[] = []
   private muffler: BiquadFilterNode | null = null
   private sentCutoff = -1
-  private hall: ConvolverNode | null = null
+  private readonly hall: ConvolverNode
   private record: { source: AudioBufferSourceNode; gain: GainNode } | null = null
+  private awake = false
 
-  /** Must be built inside the click that turned sound on, or a phone keeps it muted. */
-  constructor() {
+  /** Must be built inside the click that asked for sound, or a phone keeps it muted. */
+  constructor(seats: readonly Seat[]) {
     // On an iPhone the silent switch would mute all of this. Sound was asked for with a button.
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
     if (session) session.type = 'playback'
@@ -92,6 +101,41 @@ export class Desk {
     this.master = this.ctx.createGain()
     this.master.gain.value = 0
     this.master.connect(squeeze).connect(this.ctx.destination)
+    this.hall = this.ctx.createConvolver()
+    this.hall.buffer = room(this.ctx)
+    this.hall.connect(this.master)
+    for (const seat of seats) this.strips.push(this.strip(seat))
+  }
+
+  private strip(seat: Seat): Strip {
+    const gain = this.ctx.createGain()
+    gain.gain.value = 0
+    const pan = this.ctx.createStereoPanner()
+    pan.pan.value = seat.pan
+    const dry = this.ctx.createGain()
+    const wet = this.ctx.createGain()
+    const meter = this.ctx.createAnalyser()
+    meter.fftSize = 512
+    let input: AudioNode = gain
+    if (seat.muffled) {
+      this.muffler = this.ctx.createBiquadFilter()
+      this.muffler.type = 'lowpass'
+      this.muffler.Q.value = 0.5
+      this.muffler.connect(gain)
+      input = this.muffler
+    }
+    gain.connect(pan)
+    pan.connect(dry).connect(this.master)
+    pan.connect(wet).connect(this.hall)
+    gain.connect(meter)
+    return { input, gain, dry, wet, meter, samples: new Float32Array(meter.fftSize), sentGain: 0, sentWet: -1 }
+  }
+
+  /** The room comes up with the first sound in it, not before. */
+  private wake(): void {
+    if (this.awake) return
+    this.awake = true
+    this.master.gain.setTargetAtTime(MASTER, this.ctx.currentTime, FADE_IN / 3)
   }
 
   async decode(url: string): Promise<AudioBuffer> {
@@ -100,51 +144,25 @@ export class Desk {
     return this.ctx.decodeAudioData(await response.arrayBuffer())
   }
 
-  start(channels: readonly Loaded[]): void {
-    const hall = this.ctx.createConvolver()
-    hall.buffer = room(this.ctx)
-    hall.connect(this.master)
-    this.hall = hall
-    for (const channel of channels) {
-      const source = this.ctx.createBufferSource()
-      source.buffer = channel.buffer
-      source.loop = true
-      source.loopStart = channel.from
-      source.loopEnd = channel.to
-
-      const gain = this.ctx.createGain()
-      gain.gain.value = 0
-      const pan = this.ctx.createStereoPanner()
-      pan.pan.value = channel.pan
-      const dry = this.ctx.createGain()
-      const wet = this.ctx.createGain()
-      const meter = this.ctx.createAnalyser()
-      meter.fftSize = 512
-      if (channel.muffled) {
-        this.muffler = this.ctx.createBiquadFilter()
-        this.muffler.type = 'lowpass'
-        this.muffler.Q.value = 0.5
-        source.connect(this.muffler).connect(gain)
-      } else {
-        source.connect(gain)
-      }
-      gain.connect(pan)
-      pan.connect(dry).connect(this.master)
-      pan.connect(wet).connect(hall)
-      gain.connect(meter)
-      source.start(0, channel.at)
-      this.sources.push(source)
-      this.strips.push({ gain, dry, wet, meter, samples: new Float32Array(meter.fftSize), sentGain: 0, sentWet: -1 })
-    }
-    this.master.gain.setTargetAtTime(MASTER, this.ctx.currentTime, FADE_IN / 3)
+  /** Gives a channel its recording, which loops from here on for as long as the desk is open. */
+  seat(c: number, { buffer, from, to, at }: Loaded): void {
+    const source = this.ctx.createBufferSource()
+    source.buffer = buffer
+    source.loop = true
+    source.loopStart = from
+    source.loopEnd = to
+    source.connect(this.strips[c]!.input)
+    source.start(0, at)
+    this.sources.push(source)
+    this.wake()
   }
 
-  /** The audio clock, in seconds. The record's day is read off it, so the faders cannot drift from the voices. */
+  /** The audio clock, in seconds. A run's day is read off it, so the faders cannot drift from the voices. */
   get now(): number {
     return this.ctx.currentTime
   }
 
-  /** Plays the record from `at` seconds in, and says on the audio clock when its start would have sounded. */
+  /** Plays a run from `at` seconds in, and says on the audio clock when its start would have sounded. */
   playRecord(buffer: AudioBuffer, at: number): number {
     this.stopRecord()
     const now = this.ctx.currentTime
@@ -154,13 +172,12 @@ export class Desk {
     gain.gain.value = 0
     gain.gain.setTargetAtTime(1, now, RECORD_FADE)
     source.connect(gain).connect(this.master)
-    if (this.hall) {
-      const wet = this.ctx.createGain()
-      wet.gain.value = RECORD_WET
-      gain.connect(wet).connect(this.hall)
-    }
+    const wet = this.ctx.createGain()
+    wet.gain.value = RECORD_WET
+    gain.connect(wet).connect(this.hall)
     source.start(now, at)
     this.record = { source, gain }
+    this.wake()
     return now - at
   }
 
