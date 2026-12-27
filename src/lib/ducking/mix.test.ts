@@ -165,27 +165,35 @@ describe('the line on the glass', () => {
 
   it('names the hands, and counts them when there are many', () => {
     const [a, b, c] = ['Hunger', 'War', 'Health'].map((name) => ({ name, share: 0.3 }))
-    expect(captionOf([a!], false, 0.4)).toBe('Hunger 30.0 % · the crowd gives way to 40.0 %')
-    expect(captionOf([a!, b!], false, 0.4)).toBe('Hunger and War · the crowd gives way to 40.0 %')
-    expect(captionOf([a!, b!, c!], false, 0.1)).toBe('3 fields · the crowd gives way to 10.0 %')
+    expect(captionOf([a!], false, 0.4, 0.92)).toBe('Hunger 30.0 % · the crowd gives way to 40.0 %')
+    expect(captionOf([a!, b!], false, 0.4, 0.92)).toBe('Hunger and War · the crowd gives way to 40.0 %')
+    expect(captionOf([a!, b!, c!], false, 0.1, 0.92)).toBe('3 fields · the crowd gives way to 10.0 %')
+  })
+
+  it('says of the crowd what it does: nothing while a fader is only touched, and it grows when one is pulled back', () => {
+    expect(captionOf([{ name: 'Hunger', share: 0.0012 }], false, 0.923, 0.923)).toBe('Hunger 0.12 % · the crowd stays at 92.3 %')
+    expect(captionOf([{ name: 'War', share: 0 }], false, 0.961, 0.923)).toBe('War 0 · the crowd grows to 96.1 %')
   })
 
   it('says where the room goes when the crowd itself is held', () => {
-    expect(captionOf([], true, 0.03)).toContain('what was loud gets louder')
+    expect(captionOf([], true, 0.03, 0.92)).toBe('The crowd held at 3.00 % · what was loud gets louder')
+    expect(captionOf([], true, 0.99, 0.92)).toBe('The crowd held at 99.0 % · the fields give way')
+    expect(captionOf([], true, 0.92, 0.92)).toBe('The crowd held at 92.0 %')
   })
 
   it('says where a fader goes when it is let go', () => {
-    expect(releaseNote('Hunger', 0.0012)).toBe('Hunger falls back to 0.12 %')
+    expect(releaseNote('Hunger', 0.6, 0.0012)).toBe('Hunger falls back to 0.12 %')
+    expect(releaseNote('The crowd', 0.02, 0.923)).toBe('The crowd rises back to 92.3 %')
   })
 
   it('is one line of a phone, whichever names are on it', () => {
     const longest = names.slice(0, 2).map((name) => ({ name, share: 0.288 }))
     const lines = [
       captionOf([], false, 0.923),
-      captionOf([], true, 0.123),
-      captionOf(longest.slice(0, 1), false, 0.123),
-      captionOf(longest, false, 0.123),
-      releaseNote(names[0]!, 0.000043),
+      captionOf([], true, 0.123, 0.923),
+      captionOf(longest.slice(0, 1), false, 0.123, 0.923),
+      captionOf(longest, false, 0.123, 0.923),
+      releaseNote(names[0]!, 0.4, 0.000043),
       ...Object.values(PLAY_CAPTION),
     ]
     for (const line of lines) expect(line.length, line).toBeLessThanOrEqual(CAPTION_MAX)

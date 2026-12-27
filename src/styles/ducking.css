@@ -71,6 +71,8 @@
     0 18px 34px -18px rgb(0 0 0 / 0.55);
   color: var(--du-ink);
   font-family: var(--font-sans);
+  /* A picture of an object: its caps are gradients, and a forced palette would take them away. */
+  forced-color-adjust: none;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -256,10 +258,10 @@
 
 .du-word {
   position: relative;
-  left: calc(var(--du-x, 0) * 100%);
+  left: calc(var(--du-x, var(--du-p)) * 100%);
   max-width: 100%;
   overflow: hidden;
-  transform: translateX(calc(var(--du-x, 0) * -100%));
+  transform: translateX(calc(var(--du-x, var(--du-p)) * -100%));
   font: 400 clamp(11.5px, calc(var(--du-glass) * 0.083), 15px) / 1.2 var(--font-mono);
   color: var(--du-words);
   opacity: var(--du-ink-a, 0.85);
@@ -377,6 +379,12 @@
 
 .du-hint [data-standing] {
   display: none;
+}
+
+@media (scripting: none) {
+  .du-hint {
+    display: none;
+  }
 }
 
 /* ── the faders ───────────────────────────────────────────────────────────────────────────── */
@@ -688,6 +696,12 @@
     padding-block: 2px;
     font-size: 13px;
     line-height: 15px;
+    text-wrap: balance;
+  }
+
+  .du-hint {
+    bottom: 42px;
+    font-size: 17px;
   }
 }
 
@@ -955,6 +969,30 @@
 }
 
 /* ── the page around it ───────────────────────────────────────────────────────────────────── */
+
+/* The desk is what the page is for. On a wide screen the head takes one line, so that it starts near the top. */
+.du-title {
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .du-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    align-items: last baseline;
+    column-gap: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .du-title > .kicker {
+    grid-column: 1 / -1;
+  }
+
+  .du-title > :not(.kicker, h1) {
+    margin-top: 0;
+  }
+}
 
 .du-reading {
   border-top: 1px solid var(--color-line);

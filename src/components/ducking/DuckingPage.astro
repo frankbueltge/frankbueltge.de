@@ -48,8 +48,9 @@ const rows = round.channels.map((channel, c) => {
 })
 ---
 
-<main id="main" class="sheet mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:py-12">
+<main id="main" class="sheet mx-auto w-full max-w-7xl flex-1 px-4 py-10">
   <SheetHead
+    class="du-title"
     kicker="From the counter-measurement line"
     title="Ducking"
     sub="A mixing desk for the world’s attention. What sits low cannot be heard, and it stays up only while you hold it."
@@ -84,15 +85,15 @@ const rows = round.channels.map((channel, c) => {
       war to AI, each with a fader and a voice reading where the field stands and what the
       <a class={link} href={round.briefing.url}>briefing of {round.briefing.written}</a> says presses in it. The last channel is the
       crowd: everything else on the web’s charts, the football, film stars, apps and code that no field named, read aloud by
-      several voices at once from a sample of the entries themselves. All of them run
+      several voices at once from a sample of the entries themselves. All of them go on
       all the time, heard or not. A fader stands at its channel’s share of the last {WINDOW_DAYS} days of
       <a class={link} href="/trending">Common Ground</a>, so the first thing you hear is the crowd drowning out everything else.
       That is the measurement.
     </p>
     <p class="mt-3 leading-relaxed text-fg-muted">
-      Push a fader up and hold it. The whole stays a hundred percent, so the room comes from the crowd, and the voice walks out
-      of it towards you. The higher you push, the clearer it gets. Two thumbs can hold two fields. Let go and the fader falls back to where the week
-      put it. Nothing on this desk stays where you leave it.
+      Push a fader and hold it. Its voice begins a sentence, and the glass shows it. The whole stays a hundred percent, so the
+      room comes from the crowd, and the voice walks out of it towards you. The further you push, the clearer it gets. Two thumbs
+      can hold two fields. Let go and the fader falls back to where the week put it. Nothing on this desk stays where you leave it.
     </p>
     <p class="mt-3 leading-relaxed text-fg-muted">
       Press play and the last week runs back, day by day. Each fader goes to its channel’s share of that one day, and the week
@@ -113,7 +114,7 @@ const rows = round.channels.map((channel, c) => {
       fields, which puts all {fields} together at <b class="tabular-nums text-fg">{fmtShare(week.share)}</b> of the mix. AI alone
       holds <b class="tabular-nums text-fg">{fmtShare(ai)}</b>, and the other {fields - 1} together hold
       <b class="tabular-nums text-fg">{fmtShare(week.share - ai)}</b>.
-      {week.silent > 0 && <>{week.silent} of the {fields} had no signal at all this week, and their faders are on the floor. </>}
+      {week.silent > 0 && <>{week.silent} of the {fields} had no signal at all this week, and their faders stand at zero. </>}
       Over the whole record, {ledger.days.length} days, the {fields} hold {fmtShare(whole.share)}.
     </p>
     <p class="mt-3 leading-relaxed text-fg-muted">
@@ -137,7 +138,7 @@ const rows = round.channels.map((channel, c) => {
       What runs out, on that reading, is attention, not care.
     </p>
     <p class="mt-3 leading-relaxed text-fg-muted">
-      Try it the other way round. Pull <b class="text-fg">{round.rest.strip}</b> down and hold it. The room it frees goes to
+      Try it the other way round. Pull <b class="text-fg">{crowdName}</b> back and hold it. The room it frees goes to
       the fields in the proportions they already have, so the loud get louder. A channel at zero stays at zero. Attention
       that comes free does not go to what was ignored; only a hand lifts that.
     </p>
@@ -146,11 +147,12 @@ const rows = round.channels.map((channel, c) => {
   <section class="mb-12 max-w-3xl">
     <p class="kicker mb-3">How to read a fader</p>
     <p class="leading-relaxed text-fg-muted">
-      The scale is logarithmic, with the top of the travel stretched, as on any desk, because that is where a channel can be
-      heard. Each mark is ten times the one below, and the numbers are percent. A channel’s share is its share of the power of
-      the mix: a field at one percent stands twenty decibels under the whole. That is why the lower part of a fader’s travel is
-      silent. One thing cannot be read off a fader: as your hand raises a field, the crowd also blurs, the way a room does when
-      you listen closely to one person.
+      The faders lie on a phone and stand on a wide screen; the scale is the same. It is logarithmic, with the loud end of the
+      travel stretched, as on any desk, because that is where a channel can be heard. Each mark is ten times the one before it,
+      and the numbers are percent. A channel’s share is its share of the power of the mix: a field at one percent stands twenty
+      decibels under the whole. That is why the quiet end of a fader’s travel is silent. The lights beside a fader show how
+      loud its channel is at that moment, and go dark when its voice pauses. One thing cannot be read off a fader: as your hand
+      raises a field, the crowd also blurs, the way a room does when you listen closely to one person.
     </p>
   </section>
 
@@ -204,7 +206,7 @@ const rows = round.channels.map((channel, c) => {
           const counted = receiptsOf.get(channel.id)
           return (
             <div class="mt-4">
-              <h3 class="font-semibold">{channel.strip}</h3>
+              <h3 class="font-semibold">{tapeOf(channel.id, channel.strip)}</h3>
               <p class="font-mono text-mono-sm text-fg-faint">{channel.terms.join(' · ')}</p>
               {counted && counted.receipts.length > 0 ? (
                 <ul class="mt-1 list-disc space-y-0.5 pl-5 text-sm text-fg-muted">
@@ -230,7 +232,7 @@ const rows = round.channels.map((channel, c) => {
     <ul class="list-disc space-y-2 pl-5 leading-relaxed text-fg-muted">
       <li><b class="text-fg">A chart is not a mind.</b> The desk reads the tops of public charts and feeds, leaning to technology
         and to English. It says what those charts held, never what anyone cares about. A matter can be everything to the people
-        living it and still sit on this floor.</li>
+        living it and still stand at zero here.</li>
       <li><b class="text-fg">AI stands where it stands partly because of who is counted.</b> More than a quarter of the ledger’s
         signals come from developer platforms. A field’s fader is its place on these charts, and not its place in the world.</li>
       <li><b class="text-fg">The fields are one map’s.</b> Another reading of the world would seat other channels, and the crowd

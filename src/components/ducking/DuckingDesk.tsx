@@ -89,6 +89,8 @@ const TYPE_LEAST = 13
 const TYPE_MOST = 0.25
 /** The line above a sentence that says whose it is, in pixels. */
 const WHO_LINE = 20
+/** How strongly the crowd's first words stand on the glass before a recording says what is read when. */
+const FIRST_WORDS = 0.85
 
 const clock = (ms: number): string => {
   const s = Math.floor(ms / 1000)
@@ -290,21 +292,20 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       })
       .catch(() => setSound('failed'))
 
-    /** The crowd's words, each voice on its own row, as strong as the crowd is loud and the ear is on it. */
+    /** The crowd's words, each voice on its own row, as strong as the crowd is loud and the ear is on it. For a reader who asked for
+     *  less motion the first words stay, and only pale. */
     const paintCrowd = (t: number, focus: number) => {
-      if (still || !e.book) return
-      const { period } = e.book.night.crowd
-      const at = (t + e.phase[rest]!) % period
       const strength = crowdInk(e.pos[rest]!, focus)
+      const period = e.book?.night.crowd.period ?? 1
+      const at = (t + e.phase[rest]!) % period
       words.forEach((word, v) => {
-        const cue = lastCue(crowdTracks[v] ?? [], at)
-        if (!cue) return
-        if (cue !== shownWord[v]) {
+        const cue = still || !e.book ? null : lastCue(crowdTracks[v] ?? [], at)
+        if (cue && cue !== shownWord[v]) {
           shownWord[v] = cue
           word.textContent = cue.text
           setVars(word, { '--du-x': driftOf(cue.text).toFixed(3) })
         }
-        const ink = (strength * afterglow(cue, at, period)).toFixed(2)
+        const ink = (strength * (cue ? afterglow(cue, at, period) : FIRST_WORDS)).toFixed(2)
         if (ink !== shownInk[v]) {
           shownInk[v] = ink
           setVars(word, { '--du-ink-a': ink })
@@ -401,7 +402,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       if (e.note && now > e.note.until) e.note = null
       const holding = channels.flatMap(({ name }, c) => (c !== rest && e.held[c] !== null ? [{ name, share: exact[c]! }] : []))
       const crowdHeld = e.held[rest] !== null
-      const caption = run ? PLAY_CAPTION[run.id] : e.note && !holding.length && !crowdHeld ? e.note.text : captionOf(holding, crowdHeld, exact[rest]!)
+      const caption = run ? PLAY_CAPTION[run.id] : e.note && !holding.length && !crowdHeld ? e.note.text : captionOf(holding, crowdHeld, exact[rest]!, shares[e.head]![rest]!)
       if (caption !== shownCaption) {
         shownCaption = caption
         captionEl.textContent = caption
@@ -545,7 +546,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         if (pending?.id === ev.pointerId) forget()
         if (!grips.delete(ev.pointerId) || grips.size > 0) return
         e.held[c] = null
-        if (performance.now() - since > HOLD_NOTE_MS) e.note = { text: releaseNote(channels[c]!.name, shares[e.head]![c]!), until: performance.now() + NOTE_MS }
+        if (performance.now() - since > HOLD_NOTE_MS) e.note = { text: releaseNote(channels[c]!.name, toShare(e.pos[c]!), shares[e.head]![c]!), until: performance.now() + NOTE_MS }
       }
       const key = (ev: KeyboardEvent) => {
         const step = { ArrowUp: KEY_STEP, ArrowRight: KEY_STEP, ArrowDown: -KEY_STEP, ArrowLeft: -KEY_STEP, PageUp: KEY_STEP * 5, PageDown: -KEY_STEP * 5, End: 1, Home: -1 }[ev.key]
@@ -702,7 +703,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
           <div className="du-view" data-view aria-hidden="true">
             <div className="du-words">
               {wall.map((words, v) => (
-                <span key={v} className="du-word" data-word>
+                <span key={v} className="du-word du-at" data-word {...stand(driftOf(words))}>
                   {words}
                 </span>
               ))}

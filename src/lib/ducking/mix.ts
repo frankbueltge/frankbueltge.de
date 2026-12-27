@@ -168,20 +168,22 @@ export const PLAY_CAPTION: Record<RunId, string> = {
   whole: 'Every day so far · the crowd is held back',
 }
 
-/** The line on the lower edge of the glass: what the crowd is, and what a hand is doing to it. */
-export function captionOf(holding: readonly { name: string; share: number }[], crowdHeld: boolean, crowd: number): string {
+/** The line on the lower edge of the glass: what the crowd is, and what a hand is doing to it. `resting` is the crowd's share with no
+ *  hand on the desk: a fader that is only touched has moved nothing yet, and one that is pulled back lets the crowd grow. */
+export function captionOf(holding: readonly { name: string; share: number }[], crowdHeld: boolean, crowd: number, resting = crowd): string {
   const share = printOf(crowd)
-  if (crowdHeld) return `The crowd held at ${share} · what was loud gets louder`
+  const moved = share === printOf(resting) ? 0 : crowd - resting
+  if (crowdHeld) return `The crowd held at ${share}${moved < 0 ? ' · what was loud gets louder' : moved > 0 ? ' · the fields give way' : ''}`
   if (holding.length === 0) return `The crowd is everything else on the web’s charts: ${share}`
   const held =
     holding.length === 1 ? `${holding[0]!.name} ${printOf(holding[0]!.share)}`
     : holding.length === 2 ? `${holding[0]!.name} and ${holding[1]!.name}`
     : `${holding.length} fields`
-  return `${held} · the crowd gives way to ${share}`
+  return `${held} · the crowd ${moved < 0 ? 'gives way to' : moved > 0 ? 'grows to' : 'stays at'} ${share}`
 }
 
-/** What the glass says for a moment after a hand has let go. */
-export const releaseNote = (name: string, share: number): string => `${name} falls back to ${printOf(share)}`
+/** What the glass says for a moment after a hand has let go: from the share it left the channel at, to the one the record has. */
+export const releaseNote = (name: string, from: number, to: number): string => `${name} ${to > from ? 'rises' : 'falls'} back to ${printOf(to)}`
 
 /** The level of a share in dB, for the page's prose and table; minus infinity at zero. */
 export const toDb = (share: number): number => (share > 0 ? 10 * Math.log10(share) : -Infinity)
