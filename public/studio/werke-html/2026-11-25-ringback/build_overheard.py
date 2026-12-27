@@ -137,6 +137,17 @@ ADDED = {
 }
 
 
+def sign(path):
+    """Names a recording's format the way Apple's encoder does. ffmpeg writes other names into the first box of the file, and
+    Safari's engine 26.5 (found 2026-12-27) answers them with "Decoding failed": the page then shows a passage and stays
+    silent. The box keeps its length, so nothing after it moves and the sound is the same."""
+    with open(path, 'r+b') as f:
+        box = f.read(28)
+        assert box[:8] == b'\0\0\0\x1cftyp', path
+        f.seek(0)
+        f.write(b'\0\0\0\x1cftypM4A \0\0\0\0M4A mp42isom')
+
+
 def fetch(key):
     s = SRC[key]
     path = os.path.join(CACHE, key + '.json')
@@ -514,6 +525,7 @@ if VOICES:
             out = os.path.join(HERE, 'voices', f'{e["n"]:02d}.m4a')
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', w.name, '-ac', '1', '-ar', '24000',
                             '-c:a', 'aac', '-b:a', '40k', out], check=True)
+            sign(out)
         hop = rate // 30
         env = [float(np.sqrt(np.mean(audio[j:j + hop] ** 2))) for j in range(0, len(audio), hop)]
         top = max(env) or 1.0
