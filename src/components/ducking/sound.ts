@@ -1,8 +1,9 @@
 // src/components/ducking/sound.ts — the desk's audio graph (2026-11-01). Browser only, and it claims nothing.
 //
 // Every channel loops its own recording for as long as sound is on, heard or not, the way a desk's
-// channels keep running with their faders down. Tuning in means arriving in the middle of a sentence.
-// The only thing that moves is gain, and the gain comes from the share (toGain in src/lib/ducking/mix.ts).
+// channels keep running with their faders down. A hand that takes a field moves its voice to the start of its next
+// sentence (jump, 2026-12-27; until then tuning in meant arriving in the middle of one, and what was held up was
+// half a figure). Otherwise the only thing that moves is gain, and it comes from the share (toGain in src/lib/ducking/mix.ts).
 //
 // Two things are added. A small room: a quiet channel sits further away in it than a loud one, which
 // is what makes a voice seem to walk towards you as its fader comes up. It is generated here so no
@@ -39,6 +40,9 @@ interface Strip {
   /** what was last sent to the audio thread */
   sentGain: number
   sentWet: number
+  /** its recording and the source that plays it, once it has one */
+  loaded: Loaded | null
+  source: AudioBufferSourceNode | null
 }
 
 export interface Seat {
@@ -77,7 +81,6 @@ export class Desk {
   private readonly ctx: AudioContext
   private readonly master: GainNode
   private readonly strips: Strip[] = []
-  private readonly sources: AudioBufferSourceNode[] = []
   private muffler: BiquadFilterNode | null = null
   private sentCutoff = -1
   private readonly hall: ConvolverNode
@@ -128,7 +131,7 @@ export class Desk {
     pan.connect(dry).connect(this.master)
     pan.connect(wet).connect(this.hall)
     gain.connect(meter)
-    return { input, gain, dry, wet, meter, samples: new Float32Array(meter.fftSize), sentGain: 0, sentWet: -1 }
+    return { input, gain, dry, wet, meter, samples: new Float32Array(meter.fftSize), sentGain: 0, sentWet: -1, loaded: null, source: null }
   }
 
   /** The room comes up with the first sound in it, not before. */
@@ -145,16 +148,29 @@ export class Desk {
   }
 
   /** Gives a channel its recording, which loops from here on for as long as the desk is open. */
-  seat(c: number, { buffer, from, to, at }: Loaded): void {
-    const source = this.ctx.createBufferSource()
-    source.buffer = buffer
-    source.loop = true
-    source.loopStart = from
-    source.loopEnd = to
-    source.connect(this.strips[c]!.input)
-    source.start(0, at)
-    this.sources.push(source)
+  seat(c: number, loaded: Loaded): void {
+    this.strips[c]!.loaded = loaded
+    this.start(c, loaded.at)
     this.wake()
+  }
+
+  /** Moves a channel to another moment of its loop: a hand that takes a field is given the start of a sentence. */
+  jump(c: number, intoLoop: number): void {
+    const loaded = this.strips[c]!.loaded
+    if (loaded) this.start(c, loaded.from + intoLoop)
+  }
+
+  private start(c: number, at: number): void {
+    const strip = this.strips[c]!
+    strip.source?.stop()
+    const source = this.ctx.createBufferSource()
+    source.buffer = strip.loaded!.buffer
+    source.loop = true
+    source.loopStart = strip.loaded!.from
+    source.loopEnd = strip.loaded!.to
+    source.connect(strip.input)
+    source.start(0, at)
+    strip.source = source
   }
 
   /** The audio clock, in seconds. A run's day is read off it, so the faders cannot drift from the voices. */
@@ -226,7 +242,7 @@ export class Desk {
 
   close(): void {
     this.record?.source.stop()
-    for (const source of this.sources) source.stop()
+    for (const strip of this.strips) strip.source?.stop()
     void this.ctx.close()
   }
 }

@@ -74,14 +74,18 @@ const runs = night
       </li>
       <li>
         <b class="text-fg">Level.</b> The share as a power ratio: ten times its logarithm, in decibels. The fader’s travel runs from
-        0 dB, the whole, to −{Math.abs(FLOOR_DB)} dB, stretched at the top as on any desk, and each printed mark is ten times the one below. A channel at zero rests on the floor. Each
-        channel’s amplitude is the square root of its share, and every recording is levelled to the same speech loudness, so a
-        fader’s position means the same on every channel.
+        0 dB, the whole, to −{Math.abs(FLOOR_DB)} dB, stretched at the loud end as on any desk, and each printed mark is ten times
+        the one before it. A channel at zero rests at the quiet end. Each channel’s amplitude is the square root of its share, and
+        every recording is levelled to the same speech loudness, so a fader’s position means the same on every channel. The lights
+        beside a fader show the amplitude that leaves its channel at that moment; with the sound off, the amplitude its recording
+        has there, times the gain of its fader.
       </li>
       <li>
         <b class="text-fg">Holding.</b> A held channel takes the share its fader says. Everything not held takes what is left, in its
         measured proportions; a channel at zero gets nothing from the room that opens. Hands asking for more than the whole are
-        scaled down to it. Holding changes the sound for the person holding, and no count. Nothing done at the desk is sent or kept.
+        scaled down to it. A field that is taken from rest begins the next sentence of its reading, so that what is held up is a
+        whole one; caught while it is still falling, it goes on where it is. Holding changes the sound for the person holding, and
+        no count. Nothing done at the desk is sent or kept.
       </li>
       <li>
         <b class="text-fg">The crowd.</b> Several voices read a seeded random sample of the labels of the week to {night.crowd.to},
@@ -149,6 +153,7 @@ const runs = night
   <section class="mb-8">
     <h2 class="mb-2 font-semibold">6. Change log</h2>
     <ul class="list-disc space-y-1 pl-5 leading-relaxed text-fg-muted">
+      <li>2026-12-27, evening — the desk is built anew as a console. Its faders stand on a wide screen and lie on a phone, each in a row of its own with its name and its share; before, all fourteen stood side by side there, each 26 pixels wide, with their names on end. The scale, the shares and the count are the same. Three things behave differently. A hand that takes a field starts its next sentence, where tuning in used to land in the middle of one. The names on the tape are one word each, and the field of information and manipulation is called Information: under its second word alone, a headline on the death of a journalist had stood there as manipulation. And the recordings are signed the way Apple’s encoder signs them, after one version of the engine behind Safari was found to refuse them under the signature of the encoder that writes them; the sound in them is unchanged.</li>
       <li>2026-12-27, later — the crowd and what play reads are recorded every night, and play starts with the last week. Both used to come with a briefing, so that the faders and what was said under them could be weeks apart, as they were from 16 November to this day. Play used to run through every day since late September while its words covered the first eight weeks only. It now plays the last week, a day at a time with each day’s own share, and on a second button the whole record, in the same minute and a half however long that gets; pressing it turns the sound on. Out of a stretch of days a field reads the headline that gave it most of its signals, where it used to take one from the middle, and charts of songs, podcasts, books, shares and products no longer count as headlines. The desk prints the date of the faders, the crowd and the voices. The count did not change.</li>
       <li>2026-12-27 — a voice reads less of a briefing, and the desk catches up. Since 2026-11-19 no new round had landed: the briefings had nearly doubled, each voice read every line of them, and a test that held the recordings to six megabytes turned every new round away, eight in a row. For five weeks the voices, the crowd and the record stood at 16 November while the faders moved on, and the page said so only in one line far below the desk. A voice now reads the map’s lines and one line for each matter, the size is measured and stops nothing, and a round that fails to land opens an issue.</li>
       <li>2026-11-08, night — nothing is left out for what it says. Until now a stop list kept a label or a headline off the crowd and the record when it held a word for sex, killing, death, crime or accidents, a swear word, a web address or a dollar sign, on the reasoning that a machine reading those aloud would make a statement the ledger does not. In the round after cycle 012 it kept 118 of 774 readable headlines off the record, 88 of them war and violence and 14 that named a sum in dollars, and 133 labels off the crowd; matching fragments of words, it also silenced “programming”, “skill”, “scraped” and “Essex”. The crowd and the record now read the charts’ words as they stand. Only a web address, code or a formula, which a voice would spell out sign by sign, and a script the voices cannot say stay out. Both were rendered again; the fields’ own readings did not change.</li>

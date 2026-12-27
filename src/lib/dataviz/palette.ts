@@ -759,7 +759,9 @@ export const PALETTES: readonly PaletteSet[] = [
       },
     ],
     warns: [],
-    usedBy: ['src/styles/living-globe.css'],
+    // The desk of Ducking wears the ember alone, for the channel a hand is on or that is reading. Its surfaces are its own, a
+    // warm plate and a dark glass, and palette.test.ts measures the hue against each of them.
+    usedBy: ['src/styles/living-globe.css', 'src/styles/ducking.css'],
   },
   {
     id: 'comma-kinds',

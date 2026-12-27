@@ -159,20 +159,31 @@ export function focusOf(positions: readonly number[]): number {
 /** The crowd's lowpass for a focus, in Hz. */
 export const crowdCutoff = (focus: number): number => CROWD_OPEN_HZ * (CROWD_SHUT_HZ / CROWD_OPEN_HZ) ** focus
 
-/** What stands above the screen while the desk plays. Two lines on a phone, so that nothing below it jumps. */
+/** The longest line the lower edge of the glass has room for on a phone, in characters. */
+export const CAPTION_MAX = 60
+
+/** What stands on the lower edge of the glass while the desk plays. */
 export const PLAY_CAPTION: Record<RunId, string> = {
-  week: 'The last week, day by day: what named a field, read aloud. The crowd is held back.',
-  whole: 'Every day so far: what named a field, read aloud. The crowd is held back.',
+  week: 'The last week, day by day · the crowd is held back',
+  whole: 'Every day so far · the crowd is held back',
 }
 
-/** The line above the screen: what the crowd is, and what a hand is doing to it. */
-export function captionOf(holding: readonly { strip: string; share: number }[], crowdHeld: boolean, crowd: number): string {
-  const share = fmtShare(crowd)
-  if (crowdHeld) return `You are holding the crowd at ${share}. The room goes to what was already loud.`
-  if (holding.length === 1) return `You are holding ${holding[0]!.strip} at ${fmtShare(holding[0]!.share)}. The crowd gives way to ${share}.`
-  if (holding.length > 1) return `You are holding ${holding.map((h) => h.strip).join(' and ')}. The crowd gives way to ${share}.`
-  return `The crowd is the rest of the web: ${share} of what its charts held this week.`
+/** The line on the lower edge of the glass: what the crowd is, and what a hand is doing to it. `resting` is the crowd's share with no
+ *  hand on the desk: a fader that is only touched has moved nothing yet, and one that is pulled back lets the crowd grow. */
+export function captionOf(holding: readonly { name: string; share: number }[], crowdHeld: boolean, crowd: number, resting = crowd): string {
+  const share = printOf(crowd)
+  const moved = share === printOf(resting) ? 0 : crowd - resting
+  if (crowdHeld) return `The crowd held at ${share}${moved < 0 ? ' · what was loud gets louder' : moved > 0 ? ' · the fields give way' : ''}`
+  if (holding.length === 0) return `The crowd is everything else on the web’s charts: ${share}`
+  const held =
+    holding.length === 1 ? `${holding[0]!.name} ${printOf(holding[0]!.share)}`
+    : holding.length === 2 ? `${holding[0]!.name} and ${holding[1]!.name}`
+    : `${holding.length} fields`
+  return `${held} · the crowd ${moved < 0 ? 'gives way to' : moved > 0 ? 'grows to' : 'stays at'} ${share}`
 }
+
+/** What the glass says for a moment after a hand has let go: from the share it left the channel at, to the one the record has. */
+export const releaseNote = (name: string, from: number, to: number): string => `${name} ${to > from ? 'rises' : 'falls'} back to ${printOf(to)}`
 
 /** The level of a share in dB, for the page's prose and table; minus infinity at zero. */
 export const toDb = (share: number): number => (share > 0 ? 10 * Math.log10(share) : -Infinity)
@@ -206,6 +217,13 @@ export function fmtShare(share: number): string {
   return `${pct.toPrecision(2)} %`
 }
 
+/** Under this a share on the desk is nothing: it is what a hand at the top leaves of a field, never a count. */
+const NOTHING = 5e-6
+
+/** A share as a fader prints it. Two hands can squeeze a field to a millionth of a percent, which is a figure of the
+ *  arithmetic and not of the record, so the desk says zero. The page's table prints what was counted, with fmtShare. */
+export const printOf = (share: number): string => (share < NOTHING ? '0' : fmtShare(share))
+
 /** A count that may hold halves, without a trailing ".0". */
 export const fmtCount = (n: number): string => (Number.isInteger(n) ? n.toLocaleString('en-GB') : n.toFixed(1))
 
@@ -213,6 +231,11 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 
 /** The weekday of a ledger day. The days are UTC days, whatever the reader's clock says. */
 export const weekdayOf = (iso: string): string => WEEKDAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()]!
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/** A ledger day in words, for the glass: "Tuesday 22 December". */
+export const dayInWords = (iso: string): string => `${weekdayOf(iso)} ${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`
 
 /** Whole days from one ledger day to another. */
 export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)

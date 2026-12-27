@@ -1,25 +1,30 @@
-/** Ducking — the desk (2026-11-01; docs/design/2026-11-01-ducking.md).
+/** Ducking — the desk (2026-11-01; a built console since 2026-12-27; docs/design/2026-11-01-ducking.md).
  *
  *  Every level comes from src/lib/ducking/mix.ts, every coordinate from figure.ts; this file mounts
  *  them, moves them and answers the hand. The server render already stands at the record's newest
- *  day, as plain SVG, so the page says what it says before a script runs.
+ *  day, with the crowd's first words on the glass, so the page says what it says before a script runs.
  *
  *  Nothing is latched. A fader stays up only while something holds it, and that is the work: there
  *  is deliberately no way to leave a field loud and walk off. A keyboard holds for as long as the
- *  key keeps being pressed, and a moment longer. No style attribute anywhere (CSP): caps move by SVG
- *  attribute, and the screen by setVars. */
+ *  key keeps being pressed, and a moment longer.
+ *
+ *  The faders lie on a phone and stand on a wide screen. The stylesheet decides which (--du-axis) and this
+ *  file asks it, so there is one breakpoint and not two. No style attribute anywhere (CSP): what moves is
+ *  moved by setVars, and where a cap rests before that is written in digits (digitsOf). */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Play, Square, Volume2, VolumeX } from 'lucide-react'
 import { reducedMotion, setVars } from '@/lib/dataviz/runtime'
-import { capY, FADER, INK_BESIDE_A_HAND, inkOf, INK_FLOOR, lanePath, positionAt, SCALE, scaleY } from '@/lib/ducking/figure'
-import { captionOf, crowdCutoff, fmtShare, focusOf, PLAY_CAPTION, runAt, solve, standing, toGain, toPosition, toShare, weekdayOf, type Fresh, type RunId } from '@/lib/ducking/mix'
-import { cueAt, cueEnvelope, cueOrNext, placeOf, type Cue, type NightBook, type RunCue, type RunFile, type VoiceBook } from '@/lib/ducking/voices'
+import { CLAIM_MS, crowdInk, digitsOf, driftOf, INK_FLOOR, intentOf, ladderOf, lanePath, litOf, loudest, middleOf, positionAlong, SCALE, sentenceInk } from '@/lib/ducking/figure'
+import { captionOf, crowdCutoff, dayInWords, fmtShare, focusOf, PLAY_CAPTION, printOf, releaseNote, runAt, solve, standing, toGain, toPosition, toShare, weekdayOf, type Fresh, type RunId } from '@/lib/ducking/mix'
+import { afterglow, cueAt, cueEnvelope, cueOrNext, lastCue, newestAt, nextCue, type Cue, type NightBook, type RunFile, type VoiceBook } from '@/lib/ducking/voices'
 import type { DeskRun } from '@/lib/ducking/desk-data'
+import { setType, type Room } from './glass'
 import { Desk } from './sound'
 
 export interface DeskChannel {
   id: string
-  strip: string
+  /** what is written on the tape, and what the channel is called wherever the desk names it */
+  name: string
   title: string
 }
 
@@ -35,6 +40,8 @@ export interface DuckingDeskProps {
   windowDays: number
   /** the day the crowd and the two runs were recorded */
   night: string
+  /** what each voice of the crowd reads first */
+  wall: string[]
   /** the last week a day at a time, with each day's own shares and signals */
   week: DeskRun & { shares: number[][]; totals: number[] }
   /** every day since the first, moving the faders through `shares` */
@@ -55,8 +62,6 @@ interface Running {
   /** the place of its first day in the record, and its rows of shares */
   from: number
   rows: readonly (readonly number[])[]
-  /** what each channel's voice reads in it */
-  tracks: RunCue[][]
   /** seconds into it */
   t: number
 }
@@ -67,28 +72,36 @@ const CATCH_PER_SECOND = 7
 /** A key press holds for this long, so a keyboard can do what a hand does. */
 const KEY_HOLD_MS = 1600
 const KEY_STEP = 0.03
+/** A voice that is asked for starts this long before its sentence. */
+const LEAD = 0.05
 /** What the crowd keeps of its level while a run sounds. */
 const PLAY_CROWD = 0.14
 /** How many readings are fetched at the same time. */
 const AT_ONCE = 3
-/** How long a note under the screen stays. */
+/** How long the glass says where a released fader has gone. */
 const NOTE_MS = 4800
 /** A grip shorter than this was a touch, not a hold. */
 const HOLD_NOTE_MS = 500
 const LANE = { width: 1000, height: 40 } as const
 /** How close the crowd may stand, 0 to 1. */
 const REST_NEAR = 0.2
-/** Lifts speech into the meter's range. */
-const METER_GAIN = 4.5
+/** How strongly the crowd's first words stand on the glass before a recording says what is read when. */
+const FIRST_WORDS = 0.85
 
 const clock = (ms: number): string => {
   const s = Math.floor(ms / 1000)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+/** Where a mark stands before a script runs: three digits, added up by the stylesheet. */
+const stand = (position: number) => {
+  const [a, b, c] = digitsOf(position)
+  return { 'data-a': a || undefined, 'data-b': b || undefined, 'data-c': c || undefined }
+}
+
 const read = <T,>(url: string): Promise<T> => fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url}: ${r.status}`))))
 
-export default function DuckingDesk({ round, channels, days, shares, totals, windowDays, night, week, whole, fresh }: DuckingDeskProps) {
+export default function DuckingDesk({ round, channels, days, shares, totals, windowDays, night, wall, week, whole, fresh }: DuckingDeskProps) {
   const count = channels.length
   const rest = count - 1
   const last = days.length - 1
@@ -99,7 +112,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
   /** the run that was asked for and is still being fetched */
   const [asked, setAsked] = useState<RunId | null>(null)
   const [day, setDay] = useState(last)
-  const [spent, setSpent] = useState<{ id: string; strip: string; time: string }[]>([])
+  const [spent, setSpent] = useState<{ id: string; name: string; time: string }[]>([])
 
   // All of the moving state lives outside React: it changes every frame.
   const root = useRef<HTMLDivElement>(null)
@@ -110,6 +123,8 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     keyTimers: new Array<number>(count).fill(0),
     grips: channels.map(() => new Map<number, number>()),
     phase: channels.map(() => Math.random() * 600),
+    /** the sentence each field has on the glass, until it has faded */
+    said: new Array<string | null>(count).fill(null),
     /** the day the desk stands on; while it plays, how far through the record the run has come */
     head: last,
     books: null as Promise<Books> | null,
@@ -121,7 +136,8 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     run: null as Running | null,
     /** when the run's start sounded on the audio clock; null while it plays without sound */
     clock: null as number | null,
-    note: 0,
+    /** what the glass says for a moment after a hand has let go */
+    note: null as { text: string; until: number } | null,
   })
 
   const seat = useCallback(
@@ -134,6 +150,23 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       e.seated[c] = true
     },
     [],
+  )
+
+  /** Moves a field's voice to the start of a sentence, on the glass and in the ear alike: the next one for a hand that takes the
+   *  field, the one it is in for a recording that arrives while the field is already held. */
+  const begin = useCallback(
+    (c: number, which: (cues: readonly Cue[], t: number) => Cue | null) => {
+      const e = engine.current
+      const file = e.book?.voices.channels[channels[c]!.id]
+      if (!file) return
+      const now = performance.now() / 1000
+      const cue = which(file.cues, (now + e.phase[c]!) % file.period)
+      if (!cue) return
+      const at = Math.max(0, cue.t - LEAD)
+      e.phase[c] = (((at - now) % file.period) + file.period) % file.period
+      if (e.seated[c]) e.desk?.jump(c, at)
+    },
+    [channels],
   )
 
   /** Fetches the readings, a few at a time, the one under a hand first. Not while a run plays, which does not need them. */
@@ -153,7 +186,10 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         try {
           if (file) {
             const buffer = await desk.decode(`/ducking/${round}/${file.file}`)
-            if (e.desk === desk && !e.seated[one]) seat(desk, one, buffer, file.period)
+            if (e.desk === desk && !e.seated[one]) {
+              if (e.held[one] !== null) begin(one, cueOrNext)
+              seat(desk, one, buffer, file.period)
+            }
           }
         } catch {
           // This one stays silent; its words still show, and the others are not held up by it.
@@ -162,7 +198,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       }
       await Promise.all(Array.from({ length: AT_ONCE }, next))
     },
-    [channels, rest, round, seat],
+    [begin, channels, rest, round, seat],
   )
 
   /** However a run ends, the desk is back at the newest week: its readings are of now, not of a day in the past. */
@@ -183,26 +219,32 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
   useEffect(() => {
     const e = engine.current
     const box = root.current!
-    const strips = [...box.querySelectorAll<HTMLElement>('.du-strip')]
-    const caps = [...box.querySelectorAll<SVGGElement>('[data-cap]')]
-    const meters = [...box.querySelectorAll<SVGRectElement>('[data-meter]')]
-    const prints = [...box.querySelectorAll<HTMLElement>('[data-print]')]
-    const sliders = [...box.querySelectorAll<HTMLElement>('[role="slider"]')]
-    const lines = [...box.querySelectorAll<HTMLElement>('[data-line]')]
-    const words = [...box.querySelectorAll<HTMLElement>('[data-word]')]
-    const noteEl = box.querySelector<HTMLElement>('[data-note]')!
-    const dateEl = box.querySelector<HTMLElement>('[data-date]')!
-    const spanEl = box.querySelector<HTMLElement>('[data-span]')!
-    const hintEl = box.querySelector<HTMLElement>('[data-hint]')!
-    const captionEl = box.querySelector<HTMLElement>('[data-caption]')!
-    const scrub = box.querySelector<HTMLInputElement>('[data-scrub]')!
-    const head = box.querySelector<SVGLineElement>('[data-head]')!
+    const one = <T extends Element = HTMLElement>(what: string): T => box.querySelector<T>(what)!
+    const every = (what: string): HTMLElement[] => [...box.querySelectorAll<HTMLElement>(what)]
+    const desk = one('.du-desk')
+    const strips = every('.du-strip')
+    const caps = every('[data-cap]')
+    const lights = every('[data-lit]')
+    const prints = every('[data-print]')
+    const sliders = every('[role="slider"]')
+    const view = one('[data-view]')
+    const lines = every('[data-line]')
+    const words = every('[data-word]')
+    const dateEl = one('[data-date]')
+    const spanEl = one('[data-span]')
+    const captionEl = one('[data-caption]')
+    const scrub = one<HTMLInputElement>('[data-scrub]')
+    const head = one<SVGLineElement>('[data-head]')
     const still = reducedMotion()
 
-    const shownLine: (string | null)[] = lines.map(() => null)
-    const shownPrint: string[] = prints.map(() => '')
-    const shownMeter: number[] = meters.map(() => 0)
+    const shownPos = new Array<number>(count).fill(-1)
+    const shownPrint = new Array<string>(count).fill('')
+    const shownLit = new Array<number>(count).fill(0)
+    const ladder = new Array<number>(count).fill(0)
+    const shownWho = lines.map(() => '')
+    const shownText = lines.map(() => '')
     const shownWord: (Cue | null)[] = words.map(() => null)
+    const shownInk = words.map(() => '')
     const crowdTracks: Cue[][] = []
     let rafId = 0
     let lastFrame = performance.now()
@@ -210,8 +252,28 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     let shownRun: RunId | null = null
     let shownSpent = ''
     let shownCaption = ''
-    let touched = false
+    let fitted = ''
     let inView = true
+
+    /** which way the faders run, how long a cap is along them, and the room for a sentence on the glass */
+    let axis: 'x' | 'y' = 'x'
+    let cap = 0
+    let room: Room = { width: 0, height: 0 }
+    const measure = () => {
+      axis = getComputedStyle(desk).getPropertyValue('--du-axis').trim() === 'y' ? 'y' : 'x'
+      const first = one('.du-cap')
+      cap = axis === 'x' ? first.offsetWidth : first.offsetHeight
+      const inner = getComputedStyle(view)
+      room = {
+        width: view.clientWidth - parseFloat(inner.paddingLeft) - parseFloat(inner.paddingRight),
+        height: view.clientHeight - parseFloat(inner.paddingTop) - parseFloat(inner.paddingBottom),
+      }
+      fitted = ''
+      for (const slider of sliders) slider.setAttribute('aria-orientation', axis === 'x' ? 'horizontal' : 'vertical')
+    }
+    const sizes = new ResizeObserver(measure)
+    sizes.observe(box)
+    measure()
 
     const watcher = new IntersectionObserver(([entry]) => {
       inView = entry?.isIntersecting ?? true
@@ -226,93 +288,113 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       })
       .catch(() => setSound('failed'))
 
-    const paintRun = (run: Running) => {
-      channels.forEach((channel, c) => {
-        const line = lines[c]
-        if (c === rest || !line) return
-        const cue = cueAt(run.tracks[c] ?? [], run.t)
-        const text = cue ? `${channel.strip} · ${cue.text}` : ''
-        if (text !== shownLine[c]) {
-          shownLine[c] = text
-          line.textContent = text
-        }
-        if (cue) setVars(line, { '--du-ink-a': cueEnvelope(cue, run.t).toFixed(3) })
-      })
-    }
-
-    const paintScreen = (now: number) => {
-      const t = now / 1000
-      const book = e.book
-      if (!book) return
-      const aHand = e.held.some((h, c) => h !== null && c !== rest)
-      if (e.run) paintRun(e.run)
-      else channels.forEach((channel, c) => {
-        if (c === rest) return
-        const file = book.voices.channels[channel.id]
-        const line = lines[c]
-        if (!file || !line) return
-        // Only what a hand has raised is written out: at rest the screen belongs to the crowd.
-        const raised = Math.max(0, inkOf(e.pos[c]!) - inkOf(toPosition(shares[e.head]![c]!)))
-        const ink = raised * (aHand && e.held[c] === null ? INK_BESIDE_A_HAND : 1)
-        if (ink < INK_FLOOR) {
-          if (shownLine[c] !== '') {
-            shownLine[c] = ''
-            line.textContent = ''
-          }
-          return
-        }
-        const text = cueOrNext(file.cues, (t + e.phase[c]!) % file.period)?.text ?? ''
-        if (text !== shownLine[c]) {
-          shownLine[c] = text
-          line.textContent = text
-        }
-        setVars(line, { '--du-ink-a': ink.toFixed(3) })
-      })
-      if (still) return
-      const ink = inkOf(e.pos[rest]!) * (e.run ? INK_BESIDE_A_HAND : 1)
+    /** The crowd's words, each voice on its own row, as strong as the crowd is loud and the ear is on it. For a reader who asked for
+     *  less motion the first words stay, and only pale. */
+    const paintCrowd = (t: number, focus: number) => {
+      const strength = crowdInk(e.pos[rest]!, focus)
+      const period = e.book?.night.crowd.period ?? 1
+      const at = (t + e.phase[rest]!) % period
       words.forEach((word, v) => {
-        const cues = crowdTracks[v]
-        if (!cues) return
-        const at = (t + e.phase[rest]!) % book.night.crowd.period
-        const cue = cueAt(cues, at)
-        if (cue !== shownWord[v]) {
+        const cue = still || !e.book ? null : lastCue(crowdTracks[v] ?? [], at)
+        if (cue && cue !== shownWord[v]) {
           shownWord[v] = cue
-          if (cue) {
-            const [x, y] = placeOf(cue)
-            word.textContent = cue.text
-            setVars(word, { '--du-x': `${(x * 50).toFixed(1)}%`, '--du-y': `${(4 + y * 80).toFixed(1)}%` })
-          }
+          word.textContent = cue.text
+          setVars(word, { '--du-x': driftOf(cue.text).toFixed(3) })
         }
-        setVars(word, { '--du-ink-a': cue ? (ink * cueEnvelope(cue, at)).toFixed(3) : '0' })
+        const ink = (strength * (cue ? afterglow(cue, at, period) : FIRST_WORDS)).toFixed(2)
+        if (ink !== shownInk[v]) {
+          shownInk[v] = ink
+          setVars(word, { '--du-ink-a': ink })
+        }
       })
     }
 
-    const paintDesk = (reached: number | null) => {
+    /** What is being said in front of the crowd: the entry a run reads, or the sentence of every field that is up. */
+    const paintLines = (t: number, mix: readonly number[]) => {
+      if (!e.book) return
+      let on: { c: number; who: string; text: string; ink: number }[] = []
+      if (e.run) {
+        const cue = newestAt(e.run.book.cues, e.run.t)
+        const c = cue ? channels.findIndex((channel) => channel.id === cue.c) : -1
+        if (cue && c >= 0) on.push({ c, who: `${dayInWords(cue.on)} · ${channels[c]!.name}`, text: cue.text, ink: cueEnvelope(cue, e.run.t) })
+        e.said.fill(null)
+      } else {
+        channels.forEach((channel, c) => {
+          const file = e.book!.voices.channels[channel.id]
+          if (c === rest || !file) return
+          const ink = sentenceInk(e.pos[c]!, toPosition(shares[e.head]![c]!))
+          const falling = e.held[c] === null && toPosition(mix[c]!) < e.pos[c]! - 0.002
+          if (ink < INK_FLOOR && e.held[c] === null) e.said[c] = null
+          else if (!falling || e.said[c] === null) e.said[c] = cueOrNext(file.cues, (t + e.phase[c]!) % file.period)?.text ?? ''
+          if (e.said[c] !== null) on.push({ c, who: channel.name, text: e.said[c]!, ink })
+        })
+        // Under a hand the glass is for what is held; without one, for what is still falling, or for what the crowd left room for.
+        const held = on.filter(({ c }) => e.held[c] !== null)
+        on = held.length > 0 ? held : loudest(on)
+      }
+      const key = `${on.map((line) => line.who + line.text).join('|')}${room.width}×${room.height}`
+      if (key !== fitted) {
+        fitted = key
+        lines.forEach((line, c) => {
+          const now = on.find((entry) => entry.c === c)
+          if ((now?.who ?? '') !== shownWho[c]) line.children[0]!.textContent = shownWho[c] = now?.who ?? ''
+          if ((now?.text ?? '') !== shownText[c]) line.children[1]!.textContent = shownText[c] = now?.text ?? ''
+          line.hidden = !now
+        })
+        setType(view, on.map(({ c }) => lines[c]!), on.reduce((sum, { who, text }) => sum + text.length + (on.length > 1 ? who.length + 3 : 0), 0), room)
+      }
+      for (const line of on) setVars(lines[line.c]!, { '--du-ink-a': line.ink.toFixed(3) })
+    }
+
+    /** The amplitude leaving a channel now, for its ladder: measured where there is sound, and where there is none, what its recording
+     *  has at this moment times the gain its fader gives it. A run is one recording for all, so there a channel is loud while it reads. */
+    const amplitudeOf = (c: number, t: number, gain: number): number => {
+      const run = e.run
+      if (run && c !== rest) {
+        const cue = newestAt(run.book.cues, run.t, 0)
+        return cue?.c === channels[c]!.id ? 10 ** (run.book.level / 20) : 0
+      }
+      if (e.desk) return e.desk.level(c)
+      if (!e.book) return 0
+      if (c === rest) {
+        const { period, level } = e.book.night.crowd
+        const at = (t + e.phase[c]!) % period
+        const speaking = crowdTracks.filter((cues) => cueAt(cues, at)).length / Math.max(1, crowdTracks.length)
+        return 10 ** (level / 20) * Math.sqrt(speaking) * gain
+      }
+      const file = e.book.voices.channels[channels[c]!.id]
+      return file && cueAt(file.cues, (t + e.phase[c]!) % file.period) ? 10 ** (file.level / 20) * gain : 0
+    }
+
+    const paintDesk = (now: number, dt: number, reached: number | null, gains: readonly number[]) => {
       // The faders glide between days; what is printed is always a real day of the record.
       const run = e.run
       const exact = solve(run && reached !== null ? run.rows[reached]! : shares[e.head]!, e.held)
+      const reading = run ? newestAt(run.book.cues, run.t)?.c : undefined
       for (let c = 0; c < count; c++) {
-        caps[c]!.setAttribute('transform', `translate(0 ${capY(e.pos[c]!)})`)
-        strips[c]!.toggleAttribute('data-held', e.held[c] !== null)
-        const print = fmtShare(e.held[c] !== null || run ? exact[c]! : standing(e.pos[c]!, exact[c]!))
+        if (Math.abs(e.pos[c]! - shownPos[c]!) > 0.0004) {
+          shownPos[c] = e.pos[c]!
+          setVars(caps[c]!, { '--du-p': e.pos[c]!.toFixed(4) })
+        }
+        strips[c]!.toggleAttribute('data-front', e.held[c] !== null || channels[c]!.id === reading)
+        const print = printOf(e.held[c] !== null || run ? exact[c]! : standing(e.pos[c]!, exact[c]!))
         if (print !== shownPrint[c]) {
           shownPrint[c] = print
           prints[c]!.textContent = print
           sliders[c]!.setAttribute('aria-valuenow', String(Math.round(e.pos[c]! * 100)))
-          sliders[c]!.setAttribute('aria-valuetext', `${channels[c]!.strip}: ${print}`)
+          sliders[c]!.setAttribute('aria-valuetext', `${channels[c]!.name}: ${print}`)
         }
-        // A run is one recording, so while it sounds a channel's meter reads whether its voice is speaking.
-        const speaking = e.clock !== null && c !== rest && run ? (cueAt(run.tracks[c] ?? [], run.t) ? 0.08 : 0) : null
-        const level = e.desk && !still ? Math.min(1, (speaking ?? e.desk.level(c)) * METER_GAIN) : 0
-        const height = Math.round(level ** 0.5 * (FADER.height - 8))
-        if (height !== shownMeter[c]) {
-          shownMeter[c] = height
-          meters[c]!.setAttribute('height', String(height))
-          meters[c]!.setAttribute('y', String(FADER.height - 4 - height))
+        ladder[c] = still ? 0 : ladderOf(amplitudeOf(c, now / 1000, gains[c]!), ladder[c]!, dt)
+        const lit = litOf(ladder[c]!)
+        if (lit !== shownLit[c]) {
+          shownLit[c] = lit
+          setVars(lights[c]!, { '--du-lit': lit.toFixed(4) })
         }
       }
-      const holding = channels.flatMap((channel, c) => (c !== rest && e.held[c] !== null ? [{ strip: channel.strip, share: exact[c]! }] : []))
-      const caption = run ? PLAY_CAPTION[run.id] : captionOf(holding, e.held[rest] !== null, exact[rest]!)
+      if (e.note && now > e.note.until) e.note = null
+      const holding = channels.flatMap(({ name }, c) => (c !== rest && e.held[c] !== null ? [{ name, share: exact[c]! }] : []))
+      const crowdHeld = e.held[rest] !== null
+      const caption = run ? PLAY_CAPTION[run.id] : e.note && !holding.length && !crowdHeld ? e.note.text : captionOf(holding, crowdHeld, exact[rest]!, shares[e.head]![rest]!)
       if (caption !== shownCaption) {
         shownCaption = caption
         captionEl.textContent = caption
@@ -345,9 +427,9 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         run.t = e.clock !== null && e.desk ? e.desk.now - e.clock : run.t + dt
         if (run.t >= run.book.seconds) stopPlay()
       }
-      const stand = e.run ? runAt(e.run.rows, e.run.t, e.run.book.at, e.run.book.seconds) : null
-      if (e.run && stand) e.head = Math.min(last, e.run.from + stand.d + stand.through * 0.999)
-      const mix = solve(stand ? stand.shares : shares[e.head]!, e.held)
+      const at = e.run ? runAt(e.run.rows, e.run.t, e.run.book.at, e.run.book.seconds) : null
+      if (e.run && at) e.head = Math.min(last, e.run.from + at.d + at.through * 0.999)
+      const mix = solve(at ? at.shares : shares[e.head]!, e.held)
       const near = new Array<number>(count)
       for (let c = 0; c < count; c++) {
         const goal = toPosition(mix[c]!)
@@ -359,19 +441,21 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
         // The crowd stands off in the room, however loud it gets; a voice can come close.
         near[c] = c === rest ? e.pos[c]! * REST_NEAR : e.pos[c]!
       }
+      const gains = e.pos.map((p, c) => toGain(standing(p, mix[c]!)) * (e.run && c === rest ? PLAY_CROWD : 1))
       const focus = focusOf(e.pos.filter((_, c) => c !== rest && e.held[c] !== null))
       if (e.desk) {
         const hearing = e.clock !== null
-        const gains = e.pos.map((p, c) => toGain(standing(p, mix[c]!)) * (hearing ? (c === rest ? PLAY_CROWD : 0) : 1))
-        e.desk.set(gains, near, crowdCutoff(hearing ? 1 : focus))
+        // While a run is still silent the desk sounds as it stands; once it is heard, only the crowd stays under it.
+        e.desk.set(
+          e.pos.map((p, c) => (hearing ? (c === rest ? gains[c]! : 0) : toGain(standing(p, mix[c]!)))),
+          near,
+          crowdCutoff(hearing ? 1 : focus),
+        )
       }
-      paintDesk(stand ? stand.d : null)
-      paintScreen(now)
-      if (e.note && now > e.note) {
-        e.note = 0
-        noteEl.textContent = ''
-      }
-      const tally = channels.flatMap((channel, c) => (e.heldMs[c]! >= 1000 ? [{ id: channel.id, strip: channel.strip, time: clock(e.heldMs[c]!) }] : []))
+      paintDesk(now, dt, at ? at.d : null, gains)
+      paintCrowd(now / 1000, e.run ? 1 : focus)
+      paintLines(now / 1000, mix)
+      const tally = channels.flatMap(({ id, name }, c) => (e.heldMs[c]! >= 1000 ? [{ id, name, time: clock(e.heldMs[c]!) }] : []))
       const key = tally.map((s) => s.id + s.time).join()
       if (key !== shownSpent) {
         shownSpent = key
@@ -380,95 +464,125 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       rafId = requestAnimationFrame(frame)
     }
 
-    const say = (text: string) => {
-      noteEl.textContent = text
-      e.note = performance.now() + NOTE_MS
-    }
-
-    const offs = sliders.flatMap((slider, c) => {
-      const svg = slider.querySelector('svg')!
-      const readY = (clientY: number): number => {
-        const ctm = svg.getScreenCTM()
-        return ctm ? (clientY - ctm.f) / ctm.d : 0
-      }
-      const positionFrom = (ev: PointerEvent): number => positionAt(readY(ev.clientY) - (e.grips[c]!.get(ev.pointerId) ?? 0))
+    const offs = sliders.map((slider, c) => {
+      const grips = e.grips[c]!
       let since = 0
+      /** a finger that came down beside the cap of a lying fader, until it is clear whether it wants the fader or the page */
+      let pending: { id: number; x: number; y: number; from: { x: number; y: number }; at: number; timer: number } | null = null
 
-      const down = (ev: PointerEvent) => {
-        ev.preventDefault()
-        // One fader, one finger: a second one would fight the first for the cap.
-        if (e.grips[c]!.size > 0) return
+      const along = (x: number, y: number): { at: number; track: number } => {
+        const box = slider.getBoundingClientRect()
+        return axis === 'x' ? { at: x - box.left, track: box.width } : { at: box.bottom - y, track: box.height }
+      }
+      const move = (id: number, x: number, y: number) => {
+        const { at, track } = along(x, y)
+        e.held[c] = toShare(positionAlong(at - (grips.get(id) ?? 0), track, cap))
+      }
+      const taken = () => {
         // A hand on the desk ends a run: the two would pull one fader two ways.
         if (e.run || e.asked) stopPlay()
-        slider.setPointerCapture(ev.pointerId)
-        const y = readY(ev.clientY)
-        const middle = capY(e.pos[c]!) + FADER.capHeight / 2
-        // On the cap the cap stays under the finger; off it, the cap comes to the finger.
-        e.grips[c]!.set(ev.pointerId, Math.abs(y - middle) < FADER.capHeight ? y - middle : 0)
-        e.held[c] = toShare(positionFrom(ev))
-        since = performance.now()
-        slider.focus({ preventScroll: true })
-        if (!touched) {
-          touched = true
-          hintEl.textContent = ''
-        }
+        // A field that is still falling is caught in its sentence; one at rest begins the next.
+        if (e.held[c] === null && e.said[c] === null) begin(c, nextCue)
+        box.toggleAttribute('data-touched', true)
       }
-      const move = (ev: PointerEvent) => {
-        if (!e.grips[c]!.has(ev.pointerId)) return
+      const take = (id: number, x: number, y: number) => {
+        taken()
+        const { at, track } = along(x, y)
+        const middle = middleOf(e.pos[c]!, track, cap)
+        // On the cap the cap stays under the finger; off it, the cap comes to the finger.
+        grips.set(id, Math.abs(at - middle) < cap * 0.75 ? at - middle : 0)
+        move(id, x, y)
+        since = performance.now()
+        // The cap under the hand says which one it is; the ring is for a keyboard.
+        slider.toggleAttribute('data-hand', true)
+        slider.focus({ preventScroll: true })
+      }
+      const forget = () => {
+        if (pending) window.clearTimeout(pending.timer)
+        pending = null
+      }
+      const claim = () => {
+        if (!pending) return
+        const { id, x, y } = pending
+        forget()
+        take(id, x, y)
+      }
+
+      const down = (ev: PointerEvent) => {
+        // One fader, one finger: a second one would fight the first for the cap.
+        if (grips.size > 0 || pending) return
+        const onCap = ev.target instanceof Element && ev.target.closest('.du-cap') !== null
+        if (ev.pointerType === 'touch' && axis === 'x' && !onCap) {
+          pending = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, from: { x: ev.clientX, y: ev.clientY }, at: performance.now(), timer: window.setTimeout(claim, CLAIM_MS) }
+          return
+        }
+        ev.preventDefault()
+        slider.setPointerCapture(ev.pointerId)
+        take(ev.pointerId, ev.clientX, ev.clientY)
+      }
+      const moved = (ev: PointerEvent) => {
+        if (pending?.id === ev.pointerId) {
+          pending.x = ev.clientX
+          pending.y = ev.clientY
+          const intent = intentOf(ev.clientX - pending.from.x, ev.clientY - pending.from.y, performance.now() - pending.at)
+          if (intent === 'take') claim()
+          else if (intent === 'scroll') forget()
+          return
+        }
+        if (!grips.has(ev.pointerId)) return
         // A release can get lost to the system. Nothing latches here, so no button means no hold.
         if (ev.buttons === 0) up(ev)
-        else e.held[c] = toShare(positionFrom(ev))
+        else move(ev.pointerId, ev.clientX, ev.clientY)
       }
       const up = (ev: PointerEvent) => {
-        if (e.grips[c]!.delete(ev.pointerId) && e.grips[c]!.size === 0) {
-          e.held[c] = null
-          if (performance.now() - since > HOLD_NOTE_MS) {
-            say(`${channels[c]!.strip} falls back to ${fmtShare(shares[e.head]![c]!)}`)
-          }
-        }
+        if (pending?.id === ev.pointerId) forget()
+        if (!grips.delete(ev.pointerId) || grips.size > 0) return
+        e.held[c] = null
+        if (performance.now() - since > HOLD_NOTE_MS) e.note = { text: releaseNote(channels[c]!.name, toShare(e.pos[c]!), shares[e.head]![c]!), until: performance.now() + NOTE_MS }
       }
       const key = (ev: KeyboardEvent) => {
-        const step = { ArrowUp: KEY_STEP, ArrowDown: -KEY_STEP, PageUp: KEY_STEP * 5, PageDown: -KEY_STEP * 5 }[ev.key]
+        const step = { ArrowUp: KEY_STEP, ArrowRight: KEY_STEP, ArrowDown: -KEY_STEP, ArrowLeft: -KEY_STEP, PageUp: KEY_STEP * 5, PageDown: -KEY_STEP * 5, End: 1, Home: -1 }[ev.key]
         if (!step) return
         ev.preventDefault()
-        if (e.run || e.asked) stopPlay()
+        taken()
+        slider.toggleAttribute('data-hand', false)
         e.held[c] = toShare(Math.min(1, Math.max(0, e.pos[c]! + step)))
         window.clearTimeout(e.keyTimers[c])
         e.keyTimers[c] = window.setTimeout(() => {
-          if (e.grips[c]!.size === 0) e.held[c] = null
+          if (grips.size === 0) e.held[c] = null
         }, KEY_HOLD_MS)
+      }
+      // The page may scroll under a finger that only passes over a fader, never under one that holds it.
+      const keep = (ev: TouchEvent) => {
+        if (grips.size > 0 && ev.cancelable) ev.preventDefault()
       }
       // A long press must stay a press: no menu, on a phone or under a right click.
       const menu = (ev: Event) => ev.preventDefault()
-      slider.addEventListener('pointerdown', down)
-      slider.addEventListener('pointermove', move)
-      slider.addEventListener('pointerup', up)
-      slider.addEventListener('pointercancel', up)
-      slider.addEventListener('lostpointercapture', up)
-      slider.addEventListener('keydown', key)
-      slider.addEventListener('contextmenu', menu)
-      return [
-        () => {
-          slider.removeEventListener('pointerdown', down)
-          slider.removeEventListener('pointermove', move)
-          slider.removeEventListener('pointerup', up)
-          slider.removeEventListener('pointercancel', up)
-          slider.removeEventListener('lostpointercapture', up)
-          slider.removeEventListener('keydown', key)
-          slider.removeEventListener('contextmenu', menu)
-        },
-      ]
+      const listen = new AbortController()
+      const { signal } = listen
+      slider.addEventListener('pointerdown', down, { signal })
+      slider.addEventListener('pointermove', moved, { signal })
+      for (const end of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) slider.addEventListener(end, up, { signal })
+      slider.addEventListener('touchmove', keep, { signal, passive: false })
+      slider.addEventListener('keydown', key, { signal })
+      slider.addEventListener('contextmenu', menu, { signal })
+      slider.addEventListener('blur', () => slider.toggleAttribute('data-hand', false), { signal })
+      return () => {
+        forget()
+        listen.abort()
+      }
     })
 
     rafId = requestAnimationFrame(frame)
     return () => {
       cancelAnimationFrame(rafId)
       watcher.disconnect()
+      sizes.disconnect()
       for (const off of offs) off()
       e.desk?.close()
       e.desk = null
     }
-  }, [channels, count, days, last, night, rest, round, shares, stopPlay])
+  }, [begin, channels, count, days, last, night, rest, round, shares, stopPlay])
 
   const closeSound = (state: 'off' | 'failed') => {
     const e = engine.current
@@ -539,9 +653,8 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     }
     if (e.asked !== id) return
     const place = id === 'week' ? week : whole
-    const tracks = channels.map((channel) => books.night[id].cues.filter((q) => q.c === channel.id))
     const rows = id === 'week' ? week.shares : shares.slice(place.from, place.from + place.days)
-    const run: Running = { id, book: books.night[id], from: place.from, rows, tracks, t: 0 }
+    const run: Running = { id, book: books.night[id], from: place.from, rows, t: 0 }
     e.asked = null
     e.run = run
     setAsked(null)
@@ -564,121 +677,124 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
   ]
 
   return (
-    <div ref={root} className="du-desk" data-sound={sound} data-playing={playing ?? undefined}>
-      <div className="du-bar">
-        <button type="button" className="du-key" data-primary={sound === 'off' ? '' : undefined} onClick={toggleSound} disabled={sound === 'loading' || sound === 'failed'}>
-          {sound === 'on' ? <VolumeX aria-hidden="true" size={15} /> : <Volume2 aria-hidden="true" size={15} />}
-          {sound === 'off' ? 'Sound on' : sound === 'loading' ? 'Loading' : sound === 'on' ? 'Sound off' : 'No sound'}
-        </button>
-        <p className="du-date">
-          <span className="du-faint" data-span>
-            week to
-          </span>{' '}
-          <span data-date>{days[last]}</span>
-          <span className="du-faint du-count"> · {signals?.toLocaleString('en-GB')} signals</span>
-        </p>
-      </div>
-
-      <p className="du-caption" data-caption>
-        {captionOf([], false, shares[last]![rest]!)}
-      </p>
-
-      <div className="du-screen" aria-hidden="true">
-        <div className="du-words">
-          {channels[rest] && Array.from({ length: 8 }, (_, v) => <span key={v} className="du-word" data-word />)}
+    <div ref={root} className="du-room">
+      <div className="du-desk" data-sound={sound} data-playing={playing ?? undefined}>
+        <div className="du-bar">
+          <button type="button" className="du-key" data-first={sound === 'off' ? '' : undefined} data-on={sound === 'on' ? '' : undefined} onClick={toggleSound} disabled={sound === 'loading' || sound === 'failed'}>
+            {sound === 'on' ? <VolumeX aria-hidden="true" size={16} /> : <Volume2 aria-hidden="true" size={16} />}
+            {sound === 'off' ? 'Sound on' : sound === 'loading' ? 'Loading' : sound === 'on' ? 'Sound off' : 'No sound'}
+          </button>
+          <p className="du-legend">Every fader stands at its share of what the web’s charts held</p>
+          <p className="du-date">
+            <span data-span>week to</span> <span data-date>{days[last]}</span>
+            <span className="du-count"> · {signals?.toLocaleString('en-GB')} signals</span>
+          </p>
         </div>
-        <div className="du-lines">
-          {channels.map((channel, c) => (c === rest ? null : <p key={channel.id} className="du-line" data-line />))}
-        </div>
-        <p className="du-hint" data-hint>
-          Push a fader up and hold it. The higher, the clearer.
-        </p>
-        <p className="du-note" data-note />
-      </div>
 
-      <div className="du-strips" role="group" aria-label="Faders, one per channel">
-        <div className="du-scale" aria-hidden="true">
-          <svg viewBox={`0 0 10 ${FADER.height}`} preserveAspectRatio="xMaxYMid meet">
-            {SCALE.map((mark) => (
-              <text key={mark.label} x={10} y={scaleY(mark.share) + 3.5} textAnchor="end">
-                {mark.label}
-              </text>
-            ))}
-          </svg>
-        </div>
-        {channels.map((channel, c) => (
-          <div key={channel.id} className="du-strip" data-rest={c === rest ? '' : undefined}>
-            <p className="du-name">{channel.strip}</p>
-            <p className="du-print" data-print>
-              {fmtShare(shares[last]![c]!)}
-            </p>
-            <div
-              className="du-fader"
-              role="slider"
-              tabIndex={0}
-              aria-orientation="vertical"
-              aria-label={channel.title}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(restingPositions[c]! * 100)}
-              aria-valuetext={`${channel.strip}: ${fmtShare(shares[last]![c]!)}`}
-            >
-              <svg viewBox={`6 0 18 ${FADER.height}`}>
-                <title>{`${channel.strip}: ${fmtShare(shares[last]![c]!)} of the last ${windowDays} days`}</title>
-                <rect className="du-slot" x={14} y={FADER.capHeight / 2} width={2} height={FADER.height - FADER.capHeight} />
-                {SCALE.map((mark) => (
-                  <line key={mark.label} className="du-tick" x1={6} x2={24} y1={scaleY(mark.share)} y2={scaleY(mark.share)} />
-                ))}
-                <rect className="du-meter" data-meter x={27.5} width={2} y={FADER.height - 4} height={0} />
-                <g data-cap transform={`translate(0 ${capY(restingPositions[c]!)})`}>
-                  <rect className="du-cap" x={(FADER.width - FADER.capWidth) / 2 - 1} y={0} width={FADER.capWidth} height={FADER.capHeight} rx={2} />
-                  <rect className="du-cap-line" x={(FADER.width - FADER.capWidth) / 2 - 1} y={FADER.capHeight / 2 - 1} width={FADER.capWidth} height={2} />
-                </g>
-              </svg>
+        <div className="du-glass">
+          <div className="du-view" data-view aria-hidden="true">
+            <div className="du-words">
+              {wall.map((words, v) => (
+                <span key={v} className="du-word du-at" data-word {...stand(driftOf(words))}>
+                  {words}
+                </span>
+              ))}
+            </div>
+            <div className="du-lines">
+              {channels.slice(0, rest).map((channel) => (
+                <p key={channel.id} className="du-line" data-line hidden>
+                  <span className="du-who" />
+                  <span className="du-said" />
+                </p>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
+          <p className="du-caption" data-caption>
+            {captionOf([], false, shares[last]![rest]!)}
+          </p>
+          <p className="du-hint" aria-hidden="true">
+            <span data-lying="">Slide one right and hold it</span>
+            <span data-standing="">Push one up and hold it</span>
+          </p>
+        </div>
 
-      <div className="du-transport">
-        {runs.map(({ id, label, says }) => (
-          <button key={id} type="button" className="du-key" onClick={() => void togglePlay(id)} aria-label={playing === id ? 'Stop' : says} aria-busy={asked === id}>
-            {playing === id ? <Square aria-hidden="true" size={13} /> : <Play aria-hidden="true" size={13} />}
-            {asked === id ? 'Loading' : label}
-          </button>
-        ))}
-        <div className="du-record">
-          <svg viewBox={`0 0 ${LANE.width} ${LANE.height}`} preserveAspectRatio="none" aria-hidden="true">
-            <path className="du-lane" d={lane} />
-            <line className="du-lane-week" x1={weekX} x2={LANE.width} y1={LANE.height - 1} y2={LANE.height - 1} vectorEffect="non-scaling-stroke" />
-            <line className="du-head" data-head x1={LANE.width} x2={LANE.width} y1={0} y2={LANE.height} vectorEffect="non-scaling-stroke" />
-          </svg>
-          <input
-            className="du-scrub"
-            data-scrub
-            type="range"
-            min={0}
-            max={last}
-            step={1}
-            defaultValue={last}
-            aria-label="Day of the record"
-            aria-valuetext={days[day]}
-            onInput={(ev) => onScrub(ev.currentTarget.valueAsNumber)}
-          />
+        <div className="du-strips" role="group" aria-label="Faders, one per channel">
+          <div className="du-marks" aria-hidden="true">
+            {SCALE.map((mark) => (
+              <b key={mark.label} className="du-at" {...stand(toPosition(mark.share))}>
+                {mark.label}
+              </b>
+            ))}
+          </div>
+          {channels.map((channel, c) => (
+            <div key={channel.id} className="du-strip" data-rest={c === rest ? '' : undefined} title={`${channel.name}: ${fmtShare(shares[last]![c]!)} of the last ${windowDays} days`}>
+              <span className="du-name" aria-hidden="true">
+                {channel.name}
+              </span>
+              <div
+                className="du-way"
+                role="slider"
+                tabIndex={0}
+                aria-label={channel.title}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(restingPositions[c]! * 100)}
+                aria-valuetext={`${channel.name}: ${fmtShare(shares[last]![c]!)}`}
+              >
+                <i className="du-slot" />
+                <i className="du-ladder">
+                  <i data-lit />
+                </i>
+                <span className="du-rail du-at" data-cap {...stand(restingPositions[c]!)}>
+                  <b className="du-cap" />
+                </span>
+              </div>
+              <span className="du-print" data-print aria-hidden="true">
+                {fmtShare(shares[last]![c]!)}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="du-transport">
+          {runs.map(({ id, label, says }) => (
+            <button key={id} type="button" className="du-key" data-on={playing === id ? '' : undefined} onClick={() => void togglePlay(id)} aria-label={playing === id ? 'Stop' : says} aria-busy={asked === id}>
+              {playing === id ? <Square aria-hidden="true" size={14} /> : <Play aria-hidden="true" size={14} />}
+              {asked === id ? 'Loading' : label}
+            </button>
+          ))}
+          <div className="du-record">
+            <svg viewBox={`0 0 ${LANE.width} ${LANE.height}`} preserveAspectRatio="none" aria-hidden="true">
+              <path className="du-lane" d={lane} />
+              <line className="du-lane-week" x1={weekX} x2={LANE.width} y1={LANE.height - 1} y2={LANE.height - 1} vectorEffect="non-scaling-stroke" />
+              <line className="du-head" data-head x1={LANE.width} x2={LANE.width} y1={0} y2={LANE.height} vectorEffect="non-scaling-stroke" />
+            </svg>
+            <input
+              className="du-scrub"
+              data-scrub
+              type="range"
+              min={0}
+              max={last}
+              step={1}
+              defaultValue={last}
+              aria-label="Day of the record"
+              aria-valuetext={days[day]}
+              onInput={(ev) => onScrub(ev.currentTarget.valueAsNumber)}
+            />
+          </div>
         </div>
       </div>
 
-      <p className="du-fresh">
-        {fresh.map(({ part, says, late }) => (
-          <span key={part} data-late={late ? '' : undefined}>
-            {part}: {says}
-          </span>
-        ))}
-      </p>
-
-      <p className="du-spent" aria-live="off">
-        {spent.length > 0 ? `You have held: ${spent.map((s) => `${s.strip} ${s.time}`).join(' · ')}` : ' '}
-      </p>
+      <div className="du-under">
+        <p>
+          {fresh.map(({ part, says, late }) => (
+            <span key={part} data-late={late ? '' : undefined}>
+              {part}: {says}
+            </span>
+          ))}
+        </p>
+        <p aria-live="off">{spent.length > 0 ? `You have held: ${spent.map((s) => `${s.name} ${s.time}`).join(' · ')}` : ' '}</p>
+      </div>
     </div>
   )
 }

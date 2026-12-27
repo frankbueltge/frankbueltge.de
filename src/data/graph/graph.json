@@ -12,7 +12,7 @@
       },
       {
         "file": "docs/decision-log.md",
-        "sha256": "2398a7dbc7c0fae5"
+        "sha256": "55a4c3d7321ff3a8"
       },
       {
         "file": "src/data/post/ledger.json",
@@ -57,10 +57,10 @@
       }
     ],
     "counts": {
-      "nodes": 682,
-      "edges": 599,
+      "nodes": 683,
+      "edges": 600,
       "nodesByKind": {
-        "decision": 207,
+        "decision": 208,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
@@ -75,7 +75,7 @@
         "made-by": 254,
         "neighbor-of": 163,
         "participates": 17,
-        "touches": 145
+        "touches": 146
       }
     }
   },
@@ -2142,6 +2142,16 @@
     },
     {
       "id": "decision:2026-12-27-1",
+      "kind": "decision",
+      "label": "Ducking is a built console",
+      "date": "2026-12-27",
+      "source": {
+        "file": "docs/decision-log.md",
+        "quote": "Ducking is a built console"
+      }
+    },
+    {
+      "id": "decision:2026-12-27-2",
       "kind": "decision",
       "label": "Ducking plays the last week, or every day so far",
       "date": "2026-12-27",
@@ -14315,6 +14325,15 @@
     {
       "kind": "touches",
       "from": "decision:2026-12-27-1",
+      "to": "work:ducking",
+      "source": {
+        "file": "docs/decision-log.md",
+        "quote": "src/components/ducking/"
+      }
+    },
+    {
+      "kind": "touches",
+      "from": "decision:2026-12-27-2",
       "to": "work:ducking",
       "source": {
         "file": "docs/decision-log.md",

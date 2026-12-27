@@ -108,8 +108,37 @@ export function cueEnvelope(cue: Cue, t: number, edge = 0.18): number {
   return Math.max(0, Math.min(1, into / edge, left / edge))
 }
 
-/** A stable place for a label on the screen, from its time alone. Both numbers 0 to 1. */
-export function placeOf(cue: Cue): [number, number] {
-  const n = Math.round(cue.t * 100)
-  return [((n * 2654435761) % 4294967296) / 4294967296, ((n * 40503 * 65537 + 12345) % 4294967296) / 4294967296]
+/** When a voice next begins a sentence: at this moment of its loop or after it, round the end. */
+export const nextCue = (cues: readonly Cue[], t: number): Cue | null => cues.find((cue) => cue.t >= t) ?? cues[0] ?? null
+
+/** What a voice of the crowd has on the glass: the entry it is reading, or in a pause the one it read last, round the loop. */
+export function lastCue(cues: readonly Cue[], t: number): Cue | null {
+  let last = cues.at(-1) ?? null
+  for (const cue of cues) {
+    if (cue.t > t) break
+    last = cue
+  }
+  return last
 }
+
+/** How much of an entry of the crowd still shows: all of it while it is read, then it pales, and it never quite goes until
+ *  the next one takes its row. */
+export function afterglow(cue: Cue, t: number, period: number): number {
+  const since = ((((t - cue.t) % period) + period) % period) - cue.d
+  return 0.35 + 0.65 * Math.min(1, Math.max(0, 1.3 - Math.max(0, since) * 1.6))
+}
+
+/** The entry of a run that stands on the glass: the newest that has begun, until a breath after its end. Two voices can
+ *  overlap by a word, and a sentence that is replaced reads better than two that are stacked. */
+export function newestAt<Q extends Cue>(cues: readonly Q[], t: number, breath = 0.12): Q | null {
+  let newest: Q | null = null
+  for (const cue of cues) {
+    if (cue.t > t) break
+    newest = cue
+  }
+  return newest && t < newest.t + newest.d + breath ? newest : null
+}
+
+/** What every voice of the crowd says first: the glass before a script runs, and all of it for a reader who asked for less motion. */
+export const firstWords = (crowd: Pick<CrowdFile, 'voices' | 'cues'>): string[] =>
+  Array.from({ length: crowd.voices }, (_, v) => crowd.cues.find((cue) => (cue.v ?? 0) === v)?.text ?? '')

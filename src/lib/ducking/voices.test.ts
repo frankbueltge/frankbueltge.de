@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { FIELD_IDS } from '@/lib/briefing/map'
 import { CURRENT_ROUND as round, roundBehind } from './round'
-import { cueAt, cueEnvelope, cueOrNext, type VoiceBook } from './voices'
+import { afterglow, cueAt, cueEnvelope, cueOrNext, firstWords, lastCue, newestAt, nextCue, type VoiceBook } from './voices'
 
 const dir = join(process.cwd(), 'public/ducking', round.id)
 const book = JSON.parse(readFileSync(join(dir, 'voices.json'), 'utf8')) as VoiceBook
@@ -170,5 +170,35 @@ describe('reading the book', () => {
     expect(cueEnvelope(cues[0]!, 1)).toBe(0)
     expect(cueEnvelope(cues[0]!, 2)).toBe(1)
     expect(cueEnvelope(cues[0]!, 3)).toBeCloseTo(0, 5)
+  })
+
+  it('finds where the next sentence begins, for a hand that takes the field', () => {
+    expect(nextCue(cues, 0)?.text).toBe('one')
+    expect(nextCue(cues, 1.5)?.text).toBe('two')
+    expect(nextCue(cues, 4.5)?.text).toBe('one')
+    expect(nextCue([], 1)).toBeNull()
+  })
+
+  it('keeps the last words of a voice of the crowd on the glass, round the loop, and lets them pale', () => {
+    expect(lastCue(cues, 0.5)?.text).toBe('two')
+    expect(lastCue(cues, 1.5)?.text).toBe('one')
+    expect(lastCue(cues, 3.9)?.text).toBe('one')
+    expect(lastCue([], 1)).toBeNull()
+    expect(afterglow(cues[0]!, 2, 10)).toBe(1)
+    expect(afterglow(cues[0]!, 3.6, 10)).toBeLessThan(0.7)
+    expect(afterglow(cues[1]!, 0.5, 10)).toBe(0.35)
+  })
+
+  it('shows the newest entry of a run, and nothing long after its end', () => {
+    const run = [{ t: 0.5, d: 2.4, text: 'a' }, { t: 2.7, d: 3, text: 'b' }]
+    expect(newestAt(run, 0.2)).toBeNull()
+    expect(newestAt(run, 2.6)?.text).toBe('a')
+    expect(newestAt(run, 2.8)?.text).toBe('b')
+    expect(newestAt(run, 5.75)?.text).toBe('b')
+    expect(newestAt(run, 6)).toBeNull()
+  })
+
+  it('gives every voice of the crowd its first words, and an empty row to one that has none', () => {
+    expect(firstWords({ voices: 3, cues: [{ t: 0, d: 1, text: 'x', v: 1 }, { t: 1, d: 1, text: 'y', v: 0 }, { t: 2, d: 1, text: 'z', v: 1 }] })).toEqual(['y', 'x', ''])
   })
 })
