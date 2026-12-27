@@ -1,8 +1,9 @@
 // src/components/comma/CommaFeed.tsx — what was just heard, in lines that stay where they are (2026-12-27).
 //
 // The newest entry is written into the gap that wanders down the list, line by line, like a departure board
-// (src/lib/comma/feed.ts): nothing slides away while someone reaches for it. A whole line leads to its entry in OONI Explorer; the country and, for a
-// news outlet, its site are links of their own in it.
+// (src/lib/comma/feed.ts): nothing slides away while someone reaches for it. A line says first who and what, the
+// country and the news outlet or the messenger, then what happened. The whole of it leads to its entry in OONI
+// Explorer; the country and an outlet's own site are links in it.
 import * as React from 'react'
 
 import { ageTier, AIM_MS, type Place } from '@/lib/comma/feed'
@@ -31,7 +32,6 @@ export default function CommaFeed({ board, words }: CommaFeedProps) {
 
 function Entry({ m, age, words }: { m: Mark; age: number; words: CommaFeedProps['words'] }) {
   const country = countryLink(m.cc)
-  const about = [rowName(m.g), m.what].filter(Boolean).join(' · ')
   const written = React.useRef(0)
   React.useEffect(() => {
     written.current = performance.now()
@@ -56,7 +56,7 @@ function Entry({ m, age, words }: { m: Mark; age: number; words: CommaFeedProps[
         ) : (
           <span className="cm-feed-cc">{m.cc}</span>
         )}
-        {` · ${m.kind === 'bell' ? words.blockpage : words.suspicion}`}
+        {m.what ? ` · ${m.what}` : ''}
         {m.site ? (
           <>
             {' · '}
@@ -66,7 +66,7 @@ function Entry({ m, age, words }: { m: Mark; age: number; words: CommaFeedProps[
           </>
         ) : null}
       </span>
-      <span className="cm-feed-line cm-feed-about">{about}</span>
+      <span className="cm-feed-line cm-feed-about">{`${m.kind === 'bell' ? words.blockpage : words.suspicion} · ${rowName(m.g)}`}</span>
       {m.entry ? (
         <a href={m.entry} target="_blank" rel="noopener noreferrer" className="cm-feed-link">
           {words.entry}

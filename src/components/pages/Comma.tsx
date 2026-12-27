@@ -28,7 +28,7 @@ import { places } from '@/lib/comma/feed'
 import { GROUPS } from '@/lib/comma/groups'
 import { catchUp, FREE, holdAfter, holding } from '@/lib/comma/hold'
 import { countryLink, entryLink } from '@/lib/comma/links'
-import type { Mark } from '@/lib/comma/mark'
+import { remembered, type Mark } from '@/lib/comma/mark'
 import { hostOf, testsOf, type Test } from '@/lib/comma/ooni'
 import { panOf } from '@/lib/comma/places'
 import { balance, commaSeconds, dayOf, GAP_SECONDS, ruleOfDay, ruleOfVoice, tideLevel, voiceLevel } from '@/lib/comma/rule'
@@ -178,8 +178,9 @@ export default function Comma({ wording, id }: CommaProps) {
   const frozenRef = React.useRef(false)
   const scoreHold = React.useRef(FREE)
   const listHold = React.useRef(FREE)
-  /** the keyboard stands on a link of the list: nothing is written over while it does */
-  const listFocus = React.useRef(false)
+  const panels = React.useRef<HTMLDivElement | null>(null)
+  /** the moments the score and the list show: the sound's own, unless one of them is held */
+  const shown = React.useRef({ score: 0, list: 0 })
   const lists = React.useRef<Lists>({ global: null, byCountry: new Map() })
   const listsAsked = React.useRef(new Set<string>())
   /** the site's clock minus this device's, in milliseconds; the site's clock decides what plays when */
@@ -409,9 +410,9 @@ export default function Comma({ wording, id }: CommaProps) {
       until.current = end
     }
     logs.current = logs.current.map((log, layer) => log.filter((heard) => heard.at > world - (layer === 0 ? GAP_SECONDS : VOICE_GAP_SECONDS) * 2000))
-    const keep = ctx.currentTime - WIDE_SECONDS - 120
-    if (placed.length) setMarks((m) => [...m.filter((k) => k.t + k.seconds > keep), ...placed])
-    if (changes.length) setTurns((t) => [...t.filter((k, i, all) => k.t > keep || i === all.length - 1), ...changes])
+    if (placed.length) setMarks((m) => [...remembered(m, { sound: ctx.currentTime, ...shown.current }, FEED), ...placed])
+    const keep = Math.min(ctx.currentTime, shown.current.score) - WIDE_SECONDS
+    if (changes.length) setTurns((t) => [...t.filter((k, i, all) => (all[i + 1]?.t ?? Infinity) > keep), ...changes])
 
     // what the page says about the slot that is playing
     const heard = loaded.current.get(slot)
@@ -447,7 +448,6 @@ export default function Comma({ wording, id }: CommaProps) {
     setFrozen(false)
     scoreHold.current = FREE
     listHold.current = FREE
-    listFocus.current = false
     listed.current = 0
     setMarks([])
     setTurns([])
@@ -485,22 +485,24 @@ export default function Comma({ wording, id }: CommaProps) {
     anchor.current = { audio: s.ctx.currentTime + LEAD_S, world }
     until.current = world
     started.current = s.ctx.currentTime
-    setNow(s.ctx.currentTime)
-    setListNow(s.ctx.currentTime)
+    showNow(s.ctx.currentTime)
     setPhase('playing')
     clearInterval(ticker.current)
     ticker.current = setInterval(tick, TICK_MS)
     tick()
   }
 
+  const showNow = (clock: number): void => {
+    shown.current = { score: clock, list: clock }
+    setNow(clock)
+    setListNow(clock)
+  }
+
   const toggleFreeze = (): void => {
     frozenRef.current = !frozenRef.current
     setFrozen(frozenRef.current)
     const s = sound.current
-    if (!frozenRef.current && s) {
-      setNow(s.ctx.currentTime)
-      setListNow(s.ctx.currentTime)
-    }
+    if (!frozenRef.current && s) showNow(s.ctx.currentTime)
   }
 
   const pointAtScore = (e: React.PointerEvent): void => {
@@ -545,18 +547,23 @@ export default function Comma({ wording, id }: CommaProps) {
       if (!s || frozenRef.current) return
       const clock = s.ctx.currentTime
       const at = performance.now()
-      if (!holding(scoreHold.current, at)) setNow((shown) => catchUp(shown, clock, reduced.current ? Infinity : undefined))
-      if (!holding(listHold.current, at) && !listFocus.current) setListNow(clock)
+      if (!holding(scoreHold.current, at)) {
+        shown.current.score = catchUp(shown.current.score, clock, reduced.current ? Infinity : undefined)
+        setNow(shown.current.score)
+      }
+      // nothing is written over under the keyboard either
+      if (!holding(listHold.current, at) && !panels.current?.querySelector(':focus-visible')) {
+        shown.current.list = clock
+        setListNow(clock)
+      }
     }, reduced.current ? 1000 : 200)
     return () => clearInterval(draw)
   }, [phase])
 
   const l = layoutFor(width)
   const visibleMarks = marks.filter((m) => visible(l, now, m.t, m.kind === 'comma' ? m.seconds : 0))
-  const board = places(
-    marks.filter((m) => m.t <= listNow),
-    FEED,
-  )
+  const listedMarks = marks.filter((m) => m.n >= 0 && m.t <= listNow)
+  const board = places(listedMarks, FEED)
   const listening = phase === 'loading' || phase === 'playing'
   /** the stretches of the visible score that play from the recording */
   const taped = turns
@@ -564,13 +571,14 @@ export default function Comma({ wording, id }: CommaProps) {
     .filter((turn) => turn.source === 'tape' && turn.t <= now && turn.to >= now - l.seconds)
     .map((turn) => ({ key: turn.t.toFixed(2), x0: Math.max(l.left, xOf(l, now, turn.t)), x1: Math.min(l.right, xOf(l, now, Math.min(turn.to, now))) }))
   const sounding = [...turns].reverse().find((turn) => turn.t <= now)?.source ?? null
-  const heard = info
-    ? [...marks
-        .filter((m) => m.slot === info.slot && m.t <= listNow && m.n >= 0)
-        .reduce((tally, m) => tally.set(m.cc, (tally.get(m.cc) ?? 0) + 1), new Map<string, number>())]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 6)
-    : []
+  /** the countries heard in the block the list has reached */
+  const heard = [
+    ...listedMarks
+      .filter((m) => m.slot === listedMarks.at(-1)?.slot)
+      .reduce((tally, m) => tally.set(m.cc, (tally.get(m.cc) ?? 0) + 1), new Map<string, number>()),
+  ]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
 
   const statusText =
     phase !== 'playing'
@@ -702,17 +710,12 @@ export default function Comma({ wording, id }: CommaProps) {
 
       <div
         className="cm-panels"
+        ref={panels}
         onPointerMove={pointAtList}
         onPointerDown={pointAtList}
         onPointerUp={pointAtList}
         onPointerCancel={pointAtList}
         onPointerLeave={pointAtList}
-        onFocus={(e) => {
-          listFocus.current = e.target.matches(':focus-visible')
-        }}
-        onBlur={() => {
-          listFocus.current = false
-        }}
       >
         <section className="cm-panel" aria-label={wording.counters.tests}>
           <dl className="cm-counters">

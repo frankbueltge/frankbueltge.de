@@ -24,7 +24,8 @@ export function places<T extends Counted>(heard: readonly T[], size: number): (P
   const board: (Place<T> | null)[] = Array.from({ length: size }, () => null)
   const last = heard.filter((m) => m.n >= 0).sort((a, b) => b.n - a.n).slice(0, size - 1)
   last.forEach((entry, age) => {
-    board[entry.n % size] = { entry, age }
+    // newest first, and a place once taken stays taken: after a pause of the sound the numbers may have a gap
+    board[entry.n % size] ??= { entry, age }
   })
   return board
 }

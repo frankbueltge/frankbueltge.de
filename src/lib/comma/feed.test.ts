@@ -42,6 +42,12 @@ describe('the places of the list', () => {
     expect(board.map((p) => p?.entry.n ?? null)).toEqual([0, 1, null, null])
   })
 
+  it('where numbers are missing, the newer of two entries has the place', () => {
+    const board = places([{ n: 2 }, { n: 3 }, { n: 10 }, { n: 11 }], 8)
+    expect(board[2]!.entry.n).toBe(10)
+    expect(board[3]!.entry.n).toBe(11)
+  })
+
   it('has three steps of ink', () => {
     expect([0, 1, 4, 5, 6].map((age) => ageTier(age, 8))).toEqual([0, 1, 1, 2, 2])
   })

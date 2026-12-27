@@ -105,6 +105,15 @@ describe('the list of what was just heard', () => {
     expect(feed(MARKS)).not.toContain('/country/US')
   })
 
+  it('says who and what first, then what happened', () => {
+    const text = feed(MARKS)
+      .split('<li ')
+      .slice(1)
+      .map((line) => line.replace(/^[^>]*>/, '').replace(/<[^>]+>/g, '|').replace(/\|+/g, '|'))
+    expect(text[0]).toMatch(/IR\|? · \|?bbc\.com\|blockpage · politics, news, rights/)
+    expect(text[3]).toMatch(/RU\|? · Telegram\|suspicion · messengers/)
+  })
+
   it('marks the newest line and carries no style attribute', () => {
     const html = feed(MARKS)
     expect(html.match(/data-age="0"/g)).toHaveLength(1)
