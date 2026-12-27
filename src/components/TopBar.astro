@@ -652,6 +652,9 @@ const inProjects = [...projects, ...inside].some((l) => onPath(l.href))
   }
 
   wireNav()
+  // Right after the swap as well: page-load waits for every script of the new page, and until then the bar would
+  // still speak of the page before.
+  document.addEventListener('astro:after-swap', wireNav)
   document.addEventListener('astro:page-load', wireNav)
   // The theme toggle is wired centrally in Base.astro (single source of truth).
 </script>
