@@ -12,7 +12,9 @@ import DuckingDesk from './DuckingDesk'
 import cycle from '@/data/ecology/cycle.json'
 import { readDesk } from '@/lib/ducking/desk-data'
 import { roundBehind, type CycleState } from '@/lib/ducking/round'
+import { tapeOf } from '@/lib/ducking/figure'
 import { fmtCount, fmtShare, freshness, toDb, WINDOW_DAYS } from '@/lib/ducking/mix'
+import { firstWords } from '@/lib/ducking/voices'
 import '@/styles/experiment-sheet.css'
 import '@/styles/ducking.css'
 
@@ -25,9 +27,11 @@ const fields = round.channels.length
 const ai = week.counts[round.channels.findIndex((c) => c.id === 'ai')]! / week.total
 const behind = roundBehind(round.id, cycle as CycleState)
 const last = ledger.days.length - 1
+/** The crowd as the tape has it, and the whole page after it. */
+const crowdName = tapeOf('rest', round.rest.strip)
 const deskChannels = [
-  ...round.channels.map(({ id, strip, title }) => ({ id, strip, title })),
-  { id: 'rest', strip: round.rest.strip, title: 'The crowd: everything else on the charts' },
+  ...round.channels.map(({ id, strip, title }) => ({ id, name: tapeOf(id, strip), title })),
+  { id: 'rest', name: crowdName, title: 'The crowd: everything else on the charts' },
 ]
 
 const receiptsOf = new Map(attention.matters.map((m) => [m.matter, m]))
@@ -44,7 +48,7 @@ const rows = round.channels.map((channel, c) => {
 })
 ---
 
-<main id="main" class="sheet mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:py-14">
+<main id="main" class="sheet mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:py-12">
   <SheetHead
     kicker="From the counter-measurement line"
     title="Ducking"
@@ -62,6 +66,7 @@ const rows = round.channels.map((channel, c) => {
       totals={totals}
       windowDays={WINDOW_DAYS}
       night={night.day}
+      wall={firstWords(night.crowd)}
       week={runs.week}
       whole={runs.whole}
       fresh={freshness(latest, night.day, round.briefing.written, behind)}

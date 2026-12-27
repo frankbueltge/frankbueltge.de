@@ -1,42 +1,114 @@
-/* src/styles/ducking.css — the desk of Ducking (/ducking, 2026-11-01).
+/* src/styles/ducking.css — the desk of Ducking (/ducking, 2026-11-01; a built console since 2026-12-27, Frank's choice of
+ * three sketches, wording private).
  *
- * The desk is one dark instrument on either theme of the page: it is an object in a room, not a
- * panel of the frame. Everything on it is neutral ink but the thing a hand is on, because that is
- * the only thing here that is not the record.
+ * The desk is an object in a room and not a panel of the frame: a warm grey plate, a dark glass, black slots with caps
+ * on them, and a strip of paper tape with the names written on it by hand. It is the same object on either theme of the
+ * page. On a phone the faders lie, from 1100 px of room they stand; --du-axis says which, and the island reads it there.
  *
- * PALETTE: globe-voices — --du-held is the room's live ink, the dark step of the record `globe-voices`
- * (#7fd0e8), with the same meaning it has on /globe and /spread: the live thing standing in front of
- * the record. The desk's surface is the sea it was validated on or darker, so no new hue enters
- * the house. The neutrals are tones of that surface; none carries an identity.
+ * PALETTE: globe-voices — one hue, the ember of the record `globe-voices`, with the meaning it has there: the mark that is
+ * picked out, here the channel a hand is on or that is reading. Its step follows the surface and not the theme, because
+ * the desk has a light surface and a dark one at the same time: #b8410e on the plate, #e2691f on the glass and in the
+ * lights. The cap is moulded out of the two. Names and figures stay in ink. Everything else is a neutral of the material.
  */
 
-.du-desk {
-  --du-panel: #0d0e10;
-  --du-floor: #070809;
-  --du-line: #26282c;
-  --du-tick: #3a3c42;
-  --du-ink: #ecedf0;
-  --du-muted: #9a9ca3;
-  --du-faint: #70727a;
-  --du-held: #7fd0e8;
-  --du-travel: clamp(214px, 38vh, 340px);
-  --du-screen: clamp(150px, 24vh, 270px);
+@import '@fontsource/covered-by-your-grace/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
 
-  margin-inline: -1rem;
-  padding: 0 0 0.75rem;
-  background: var(--du-panel);
-  color: var(--du-ink);
-  font-family: var(--font-mono);
-  border-block: 1px solid var(--du-line);
+.du-room {
+  container: ducking / inline-size;
+  /* The height the desk may count on: the screen less the site's bar, which stays in view on a phone (TopBar.astro). */
+  --du-top: 56px;
+  --du-room: calc(100svh - var(--du-top));
+  --du-print-type: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --du-hand-type: 'Covered By Your Grace', 'Marker Felt', cursive;
 }
 
-@media (min-width: 720px) {
-  .du-desk {
-    margin-inline: 0;
-    border: 1px solid var(--du-line);
-    border-radius: 6px;
+@media (min-width: 860px) {
+  .du-room {
+    --du-top: 0px;
   }
 }
+
+.du-desk {
+  --du-axis: x;
+
+  /* the plate */
+  --du-plate-top: #e4e1d9;
+  --du-plate: #d3d0c7;
+  --du-plate-low: #c8c5bb;
+  --du-ink: #1d1c1a;
+  --du-engraved: #4f4c45;
+  /* the glass and every other window in the plate */
+  --du-glass-top: #0d100f;
+  --du-glass-low: #151a18;
+  --du-words: #dfe8e1;
+  --du-quiet: #a9b5ad;
+  /* the lights */
+  --du-light: #fffdf2;
+  --du-unlit: #38362f;
+  /* what is picked out */
+  --du-front-plate: #b8410e;
+  --du-front-glass: #e2691f;
+
+  --du-cap-length: 30px;
+  --du-cap-width: min(22px, calc(var(--du-row) - 5px));
+  --du-names: 100px;
+  --du-prints: 50px;
+  /* The glass and all fourteen rows stand on one screen together, or a hand would hold a field without seeing what it says. */
+  --du-glass: clamp(138px, calc(var(--du-room) * 0.24), 230px);
+  --du-row: clamp(25px, calc((var(--du-room) - var(--du-glass) - 110px) / 14), 38px);
+
+  position: relative;
+  margin-inline: -0.5rem;
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--du-plate-top), var(--du-plate) 60%, var(--du-plate-low));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -2px 1px rgb(0 0 0 / 0.13),
+    0 1px 0 rgb(0 0 0 / 0.2),
+    0 18px 34px -18px rgb(0 0 0 / 0.55);
+  color: var(--du-ink);
+  font-family: var(--font-sans);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A mark's place along its track. Before a script runs it is written as digits, because the page allows no style attribute. */
+.du-at {
+  --du-p: calc(var(--du-tenths, 0) + var(--du-hundredths, 0) + var(--du-thousandths, 0));
+}
+.du-at[data-a='1'] { --du-tenths: 0.1; }
+.du-at[data-a='2'] { --du-tenths: 0.2; }
+.du-at[data-a='3'] { --du-tenths: 0.3; }
+.du-at[data-a='4'] { --du-tenths: 0.4; }
+.du-at[data-a='5'] { --du-tenths: 0.5; }
+.du-at[data-a='6'] { --du-tenths: 0.6; }
+.du-at[data-a='7'] { --du-tenths: 0.7; }
+.du-at[data-a='8'] { --du-tenths: 0.8; }
+.du-at[data-a='9'] { --du-tenths: 0.9; }
+.du-at[data-a='10'] { --du-tenths: 1; }
+.du-at[data-b='1'] { --du-hundredths: 0.01; }
+.du-at[data-b='2'] { --du-hundredths: 0.02; }
+.du-at[data-b='3'] { --du-hundredths: 0.03; }
+.du-at[data-b='4'] { --du-hundredths: 0.04; }
+.du-at[data-b='5'] { --du-hundredths: 0.05; }
+.du-at[data-b='6'] { --du-hundredths: 0.06; }
+.du-at[data-b='7'] { --du-hundredths: 0.07; }
+.du-at[data-b='8'] { --du-hundredths: 0.08; }
+.du-at[data-b='9'] { --du-hundredths: 0.09; }
+.du-at[data-c='1'] { --du-thousandths: 0.001; }
+.du-at[data-c='2'] { --du-thousandths: 0.002; }
+.du-at[data-c='3'] { --du-thousandths: 0.003; }
+.du-at[data-c='4'] { --du-thousandths: 0.004; }
+.du-at[data-c='5'] { --du-thousandths: 0.005; }
+.du-at[data-c='6'] { --du-thousandths: 0.006; }
+.du-at[data-c='7'] { --du-thousandths: 0.007; }
+.du-at[data-c='8'] { --du-thousandths: 0.008; }
+.du-at[data-c='9'] { --du-thousandths: 0.009; }
 
 /* ── the bar: sound, and which week ───────────────────────────────────────────────────────── */
 
@@ -44,247 +116,473 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--du-line);
+  gap: 10px;
+  height: 40px;
+  margin-bottom: 8px;
 }
 
-/* ── the caption: what the crowd is ───────────────────────────────────────────────────────── */
-
-.du-caption {
-  min-height: 2.9em;
-  margin: 0;
-  padding: 0.45rem 0.75rem;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--du-muted);
-  border-bottom: 1px solid var(--du-line);
-}
-
-@media (min-width: 720px) {
-  .du-caption {
-    min-height: 0;
-  }
-}
-
-/* ── the screen: the mix, to read ─────────────────────────────────────────────────────────── */
-
-.du-screen {
-  position: relative;
-  height: var(--du-screen);
-  overflow: hidden;
-  background: var(--du-floor);
-  border-bottom: 1px solid var(--du-line);
-}
-
-/* The words stop above a band at the bottom, which belongs to the hint and the note. Without it the
-   crowd's lowest words could print over the hint at every width from 320 to 1440 px, and the hint is
-   the only instruction on the first screen (2026-11-08). Below 720 px the hint wraps to two lines,
-   so the band is taller there. */
-.du-words {
-  position: absolute;
-  inset: 0.5rem 0.75rem 3rem;
-}
-
-@media (min-width: 720px) {
-  .du-words {
-    bottom: 2.25rem;
-  }
-}
-
-.du-word {
-  position: absolute;
-  left: var(--du-x, 0);
-  top: var(--du-y, 0);
-  max-width: 50%;
-  font-size: clamp(11.5px, 1.5vw, 16px);
-  line-height: 1.25;
-  color: var(--du-muted);
-  opacity: var(--du-ink-a, 0);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.du-lines {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem clamp(1rem, 5vw, 3rem);
-  pointer-events: none;
-}
-
-.du-line {
-  margin: 0;
-  max-width: 44rem;
-  font-family: var(--font-sans);
-  font-size: clamp(19px, 3.1vw, 32px);
-  font-weight: 500;
-  line-height: 1.22;
-  color: var(--du-ink);
-  opacity: var(--du-ink-a, 0);
-}
-
-.du-line:empty {
-  display: none;
-}
-
-/* A run speaks in headlines, sometimes two at once: smaller, so that they fit the screen. */
-.du-desk[data-playing] .du-line {
-  font-size: clamp(14px, 1.9vw, 21px);
-}
-
-.du-desk[data-playing] .du-hint {
-  display: none;
-}
-
-.du-hint,
-.du-note {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.55rem;
-  margin: 0;
-  font-size: 12px;
-  color: var(--du-muted);
-}
-
-.du-note {
-  color: var(--du-held);
-}
-
-/* ── the strips ───────────────────────────────────────────────────────────────────────────── */
-
-.du-strips {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-columns: 22px;
-  grid-auto-columns: minmax(0, 1fr);
-  align-items: end;
-  padding: 0.6rem 0.25rem 0.5rem;
-}
-
-@media (min-width: 720px) {
-  .du-strips {
-    grid-template-columns: 36px;
-    padding-inline: 0.75rem;
-  }
-}
-
-.du-scale svg {
-  display: block;
-  width: 100%;
-  height: var(--du-travel);
-  overflow: visible;
-}
-
-.du-scale text {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  fill: var(--du-faint);
-}
-
-.du-strip {
-  display: flex;
-  flex-direction: column;
+.du-key {
+  display: inline-flex;
+  flex: none;
   align-items: center;
-  min-width: 0;
-}
-
-.du-name {
-  /* The longest name a strip may carry (STRIP_MAX, fourteen characters) on one line at the largest size:
-     14 × (0.6 + 0.06) em × 13 px ≈ 120 px. At 6.7rem POWER & MONEY broke in two on wide screens, and the
-     map's WAR & VIOLENCE would have too (2026-11-02). */
-  height: 7.6rem;
-  margin: 0 0 0.25rem;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: clamp(11px, 1.15vw, 13px);
-  line-height: 1.15;
-  letter-spacing: 0.06em;
-  color: var(--du-muted);
-}
-
-.du-strip[data-rest] .du-name {
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #a19d92;
+  border-top-color: #bdb9ae;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #f7f5ef, #e2dfd6);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #aeaa9f,
+    0 4px 5px -1px rgb(0 0 0 / 0.28);
   color: var(--du-ink);
+  font: 500 14px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.du-strip[data-held] .du-name,
-.du-strip[data-held] .du-print {
-  color: var(--du-held);
+.du-key:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fffefb, #eae7de);
 }
 
-.du-print {
-  height: 1.1rem;
-  margin: 0 0 0.3rem;
-  font-size: 10px;
-  color: var(--du-faint);
+/* Sound comes first, so while it is off its key is made of the stuff of the caps. */
+.du-key[data-first] {
+  border-color: #1b1a18;
+  background: linear-gradient(180deg, #45433f, #262523);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 2px 0 #131211,
+    0 4px 5px -1px rgb(0 0 0 / 0.4);
+  color: #fbf9f2;
+}
+
+.du-key[data-first]:hover:not(:disabled) {
+  background: linear-gradient(180deg, #55524d, #302f2c);
+}
+
+/* Pressed, or doing what it was pressed for: the key stays down and its edge is lit. */
+.du-key:active:not(:disabled),
+.du-key[data-on] {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #d9d6cc, #e6e3da);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.22);
+}
+
+.du-key[data-on] {
+  border-bottom: 3px solid var(--du-front-plate);
+}
+
+.du-key:disabled {
+  color: #6b675e;
+  cursor: default;
+}
+
+.du-date {
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: var(--du-glass-top);
+  box-shadow: inset 0 1px 4px #000, 0 1px 0 rgb(255 255 255 / 0.7);
+  color: var(--du-words);
+  font: 500 14px/28px var(--du-print-type);
+  letter-spacing: 0.015em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-/* A narrow strip has no room for it: the caption says the same of whatever is held. */
-@media (max-width: 719px) {
-  .du-print {
-    display: none;
+/* What the scale is a scale of, engraved where there is room for it. */
+.du-legend {
+  display: none;
+  flex: 1;
+  margin: 0;
+  color: var(--du-engraved);
+  font: 500 15px/1 var(--du-print-type);
+  letter-spacing: 0.015em;
+}
+
+@container ducking (min-width: 760px) {
+  .du-legend {
+    display: block;
   }
 }
 
-.du-fader {
-  width: 100%;
-  touch-action: none;
-  cursor: grab;
-  outline-offset: 2px;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+/* ── the glass: the mix, to read ──────────────────────────────────────────────────────────── */
+
+.du-glass {
+  /* On a low screen the rows pass under it, so that the sentence stays in sight of the hand that holds it. */
+  position: sticky;
+  top: var(--du-top);
+  z-index: 4;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: var(--du-glass);
+  border-radius: 9px;
+  background: linear-gradient(180deg, var(--du-glass-top), var(--du-glass-low));
+  box-shadow:
+    inset 0 2px 9px #000,
+    inset 0 0 0 1.5px #060706,
+    0 1px 0 rgb(255 255 255 / 0.75);
+  color: var(--du-words);
 }
 
-.du-fader:active {
-  cursor: grabbing;
+.du-view {
+  position: relative;
+  padding: 7px 13px 5px;
+  overflow: hidden;
+  border-radius: 9px 9px 0 0;
 }
 
-.du-fader:focus {
-  outline: none;
+/* A window stands somewhere behind you. */
+.du-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, rgb(255 255 255 / 0.075) 0 22%, transparent 22.3%);
+  pointer-events: none;
 }
 
-.du-fader:focus-visible {
-  outline: 1px solid var(--du-held);
+/* Every voice of the crowd has a row of its own, so no two can print over each other. A label stands where its words put it,
+   between the two edges, and only one that is longer than the glass is cut. */
+.du-words {
+  position: absolute;
+  inset: 5px 13px 3px;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  justify-items: start;
 }
 
-.du-fader svg {
+.du-word {
+  position: relative;
+  left: calc(var(--du-x, 0) * 100%);
+  max-width: 100%;
+  overflow: hidden;
+  transform: translateX(calc(var(--du-x, 0) * -100%));
+  font: 400 clamp(11.5px, calc(var(--du-glass) * 0.083), 15px) / 1.2 var(--font-mono);
+  color: var(--du-words);
+  opacity: var(--du-ink-a, 0.85);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.16s linear;
+}
+
+.du-lines {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+}
+
+.du-line {
+  margin: 0;
+  color: #fff;
+  opacity: var(--du-ink-a, 0);
+  text-wrap: balance;
+}
+
+.du-line[hidden] {
+  display: none;
+}
+
+.du-who {
   display: block;
-  width: 100%;
-  height: var(--du-travel);
-  overflow: visible;
+  height: 20px;
+  font: 600 14px/16px var(--du-print-type);
+  letter-spacing: 0.03em;
+  color: var(--du-words);
+}
+
+.du-who::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 1.5px;
+  background: var(--du-front-glass);
+}
+
+.du-said {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 500 var(--du-type, 18px) / 1.2 var(--font-sans);
+  letter-spacing: -0.008em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--du-rows, 5);
+}
+
+/* Two hands, two sentences: each keeps its share of the glass, with its name run in. */
+.du-view[data-many] .du-line {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 500 var(--du-type, 14px) / 1.2 var(--font-sans);
+  text-wrap: wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--du-rows, 3);
+}
+
+.du-view[data-many] .du-line[hidden] {
+  display: none;
+}
+
+.du-view[data-many] .du-who {
+  display: inline;
+  margin-right: 0.55em;
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.du-view[data-many] .du-said {
+  display: inline;
+}
+
+.du-caption {
+  min-height: 26px;
+  margin: 0;
+  padding: 0 13px;
+  border-top: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 0 0 9px 9px;
+  background: rgb(255 255 255 / 0.025);
+  color: var(--du-quiet);
+  font: 500 14px/25px var(--du-print-type);
+  letter-spacing: 0.012em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The only instruction on the desk, on a bit of the same tape. It comes off with the first touch. */
+.du-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 36px;
+  margin: 0;
+  padding: 4px 16px 3px;
+  background: linear-gradient(90deg, #ece7d8, #f6f2e6 14% 84%, #e9e4d3);
+  clip-path: polygon(0 0, 2% 22%, 0 48%, 1.6% 74%, 0 100%, 100% 100%, 98.2% 78%, 100% 52%, 98.4% 26%, 100% 0);
+  transform: rotate(-2.2deg);
+  color: #22211f;
+  font: 400 20px/1.1 var(--du-hand-type);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+}
+
+.du-room[data-touched] .du-hint,
+.du-desk[data-playing] .du-hint {
+  visibility: hidden;
+  opacity: 0;
+  transform: rotate(3deg) translate(14px, 10px);
+}
+
+.du-hint [data-standing] {
+  display: none;
+}
+
+/* ── the faders ───────────────────────────────────────────────────────────────────────────── */
+
+.du-strips {
+  position: relative;
+  margin-top: 8px;
+  padding-top: 16px;
+  /* A rail reaches past the edge as its cap goes up; without this the page could be pushed sideways. */
+  overflow-x: clip;
+}
+
+/* the tape, torn off at both ends */
+.du-strips::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  bottom: -3px;
+  left: 0;
+  width: var(--du-names);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgb(120 100 60 / 0.045) 9px 10px),
+    linear-gradient(90deg, #e9e4d3, #f6f2e6 12% 86%, #ece7d8);
+  clip-path: polygon(0 0, 7% 0.5%, 15% 0, 28% 0.7%, 41% 0, 57% 0.6%, 70% 0, 86% 0.7%, 100% 0, 100% 100%, 88% 99.4%, 72% 100%, 55% 99.3%, 39% 100%, 22% 99.4%, 9% 100%, 0 99.5%);
+}
+
+/* the scale, engraved once for all of them */
+.du-marks {
+  position: absolute;
+  inset: 0 calc(var(--du-prints) + 8px) 0 calc(var(--du-names) + 10px);
+  pointer-events: none;
+}
+
+.du-marks b {
+  position: absolute;
+  top: 0;
+  left: calc(var(--du-cap-length) / 2 + var(--du-p) * (100% - var(--du-cap-length)));
+  transform: translateX(-50%);
+  color: var(--du-engraved);
+  font: 500 12px/14px var(--du-print-type);
+  white-space: nowrap;
+}
+
+.du-marks b::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--du-row) * 14 + 12px);
+  background: rgb(0 0 0 / 0.13);
+  box-shadow: 1px 0 0 rgb(255 255 255 / 0.4);
+}
+
+.du-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--du-names) minmax(0, 1fr) var(--du-prints);
+  align-items: center;
+  height: var(--du-row);
+}
+
+.du-strip[data-rest] {
+  --du-cap-width: min(27px, calc(var(--du-row) + 1px));
+  height: calc(var(--du-row) + 4px);
+  margin-top: 8px;
+}
+
+.du-name {
+  position: relative;
+  justify-self: start;
+  margin-left: 9px;
+  color: #22211f;
+  font: 400 19px/1.15 var(--du-hand-type);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transform: rotate(var(--du-tilt, -0.6deg));
+}
+
+.du-strip:nth-child(3n) { --du-tilt: 0.8deg; }
+.du-strip:nth-child(4n) { --du-tilt: -1.2deg; }
+.du-strip:nth-child(5n) { --du-tilt: 0.4deg; }
+.du-strip:nth-child(7n) { --du-tilt: -0.9deg; }
+
+/* A name that is picked out keeps its ink and is underlined with a marker. */
+.du-name::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  bottom: -1px;
+  left: -3px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--du-front-plate);
+  transform: rotate(-0.8deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.14s ease-out;
+}
+
+.du-strip[data-front] .du-name::after {
+  transform: rotate(-0.8deg) scaleX(1);
+}
+
+.du-print {
+  justify-self: end;
+  color: var(--du-ink);
+  font: 500 13px/1 var(--du-print-type);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.du-strip[data-front] .du-print {
+  font-weight: 600;
+}
+
+.du-way {
+  position: relative;
+  height: 100%;
+  margin: 0 8px 0 10px;
+  border-radius: 6px;
+  cursor: ew-resize;
+  /* The page scrolls the other way: only the cap itself keeps a finger from the first moment (figure.ts, intentOf). */
+  touch-action: pan-y;
 }
 
 .du-slot {
-  fill: #000;
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 0;
+  left: 0;
+  height: 7px;
+  border-radius: 4px;
+  background: #121110;
+  box-shadow: inset 0 2px 3px #000, 0 1px 0 rgb(255 255 255 / 0.75);
 }
 
-.du-tick {
-  stroke: var(--du-tick);
-  stroke-width: 1;
+/* A ladder of lights in a window of its own, so that an unlit one is dark. */
+.du-ladder {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 5px;
+  border-radius: 2.5px;
+  background: linear-gradient(90deg, #171613 0 1px, var(--du-unlit) 1px calc(100% - 1px), #171613 calc(100% - 1px)) 0 0 / calc(100% / 24) 100%;
+  overflow: hidden;
 }
 
-.du-meter {
-  fill: var(--du-muted);
+.du-ladder i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #171613 0 1px, var(--du-light) 1px calc(100% - 1px), #171613 calc(100% - 1px)) 0 0 / calc(100% / 24) 100%;
+  clip-path: inset(0 calc(100% - var(--du-lit, 0) * 100%) 0 0);
+}
+
+.du-strip[data-front] .du-ladder {
+  --du-light: var(--du-front-glass);
+}
+
+/* The rail is as long as the way a cap can travel, so it moves by its own length and the cap sits at its foot. */
+.du-rail {
+  position: absolute;
+  inset: 0 var(--du-cap-length) 0 0;
+  transform: translateX(calc(var(--du-p) * 100%));
+  pointer-events: none;
+  will-change: transform;
 }
 
 .du-cap {
-  fill: var(--du-ink);
+  position: absolute;
+  top: calc(50% - var(--du-cap-width) / 2 - 2.5px);
+  left: 0;
+  width: var(--du-cap-length);
+  height: var(--du-cap-width);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #5b5954 0 4%, #3f3d3a 5% 20%, #2d2c29 21% 44%, #f6f3ea 46% 54%, #262523 56% 80%, #1b1a18 81%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 #000,
+    0 4px 5px -1px rgb(0 0 0 / 0.55),
+    0 1px 1px rgb(0 0 0 / 0.5);
+  pointer-events: auto;
+  touch-action: none;
 }
 
-.du-cap-line {
-  fill: var(--du-panel);
+/* what a finger may miss it by */
+.du-cap::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--du-cap-width) - var(--du-row)) / 2) -7px;
 }
 
-.du-strip[data-held] .du-cap,
-.du-strip[data-held] .du-meter {
-  fill: var(--du-held);
+.du-strip[data-front] .du-cap {
+  background: linear-gradient(90deg, #f3a06c 0 4%, #e2691f 5% 20%, #d2571a 21% 44%, #fff 46% 54%, #b8410e 56% 80%, #97350b 81%);
+}
+
+.du-way:focus-visible,
+.du-key:focus-visible {
+  outline: 2px solid var(--du-ink);
+  outline-offset: 2px;
+}
+
+.du-way:focus:not(:focus-visible),
+.du-way[data-hand] {
+  outline: none;
 }
 
 /* ── the transport ────────────────────────────────────────────────────────────────────────── */
@@ -292,75 +590,44 @@
 .du-transport {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  padding: 0.5rem 0.75rem 0.25rem;
-  border-top: 1px solid var(--du-line);
+  gap: 10px 8px;
+  margin-top: 14px;
 }
 
-.du-key {
-  display: inline-flex;
-  flex: none;
-  white-space: nowrap;
-  align-items: center;
-  gap: 0.4rem;
-  height: 2rem;
-  padding: 0 0.7rem;
-  background: transparent;
-  border: 1px solid var(--du-tick);
-  border-radius: 4px;
-  color: var(--du-ink);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
+.du-transport .du-key {
+  flex: 1 1 0;
 }
 
-.du-key:hover:not(:disabled) {
-  border-color: var(--du-muted);
-}
-
-.du-key:focus-visible {
-  outline: 1px solid var(--du-held);
-  outline-offset: 2px;
-}
-
-.du-key:disabled {
-  color: var(--du-faint);
-  cursor: default;
-}
-
-.du-key[data-primary] {
-  background: var(--du-ink);
-  border-color: var(--du-ink);
-  color: var(--du-panel);
-}
-
+/* The whole record behind a window: how much of each week the fields held, and where the desk stands in it. */
 .du-record {
   position: relative;
-  flex: 1 1 10rem;
-  height: 2rem;
-  min-width: 8rem;
+  flex: 1 0 100%;
+  height: 40px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, var(--du-glass-top), var(--du-glass-low));
+  box-shadow: inset 0 2px 6px #000, 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
 .du-record svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 5px 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 10px);
+  overflow: visible;
 }
 
 .du-lane {
-  fill: var(--du-tick);
+  fill: rgb(223 232 225 / 0.3);
 }
 
-/* What "last week" covers of the record. */
+/* what "Last week" covers of it */
 .du-lane-week {
-  stroke: var(--du-muted);
+  stroke: var(--du-light);
   stroke-width: 2;
 }
 
 .du-head {
-  stroke: var(--du-ink);
+  stroke: var(--du-light);
   stroke-width: 1.5;
 }
 
@@ -374,42 +641,317 @@
   cursor: ew-resize;
 }
 
-.du-date {
-  margin: 0;
-  font-size: 12px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+.du-record:has(:focus-visible) {
+  outline: 2px solid var(--du-ink);
+  outline-offset: 2px;
 }
 
-.du-faint {
-  color: var(--du-faint);
+/* ── under the desk, on the page's own ground ─────────────────────────────────────────────── */
+
+.du-under {
+  margin-top: 0.9rem;
+  font: 400 11px/1.5 var(--font-mono);
+  color: var(--color-fg-faint);
 }
 
-@media (max-width: 399px) {
-  .du-count {
-    display: none;
-  }
-}
-
-.du-fresh {
+.du-under p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.1rem 1.25rem;
-  margin: 0.35rem 0.75rem 0;
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--du-muted);
+  min-height: 1.5em;
+  margin: 0;
 }
 
-.du-fresh [data-late] {
-  color: var(--du-ink);
+.du-under [data-late] {
+  color: var(--color-fg);
 }
 
-.du-spent {
-  min-height: 1.1rem;
-  margin: 0.15rem 0.75rem 0;
-  font-size: 11px;
-  color: var(--du-faint);
+/* ── the narrowest phones ─────────────────────────────────────────────────────────────────── */
+
+@container ducking (max-width: 334px) {
+  .du-desk {
+    --du-names: 88px;
+    --du-prints: 45px;
+  }
+
+  .du-name {
+    margin-left: 6px;
+    font-size: 17px;
+  }
+
+  .du-count {
+    display: none;
+  }
+
+  .du-caption {
+    min-height: 34px;
+    padding-block: 2px;
+    font-size: 13px;
+    line-height: 15px;
+  }
+}
+
+/* ── a tablet: the same, with more of everything ──────────────────────────────────────────── */
+
+@container ducking (min-width: 620px) {
+  .du-desk {
+    --du-cap-length: 42px;
+    --du-cap-width: 27px;
+    --du-names: 134px;
+    --du-prints: 68px;
+    --du-row: clamp(28px, calc((var(--du-room) - var(--du-glass) - 118px) / 14), 42px);
+    margin-inline: 0;
+    padding: 14px;
+  }
+
+  .du-strip[data-rest] {
+    --du-cap-width: 33px;
+  }
+
+  .du-name {
+    margin-left: 13px;
+    font-size: 24px;
+  }
+
+  .du-print {
+    font-size: 15px;
+  }
+
+  .du-marks b {
+    font-size: 13px;
+  }
+
+  .du-transport {
+    flex-wrap: nowrap;
+  }
+
+  .du-transport .du-key {
+    flex: 0 0 auto;
+    min-width: 128px;
+  }
+
+  .du-record {
+    flex: 1 1 auto;
+    margin-left: 6px;
+  }
+}
+
+/* ── standing faders: a wide screen ───────────────────────────────────────────────────────── */
+
+@container ducking (min-width: 1100px) {
+  .du-desk {
+    --du-axis: y;
+    --du-cap-length: 46px;
+    --du-cap-width: 36px;
+    --du-glass: clamp(150px, calc(var(--du-room) * 0.24), 250px);
+    --du-travel: clamp(210px, calc(var(--du-room) - var(--du-glass) - 262px), 330px);
+
+    margin-inline: 0;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .du-bar {
+    margin-bottom: 12px;
+  }
+
+  .du-date {
+    padding-inline: 12px;
+    font-size: 15px;
+    line-height: 32px;
+  }
+
+  .du-glass {
+    position: relative;
+    top: auto;
+  }
+
+  .du-view {
+    padding: 12px 26px 8px;
+  }
+
+  .du-words {
+    inset: 8px 26px 5px;
+  }
+
+  .du-who {
+    height: 20px;
+    font-size: 16px;
+  }
+
+  .du-caption {
+    padding-inline: 26px;
+    font-size: 15px;
+    line-height: 29px;
+  }
+
+  .du-hint {
+    right: 30px;
+    bottom: 48px;
+    padding: 6px 24px 5px;
+    font-size: 26px;
+  }
+
+  .du-hint [data-lying] {
+    display: none;
+  }
+
+  .du-hint [data-standing] {
+    display: inline;
+  }
+
+  .du-strips {
+    display: grid;
+    grid-template-columns: 38px repeat(13, minmax(0, 1fr)) minmax(0, 1.35fr);
+    margin-top: 14px;
+    padding-top: 0;
+  }
+
+  .du-strips::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 26px;
+    width: auto;
+    height: 38px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 9px, rgb(120 100 60 / 0.045) 9px 10px),
+      linear-gradient(180deg, #e9e4d3, #f6f2e6 14% 84%, #ece7d8);
+    clip-path: polygon(0 0, 0.4% 9%, 0 22%, 0.5% 38%, 0 55%, 0.4% 72%, 0 88%, 0.3% 100%, 100% 100%, 99.6% 86%, 100% 70%, 99.5% 52%, 100% 33%, 99.6% 17%, 100% 0);
+  }
+
+  .du-marks {
+    inset: 24px 0 46px;
+  }
+
+  .du-marks b {
+    top: auto;
+    bottom: calc(var(--du-cap-length) / 2 + var(--du-p) * (100% - var(--du-cap-length)));
+    left: 0;
+    width: 32px;
+    transform: translateY(50%);
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .du-marks b::after {
+    top: 50%;
+    left: 38px;
+    width: calc(100cqi - 76px);
+    height: 1px;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
+  }
+
+  .du-strip,
+  .du-strip[data-rest] {
+    grid-template-rows: 24px var(--du-travel) 46px;
+    grid-template-columns: none;
+    justify-items: center;
+    height: auto;
+    margin: 0;
+  }
+
+  .du-strip:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .du-strip[data-rest] {
+    --du-cap-width: 58px;
+  }
+
+  /* a groove between the fields and the crowd */
+  .du-strip[data-rest]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 52px;
+    left: 0;
+    width: 2px;
+    background: rgb(0 0 0 / 0.17);
+    box-shadow: 1px 0 0 rgb(255 255 255 / 0.55);
+  }
+
+  .du-print {
+    grid-row: 1;
+    align-self: start;
+    justify-self: center;
+    font-size: 15px;
+  }
+
+  .du-way {
+    grid-row: 2;
+    width: 58px;
+    height: auto;
+    margin: 0;
+    align-self: stretch;
+    cursor: ns-resize;
+    touch-action: none;
+  }
+
+  .du-name {
+    grid-row: 3;
+    align-self: center;
+    justify-self: center;
+    margin: 8px 0 0;
+    font-size: clamp(15px, 1.46cqi, 21px);
+  }
+
+  .du-slot {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: auto;
+    box-shadow: inset 0 2px 3px #000, 1px 0 0 rgb(255 255 255 / 0.55), 0 1px 0 rgb(255 255 255 / 0.75);
+  }
+
+  .du-ladder {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 6px;
+    height: auto;
+    background: linear-gradient(180deg, #171613 0 1px, var(--du-unlit) 1px calc(100% - 1px), #171613 calc(100% - 1px)) 0 0 / 100% calc(100% / 24);
+  }
+
+  .du-ladder i {
+    background: linear-gradient(180deg, #171613 0 1px, var(--du-light) 1px calc(100% - 1px), #171613 calc(100% - 1px)) 0 0 / 100% calc(100% / 24);
+    clip-path: inset(calc(100% - var(--du-lit, 0) * 100%) 0 0 0);
+  }
+
+  .du-rail {
+    inset: var(--du-cap-length) 0 0;
+    transform: translateY(calc(var(--du-p) * -100%));
+  }
+
+  .du-cap {
+    top: auto;
+    bottom: 0;
+    left: calc(50% - var(--du-cap-width) / 2);
+    width: var(--du-cap-width);
+    height: var(--du-cap-length);
+    border-radius: 5px;
+    background: linear-gradient(180deg, #6a6862 0 3%, #45433f 4% 20%, #2e2d2a 21% 45%, #f6f3ea 47% 53%, #262523 55% 80%, #1a1917 81%);
+    box-shadow:
+      inset 1px 0 0 rgb(255 255 255 / 0.25),
+      inset -1px 0 0 rgb(0 0 0 / 0.5),
+      0 9px 9px -2px rgb(0 0 0 / 0.5),
+      0 2px 2px rgb(0 0 0 / 0.5);
+  }
+
+  .du-cap::before {
+    inset: -6px -8px;
+  }
+
+  .du-strip[data-front] .du-cap {
+    background: linear-gradient(180deg, #f3a06c 0 3%, #e2691f 4% 20%, #d2571a 21% 45%, #fff 47% 53%, #b8410e 55% 80%, #97350b 81%);
+  }
+
+  .du-transport {
+    margin-top: 16px;
+  }
 }
 
 /* ── the page around it ───────────────────────────────────────────────────────────────────── */
@@ -430,7 +972,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .du-word {
-    display: none;
+  .du-word,
+  .du-hint,
+  .du-name::after {
+    transition: none;
   }
 }

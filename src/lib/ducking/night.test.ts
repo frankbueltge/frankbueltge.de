@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { countTest } from '@/lib/reading/attention'
 import { readNight } from './desk-data'
 import type { Round } from './round'
-import { placeOf } from './voices'
+import { firstWords } from './voices'
 
 const rounds = Object.values(import.meta.glob('../../data/ducking/rounds/*.json', { eager: true, import: 'default' })) as Round[]
 const night = readNight()
@@ -118,11 +118,7 @@ describe('the crowd', () => {
     for (const q of crowd.cues) expect(fields.some((names) => names(q.text)), q.text).toBe(false)
   })
 
-  it('places a label the same way every time, inside the screen', () => {
-    for (const cue of crowd.cues) {
-      const [x, y] = placeOf(cue)
-      expect(x >= 0 && x < 1 && y >= 0 && y < 1, cue.text).toBe(true)
-      expect(placeOf(cue)).toEqual([x, y])
-    }
+  it('puts words on every row of the glass before a script runs', () => {
+    for (const words of firstWords(crowd)) expect(words).not.toBe('')
   })
 })
