@@ -443,7 +443,7 @@ describe('the desk of Ducking wears the globe’s ember, on surfaces of its own'
   const glass = ['glass-top', 'glass-low'].map(token)
 
   it('takes both steps from the record, by surface instead of by theme', () => {
-    const ember = paletteById('globe-voices').slots.at(-1)!
+    const ember = paletteById('globe-voices')!.slots.at(-1)!
     expect([token('front-plate'), token('front-glass')]).toEqual([ember.light, ember.dark])
   })
 
