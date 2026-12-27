@@ -100,7 +100,8 @@ const rows = round.channels.map((channel, c) => {
       speaks: entries of the web’s charts that named a field, one at a time, each on a day it was counted, read by that field’s
       voice. Most are headlines; some are questions from a prediction market or titles of encyclopedia pages. A field gets as
       many of them as its share of the week gave it, so you hear it by how often it speaks. The second button does
-      the same for every day since {ledger.days[0]}, in about a minute and a half. The crowd is held back for this, because under
+      the same for every day since {ledger.days[0]}, in about a minute and a half: it runs past the days and stands still on
+      one while its entries are read. The crowd is held back for this, because under
       it you could not hear anything change. It is the one thing on this desk that a machine holds for you, and it lets go when
       the run ends or when your hand touches a fader.
     </p>
@@ -150,8 +151,9 @@ const rows = round.channels.map((channel, c) => {
       The faders lie on a phone and stand on a wide screen; the scale is the same. It is logarithmic, with the loud end of the
       travel stretched, as on any desk, because that is where a channel can be heard. Each mark is ten times the one before it,
       and the numbers are percent. A channel’s share is its share of the power of the mix: a field at one percent stands twenty
-      decibels under the whole. That is why the quiet end of a fader’s travel is silent. The lights beside a fader show how
-      loud its channel is at that moment, and go dark when its voice pauses. One thing cannot be read off a fader: as your hand
+      decibels under the whole. That is why the quiet end of a fader’s travel is silent. With the sound on, the lights beside
+      a fader show how loud its channel is at that moment, and go dark when its voice pauses; with the sound off they show who is
+      speaking. One thing cannot be read off a fader: as your hand
       raises a field, the crowd also blurs, the way a room does when you listen closely to one person.
     </p>
   </section>

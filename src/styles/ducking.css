@@ -145,7 +145,7 @@
   cursor: pointer;
 }
 
-.du-key:hover:not(:disabled) {
+.du-key:hover {
   background: linear-gradient(180deg, #fffefb, #eae7de);
 }
 
@@ -160,12 +160,12 @@
   color: #fbf9f2;
 }
 
-.du-key[data-first]:hover:not(:disabled) {
+.du-key[data-first]:hover {
   background: linear-gradient(180deg, #55524d, #302f2c);
 }
 
 /* Pressed, or doing what it was pressed for: the key stays down and its edge is lit. */
-.du-key:active:not(:disabled),
+.du-key:active,
 .du-key[data-on] {
   transform: translateY(2px);
   background: linear-gradient(180deg, #d9d6cc, #e6e3da);
@@ -176,9 +176,8 @@
   border-bottom: 3px solid var(--du-front-plate);
 }
 
-.du-key:disabled {
+.du-key[aria-busy='true'] {
   color: #5c584f;
-  cursor: default;
 }
 
 .du-date {
@@ -509,6 +508,8 @@
   margin: 0 8px 0 10px;
   border-radius: 6px;
   cursor: ew-resize;
+  /* A keyboard that walks through the faders brings each one out from under the glass. */
+  scroll-margin-block: calc(var(--du-top) + var(--du-glass) + 12px) 12px;
   /* The page scrolls the other way: only the cap itself keeps a finger from the first moment (figure.ts, intentOf). */
   touch-action: pan-y;
 }

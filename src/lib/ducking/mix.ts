@@ -129,13 +129,22 @@ export type RunId = 'week' | 'whole'
 /** Seconds the faders take from one day to the next while the desk plays. A day shorter than this is all glide. */
 export const GLIDE_SECONDS = 1.2
 
+/** A day shorter than this is only passed on the way to another. */
+const SEEN_SECONDS = 0.7
+
 /** Where a run through the days stands after `t` seconds, given the second each day begins at: the day it has reached, how
  *  far through that day it is, and the shares its faders glide through on their way from the day before, until they rest on
- *  this one. What lies between two days is the path of the motion, not a measurement; the desk prints the day's own share. */
-export function runAt(rows: readonly (readonly number[])[], t: number, at: readonly number[], seconds: number): { d: number; through: number; shares: number[] } {
+ *  this one. What lies between two days is the path of the motion, not a measurement; the desk prints the day's own share.
+ *  For a reader who asked for less motion nothing glides, and the desk waits on the last day that stayed long enough to be read. */
+export function runAt(rows: readonly (readonly number[])[], t: number, at: readonly number[], seconds: number, still = false): { d: number; through: number; shares: number[] } {
+  const length = (d: number) => (at[d + 1] ?? seconds) - at[d]!
   let d = rows.length - 1
   while (d > 0 && at[d]! > t) d--
-  const lasts = (at[d + 1] ?? seconds) - at[d]!
+  if (still) {
+    while (d > 0 && length(d) < SEEN_SECONDS) d--
+    return { d, through: 0, shares: [...rows[d]!] }
+  }
+  const lasts = length(d)
   const into = Math.max(0, t - at[d]!)
   const f = Math.min(1, into / Math.min(lasts, GLIDE_SECONDS))
   const from = rows[Math.max(0, d - 1)]!
