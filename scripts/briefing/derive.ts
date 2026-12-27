@@ -1,10 +1,12 @@
 // scripts/briefing/derive.ts — brings the newest checked briefing into the site (2026-11-01).
-// Usage: npx tsx scripts/briefing/derive.ts [--from <briefing.json>]
+// Usage: npx tsx scripts/briefing/derive.ts [--part reading|ducking] [--from <briefing.json>]
 //
 // Finds the newest `briefings/after-cycle-NNN.json` in research-ecology, pinned to its commit, and
-// writes a round of Third Reading, a round of Ducking and the watchlist. Does nothing when both rounds
-// stand. A file that breaks a rule writes nothing and fails the run, and the old rounds stay up.
-// Prints `round=<id>` to GITHUB_OUTPUT when it wrote one: the workflow then renders the voices.
+// writes a round of Third Reading with the watchlist (part `reading`), a round of Ducking (part `ducking`),
+// or both. Does nothing when what was asked for stands. A file that breaks a rule writes nothing and fails
+// the run, and the old rounds stay up. Prints `round=<id>` to GITHUB_OUTPUT when it wrote one.
+// The parts are apart since 2026-12-27: written and committed together, one red test on Ducking's
+// recordings had kept Third Reading and the watchlist five weeks behind as well.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { briefingProblems, type Briefing } from '../../src/lib/briefing/briefing'
@@ -52,10 +54,16 @@ const { briefing, sha } = fromFlag > 0
   ? { briefing: read<Briefing>(process.argv[fromFlag + 1]!), sha: 'main' }
   : await newest()
 
+const partFlag = process.argv.indexOf('--part')
+const part = partFlag > 0 ? process.argv[partFlag + 1] : 'both'
+if (part !== 'reading' && part !== 'ducking' && part !== 'both') throw new Error(`--part is reading or ducking, not ${part}`)
+
 const readingPath = `src/data/reading/rounds/${briefing.id}.json`
 const duckingPath = `src/data/ducking/rounds/${briefing.id}.json`
-if (existsSync(readingPath) && existsSync(duckingPath)) {
-  console.log(`[briefing] ${briefing.id} stands on the site, nothing to do`)
+const wantsReading = part !== 'ducking' && !existsSync(readingPath)
+const wantsDucking = part !== 'reading' && !existsSync(duckingPath)
+if (!wantsReading && !wantsDucking) {
+  console.log(`[briefing] ${briefing.id} stands on the site, nothing to do (${part})`)
   process.exit(0)
 }
 const beside = fromFlag > 0 ? dirname(process.argv[fromFlag + 1]!) : null
@@ -67,9 +75,8 @@ if (problems.length) {
 }
 
 const url = `https://github.com/${REPO}/blob/${sha}/briefings/${briefing.id}.md`
-const readingTemplate = read<ReadingRound>('src/data/reading/rounds/after-cycle-010.json')
-const duckingTemplate = read<DuckingRound>('src/data/ducking/rounds/after-cycle-011.json')
-if (!existsSync(readingPath)) {
+if (wantsReading) {
+  const readingTemplate = read<ReadingRound>('src/data/reading/rounds/after-cycle-010.json')
   write(readingPath, toReadingRound(briefing, url, readingTemplate))
   // A static list, because the Pages Functions' bundler knows no glob (src/lib/reading/rounds.ts).
   const list = 'src/lib/reading/rounds.ts'
@@ -78,9 +85,12 @@ if (!existsSync(readingPath)) {
     .replace(/(import afterCycle\d+ from [^\n]+\n)(?!import afterCycle)/, `$1import ${name} from '../../data/reading/rounds/${briefing.id}.json'\n`)
     .replace(/validRounds\(\[([^\]]*)\]\)/, (_, inner: string) => `validRounds([${inner}, ${name} as Round])`)
   writeFileSync(list, source)
+  const watchlist = 'src/data/trending/watchlist.json'
+  write(watchlist, withMatters(briefing, read<WatchEntry[]>(watchlist)))
+  console.log(`[briefing] ${briefing.id}: the round of Third Reading written, watchlist updated`)
 }
-write(duckingPath, toDuckingRound(briefing, url, duckingTemplate))
-const watchlist = 'src/data/trending/watchlist.json'
-write(watchlist, withMatters(briefing, read<WatchEntry[]>(watchlist)))
-console.log(`[briefing] ${briefing.id}: rounds written, watchlist updated`)
+if (wantsDucking) {
+  write(duckingPath, toDuckingRound(briefing, url, read<DuckingRound>('src/data/ducking/rounds/after-cycle-011.json')))
+  console.log(`[briefing] ${briefing.id}: the round of Ducking written`)
+}
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `round=${briefing.id}\n`)

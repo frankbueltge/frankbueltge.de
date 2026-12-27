@@ -147,7 +147,8 @@ const rows = round.channels.map((channel, c) => {
     <p class="kicker mb-3">What the voices read</p>
     <p class="mb-3 leading-relaxed text-fg-muted">
       Every voice here is synthetic, made with an open model on one machine. Each reads where its field stands, from the map, then
-      the briefing’s matters in that field. Every figure was checked against its source on {round.checked}, and where the briefing
+      the first line of each of the briefing’s matters in that field that the map has not told already; the
+      <a class={link} href={round.briefing.url}>briefing</a> says more. Every figure was checked against its source on {round.checked}, and where the briefing
       was out of date or wrong, the voice says what the source says. The faders move every day; the words stay until the next round
       is recorded.
       {behind && <b class="text-fg">The ecology has written a newer briefing since. These are still the words of {round.briefing.written}.</b>}

@@ -5,7 +5,7 @@
 // consent, Ducking its crowd and its fixed channels, the watchlist everything already on it.
 import type { Round as ReadingRound } from '@/lib/reading/round'
 import type { Round as DuckingRound } from '@/lib/ducking/round'
-import type { Briefing } from './briefing'
+import type { Briefing, BriefingLine, BriefingMatter } from './briefing'
 import { FIELDS, type FieldId } from './map'
 
 /** The days of Common Ground a round of Third Reading reads attention over. */
@@ -62,8 +62,33 @@ export function toReadingRound(b: Briefing, url: string, template: ReadingRound)
   }
 }
 
+const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+const DATES = new RegExp(`\\b\\d{1,2}(?:(?: to | and |–)\\d{1,2})? ${MONTH}(?: \\d{4})?\\b|\\b(?:19|20)\\d{2}\\b`, 'g')
+
+/** What a line leads with: its first number that is no date or, where it holds none, its first date. */
+export function leadOf(text: string): string | null {
+  const figure = /(?<![\p{L}\d.,])\d+(?:[.,]\d+)*(?![\p{L}\d])/u.exec(text.replace(DATES, ' '))?.[0]
+  return figure ?? text.match(DATES)?.[0] ?? null
+}
+
+/** The matters a field's voice reads: those the map has not told already. A matter whose first line leads with
+ *  a figure one of the map's lines leads with is the same news twice. */
+const untold = (map: readonly BriefingLine[], matters: readonly BriefingMatter[]): BriefingMatter[] => {
+  const told = new Set(map.map((l) => leadOf(l.text)))
+  return matters.filter((m) => {
+    const lead = leadOf(m.lines[0]!.text)
+    return lead === null || !told.has(lead)
+  })
+}
+
 /** A round of Ducking: one channel per field of the map, the same from round to round, so that a fader can be
- *  read across time. Its voice reads where the field stands, then the briefing's matters in it. Primary sources first. */
+ *  read across time. Its voice reads where the field stands, in the map's own lines, then the first line of each
+ *  of the briefing's matters in it. Primary sources first.
+ *
+ *  Until 2026-12-27 a voice read every line of every matter. The briefings nearly doubled in five weeks, from ten
+ *  minutes of speech to twenty, and the round after cycle 015 was the last one light enough to land. Read this way a
+ *  voice has five lines at most, whatever a briefing grows to, and nobody holds a fader for longer. A matter's later
+ *  lines lean on its first ("Of these …"), so none of them is ever read without it. */
 export function toDuckingRound(b: Briefing, url: string, template: DuckingRound): DuckingRound {
   return {
     $contract: template.$contract,
@@ -72,7 +97,7 @@ export function toDuckingRound(b: Briefing, url: string, template: DuckingRound)
     checked: b.checked.on,
     channels: FIELDS.map((f) => {
       const line = b.map?.find((l) => l.field === f.id)
-      const matters = b.matters.filter((m) => m.field === f.id)
+      const matters = untold(line?.lines ?? [], b.matters.filter((m) => m.field === f.id))
       const sources = [...(line?.sources ?? []), ...matters.flatMap((m) => m.sources)]
       return {
         id: f.id,
@@ -82,7 +107,7 @@ export function toDuckingRound(b: Briefing, url: string, template: DuckingRound)
         ...('exclude' in f ? { exclude: [...f.exclude] } : {}),
         ...('requires' in f ? { requires: [...f.requires] } : {}),
         voice: DESK_VOICES[f.id],
-        lines: [...(line?.lines ?? []), ...matters.flatMap((m) => m.lines)],
+        lines: [...(line?.lines ?? []), ...matters.map((m) => m.lines[0]!)],
         sources: sources
           .filter((s, n) => sources.findIndex((o) => o.url === s.url) === n)
           .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === 'primary' ? -1 : 1))

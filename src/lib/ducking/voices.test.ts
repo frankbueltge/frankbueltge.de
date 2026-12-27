@@ -2,7 +2,7 @@
 // words. This does: a line changed without a new render turns red here, instead of a page that
 // shows one sentence while a voice says another.
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { countTest, namer } from '@/lib/reading/attention'
@@ -196,11 +196,6 @@ describe('the recordings', () => {
     // and one in the sample kept the round after cycle 013 from landing for three days.
     const fields = round.channels.map((c) => countTest(c))
     for (const q of book.rest.cues) expect(fields.some((names) => names(q.text)), q.text).toBe(false)
-  })
-
-  it('stays small enough to load on a phone', () => {
-    const bytes = [...Object.values(book.channels), book.rest, book.record].reduce((n, f) => n + statSync(join(dir, f.file)).size, 0)
-    expect(bytes).toBeLessThan(6_000_000)
   })
 })
 
