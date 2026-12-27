@@ -30,7 +30,9 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
+  # to start the deploy of a run that trending.yml started (the last step)
+  actions: write
 
 concurrency:
   group: ducking-night
@@ -41,10 +43,6 @@ jobs:
     name: Record the crowd and the two runs
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions:
-      contents: write
-      # to start the deploy of a run that trending.yml started (the last step)
-      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
