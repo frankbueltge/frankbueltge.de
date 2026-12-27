@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "deletion": {
     "available": true,
-    "checked_at": "2026-12-26T05:38:53Z",
+    "checked_at": "2026-12-27T05:35:43Z",
     "counts": {
-      "botwall": 17,
+      "botwall": 22,
       "gone_404": 0,
       "gone_410": 0,
       "legal_451": 0,
       "ok": 278,
       "other": 0,
       "server_error": 0,
-      "unreachable": 5
+      "unreachable": 0
     },
     "decided": 278,
     "excluded_unverifiable": 22,
@@ -33,101 +33,104 @@
       "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
       "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
     ],
-    "pool_day": "2026-12-24",
+    "pool_day": "2026-12-25",
     "receipts": [],
-    "sample_drawn_at": "2026-12-25T05:36:34Z",
+    "sample_drawn_at": "2026-12-26T05:35:25Z",
     "sample_size": 300
   },
   "filter_version": "v1",
   "gdg": {
     "available": true,
     "classes": {
-      "reframing": 3668,
-      "replaced": 2653,
-      "trivial": 437,
-      "update": 244
+      "reframing": 2084,
+      "replaced": 1581,
+      "trivial": 325,
+      "update": 134
     },
-    "day": "2026-12-25",
+    "day": "2026-12-26",
     "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
     "register": [
       {
         "added": [
-          "California"
+          "Congress",
+          "Sonia",
+          "Gandhi"
         ],
-        "after": "$200M Nvidia chip theft in California raises fears of wider trafficking operation, national security concerns",
-        "before": "$200M Nvidia chip theft in Inland Empire raises fears of wider trafficking operation, national security concerns",
-        "detected": "2026-12-25T12:47:38Z",
-        "domain": "abc13.com",
+        "after": "Sonia Gandhi: 'Sheer political vendetta by PM-HM duo': Congress as court orders FIR against Sonia Gandhi",
+        "before": "'Sheer political vendetta by PM-HM duo': Cong as court orders FIR against Sonia Gandhi",
+        "detected": "2026-12-26T11:18:05Z",
+        "domain": "newindianexpress.com",
         "removed": [
-          "Inland",
-          "Empire"
+          "Cong"
         ],
-        "similarity": 0.824,
-        "url": "https://abc13.com/story/200m-nvidia-chip-theft-inland-empire-raises-fears-wider-trafficking-operation-national-security-concerns/20174700/",
+        "similarity": 0.875,
+        "url": "https://www.newindianexpress.com/india/2026/Dec/19/sheer-political-vendetta-by-pm-hm-duo-cong-as-court-orders-fir-against-sonia-gandhi",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "UAE",
+          "Condemn"
+        ],
+        "after": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "before": "Qatar Strongly Condemns Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "detected": "2026-12-26T16:34:09Z",
+        "domain": "aawsat.com",
+        "removed": [
+          "Condemns"
+        ],
+        "similarity": 0.8,
+        "url": "https://english.aawsat.com/gulf/5354573-qatar-strongly-condemns-houthi-attack-electrical-load-distribution-station-jazan",
         "weight": 6,
         "window": "1w"
       },
       {
         "added": [
-          "Food",
-          "Bank"
+          "Illinois",
+          "on",
+          "GMA"
         ],
-        "after": "Food Bank of Northern Indiana serves 652 hungry Hoosiers thanks to longtime volunteer staff",
-        "before": "Foodbank of Northern Indiana serves 652 hungry Hoosiers thanks to longtime volunteer staff",
-        "detected": "2026-12-25T07:03:25Z",
-        "domain": "abc57.com",
+        "after": "2027 Grammy Music Educator Award: Blue Island, Illinois teacher Dr. Justin Antos at Eisenhower High School surprised on 'GMA'",
+        "before": "Blue Island music teacher Dr. Justin Antos at Eisenhower High School surprised with 2027 Grammy Music Educator Award",
+        "detected": "2026-12-26T01:18:04Z",
+        "domain": "abc7chicago.com",
         "removed": [
-          "Foodbank"
+          "with",
+          "Music"
         ],
         "similarity": 0.8,
-        "url": "https://www.abc57.com/news/foodbank-of-northern-indiana-serves-652-hungry-hoosiers-thanks-to-longtime-volunteer-staff",
-        "weight": 6,
-        "window": "1w"
-      },
-      {
-        "added": [
-          "JOSTUM"
-        ],
-        "after": "Benue : JOSTUM matriculates 8,923 students for 2026/2027 session - Blueprint Newspapers Limited",
-        "before": "Benue State University matriculates 8,923 students for 2026/2027 session - Blueprint Newspapers Limited",
-        "detected": "2026-12-25T18:32:50Z",
-        "domain": "blueprint.ng",
-        "removed": [
-          "State",
-          "University"
-        ],
-        "similarity": 0.8,
-        "url": "https://blueprint.ng/benue-state-university-matriculates-8923-students-for-2026-2027-session/",
+        "url": "https://abc7chicago.com/post/blue-island-music-teacher-dr-justin-antos-eisenhower-high-school-surprised-2027-grammy-educator-award/20176710/",
         "weight": 6,
         "window": "1w"
       }
     ],
     "status_counts": {
-      "HTTP_REDIRECT": 11685,
-      "PAGE_TEXTCHANGE": 100923,
-      "PAGE_TITLECHANGE": 38199,
-      "UNCHANGED_CONTENT": 647158
+      "HTTP_REDIRECT": 8781,
+      "PAGE_TEXTCHANGE": 69637,
+      "PAGE_TITLECHANGE": 27874,
+      "UNCHANGED_CONTENT": 491583
     },
-    "title_changes_en": 7002,
+    "title_changes_en": 4124,
     "trace": [
       {
-        "bytes_billed": 22020096,
-        "created": "1798263312015",
-        "job_id": "world_gdg_counts_20261225",
+        "bytes_billed": 16777216,
+        "created": "1798349568921",
+        "job_id": "world_gdg_counts_20261226",
         "project": "gen-lang-client-0843427097"
       },
       {
-        "bytes_billed": 200278016,
-        "created": "1798263316201",
-        "job_id": "world_gdg_titles_20261225",
+        "bytes_billed": 149946368,
+        "created": "1798349573340",
+        "job_id": "world_gdg_titles_20261226",
         "project": "gen-lang-client-0843427097"
       }
     ]
   },
-  "generated_at": "2026-12-26T05:38:53Z",
+  "generated_at": "2026-12-27T05:35:43Z",
   "pipeline_version": "0.1.0",
   "register_bound": 3,
-  "sample_committed": "src/data/redaction/world/samples/2026-12-25.json",
+  "sample_committed": "src/data/redaction/world/samples/2026-12-26.json",
   "schema_version": "1",
   "selection_version": "v1"
 }

@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-27",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-27T05:35:43Z",
+    "counts": {
+      "botwall": 22,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 278,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 0
+    },
+    "decided": 278,
+    "excluded_unverifiable": 22,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0136
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0136
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-25",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-26T05:35:25Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2084,
+      "replaced": 1581,
+      "trivial": 325,
+      "update": 134
+    },
+    "day": "2026-12-26",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Congress",
+          "Sonia",
+          "Gandhi"
+        ],
+        "after": "Sonia Gandhi: 'Sheer political vendetta by PM-HM duo': Congress as court orders FIR against Sonia Gandhi",
+        "before": "'Sheer political vendetta by PM-HM duo': Cong as court orders FIR against Sonia Gandhi",
+        "detected": "2026-12-26T11:18:05Z",
+        "domain": "newindianexpress.com",
+        "removed": [
+          "Cong"
+        ],
+        "similarity": 0.875,
+        "url": "https://www.newindianexpress.com/india/2026/Dec/19/sheer-political-vendetta-by-pm-hm-duo-cong-as-court-orders-fir-against-sonia-gandhi",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "UAE",
+          "Condemn"
+        ],
+        "after": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "before": "Qatar Strongly Condemns Houthi Attack on Electrical Load Distribution Station in Jazan Region",
+        "detected": "2026-12-26T16:34:09Z",
+        "domain": "aawsat.com",
+        "removed": [
+          "Condemns"
+        ],
+        "similarity": 0.8,
+        "url": "https://english.aawsat.com/gulf/5354573-qatar-strongly-condemns-houthi-attack-electrical-load-distribution-station-jazan",
+        "weight": 6,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Illinois",
+          "on",
+          "GMA"
+        ],
+        "after": "2027 Grammy Music Educator Award: Blue Island, Illinois teacher Dr. Justin Antos at Eisenhower High School surprised on 'GMA'",
+        "before": "Blue Island music teacher Dr. Justin Antos at Eisenhower High School surprised with 2027 Grammy Music Educator Award",
+        "detected": "2026-12-26T01:18:04Z",
+        "domain": "abc7chicago.com",
+        "removed": [
+          "with",
+          "Music"
+        ],
+        "similarity": 0.8,
+        "url": "https://abc7chicago.com/post/blue-island-music-teacher-dr-justin-antos-eisenhower-high-school-surprised-2027-grammy-educator-award/20176710/",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 8781,
+      "PAGE_TEXTCHANGE": 69637,
+      "PAGE_TITLECHANGE": 27874,
+      "UNCHANGED_CONTENT": 491583
+    },
+    "title_changes_en": 4124,
+    "trace": [
+      {
+        "bytes_billed": 16777216,
+        "created": "1798349568921",
+        "job_id": "world_gdg_counts_20261226",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 149946368,
+        "created": "1798349573340",
+        "job_id": "world_gdg_titles_20261226",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-27T05:35:43Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-26.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
