@@ -33,7 +33,7 @@ export const COMMA = {
     stop: 'Stop',
     freeze: 'Freeze the score',
     unfreeze: 'Let it run',
-    freezeHint: 'The score holds still and its marks link to their entries; the sound plays on.',
+    freezeHint: 'The score holds still, and its marks can be reached with the keyboard too; the sound plays on.',
     status: {
       idle: 'Not listening. The sound starts with your click.',
       loading: 'Loading the organ and the bells…',
@@ -44,7 +44,7 @@ export const COMMA = {
       noRule: 'The day’s counts could not be read, so suspicion stays silent; blockpages still ring.',
     },
     figureLabel:
-      'A live score with eight rows, the newest moment on the right: one row for each of six kinds of page and, below them, one for messengers and one for the ways around a block. A grey band is how many tests of that kind ran in this hour of the counted day; a diamond is a blockpage, with its country; a bar beneath a row is a suspicion, darker the heavier its country’s weight. A dashed line along the top marks a stretch played from the house’s recording. Freeze the score to follow a mark to its entry in OONI Explorer.',
+      'A live score with eight rows, the newest moment on the right: one row for each of six kinds of page and, below them, one for messengers and one for the ways around a block. A grey band is how many tests of that kind ran in this hour of the counted day; a diamond is a blockpage, with its country; a bar beneath a row is a suspicion, darker the heavier its country’s weight. A dashed line along the top marks a stretch played from the house’s recording. Every mark leads to its entry in OONI Explorer; to reach them with the keyboard, freeze the score, or use the list of what was just heard.',
     legend: {
       heading: 'How to read it',
       blockpage: 'a blockpage, a state’s own notice: proof (a bell)',
@@ -52,6 +52,7 @@ export const COMMA = {
       asking: 'how many tests of that kind ran in this hour of the counted day (the organ tone’s loudness)',
       tape: 'a stretch played from the house’s recording, a day in two hours. It plays when OONI, which limits how much it may be asked, does not answer the site; the piece keeps asking and returns to the live tests as soon as it can',
       tapeLabel: 'recording',
+      links: 'Every mark leads to its entry in OONI Explorer, while the score runs too: point at one and the picture waits for you, the sound plays on.',
       deep: 'The two rows below are deeper, slower voices from the same tests: a messenger that could not be reached, and a way around a block that was itself blocked. A country sounds in them at most once in five minutes, with a longer tone, and there is no bell, because these tests know no blockpage.',
       day: 'The counts in use are those of {day} (UTC).',
       colours: 'Colour says what kind of page was asked for:',

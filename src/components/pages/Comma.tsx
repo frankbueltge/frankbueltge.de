@@ -10,22 +10,29 @@
 // each hour of a day and plays them in turn, a day in two hours. This island sorts a block's web tests
 // into the six kinds of page with Citizen Lab's lists, applies the rules of src/lib/comma/rule.ts with the committed
 // counts of a whole day (src/data/comma/day.json), and puts the next seconds on the audio clock, a quarter of a
-// minute ahead, so a hidden tab keeps playing. The score draws what has sounded, the newest on the right; the list
-// beside it holds the last events still, with their links. Every number, colour slot and link comes from
-// src/lib/comma/; this file schedules and draws. The server render is the floor: the rows, the legend, the button
+// minute ahead, so a hidden tab keeps playing. The score draws what has sounded, the newest on the right, and every mark
+// leads to its entry while it runs: the picture waits for whoever points at one, the sound does not
+// (src/lib/comma/hold.ts, 2026-12-27). The list beside it keeps the last events in lines that stay where they are.
+// Every number, colour slot and link comes from src/lib/comma/; this file schedules and draws. The server render is the floor: the rows, the legend, the button
 // and the empty score are real markup before a script runs; nothing sounds until a click asks for it.
 import * as React from 'react'
 
+import CommaFeed from '@/components/comma/CommaFeed'
+import CommaMarks from '@/components/comma/CommaMarks'
+import { hueClass } from '@/components/comma/hue'
 import { CommaSound } from '@/components/comma/sound'
 import dayJson from '@/data/comma/day.json'
 import { decodeTape, deviationsOf, tapeFile, tapeHour, WEB_TEST, type Deviation, type Recording } from '@/lib/comma/block'
 import { BLOCK_MS, blockPlaying, DELAY_MS, hhmm, playedAt, readableFrom, retrySeconds, worldAt } from '@/lib/comma/clock'
-import { GROUPS, hueOf } from '@/lib/comma/groups'
+import { places } from '@/lib/comma/feed'
+import { GROUPS } from '@/lib/comma/groups'
+import { catchUp, FREE, holdAfter, holding } from '@/lib/comma/hold'
 import { countryLink, entryLink } from '@/lib/comma/links'
+import { remembered, type Mark } from '@/lib/comma/mark'
 import { hostOf, testsOf, type Test } from '@/lib/comma/ooni'
 import { panOf } from '@/lib/comma/places'
 import { balance, commaSeconds, dayOf, GAP_SECONDS, ruleOfDay, ruleOfVoice, tideLevel, voiceLevel } from '@/lib/comma/rule'
-import { AUDIBLE_WEIGHT, bellLabelY, dividerY, labelEnd, layoutFor, stagger, TAPE_LABEL_Y, TAPE_LINE_Y, visible, WIDE_SECONDS, weightTier, xOf, yOf } from '@/lib/comma/score'
+import { AUDIBLE_WEIGHT, dividerY, layoutFor, TAPE_LABEL_Y, TAPE_LINE_Y, visible, WIDE_SECONDS, xOf, yOf } from '@/lib/comma/score'
 import { categoryOf, listUrl, parseList, type Lists } from '@/lib/comma/testlists'
 import { rowName, rowOfVoice, ROWS, testLabel, VOICE_FULL_SHARE, VOICE_GAP_SECONDS, VOICE_SILENT_SHARE, VOICE_STRETCH, voiceOfRow, voiceOfTest, VOICES } from '@/lib/comma/voices'
 import { onMotionChange, reducedMotion } from '@/lib/dataviz/runtime'
@@ -61,6 +68,8 @@ export interface CommaWording {
     day: string
     colours: string
     grey: string
+    /** that every mark is a link, and that the picture waits for a pointer */
+    links: string
   }
   feedHeading: string
   feedEmpty: string
@@ -97,23 +106,6 @@ interface Plan {
   slot: number
   source: Source
   items: Planned[]
-}
-
-interface Mark {
-  key: string
-  /** audio-clock seconds */
-  t: number
-  slot: number
-  g: number
-  kind: 'bell' | 'comma'
-  /** the messenger or tool a deeper voice's mark is about; empty for a page */
-  what: string
-  cc: string
-  w: number
-  seconds: number
-  host: string
-  entry: string | null
-  site: string | null
 }
 
 /** From audio-clock second `t` on, the broadcast plays from this source. */
@@ -161,10 +153,6 @@ const standbyOf = (said: unknown): string => {
   const reason = typeof said === 'object' && said !== null ? (said as { standby?: unknown }).standby : null
   return typeof reason === 'string' ? reason : ''
 }
-const hueClass = (g: number): string => {
-  const hue = hueOf(g)
-  return hue === null ? 'cm-kn' : `cm-k${hue}`
-}
 const dayWords = (iso: string): string => {
   const ms = Date.parse(`${iso.slice(0, 10)}T00:00:00Z`)
   if (!Number.isFinite(ms)) return iso
@@ -174,6 +162,8 @@ const dayWords = (iso: string): string => {
 export default function Comma({ wording, id }: CommaProps) {
   const [phase, setPhase] = React.useState<Phase>('idle')
   const [now, setNow] = React.useState(0)
+  /** the list's own clock: it waits for a pointer on the list, the score for one on a mark */
+  const [listNow, setListNow] = React.useState(0)
   const [frozen, setFrozen] = React.useState(false)
   const [marks, setMarks] = React.useState<Mark[]>([])
   const [turns, setTurns] = React.useState<Turn[]>([])
@@ -186,6 +176,11 @@ export default function Comma({ wording, id }: CommaProps) {
   const alive = React.useRef(false)
   const reduced = React.useRef(false)
   const frozenRef = React.useRef(false)
+  const scoreHold = React.useRef(FREE)
+  const listHold = React.useRef(FREE)
+  const panels = React.useRef<HTMLDivElement | null>(null)
+  /** the moments the score and the list show: the sound's own, unless one of them is held */
+  const shown = React.useRef({ score: 0, list: 0 })
   const lists = React.useRef<Lists>({ global: null, byCountry: new Map() })
   const listsAsked = React.useRef(new Set<string>())
   /** the site's clock minus this device's, in milliseconds; the site's clock decides what plays when */
@@ -210,6 +205,8 @@ export default function Comma({ wording, id }: CommaProps) {
   })
   const ticker = React.useRef<ReturnType<typeof setInterval> | undefined>(undefined)
   const serial = React.useRef(0)
+  /** how many sounds the list has shown so far */
+  const listed = React.useRef(0)
 
   const siteNow = (): number => Date.now() + offset.current
   const audioAt = (world: number): number => anchor.current.audio + (world - anchor.current.world) / 1000
@@ -392,8 +389,10 @@ export default function Comma({ wording, id }: CommaProps) {
         else s.suspicion(item.row, t, item.weight, seconds, pan)
         logs.current[item.layer]?.push({ cc: item.cc, at: item.at })
         serial.current += 1
+        const shown = item.state === 'confirmed' || item.weight >= AUDIBLE_WEIGHT
         placed.push({
           key: `m${serial.current}`,
+          n: shown ? listed.current++ : -1,
           t,
           slot: at,
           g: item.row,
@@ -411,9 +410,9 @@ export default function Comma({ wording, id }: CommaProps) {
       until.current = end
     }
     logs.current = logs.current.map((log, layer) => log.filter((heard) => heard.at > world - (layer === 0 ? GAP_SECONDS : VOICE_GAP_SECONDS) * 2000))
-    const keep = ctx.currentTime - WIDE_SECONDS - 120
-    if (placed.length) setMarks((m) => [...m.filter((k) => k.t + k.seconds > keep), ...placed])
-    if (changes.length) setTurns((t) => [...t.filter((k, i, all) => k.t > keep || i === all.length - 1), ...changes])
+    if (placed.length) setMarks((m) => [...remembered(m, { sound: ctx.currentTime, ...shown.current }, FEED), ...placed])
+    const keep = Math.min(ctx.currentTime, shown.current.score) - WIDE_SECONDS
+    if (changes.length) setTurns((t) => [...t.filter((k, i, all) => (all[i + 1]?.t ?? Infinity) > keep), ...changes])
 
     // what the page says about the slot that is playing
     const heard = loaded.current.get(slot)
@@ -447,6 +446,9 @@ export default function Comma({ wording, id }: CommaProps) {
     asking.current = { now: { busy: false, at: 0, inARow: 0 }, next: { busy: false, at: 0, inARow: 0, jitter: 0 } }
     frozenRef.current = false
     setFrozen(false)
+    scoreHold.current = FREE
+    listHold.current = FREE
+    listed.current = 0
     setMarks([])
     setTurns([])
     setInfo(null)
@@ -483,18 +485,33 @@ export default function Comma({ wording, id }: CommaProps) {
     anchor.current = { audio: s.ctx.currentTime + LEAD_S, world }
     until.current = world
     started.current = s.ctx.currentTime
-    setNow(s.ctx.currentTime)
+    showNow(s.ctx.currentTime)
     setPhase('playing')
     clearInterval(ticker.current)
     ticker.current = setInterval(tick, TICK_MS)
     tick()
   }
 
+  const showNow = (clock: number): void => {
+    shown.current = { score: clock, list: clock }
+    setNow(clock)
+    setListNow(clock)
+  }
+
   const toggleFreeze = (): void => {
     frozenRef.current = !frozenRef.current
     setFrozen(frozenRef.current)
     const s = sound.current
-    if (!frozenRef.current && s) setNow(s.ctx.currentTime)
+    if (!frozenRef.current && s) showNow(s.ctx.currentTime)
+  }
+
+  const pointAtScore = (e: React.PointerEvent): void => {
+    const on = e.target instanceof Element && e.target.closest('.cm-mark-link') !== null
+    scoreHold.current = holdAfter(scoreHold.current, { type: e.type, x: e.clientX, y: e.clientY, on }, performance.now())
+  }
+  const pointAtList = (e: React.PointerEvent): void => {
+    const on = e.target instanceof Element && e.target.closest('.cm-feed, .cm-heard') !== null
+    listHold.current = holdAfter(listHold.current, { type: e.type, x: e.clientX, y: e.clientY, on }, performance.now())
   }
 
   React.useEffect(() => {
@@ -526,34 +543,27 @@ export default function Comma({ wording, id }: CommaProps) {
     if (phase !== 'playing') return
     const draw = setInterval(() => {
       const s = sound.current
-      // frozen, the score holds still so its marks can be followed; the sound plays on
-      if (s && !frozenRef.current) setNow(s.ctx.currentTime)
+      // frozen, or while a pointer is on a mark or on the list, the picture holds still; the sound plays on
+      if (!s || frozenRef.current) return
+      const clock = s.ctx.currentTime
+      const at = performance.now()
+      if (!holding(scoreHold.current, at)) {
+        shown.current.score = catchUp(shown.current.score, clock, reduced.current ? Infinity : undefined)
+        setNow(shown.current.score)
+      }
+      // nothing is written over under the keyboard either
+      if (!holding(listHold.current, at) && !panels.current?.querySelector(':focus-visible')) {
+        shown.current.list = clock
+        setListNow(clock)
+      }
     }, reduced.current ? 1000 : 200)
     return () => clearInterval(draw)
   }, [phase])
 
   const l = layoutFor(width)
   const visibleMarks = marks.filter((m) => visible(l, now, m.t, m.kind === 'comma' ? m.seconds : 0))
-  const labelOf = (m: Mark): string => (m.host ? `${m.cc} · ${m.host}` : m.cc)
-  const bellMarks = visibleMarks.filter((m) => m.kind === 'bell')
-  const commaMarks = visibleMarks.filter((m) => m.kind === 'comma' && m.w >= 0.5 && !l.namesAbove)
-  const steps = new Map<string, number>([
-    ...stagger(
-      bellMarks.map((m) => {
-        const x = Math.max(l.left, xOf(l, now, m.t))
-        return { row: m.g, x, chars: labelOf(m).length, turn: labelEnd(l, x, labelOf(m).length) }
-      }),
-    ).map(
-      (step, i) => [bellMarks[i]!.key, step] as [string, number],
-    ),
-    ...stagger(commaMarks.map((m) => ({ row: m.g, x: xOf(l, now, m.t), chars: m.cc.length }))).map(
-      (step, i) => [commaMarks[i]!.key, step] as [string, number],
-    ),
-  ])
-  const feed = marks
-    .filter((m) => m.t <= now && (m.kind === 'bell' || m.w >= AUDIBLE_WEIGHT))
-    .slice(-FEED)
-    .reverse()
+  const listedMarks = marks.filter((m) => m.n >= 0 && m.t <= listNow)
+  const board = places(listedMarks, FEED)
   const listening = phase === 'loading' || phase === 'playing'
   /** the stretches of the visible score that play from the recording */
   const taped = turns
@@ -561,13 +571,14 @@ export default function Comma({ wording, id }: CommaProps) {
     .filter((turn) => turn.source === 'tape' && turn.t <= now && turn.to >= now - l.seconds)
     .map((turn) => ({ key: turn.t.toFixed(2), x0: Math.max(l.left, xOf(l, now, turn.t)), x1: Math.min(l.right, xOf(l, now, Math.min(turn.to, now))) }))
   const sounding = [...turns].reverse().find((turn) => turn.t <= now)?.source ?? null
-  const heard = info
-    ? [...marks
-        .filter((m) => m.slot === info.slot && m.t <= now && (m.kind === 'bell' || m.w >= AUDIBLE_WEIGHT))
-        .reduce((tally, m) => tally.set(m.cc, (tally.get(m.cc) ?? 0) + 1), new Map<string, number>())]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 6)
-    : []
+  /** the countries heard in the block the list has reached */
+  const heard = [
+    ...listedMarks
+      .filter((m) => m.slot === listedMarks.at(-1)?.slot)
+      .reduce((tally, m) => tally.set(m.cc, (tally.get(m.cc) ?? 0) + 1), new Map<string, number>()),
+  ]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
 
   const statusText =
     phase !== 'playing'
@@ -584,17 +595,6 @@ export default function Comma({ wording, id }: CommaProps) {
             : wording.status.waiting
   const note = RULE ? '' : wording.status.noRule
   const bandFrom = Math.max(l.left, xOf(l, now, started.current))
-
-  /** A mark is a link only while the score holds still: a link that slides away under the pointer is no link. */
-  const linked = (m: Mark, body: React.ReactNode): React.ReactNode =>
-    frozen && m.entry ? (
-      <a href={m.entry} target="_blank" rel="noopener noreferrer" className="cm-mark-link">
-        <title>{`${m.cc} · ${rowName(m.g)}${m.what ? ` · ${m.what}` : ''} · ${wording.feedEntry}`}</title>
-        {body}
-      </a>
-    ) : (
-      body
-    )
 
   return (
     <div className="cm-room" id={id}>
@@ -613,7 +613,17 @@ export default function Comma({ wording, id }: CommaProps) {
       </div>
 
       <figure className="cm-figure" ref={figure}>
-        <svg viewBox={`0 0 ${l.width} ${l.height}`} className="cm-svg" role="img" aria-label={wording.figureLabel}>
+        <svg
+          viewBox={`0 0 ${l.width} ${l.height}`}
+          className="cm-svg"
+          role={frozen ? 'group' : 'img'}
+          aria-label={wording.figureLabel}
+          onPointerMove={pointAtScore}
+          onPointerDown={pointAtScore}
+          onPointerUp={pointAtScore}
+          onPointerCancel={pointAtScore}
+          onPointerLeave={pointAtScore}
+        >
           <title>{wording.figureLabel}</title>
           {Array.from({ length: ROWS }, (_, i) => {
             const nameX = l.namesAbove ? l.left : 14
@@ -645,44 +655,7 @@ export default function Comma({ wording, id }: CommaProps) {
               ) : null}
             </g>
           ))}
-          {visibleMarks.map((m) => {
-            const x0 = Math.max(l.left, xOf(l, now, m.t))
-            const y = yOf(l, m.g)
-            if (m.kind === 'comma') {
-              const x1 = Math.min(l.right, xOf(l, now, m.t + m.seconds))
-              const step = steps.get(m.key) ?? 0
-              return (
-                <g key={m.key} className={`cm-sus cm-w${weightTier(m.w)} ${hueClass(m.g)}`}>
-                  {linked(
-                    m,
-                    <>
-                      <line x1={x0} x2={Math.max(x0 + 2, x1)} y1={y + 11} y2={y + 11} />
-                      {m.w >= 0.5 && !l.namesAbove ? (
-                        <text x={x0} y={y + 23 + step * 11} className="cm-cc">
-                          {m.cc}
-                        </text>
-                      ) : null}
-                    </>,
-                  )}
-                </g>
-              )
-            }
-            const label = labelOf(m)
-            const turn = labelEnd(l, x0, label.length)
-            return (
-              <g key={m.key} className={`cm-bell ${hueClass(m.g)}`}>
-                {linked(
-                  m,
-                  <>
-                    <polygon points={`${x0},${y - 8} ${x0 + 6},${y} ${x0},${y + 8} ${x0 - 6},${y}`} />
-                    <text x={turn ? x0 - 8 : x0 + 8} y={bellLabelY(l, y, steps.get(m.key) ?? 0)} textAnchor={turn ? 'end' : 'start'} className="cm-cc">
-                      {label}
-                    </text>
-                  </>,
-                )}
-              </g>
-            )
-          })}
+          <CommaMarks l={l} now={now} marks={visibleMarks} frozen={frozen} entry={wording.feedEntry} />
           <line x1={l.right} x2={l.right} y1={TAPE_LINE_Y + 6} y2={l.height - 4} className="cm-now" />
         </svg>
       </figure>
@@ -718,6 +691,7 @@ export default function Comma({ wording, id }: CommaProps) {
             {wording.legend.tape}
           </li>
         </ul>
+        <p className="cm-legend-note">{wording.legend.links}</p>
         {DAY ? <p className="cm-legend-note">{wording.legend.day.replace('{day}', dayWords(DAY.day))}</p> : null}
         <p className="cm-legend-note">{wording.legend.colours}</p>
         <ul className="cm-legend-list cm-legend-kinds">
@@ -734,7 +708,15 @@ export default function Comma({ wording, id }: CommaProps) {
         <p className="cm-legend-note">{wording.legend.deep}</p>
       </section>
 
-      <div className="cm-panels">
+      <div
+        className="cm-panels"
+        ref={panels}
+        onPointerMove={pointAtList}
+        onPointerDown={pointAtList}
+        onPointerUp={pointAtList}
+        onPointerCancel={pointAtList}
+        onPointerLeave={pointAtList}
+      >
         <section className="cm-panel" aria-label={wording.counters.tests}>
           <dl className="cm-counters">
             <div>
@@ -755,7 +737,7 @@ export default function Comma({ wording, id }: CommaProps) {
             </div>
             <div>
               <dt>{wording.counters.heard}</dt>
-              <dd>
+              <dd className="cm-heard">
                 {heard.length
                   ? heard.map(([cc, n], i) => {
                       const href = countryLink(cc)
@@ -782,48 +764,8 @@ export default function Comma({ wording, id }: CommaProps) {
           <h3 className="cm-panel-title" id={`${id}-feed`}>
             {wording.feedHeading}
           </h3>
-          {feed.length ? (
-            <ol className="cm-feed">
-              {feed.map((m) => {
-                const country = countryLink(m.cc)
-                return (
-                  <li key={m.key}>
-                    <svg viewBox="0 0 12 12" className="cm-key-dot" aria-hidden="true">
-                      {m.kind === 'bell' ? (
-                        <polygon points="6,1 11,6 6,11 1,6" className={`cm-dot ${hueClass(m.g)}`} />
-                      ) : (
-                        <line x1="1" x2="11" y1="6" y2="6" className={`cm-feed-sus ${hueClass(m.g)}`} />
-                      )}
-                    </svg>
-                    {country ? (
-                      <a href={country} target="_blank" rel="noopener noreferrer" className="cm-feed-cc">
-                        {m.cc}
-                      </a>
-                    ) : (
-                      <span className="cm-feed-cc">{m.cc}</span>
-                    )}{' '}
-                    {m.kind === 'bell' ? wording.feedBlockpage : wording.feedSuspicion} · {rowName(m.g)}
-                    {m.what ? ` · ${m.what}` : ''}
-                    {m.site ? (
-                      <>
-                        {' · '}
-                        <a href={m.site} target="_blank" rel="nofollow noopener noreferrer" className="cm-feed-host">
-                          {m.host}
-                        </a>
-                      </>
-                    ) : null}
-                    {m.entry ? (
-                      <>
-                        {' · '}
-                        <a href={m.entry} target="_blank" rel="noopener noreferrer">
-                          {wording.feedEntry}
-                        </a>
-                      </>
-                    ) : null}
-                  </li>
-                )
-              })}
-            </ol>
+          {board.some(Boolean) ? (
+            <CommaFeed board={board} words={{ blockpage: wording.feedBlockpage, suspicion: wording.feedSuspicion, entry: wording.feedEntry }} />
           ) : (
             <p className="cm-feed-empty">{wording.feedEmpty}</p>
           )}

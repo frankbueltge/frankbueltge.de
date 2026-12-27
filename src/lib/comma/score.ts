@@ -89,3 +89,52 @@ export const TAPE_LABEL_Y = 10
 
 /** Where a blockpage's label stands: above the row on a wide box, below it on a phone (the name is above there). */
 export const bellLabelY = (l: Layout, y: number, step: number): number => (l.namesAbove ? y + 24 + step * 12 : y - 9 - step * 12)
+
+export interface Box {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+/** The room a click may miss a mark by, in the direction it moves and behind it. Behind there is more: the marks move
+ *  to the left, so whoever aims at where one stood a second ago clicks to its right. */
+export const AHEAD = 12
+export const behind = (l: Layout): number => Math.max(28, Math.ceil((l.right - l.left) / l.seconds))
+/** So far below a row's line runs the border between its diamonds and its bars. */
+const BORDER = 8
+
+export interface Target {
+  key: string
+  row: number
+  kind: 'bell' | 'comma'
+  /** where the mark itself begins and ends; the same for a diamond */
+  x0: number
+  x1: number
+}
+
+/** What may be clicked for each mark (2026-12-27). The diamonds of a row and its bars each have a lane, and the lanes
+ *  of all rows tile the height of the score, so a click never reaches another row. Within a lane every mark gets a
+ *  box around it, and two that stand close share the room between them at its middle: no box covers another mark. */
+export function hitBoxes(l: Layout, marks: readonly Target[]): Map<string, Box> {
+  const lanes = new Map<string, Target[]>()
+  for (const m of marks) {
+    const lane = `${m.kind}-${m.row}`
+    lanes.set(lane, [...(lanes.get(lane) ?? []), m])
+  }
+  const between = (a: Target, b: Target): number => (a.x1 < b.x0 ? (a.x1 + b.x0) / 2 : b.x0)
+  const boxes = new Map<string, Box>()
+  for (const lane of lanes.values()) {
+    const inOrder = [...lane].sort((a, b) => a.x0 - b.x0 || a.x1 - b.x1)
+    inOrder.forEach((m, i) => {
+      const before = inOrder[i - 1]
+      const after = inOrder[i + 1]
+      const from = Math.max(0, m.x0 - AHEAD, before ? between(before, m) : 0)
+      const to = Math.min(l.width, m.x1 + behind(l), after ? between(m, after) : l.width)
+      const border = yOf(l, m.row) + BORDER
+      const half = l.row / 2
+      boxes.set(m.key, { x: from, y: m.kind === 'bell' ? border - half : border, width: Math.max(0, to - from), height: half })
+    })
+  }
+  return boxes
+}
