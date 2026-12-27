@@ -932,6 +932,11 @@
     background: linear-gradient(180deg, #171613 0 1px, var(--du-unlit) 1px calc(100% - 1px), #171613 calc(100% - 1px)) 0 0 / 100% calc(100% / 24);
   }
 
+  /* clear of the crowd's wider cap */
+  .du-strip[data-rest] .du-ladder {
+    right: -13px;
+  }
+
   .du-ladder i {
     background: linear-gradient(180deg, #171613 0 1px, var(--du-light) 1px calc(100% - 1px), #171613 calc(100% - 1px)) 0 0 / 100% calc(100% / 24);
     clip-path: inset(calc(100% - var(--du-lit, 0) * 100%) 0 0 0);
