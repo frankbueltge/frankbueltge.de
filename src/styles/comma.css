@@ -131,19 +131,23 @@
   stroke-linecap: round;
 }
 
-.cm-w1 {
+.cm-w1 line,
+.cm-w1 text {
   opacity: 0.25;
 }
 
-.cm-w2 {
+.cm-w2 line,
+.cm-w2 text {
   opacity: 0.45;
 }
 
-.cm-w3 {
+.cm-w3 line,
+.cm-w3 text {
   opacity: 0.7;
 }
 
-.cm-w4 {
+.cm-w4 line,
+.cm-w4 text {
   opacity: 0.95;
 }
 
@@ -160,13 +164,46 @@
   fill: var(--cm-hue, var(--cm-muted));
 }
 
+/* Every mark is a link, while the score runs too (2026-12-27). An invisible box around it takes the click; under a
+   pointer the mark and its label show which one it is, and with the keyboard on it, a ring does. */
 .cm-mark-link {
   cursor: pointer;
 }
 
 .cm-mark-link:focus-visible {
-  outline: 2px solid var(--cm-ink);
-  outline-offset: 2px;
+  outline: none;
+}
+
+.cm-hit {
+  fill: none;
+  pointer-events: all;
+}
+
+.cm-ring {
+  fill: none;
+  stroke: none;
+}
+
+.cm-mark-link:focus-visible .cm-ring {
+  stroke: var(--cm-ink);
+  stroke-width: 2;
+}
+
+.cm-sus[data-over] line {
+  opacity: 1;
+  stroke-width: 5;
+}
+
+.cm-bell[data-over] polygon {
+  stroke: var(--cm-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+[data-over] .cm-cc {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .cm-now {
@@ -207,6 +244,7 @@
 @media (min-width: 720px) {
   .cm-panels {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }
 
@@ -249,33 +287,108 @@
   text-align: right;
 }
 
+/* What was just heard: lines of one height that stay where they are. The newest is written into the gap, and how old a
+   line is shows in its ink (src/lib/comma/feed.ts). A whole line leads to its entry; the country and the news
+   outlet are links of their own above it. */
 .cm-feed {
   margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-mono);
   font-size: 0.8rem;
+}
+
+.cm-feed-place {
+  height: 2.9rem;
+}
+
+.cm-feed-place + .cm-feed-place {
+  border-top: 1px solid var(--cm-line);
+}
+
+.cm-feed-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 0.6rem;
+  height: 100%;
   color: var(--cm-muted);
 }
 
-.cm-feed li + li {
-  margin-top: 0.25rem;
-}
-
-.cm-feed-cc {
+.cm-feed-entry[data-age='0'] {
   color: var(--cm-ink);
 }
 
-.cm-feed a {
+.cm-feed-entry[data-age='2'] {
+  color: var(--cm-faint);
+}
+
+.cm-feed-entry .cm-key-dot {
+  margin: 0.25rem 0 0;
+}
+
+.cm-feed-line {
+  grid-column: 2;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-feed-about {
+  font-size: 0.72rem;
+}
+
+.cm-feed a,
+.cm-heard a {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--cm-line);
-  text-underline-offset: 2px;
+  text-decoration: underline 1px var(--cm-faint);
+  text-underline-offset: 3px;
 }
 
 .cm-feed a:hover,
-.cm-feed a:focus-visible {
-  text-decoration-color: var(--cm-ink);
+.cm-feed a:focus-visible,
+.cm-heard a:hover,
+.cm-heard a:focus-visible {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.cm-feed-link {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.cm-feed-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cm-feed-link:hover::after,
+.cm-feed-link:focus-visible::after {
+  background: var(--cm-ink);
+  opacity: 0.06;
+}
+
+.cm-feed-cc,
+.cm-feed-host {
+  position: relative;
+  z-index: 1;
+  padding-block: 0.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cm-feed-entry {
+    animation: cm-written 1.4s ease-out;
+  }
+}
+
+@keyframes cm-written {
+  from {
+    background: color-mix(in srgb, var(--cm-ink) 14%, transparent);
+  }
 }
 
 .cm-feed-sus {
@@ -290,10 +403,6 @@
   height: 0.7rem;
   margin-right: 0.4rem;
   vertical-align: -0.05rem;
-}
-
-.cm-counters dd a {
-  color: inherit;
 }
 
 .cm-button-quiet {
@@ -350,10 +459,6 @@
   stroke: var(--cm-ink);
   stroke-width: 3;
   stroke-linecap: round;
-}
-
-.cm-feed-host {
-  color: var(--cm-ink);
 }
 
 .cm-feed-empty {

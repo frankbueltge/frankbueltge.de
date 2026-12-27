@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { GROUPS } from './groups'
-import { bandWidth, bellLabelY, dividerY, labelEnd, layoutFor, NARROW_SECONDS, stagger, TAPE_LABEL_Y, TAPE_LINE_Y, visible, weightTier, WIDE_SECONDS, xOf, yOf } from './score'
+import { AHEAD, bandWidth, behind, bellLabelY, dividerY, hitBoxes, labelEnd, layoutFor, NARROW_SECONDS, stagger, TAPE_LABEL_Y, TAPE_LINE_Y, visible, weightTier, WIDE_SECONDS, xOf, yOf, type Target } from './score'
 
 describe('the score on a wide box', () => {
   const l = layoutFor(1000)
@@ -132,5 +132,67 @@ describe('the line that marks a recording', () => {
     // on a phone the row's name stands above the row; the top of its letters
     expect(TAPE_LINE_Y).toBeLessThan(yOf(phone, 0) - 14 - 11)
     expect(TAPE_LABEL_Y).toBeLessThan(TAPE_LINE_Y)
+  })
+})
+
+describe('what may be clicked while the score runs', () => {
+  const bell = (key: string, row: number, x: number): Target => ({ key, row, kind: 'bell', x0: x, x1: x })
+  const bar = (key: string, row: number, x0: number, x1: number): Target => ({ key, row, kind: 'comma', x0, x1 })
+  const inside = (box: { x: number; y: number; width: number; height: number }, x: number, y: number): boolean =>
+    x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height
+
+  for (const width of [320, 358, 700, 1000, 1240]) {
+    const l = layoutFor(width)
+
+    it(`is large enough to hit, however short the mark, and covers it (box of ${width})`, () => {
+      const y = yOf(l, 2)
+      const boxes = hitBoxes(l, [bell('b', 2, 150), bar('c', 2, 200, 203), bar('long', 3, 60, 160)])
+      for (const box of boxes.values()) {
+        expect(box.width).toBeGreaterThanOrEqual(AHEAD + behind(l))
+        expect(box.height).toBeGreaterThanOrEqual(23)
+      }
+      for (const dy of [-8, 0, 8]) expect(inside(boxes.get('b')!, 150, y + dy)).toBe(true)
+      for (const x of [200, 203]) for (const dy of [9.5, 11, 12.5]) expect(inside(boxes.get('c')!, x, y + dy)).toBe(true)
+      for (const x of [55, 60, 160, 165]) expect(inside(boxes.get('long')!, x, yOf(l, 3) + 11)).toBe(true)
+    })
+
+    it(`still answers a click on where the mark stood a second ago (box of ${width})`, () => {
+      const [then, now] = [xOf(l, 100, 90), xOf(l, 101, 90)]
+      expect(then).toBeGreaterThan(now)
+      expect(inside(hitBoxes(l, [bell('b', 0, now)]).get('b')!, then, yOf(l, 0))).toBe(true)
+    })
+
+    it(`tiles the rows: no box reaches another lane (box of ${width})`, () => {
+      const rows = Array.from({ length: 8 }, (_, row) => row)
+      const boxes = hitBoxes(l, rows.flatMap((row) => [bell(`b${row}`, row, 100), bar(`c${row}`, row, 90, 120)]))
+      const column = rows.flatMap((row) => [boxes.get(`b${row}`)!, boxes.get(`c${row}`)!])
+      column.slice(1).forEach((box, i) => expect(box.y).toBeGreaterThanOrEqual(column[i]!.y + column[i]!.height - 1e-9))
+      expect(column[0]!.y).toBeGreaterThanOrEqual(0)
+    })
+  }
+
+  it('two marks closer than a box share the room between them: each is hit where it stands', () => {
+    const l = layoutFor(358)
+    const y = yOf(l, 0)
+    const boxes = hitBoxes(l, [bell('new', 0, 206), bell('old', 0, 200), bell('far', 0, 300)])
+    expect(inside(boxes.get('old')!, 200, y)).toBe(true)
+    expect(inside(boxes.get('new')!, 206, y)).toBe(true)
+    expect(boxes.get('old')!.x + boxes.get('old')!.width).toBe(203)
+    expect(boxes.get('new')!.x).toBe(203)
+    expect(boxes.get('far')!.width).toBe(AHEAD + behind(l))
+  })
+
+  it('a bar that begins while another still sounds takes over at its own start', () => {
+    const l = layoutFor(1000)
+    const boxes = hitBoxes(l, [bar('first', 1, 100, 160), bar('second', 1, 140, 200)])
+    expect(boxes.get('first')!.x + boxes.get('first')!.width).toBe(140)
+    expect(boxes.get('second')!.x).toBe(140)
+  })
+
+  it('stays inside the figure at both edges', () => {
+    const l = layoutFor(358)
+    const boxes = hitBoxes(l, [bell('left', 0, l.left), bar('right', 0, l.right - 1, l.right)])
+    expect(boxes.get('left')!.x).toBeGreaterThanOrEqual(0)
+    expect(boxes.get('right')!.x + boxes.get('right')!.width).toBeLessThanOrEqual(l.width)
   })
 })
