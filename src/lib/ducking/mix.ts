@@ -161,8 +161,8 @@ export const crowdCutoff = (focus: number): number => CROWD_OPEN_HZ * (CROWD_SHU
 
 /** What stands above the screen while the desk plays. Two lines on a phone, so that nothing below it jumps. */
 export const PLAY_CAPTION: Record<RunId, string> = {
-  week: 'The last week, day by day: headlines that named a field, read aloud, with the crowd held back.',
-  whole: 'Every day so far: headlines that named a field, read aloud, with the crowd held back.',
+  week: 'The last week, day by day: what named a field, read aloud. The crowd is held back.',
+  whole: 'Every day so far: what named a field, read aloud. The crowd is held back.',
 }
 
 /** The line above the screen: what the crowd is, and what a hand is doing to it. */
@@ -230,7 +230,7 @@ export function freshness(latest: string, night: string, briefing: string, super
   const behind = daysBetween(night, latest)
   return [
     { part: 'Faders', says: `the week to ${latest}`, late: false },
-    { part: 'Crowd and headlines', says: behind > 1 ? `recorded ${night}, ${behind} days behind the faders` : `recorded ${night}`, late: behind > 1 },
+    { part: 'Crowd and playback', says: behind > 1 ? `recorded ${night}, ${behind} days behind the faders` : `recorded ${night}`, late: behind > 1 },
     { part: 'Voices', says: superseded ? `the briefing of ${briefing}, and a newer one is out` : `the briefing of ${briefing}`, late: superseded },
   ]
 }

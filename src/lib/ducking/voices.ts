@@ -45,7 +45,7 @@ export interface CrowdFile extends VoiceFile {
   sample: { labels: number; long: number; stopped: number; unreadable: number; spoken: number }
 }
 
-/** One headline of a run, spoken by the voice of a channel. */
+/** One entry of a chart that named a field, spoken by the field's voice in a run. */
 export interface RunCue extends Cue {
   /** the channel's id */
   c: string
@@ -53,7 +53,7 @@ export interface RunCue extends Cue {
   on: string
 }
 
-/** A run through the days as one recording: real headlines, each on a day it was counted. */
+/** A run through the days as one recording: entries of the charts that named a field, each on a day it was counted. */
 export interface RunFile {
   file: string
   /** the first and last day it covers, and how many they are */
@@ -65,7 +65,7 @@ export interface RunFile {
   seconds: number
   level: number
   cues: RunCue[]
-  /** of the signals that named a field in those days: how many headlines could be read aloud, how many were */
+  /** of the signals that named a field in those days: how many entries could be read aloud, how many were */
   sample: { signals: number; readable: number; spoken: number }
 }
 

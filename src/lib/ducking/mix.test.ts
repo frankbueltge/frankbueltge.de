@@ -284,7 +284,7 @@ describe('how old each part is', () => {
   it('allows the crowd the hours between the ledger and its recording, and no more', () => {
     expect(freshness('2026-12-27', '2026-12-26', '2026-12-24', false)[1]!.late).toBe(false)
     expect(freshness('2026-12-27', '2026-11-16', '2026-11-16', true).slice(1)).toEqual([
-      { part: 'Crowd and headlines', says: 'recorded 2026-11-16, 41 days behind the faders', late: true },
+      { part: 'Crowd and playback', says: 'recorded 2026-11-16, 41 days behind the faders', late: true },
       { part: 'Voices', says: 'the briefing of 2026-11-16, and a newer one is out', late: true },
     ])
   })

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Record Ducking's night: the crowd and the headlines, from the newest days of Common Ground.
+"""Record Ducking's night: the crowd and the two runs, from the newest days of Common Ground.
+
+A headline is, below, any entry of a chart that names a field: a newspaper's, a prediction market's question, a post, the
+title of an encyclopedia page. The page calls them entries.
 
 The voices that say where each field stands belong to a briefing and are recorded when one arrives (voices.py). What
 this records belongs to the ledger, and is a day old a day later:
@@ -49,9 +52,9 @@ HEADLINE_SPEED = 1.08
 DAY_AT_LEAST = 4.0    # seconds of a day of the week that has little to read
 DAY_OPENS = 0.45      # before its first headline, while the faders move
 DAY_CLOSES = 0.3
-OVERLAP = 0.15        # how far a headline may run into the next: transcribed back, two voices at once lost the sentence
-# These charts name things: apps, games, code, coins, shares, products, songs, podcasts and books. A title is not a
-# headline, and it stays on a chart for weeks, so it would be picked before the news.
+OVERLAP = 0.15        # how far a headline may run into the next: with two voices at once fewer came back when transcribed
+# These charts list things by name: apps, games, code, coins, shares, products, songs, podcasts and books. A name stays on
+# such a chart for weeks, so it would be picked before the news.
 SILENT = {'apple_music', 'apple_podcasts', 'appstore', 'coingecko', 'github', 'github_trending', 'huggingface',
           'openlibrary', 'producthunt', 'pypi', 'steam', 'stocktwits'}
 

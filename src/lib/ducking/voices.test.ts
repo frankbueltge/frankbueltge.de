@@ -54,7 +54,7 @@ describe('what the voices leave out', () => {
   const source = /^UNSAYABLE = re\.compile\(r'([^']+)', re\.I\)$/m.exec(script)?.[1]
   const unsayable = new RegExp(source ?? '(?!)', 'i')
 
-  it('is one rule in one script, for the crowd and the headlines alike', () => {
+  it('is one rule in one script, for the crowd and the runs alike', () => {
     expect(source).toBeDefined()
     expect(script.match(/^\w+\s*=\s*re\.compile\(/gm)).toEqual(['UNSAYABLE = re.compile('])
     // the script of the night takes that rule and adds none of its own

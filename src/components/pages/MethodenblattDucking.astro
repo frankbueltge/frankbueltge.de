@@ -94,21 +94,21 @@ const runs = night
       </li>
       <li>
         <b class="text-fg">The two runs.</b> Play goes through the days in one of two ways. The last week runs from
-        {runs.week.from} to {runs.week.to}, today in {Math.round(runs.week.seconds)} seconds: a day lasts as long as its headlines take, and every
-        fader stands at its channel’s share of that one day. The whole
-        record, {runs.whole.days} days to {runs.whole.to}, takes about a minute and a half however long it grows, and a fader stands
-        at the share of the {WINDOW_DAYS} days up to each. Both speak in real headlines. Of the {fmtCount(runs.week.sample.signals)} signals
-        that named a field in the last week, {fmtCount(runs.week.sample.readable)} distinct headlines can be read aloud: the label
-        itself names the field, it has at least three words, it is not too long, and it holds nothing the voices cannot say, by the
-        crowd’s rule, so a run is more Latin-script than the ledger. Nothing is left out for what it says. Charts that name things
-        are left out, because a title is not a headline: apps, games, code, coins, shares, products, songs, podcasts and books.
-        {fmtCount(runs.week.sample.spoken)} headlines are spoken in the week and {fmtCount(runs.whole.sample.spoken)} in the whole. Each field gets a
-        number of them in proportion to its signals, at least one if it has any, each from its own stretch of the days; there it
-        reads, short ones first, the headline that gave it most of its signals, at a moment when few others speak. A headline that
-        names two fields is read by the one named less often. Each is read once, at the same level, by its field’s voice, on a day
-        it was counted, and one at a time: transcribed back, two voices at once lost the sentence. In the whole record a day passes
-        in under a second, so a headline runs on over the days after its own. So in a run a field is heard by how often it speaks,
-        not by how loud. The crowd is held
+        {runs.week.from} to {runs.week.to}, today in {Math.round(runs.week.seconds)} seconds: a day lasts as long as its entries take to read, and
+        every fader stands at its channel’s share of that one day. The whole record, {runs.whole.days} days to {runs.whole.to}, takes about a
+        minute and a half however long it grows, and a fader stands at the share of the {WINDOW_DAYS} days up to each. Both speak in
+        entries of the charts that name a field: headlines most of all, but also questions from prediction markets, posts and
+        titles of encyclopedia pages. Of the {fmtCount(runs.week.sample.signals)} signals that named a field in the last week, {fmtCount(runs.week.sample.readable)} distinct
+        entries can be read aloud: the label itself names the field, it has at least three words, it is not too long, and it holds
+        nothing the voices cannot say, by the crowd’s rule, so a run is more Latin-script than the ledger. Nothing is left out for
+        what it says. Charts that list things by name are left out: apps, games, code, coins, shares, products, songs, podcasts and
+        books. {fmtCount(runs.week.sample.spoken)} entries are spoken in the week and {fmtCount(runs.whole.sample.spoken)} in the whole. Each field gets a number of them in
+        proportion to its signals, at least one if it has any, each from its own stretch of the days; there it reads, short ones
+        first, the entry that gave it most of its signals, at a moment when few others speak. An entry that names two fields is read
+        by the one named less often. Each is read once, at the same level, by its field’s voice, on a day it was counted, and one at
+        a time, because in a first take, where two could overlap, more of them were lost when transcribed back. In the whole record
+        a day passes in under a second, so an entry runs on over the days after its own. So in a run a field is heard by how often
+        it speaks, not by how loud. The crowd is held
         at a seventh of its amplitude behind the closed filter meanwhile.
       </li>
       <li>
@@ -149,7 +149,7 @@ const runs = night
   <section class="mb-8">
     <h2 class="mb-2 font-semibold">6. Change log</h2>
     <ul class="list-disc space-y-1 pl-5 leading-relaxed text-fg-muted">
-      <li>2026-12-27, later — the crowd and the headlines are recorded every night, and play starts with the last week. Both used to come with a briefing, so that the faders and what was said under them could be weeks apart, as they were from 16 November to this day. Play used to run through every day since late September while its words covered the first eight weeks only. It now plays the last week, a day at a time with each day’s own share, and on a second button the whole record, in the same minute and a half however long that gets; pressing it turns the sound on. Out of a stretch of days a field reads the headline that gave it most of its signals, where it used to take one from the middle, and charts of songs, podcasts, books, shares and products no longer count as headlines. The desk prints the date of the faders, the crowd and the voices. The count did not change.</li>
+      <li>2026-12-27, later — the crowd and what play reads are recorded every night, and play starts with the last week. Both used to come with a briefing, so that the faders and what was said under them could be weeks apart, as they were from 16 November to this day. Play used to run through every day since late September while its words covered the first eight weeks only. It now plays the last week, a day at a time with each day’s own share, and on a second button the whole record, in the same minute and a half however long that gets; pressing it turns the sound on. Out of a stretch of days a field reads the headline that gave it most of its signals, where it used to take one from the middle, and charts of songs, podcasts, books, shares and products no longer count as headlines. The desk prints the date of the faders, the crowd and the voices. The count did not change.</li>
       <li>2026-12-27 — a voice reads less of a briefing, and the desk catches up. Since 2026-11-19 no new round had landed: the briefings had nearly doubled, each voice read every line of them, and a test that held the recordings to six megabytes turned every new round away, eight in a row. For five weeks the voices, the crowd and the record stood at 16 November while the faders moved on, and the page said so only in one line far below the desk. A voice now reads the map’s lines and one line for each matter, the size is measured and stops nothing, and a round that fails to land opens an issue.</li>
       <li>2026-11-08, night — nothing is left out for what it says. Until now a stop list kept a label or a headline off the crowd and the record when it held a word for sex, killing, death, crime or accidents, a swear word, a web address or a dollar sign, on the reasoning that a machine reading those aloud would make a statement the ledger does not. In the round after cycle 012 it kept 118 of 774 readable headlines off the record, 88 of them war and violence and 14 that named a sum in dollars, and 133 labels off the crowd; matching fragments of words, it also silenced “programming”, “skill”, “scraped” and “Essex”. The crowd and the record now read the charts’ words as they stand. Only a web address, code or a formula, which a voice would spell out sign by sign, and a script the voices cannot say stay out. Both were rendered again; the fields’ own readings did not change.</li>
       <li>2026-11-02, evening — AI’s fader counts AI and its harms. A headline counts only if it names AI and a harm together: work lost, risk and loss of control, misuse, lawsuits and bans, the bubble, energy and water, people, slop. Until now every mention of AI counted, and most of the field was app-store entries, product news and developer posts, which the record read aloud. About one in seven of those signals names a harm. Levels before and after this day do not compare; the crowd and the record were rendered again.</li>
