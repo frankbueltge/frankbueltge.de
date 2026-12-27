@@ -5,8 +5,8 @@ The voices that say where each field stands belong to a briefing and are recorde
 this records belongs to the ledger, and is a day old a day later:
 
   the crowd   eight voices at once, reading a random sample of the newest week's entries that name no field;
-  the week    headlines that named a field, each read by that field's voice on a day it was counted, seven days at
-              nine seconds a day;
+  the week    headlines that named a field, one at a time, each read by that field's voice on a day it was counted;
+              a day lasts as long as its headlines take;
   the whole   the same over every day since the first, in a minute and a half however many days that has become.
 
 Until 2026-12-27 the crowd and one run over eight weeks were recorded with a briefing. When briefings stopped landing in
@@ -40,14 +40,16 @@ REST_PERIOD = 100.0   # seconds before the crowd repeats
 REST_MARGIN = 0.3     # audio kept on both sides of the loop, so encoder padding never falls inside it
 REST_MAX_CHARS = 64
 REST_SPEEDS = (0.94, 1.06)
-WEEK_DAY = 9.0        # seconds a day of the last week takes
 WEEK_HEADLINES = 12
 WHOLE_SECONDS = 90.0
-WHOLE_HEADLINES = 18
-HEADLINE_SHORT = 72   # characters: short ones are read first, to be over before the next one needs the ear
-HEADLINE_SECONDS = 5  # what one takes at most, with a breath: a field gets no more than its voice has time for
-AT_ONCE = 2           # headlines heard at the same time, at most, where one runs into the next
-STEP = 0.2            # seconds between two headlines of one voice
+WHOLE_HEADLINES = 13
+HEADLINE_SHORT = 72   # characters: short ones are read first
+HEADLINE_SECONDS = 5  # what one takes at most: a field gets no more than its voice has time for
+HEADLINE_SPEED = 1.08
+DAY_AT_LEAST = 4.0    # seconds of a day of the week that has little to read
+DAY_OPENS = 0.45      # before its first headline, while the faders move
+DAY_CLOSES = 0.3
+OVERLAP = 0.15        # how far a headline may run into the next: transcribed back, two voices at once lost the sentence
 # These charts name things: apps, games, code, coins, shares, products, songs, podcasts and books. A title is not a
 # headline, and it stays on a chart for weeks, so it would be picked before the news.
 SILENT = {'apple_music', 'apple_podcasts', 'appstore', 'coingecko', 'github', 'github_trending', 'huggingface',
@@ -152,49 +154,56 @@ def picks_of(counted, pools, days, seconds, headlines):
     return sorted(picks), slots
 
 
-def starts_of(picks, slot_seconds, lengths):
-    """When each headline starts: the headlines of a slot one after the other in it, no voice over itself, and never more
-    than AT_ONCE heard together."""
-    on, nth, ends, free, starts = {}, {}, [], {}, []
-    for slot, *_ in picks:
-        on[slot] = on.get(slot, 0) + 1
-    for (slot, _, _, c), length in zip(picks, lengths):
-        i = nth.get(slot, 0)
-        nth[slot] = i + 1
-        t = max((slot + i / on[slot]) * slot_seconds, free.get(c, 0.0))
-        while sum(1 for end in ends if end > t) >= AT_ONCE:
-            t = min(end for end in ends if end > t)
-        starts.append(t)
-        ends.append(t + length)
-        free[c] = t + length + STEP
-    return starts
+def week_times(picks, days, lengths):
+    """When each day of the week begins and when each headline does: one after the other, and a day lasts until its
+    headlines are read, so that none is heard under another day's date."""
+    at, starts, t = [], [], 0.0
+    for day in range(days):
+        at.append(t)
+        t += DAY_OPENS
+        for (_, d, _, _), length in zip(picks, lengths):
+            if d == day:
+                starts.append(t)
+                t += length - OVERLAP
+        t = max(at[-1] + DAY_AT_LEAST, t + OVERLAP + DAY_CLOSES)
+    return at, starts, t
 
 
-def run(k, name, days, ledger, channels, tests, day, headlines, out):
+def whole_times(picks, days, slots, lengths):
+    """The same for the whole record: every day takes the same moment, and a headline starts with its slot or, if the one
+    before is still speaking, right after it."""
+    starts, free = [], 0.0
+    for (slot, _, _, _), length in zip(picks, lengths):
+        starts.append(max(slot * WHOLE_SECONDS / slots, free))
+        free = starts[-1] + length - OVERLAP
+    return [d * WHOLE_SECONDS / days for d in range(days)], starts, max(WHOLE_SECONDS, free + OVERLAP + DAY_CLOSES)
+
+
+def run(k, name, days, ledger, channels, tests, headlines, out):
     """One run through the days: a stereo recording, each headline from where its field stands on the desk."""
+    whole = name == 'whole'
     counted, pools = headline_pools(ledger, tests)
-    picks, slots = picks_of(counted, pools, len(days), len(days) * day, headlines)
+    picks, slots = picks_of(counted, pools, len(days), WHOLE_SECONDS, headlines)
     clips = []
     for _, _, label, c in picks:
         voice = channels[c]['voice']
-        samples, _ = k.create(aloud(label), voice=voice, speed=1.0, lang=lang_of(voice))
+        samples, _ = k.create(aloud(label), voice=voice, speed=HEADLINE_SPEED, lang=lang_of(voice))
         clips.append(trimmed(np.asarray(samples, dtype=np.float32)))
-    starts = starts_of(picks, len(days) * day / slots, [len(x) / RATE for x in clips])
-    length = int((max(t + len(x) / RATE for t, x in zip(starts, clips)) + 1) * RATE)
-    left, right = np.zeros(length, dtype=np.float64), np.zeros(length, dtype=np.float64)
+    lengths = [len(x) / RATE for x in clips]
+    at, starts, seconds = whole_times(picks, len(days), slots, lengths) if whole else week_times(picks, len(days), lengths)
+    left, right = np.zeros(int(seconds * RATE) + RATE, dtype=np.float64), np.zeros(int(seconds * RATE) + RATE, dtype=np.float64)
     cues = []
     for (_, d, label, c), t, x in zip(picks, starts, clips):
-        at = int(t * RATE)
+        i = int(t * RATE)
         pan = -0.62 + 1.24 * c / max(1, len(channels) - 1)
-        left[at:at + len(x)] += x * np.cos((pan + 1) * np.pi / 4)
-        right[at:at + len(x)] += x * np.sin((pan + 1) * np.pi / 4)
+        left[i:i + len(x)] += x * np.cos((pan + 1) * np.pi / 4)
+        right[i:i + len(x)] += x * np.sin((pan + 1) * np.pi / 4)
         cues.append({'t': round(t, 2), 'd': round(len(x) / RATE, 2), 'text': label, 'c': channels[c]['id'], 'on': days[d]})
     pcm = levelled(np.stack([left, right], axis=1).astype(np.float32))
     encode(pcm, out / f'{name}.m4a', MIX_KBPS)
-    cues.sort(key=lambda q: q['t'])
-    print(name, len(days), 'days', len(cues), 'headlines', f'{length / RATE:.0f} s')
-    return {'file': f'{name}.m4a', 'from': days[0], 'to': days[-1], 'days': len(days), 'day': round(day, 4),
-            'level': to_db(speech_rms(pcm)), 'cues': cues,
+    print(name, len(days), 'days', len(cues), 'headlines', f'{seconds:.0f} s')
+    return {'file': f'{name}.m4a', 'from': days[0], 'to': days[-1], 'days': len(days), 'seconds': round(seconds, 2),
+            'at': [round(t, 2) for t in at], 'level': to_db(speech_rms(pcm)), 'cues': cues,
             'sample': {'signals': sum(counted), 'readable': sum(len(p) for p in pools), 'spoken': len(cues)}}
 
 
@@ -244,13 +253,13 @@ def main():
     tests = [field_test(c) for c in channels]
     ledger = list(read_ledger(days))
     labels, tally = crowd_labels(ledger, tests, seed)
-    week = {'days': days[-REST_WEEK:], 'ledger': ledger[-REST_WEEK:], 'day': WEEK_DAY, 'headlines': WEEK_HEADLINES}
-    whole = {'days': days, 'ledger': ledger, 'day': WHOLE_SECONDS / len(days), 'headlines': WHOLE_HEADLINES}
+    week = {'days': days[-REST_WEEK:], 'ledger': ledger[-REST_WEEK:], 'headlines': WEEK_HEADLINES}
+    whole = {'days': days, 'ledger': ledger, 'headlines': WHOLE_HEADLINES}
     if plan:
         print(newest, 'counted by', rnd['id'], '\ncrowd:', len(labels), 'entries', tally, '\n  ' + '\n  '.join(labels[:24]))
         for title, r in (('week', week), ('whole', whole)):
             counted, pools = headline_pools(r['ledger'], tests)
-            picks, slots = picks_of(counted, pools, len(r['days']), len(r['days']) * r['day'], r['headlines'])
+            picks, slots = picks_of(counted, pools, len(r['days']), WHOLE_SECONDS, r['headlines'])
             print(f"\n{title}: {len(r['days'])} days in {slots} slots, {len(picks)} headlines of {sum(map(len, pools))} readable, {sum(counted)} signals")
             for _, d, label, c in picks:
                 times = next(len(on) for name, on in pools[c] if name == label)
@@ -261,7 +270,7 @@ def main():
     out.mkdir(parents=True)
     book = {'$contract': 'ducking-night/1', 'day': newest, 'round': rnd['id'], 'model': voices.MODEL}
     for name, r in (('week', week), ('whole', whole)):
-        book[name] = run(k, name, r['days'], r['ledger'], channels, tests, r['day'], r['headlines'], out)
+        book[name] = run(k, name, r['days'], r['ledger'], channels, tests, r['headlines'], out)
     book['crowd'] = crowd(k, labels, tally, week['days'], rnd['rest']['voices'], seed, out)
     json.dump(book, open(out / 'night.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     for old in sorted(p for p in OUT.iterdir() if p.is_dir())[:-KEEP]:

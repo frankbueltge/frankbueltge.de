@@ -183,25 +183,30 @@ describe('a fader in motion', () => {
     [0.2, 0.8],
   ]
 
+  /** a long day, a short one and the last */
+  const at = [0, 8, 13]
+
   it('glides into a day and then rests on it', () => {
-    const day = 8
-    expect(runAt(rows, 0, day)).toEqual({ d: 0, shares: [0.1, 0.9] })
-    expect(runAt(rows, day, day)).toEqual({ d: 1, shares: [0.1, 0.9] })
-    expect(runAt(rows, day + GLIDE_SECONDS / 2, day).shares[0]).toBeCloseTo(0.2, 10)
-    for (const t of [day + GLIDE_SECONDS, day + 5, 2 * day - 0.001]) {
-      expect(runAt(rows, t, day).d).toBe(1)
-      expect(runAt(rows, t, day).shares[0]).toBeCloseTo(0.3, 10)
+    expect(runAt(rows, 0, at, 20)).toEqual({ d: 0, through: 0, shares: [0.1, 0.9] })
+    expect(runAt(rows, 8, at, 20)).toEqual({ d: 1, through: 0, shares: [0.1, 0.9] })
+    expect(runAt(rows, 8 + GLIDE_SECONDS / 2, at, 20).shares[0]).toBeCloseTo(0.2, 10)
+    for (const t of [8 + GLIDE_SECONDS, 11, 12.999]) {
+      expect(runAt(rows, t, at, 20).d).toBe(1)
+      expect(runAt(rows, t, at, 20).shares[0]).toBeCloseTo(0.3, 10)
     }
   })
 
   it('has arrived at the end of a day that is shorter than the glide', () => {
     const day = GLIDE_SECONDS / 2
-    expect(runAt(rows, day * 1.5, day).shares[0]).toBeCloseTo(0.2, 10)
-    expect(runAt(rows, day * 1.999999, day).shares[0]).toBeCloseTo(0.3, 5)
+    const quick = [0, day, 2 * day]
+    expect(runAt(rows, day * 1.5, quick, 3 * day).shares[0]).toBeCloseTo(0.2, 10)
+    expect(runAt(rows, day * 1.999999, quick, 3 * day).shares[0]).toBeCloseTo(0.3, 5)
   })
 
-  it('stays on the last day while the last headline is still being read', () => {
-    expect(runAt(rows, 99, 8)).toEqual({ d: 2, shares: [0.2, 0.8] })
+  it('says how far through a day it is, and stays on the last one to the end', () => {
+    expect(runAt(rows, 10.5, at, 20).through).toBeCloseTo(0.5, 10)
+    expect(runAt(rows, 16.5, at, 20)).toMatchObject({ d: 2, through: 0.5 })
+    expect(runAt(rows, 99, at, 20)).toMatchObject({ d: 2, through: 1 })
   })
 
   it('reads where it stands until it has arrived', () => {

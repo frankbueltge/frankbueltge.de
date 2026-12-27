@@ -60,8 +60,9 @@ export interface RunFile {
   from: string
   to: string
   days: number
-  /** seconds a day takes to play */
-  day: number
+  /** the second each day begins at, and how long the whole run takes */
+  at: number[]
+  seconds: number
   level: number
   cues: RunCue[]
   /** of the signals that named a field in those days: how many headlines could be read aloud, how many were */
@@ -79,10 +80,6 @@ export interface NightBook {
   whole: RunFile
   crowd: CrowdFile
 }
-
-/** Seconds a run takes: every day has its time, and the last headline is read to its end. */
-export const secondsOf = (run: Pick<RunFile, 'days' | 'day' | 'cues'>): number =>
-  Math.max(run.days * run.day, ...run.cues.map((q) => q.t + q.d + 0.6))
 
 /** The cue spoken at a moment of a loop, or null in a pause. Cues are in order. */
 export function cueAt<Q extends Cue>(cues: readonly Q[], t: number): Q | null {

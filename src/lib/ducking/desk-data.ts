@@ -13,14 +13,11 @@ const RECEIPTS = 8
 /** Enough digits for the quietest step a week can hold. */
 const round6 = (n: number): number => Math.round(n * 1e6) / 1e6
 
-/** A run through the days as the desk needs it: which rows of the record it moves its faders through, and how fast. */
+/** Which rows of the record a run moves the faders through. When, its book says. */
 export interface DeskRun {
-  file: string
   /** the place of its first day in the record */
   from: number
   days: number
-  /** seconds a day takes */
-  day: number
 }
 
 export interface DeskRecord {
@@ -72,7 +69,7 @@ export function readDesk(): DeskRecord {
   const last = ledger.days.length - 1
   const newest = days[0]!
   const night = readNight()
-  const runOf = (run: RunFile): DeskRun => ({ file: run.file, from: ledger.days.indexOf(run.from), days: run.days, day: run.day })
+  const runOf = (run: RunFile): DeskRun => ({ from: ledger.days.indexOf(run.from), days: run.days })
   const week = runOf(night.week)
   cached = {
     round,

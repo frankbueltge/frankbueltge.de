@@ -13,7 +13,7 @@ import { Play, Square, Volume2, VolumeX } from 'lucide-react'
 import { reducedMotion, setVars } from '@/lib/dataviz/runtime'
 import { capY, FADER, INK_BESIDE_A_HAND, inkOf, INK_FLOOR, lanePath, positionAt, SCALE, scaleY } from '@/lib/ducking/figure'
 import { captionOf, crowdCutoff, fmtShare, focusOf, PLAY_CAPTION, runAt, solve, standing, toGain, toPosition, toShare, weekdayOf, type Fresh, type RunId } from '@/lib/ducking/mix'
-import { cueAt, cueEnvelope, cueOrNext, placeOf, secondsOf, type Cue, type NightBook, type RunCue, type VoiceBook } from '@/lib/ducking/voices'
+import { cueAt, cueEnvelope, cueOrNext, placeOf, type Cue, type NightBook, type RunCue, type RunFile, type VoiceBook } from '@/lib/ducking/voices'
 import type { DeskRun } from '@/lib/ducking/desk-data'
 import { Desk } from './sound'
 
@@ -51,15 +51,13 @@ interface Books {
 /** A run through the days while it is going. */
 interface Running {
   id: RunId
-  file: string
-  /** the place of its first day in the record, its rows of shares, and the seconds each takes */
+  book: RunFile
+  /** the place of its first day in the record, and its rows of shares */
   from: number
   rows: readonly (readonly number[])[]
-  day: number
   /** what each channel's voice reads in it */
   tracks: RunCue[][]
-  /** its length, and how far it has come */
-  seconds: number
+  /** seconds into it */
   t: number
 }
 
@@ -345,10 +343,10 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
       if (e.run) {
         const run = e.run
         run.t = e.clock !== null && e.desk ? e.desk.now - e.clock : run.t + dt
-        if (run.t >= run.seconds) stopPlay()
-        else e.head = Math.min(run.from + run.rows.length - 1, run.from + run.t / run.day)
+        if (run.t >= run.book.seconds) stopPlay()
       }
-      const stand = e.run ? runAt(e.run.rows, e.run.t, e.run.day) : null
+      const stand = e.run ? runAt(e.run.rows, e.run.t, e.run.book.at, e.run.book.seconds) : null
+      if (e.run && stand) e.head = Math.min(last, e.run.from + stand.d + stand.through * 0.999)
       const mix = solve(stand ? stand.shares : shares[e.head]!, e.held)
       const near = new Array<number>(count)
       for (let c = 0; c < count; c++) {
@@ -517,7 +515,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     }
     const desk = openSound()
     const run = e.run
-    if (run) void desk.decode(`/ducking/night/${night}/${run.file}`).then((buffer) => soundRun(desk, run, buffer), () => undefined)
+    if (run) void desk.decode(`/ducking/night/${night}/${run.book.file}`).then((buffer) => soundRun(desk, run, buffer), () => undefined)
   }
 
   /** Plays a run from its first day. Pressing play is asking to hear it, so it turns the sound on. */
@@ -543,7 +541,7 @@ export default function DuckingDesk({ round, channels, days, shares, totals, win
     const place = id === 'week' ? week : whole
     const tracks = channels.map((channel) => books.night[id].cues.filter((q) => q.c === channel.id))
     const rows = id === 'week' ? week.shares : shares.slice(place.from, place.from + place.days)
-    const run: Running = { id, file: place.file, from: place.from, rows, day: place.day, tracks, seconds: secondsOf(books.night[id]), t: 0 }
+    const run: Running = { id, book: books.night[id], from: place.from, rows, tracks, t: 0 }
     e.asked = null
     e.run = run
     setAsked(null)

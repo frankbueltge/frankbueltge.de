@@ -3,19 +3,21 @@
 //
 // It must never ask for the newest day. A deploy runs every test, so a night that failed would hold back the
 // whole site; the page prints how old its recordings are, and the workflow opens an issue.
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { countTest } from '@/lib/reading/attention'
 import { readNight } from './desk-data'
 import type { Round } from './round'
-import { placeOf, secondsOf } from './voices'
+import { placeOf } from './voices'
 
 const rounds = Object.values(import.meta.glob('../../data/ducking/rounds/*.json', { eager: true, import: 'default' })) as Round[]
 const night = readNight()
 const dir = join(process.cwd(), 'public/ducking/night', night.day)
 /** The round that counted it, which a newer one may have replaced since. */
 const round = rounds.find((r) => r.id === night.round)!
+/** The days the ledger holds. A night it failed is missing here, so a date alone does not say which day of a run it is. */
+const ledger = readdirSync(join(process.cwd(), 'src/data/trending')).flatMap((f) => /^(\d{4}-\d\d-\d\d)\.json$/.exec(f)?.[1] ?? []).sort()
 const runs = [
   ['the last week', night.week],
   ['the whole record', night.whole],
@@ -42,24 +44,26 @@ describe.each(runs)('%s', (_, run) => {
     for (const q of run.cues) expect(countTest(channelOf.get(q.c)!)(q.text), `${q.c}: ${q.text}`).toBe(true)
   })
 
-  it('reads each headline once, on a day of the run, and no voice over itself', () => {
+  it('reads each headline once, on a day of the run', () => {
     expect(new Set(run.cues.map((q) => q.text)).size).toBe(run.cues.length)
     for (const q of run.cues) expect(q.on >= run.from && q.on <= run.to, q.on).toBe(true)
-    for (const id of channelOf.keys()) {
-      const own = run.cues.filter((q) => q.c === id)
-      for (let i = 1; i < own.length; i++) expect(own[i]!.t).toBeGreaterThanOrEqual(own[i - 1]!.t + own[i - 1]!.d)
-    }
   })
 
-  it('never has more than two voices at once, so that a headline can be understood', () => {
-    // the book rounds to hundredths of a second
-    for (const q of run.cues) expect(run.cues.filter((o) => o.t <= q.t && q.t + 0.02 < o.t + o.d).length, q.text).toBeLessThanOrEqual(2)
+  it('reads one headline at a time, so that each can be understood', () => {
+    // transcribed back on 2026-12-27, two voices at once lost the sentence
+    run.cues.forEach((q, i) => {
+      const before = run.cues[i - 1]
+      if (before) expect(q.t, q.text).toBeGreaterThan(before.t + before.d - 0.2)
+    })
   })
 
-  it('gives every day its time, and reads the last headline to the end', () => {
-    const seconds = secondsOf(run)
-    expect(seconds).toBeGreaterThanOrEqual(run.days * run.day)
-    for (const q of run.cues) expect(q.t + q.d).toBeLessThan(seconds)
+  it('gives every day a beginning, in order, and reads the last headline to the end', () => {
+    expect(run.at).toHaveLength(run.days)
+    expect(run.at[0]).toBe(0)
+    for (let d = 1; d < run.days; d++) expect(run.at[d]!).toBeGreaterThan(run.at[d - 1]!)
+    const last = run.cues.at(-1)!
+    expect(last.t + last.d).toBeLessThan(run.seconds)
+    expect(run.at.at(-1)!).toBeLessThan(run.seconds)
   })
 
   it('counts what it could read, and says so', () => {
@@ -71,10 +75,20 @@ describe.each(runs)('%s', (_, run) => {
 })
 
 describe('the runs', () => {
-  it('are a week, and everything since the first day in about a minute and a half', () => {
-    expect(night.week.days).toBe(7)
+  it('are a week, in which every headline is heard under the date it was counted on', () => {
+    const { week } = night
+    expect(week.days).toBe(7)
+    for (const q of week.cues) {
+      const d = ledger.indexOf(q.on) - ledger.indexOf(week.from)
+      expect(q.t, q.text).toBeGreaterThanOrEqual(week.at[d]!)
+      expect(q.t + q.d, q.text).toBeLessThanOrEqual(week.at[d + 1] ?? week.seconds)
+    }
+  })
+
+  it('and everything since the first day, in about a minute and a half however long the record gets', () => {
     expect(night.whole.days).toBeGreaterThan(night.week.days)
-    expect(night.whole.days * night.whole.day).toBeCloseTo(90, 0)
+    expect(night.whole.seconds).toBeGreaterThanOrEqual(90)
+    expect(night.whole.seconds).toBeLessThan(100)
   })
 })
 

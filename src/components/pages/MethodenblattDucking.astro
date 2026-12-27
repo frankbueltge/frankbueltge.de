@@ -93,8 +93,9 @@ const runs = night
         script. {fmtCount(sample.spoken)} labels are spoken; the sample is drawn anew every night, and it loops.
       </li>
       <li>
-        <b class="text-fg">The two runs.</b> Play goes through the days in one of two ways. The last week takes {runs.week.day} seconds
-        a day, from {runs.week.from} to {runs.week.to}, and every fader stands at its channel’s share of that one day. The whole
+        <b class="text-fg">The two runs.</b> Play goes through the days in one of two ways. The last week runs from
+        {runs.week.from} to {runs.week.to}, today in {Math.round(runs.week.seconds)} seconds: a day lasts as long as its headlines take, and every
+        fader stands at its channel’s share of that one day. The whole
         record, {runs.whole.days} days to {runs.whole.to}, takes about a minute and a half however long it grows, and a fader stands
         at the share of the {WINDOW_DAYS} days up to each. Both speak in real headlines. Of the {fmtCount(runs.week.sample.signals)} signals
         that named a field in the last week, {fmtCount(runs.week.sample.readable)} distinct headlines can be read aloud: the label
@@ -103,10 +104,11 @@ const runs = night
         are left out, because a title is not a headline: apps, games, code, coins, shares, products, songs, podcasts and books.
         {fmtCount(runs.week.sample.spoken)} headlines are spoken in the week and {fmtCount(runs.whole.sample.spoken)} in the whole. Each field gets a
         number of them in proportion to its signals, at least one if it has any, each from its own stretch of the days; there it
-        reads, short ones first, the headline that gave it most of its signals, at a moment where few others speak. A headline that
+        reads, short ones first, the headline that gave it most of its signals, at a moment when few others speak. A headline that
         names two fields is read by the one named less often. Each is read once, at the same level, by its field’s voice, on a day
-        it was counted; in the whole record a day passes in under a second, so a headline runs on over the days after its own.
-        Never more than two are heard at once. So in a run a field is heard by how often it speaks, not by how loud. The crowd is held
+        it was counted, and one at a time: transcribed back, two voices at once lost the sentence. In the whole record a day passes
+        in under a second, so a headline runs on over the days after its own. So in a run a field is heard by how often it speaks,
+        not by how loud. The crowd is held
         at a seventh of its amplitude behind the closed filter meanwhile.
       </li>
       <li>
