@@ -561,6 +561,13 @@ Quelle: `docs/design_handoff_homepage_ecology/README.md` (Franks Handoff, 2026-1
   dossier reads them. `ABOUT_REVISED` in `src/data/about.ts` dates the texts for the page's foot
   and the ProfilePage's `dateModified`; `about.test.ts` holds the order, the headline and the date.
 
+### Addendum 2026-12-27: **Research**, the way back into the house
+
+- The name in the top bar leads to the front page. On every page inside the research house a second link stands beside
+  it, **Research**, and leads to `/research` (Frank's ask of 2026-12-27, wording private). One label for one place: the
+  strips on the practices' own pages use the same word (`NAMING.nav.research`), and which pages are inside is one
+  function (`src/lib/nav/research.ts`: all of them, except the few it names).
+
 ## Schwarze Liste (zurückgezogen — nie als aktuell verwenden)
 
 | Phrase | Status |
