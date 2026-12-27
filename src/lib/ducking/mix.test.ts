@@ -233,6 +233,13 @@ describe('a fader in motion', () => {
     expect(runAt(rows, 99, at, 20)).toMatchObject({ d: 2, through: 1 })
   })
 
+  it('glides nowhere for a reader who asked for less motion, and waits on the last day that stayed', () => {
+    expect(runAt(rows, 8 + GLIDE_SECONDS / 2, at, 20, true)).toEqual({ d: 1, through: 0, shares: [...rows[1]!] })
+    const passed = [0, 5, 5.1]
+    expect(runAt(rows, 5.05, passed, 9, true).d).toBe(0)
+    expect(runAt(rows, 5.2, passed, 9, true)).toEqual({ d: 2, through: 0, shares: [...rows[2]!] })
+  })
+
   it('reads where it stands until it has arrived', () => {
     expect(standing(toPosition(0.01), 0.5)).toBeCloseTo(0.01, 10)
     expect(standing(toPosition(0.5) + 0.001, 0.5)).toBe(0.5)

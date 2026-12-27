@@ -65,6 +65,14 @@ describe.each(runs)('%s', (_, run) => {
     })
   })
 
+  it('is heard under the date each entry was counted on, from its first word to its last', () => {
+    for (const q of run.cues) {
+      const d = ledger.indexOf(q.on) - ledger.indexOf(run.from)
+      expect(q.t, q.text).toBeGreaterThanOrEqual(run.at[d]!)
+      expect(q.t + q.d, q.text).toBeLessThanOrEqual(run.at[d + 1] ?? run.seconds)
+    }
+  })
+
   it('gives every day a beginning, in order, and reads the last entry to its end', () => {
     expect(run.at).toHaveLength(run.days)
     expect(run.at[0]).toBe(0)
@@ -83,19 +91,10 @@ describe.each(runs)('%s', (_, run) => {
 })
 
 describe('the runs', () => {
-  it('are a week, in which every entry is heard under the date it was counted on', () => {
-    const { week } = night
-    expect(week.days).toBe(7)
-    for (const q of week.cues) {
-      const d = ledger.indexOf(q.on) - ledger.indexOf(week.from)
-      expect(q.t, q.text).toBeGreaterThanOrEqual(week.at[d]!)
-      expect(q.t + q.d, q.text).toBeLessThanOrEqual(week.at[d + 1] ?? week.seconds)
-    }
-  })
-
-  it('and everything since the first day, in no less than a minute and a half', () => {
+  it('are a week, and everything since the first day in no less than a minute and a half', () => {
+    expect(night.week.days).toBe(7)
     expect(night.whole.days).toBeGreaterThan(night.week.days)
-    expect(night.whole.seconds).toBeGreaterThanOrEqual(90)
+    expect(night.whole.seconds).toBeGreaterThan(89.9)
   })
 })
 

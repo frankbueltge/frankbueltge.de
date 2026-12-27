@@ -26,6 +26,8 @@ const SMOOTHING = 0.035
 /** Below this a change of gain or room is not sent: a desk at rest asks nothing of the audio thread. */
 const MOVED = 0.002
 const RECORD_FADE = 0.12
+/** How many samples a meter looks at. */
+const METER_SIZE = 512
 /** A little of the room around a run, so that it stands in the same place as the voices. */
 const RECORD_WET = 0.16
 
@@ -77,6 +79,15 @@ function room(ctx: AudioContext): AudioBuffer {
   return buffer
 }
 
+/** The level that is passing a meter, 0 to 1. */
+function measured(at: { meter: AnalyserNode; samples: Float32Array<ArrayBuffer> } | null | undefined): number {
+  if (!at) return 0
+  at.meter.getFloatTimeDomainData(at.samples)
+  let energy = 0
+  for (const v of at.samples) energy += v * v
+  return Math.sqrt(energy / at.samples.length)
+}
+
 export class Desk {
   private readonly ctx: AudioContext
   private readonly master: GainNode
@@ -84,7 +95,7 @@ export class Desk {
   private muffler: BiquadFilterNode | null = null
   private sentCutoff = -1
   private readonly hall: ConvolverNode
-  private record: { source: AudioBufferSourceNode; gain: GainNode } | null = null
+  private record: { source: AudioBufferSourceNode; gain: GainNode; meter: AnalyserNode; samples: Float32Array<ArrayBuffer> } | null = null
   private awake = false
 
   /** Must be built inside the click that asked for sound, or a phone keeps it muted. */
@@ -118,7 +129,7 @@ export class Desk {
     const dry = this.ctx.createGain()
     const wet = this.ctx.createGain()
     const meter = this.ctx.createAnalyser()
-    meter.fftSize = 512
+    meter.fftSize = METER_SIZE
     let input: AudioNode = gain
     if (seat.muffled) {
       this.muffler = this.ctx.createBiquadFilter()
@@ -192,7 +203,10 @@ export class Desk {
     wet.gain.value = RECORD_WET
     gain.connect(wet).connect(this.hall)
     source.start(now, at)
-    this.record = { source, gain }
+    const meter = this.ctx.createAnalyser()
+    meter.fftSize = METER_SIZE
+    gain.connect(meter)
+    this.record = { source, gain, meter, samples: new Float32Array(meter.fftSize) }
     this.wake()
     return now - at
   }
@@ -232,12 +246,12 @@ export class Desk {
 
   /** The level actually leaving a channel right now, 0 to 1, for its meter. */
   level(c: number): number {
-    const strip = this.strips[c]
-    if (!strip) return 0
-    strip.meter.getFloatTimeDomainData(strip.samples)
-    let energy = 0
-    for (const v of strip.samples) energy += v * v
-    return Math.sqrt(energy / strip.samples.length)
+    return measured(this.strips[c])
+  }
+
+  /** The same for the run that is playing, which is one recording for all fields. */
+  recordLevel(): number {
+    return measured(this.record)
   }
 
   close(): void {

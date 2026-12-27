@@ -10,7 +10,8 @@ this records belongs to the ledger, and is a day old a day later:
   the crowd   eight voices at once, reading a random sample of the newest week's entries that name no field;
   the week    headlines that named a field, one at a time, each read by that field's voice on a day it was counted;
               a day lasts as long as its headlines take;
-  the whole   the same over every day since the first, in a minute and a half however many days that has become.
+  the whole   the same over every day since the first, in a minute and a half however many days that has become: the days
+              between pass quickly, and the run stands still on a day while its headlines are read.
 
 Until 2026-12-27 the crowd and one run over eight weeks were recorded with a briefing. When briefings stopped landing in
 November the crowd went on reading a week of November until Christmas, and the run went on for forty days without a word.
@@ -50,8 +51,9 @@ HEADLINE_SHORT = 72   # characters: short ones are read first
 HEADLINE_SECONDS = 5  # what one takes at most: a field gets no more than its voice has time for
 HEADLINE_SPEED = 1.08
 DAY_AT_LEAST = 4.0    # seconds of a day of the week that has little to read
-DAY_OPENS = 0.45      # before its first headline, while the faders move
+DAY_OPENS = 0.45      # before a day's first headline, while the faders move
 DAY_CLOSES = 0.3
+PASSING_AT_LEAST = 0.05  # seconds a day of the whole record takes that has nothing to read
 OVERLAP = 0.15        # how far a headline may run into the next: with two voices at once fewer came back when transcribed
 # These charts list things by name: apps, games, code, coins, shares, products, songs, podcasts and books. A name stays on
 # such a chart for weeks, so it would be picked before the news.
@@ -172,28 +174,34 @@ def week_times(picks, days, lengths):
     return at, starts, t
 
 
-def whole_times(picks, days, slots, lengths):
-    """The same for the whole record: every day takes the same moment, and a headline starts with its slot or, if the one
-    before is still speaking, right after it."""
-    starts, free = [], 0.0
-    for (slot, _, _, _), length in zip(picks, lengths):
-        starts.append(max(slot * WHOLE_SECONDS / slots, free))
-        free = starts[-1] + length - OVERLAP
-    return [d * WHOLE_SECONDS / days for d in range(days)], starts, max(WHOLE_SECONDS, free + OVERLAP + DAY_CLOSES)
+def whole_times(picks, days, lengths):
+    """The same for the whole record: every day passes in the same moment, and one with headlines lasts longer by the time
+    they take to read. The moment is what the reading leaves of a minute and a half. Until 2026-12-27 the days went on
+    under the voice, so that a headline was heard, and dated on the glass, up to a week away from the date in the window."""
+    stays = [0.0] * days
+    for (_, d, _, _), length in zip(picks, lengths):
+        stays[d] = (stays[d] or DAY_OPENS + OVERLAP + DAY_CLOSES) + length - OVERLAP
+    moment = max(PASSING_AT_LEAST, (WHOLE_SECONDS - sum(stays)) / days)
+    at = [d * moment + sum(stays[:d]) for d in range(days)]
+    starts = []
+    for i, (_, d, _, _) in enumerate(picks):
+        first = i == 0 or picks[i - 1][1] != d
+        starts.append(at[d] + DAY_OPENS if first else starts[-1] + lengths[i - 1] - OVERLAP)
+    return at, starts, days * moment + sum(stays)
 
 
 def run(k, name, days, ledger, channels, tests, headlines, out):
     """One run through the days: a stereo recording, each headline from where its field stands on the desk."""
     whole = name == 'whole'
     counted, pools = headline_pools(ledger, tests)
-    picks, slots = picks_of(counted, pools, len(days), WHOLE_SECONDS, headlines)
+    picks, _ = picks_of(counted, pools, len(days), WHOLE_SECONDS, headlines)
     clips = []
     for _, _, label, c in picks:
         voice = channels[c]['voice']
         samples, _ = k.create(aloud(label), voice=voice, speed=HEADLINE_SPEED, lang=lang_of(voice))
         clips.append(trimmed(np.asarray(samples, dtype=np.float32)))
     lengths = [len(x) / RATE for x in clips]
-    at, starts, seconds = whole_times(picks, len(days), slots, lengths) if whole else week_times(picks, len(days), lengths)
+    at, starts, seconds = (whole_times if whole else week_times)(picks, len(days), lengths)
     left, right = np.zeros(int(seconds * RATE) + RATE, dtype=np.float64), np.zeros(int(seconds * RATE) + RATE, dtype=np.float64)
     cues = []
     for (_, d, label, c), t, x in zip(picks, starts, clips):
