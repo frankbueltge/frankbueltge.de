@@ -9,6 +9,7 @@ import { LONGITUDE } from './places'
 import {
   blind,
   cellsOf,
+  codeSizes,
   colourAt,
   cornerOf,
   flagFor,
@@ -28,6 +29,22 @@ import { beatOf, ROWS } from './voices'
 
 const wide = worldFor(1200, 'wide')
 const tall = worldFor(358, 'tall')
+
+describe('a country’s code on its blind', () => {
+  it('can be read on every map and stays inside its cell', () => {
+    for (const w of [wide, tall, worldFor(300, 'tall'), worldFor(328, 'tall'), worldFor(648, 'wide')]) {
+      const { shut, corner } = codeSizes(w)
+      expect(corner).toBeGreaterThanOrEqual(9.5)
+      expect(shut).toBeGreaterThanOrEqual(corner)
+      for (const cc of ['MM', 'GW', 'RU']) {
+        expect(widthOf(cc, shut, SIGN)).toBeLessThan(w.inner)
+        expect(widthOf(cc, corner, SIGN) + corner * 0.5).toBeLessThan(w.size)
+      }
+      // the lines that slip are still to be seen above it
+      expect(corner * 1.25).toBeLessThan(w.inner * 0.65)
+    }
+  })
+})
 
 describe('the map', () => {
   it('gives every country one cell of its own, inside the grid, in both layouts', () => {

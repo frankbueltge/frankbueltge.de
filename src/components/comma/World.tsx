@@ -10,6 +10,7 @@ import { turnAt } from '@/lib/comma/mark'
 import {
   blind,
   cellsOf,
+  codeSizes,
   colourAt,
   cornerOf,
   FLAG,
@@ -100,8 +101,7 @@ export default function World({ format, width, dots, now, marks, turns, frozen, 
 
   const turn = turnAt(turns, now)
   const utc = now + (turn?.shift ?? 0)
-  const code = w.size * 0.4
-  const small = w.size * 0.3
+  const { shut: code, corner: small } = codeSizes(w)
   const loud = active.filter((a) => a.bell && a.shut > 0)
 
   return (

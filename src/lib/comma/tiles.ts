@@ -86,6 +86,10 @@ export const cornerOf = (w: World, [c, r]: Cell): { x: number; y: number } => ({
   y: w.y0 + r * w.size + (w.size - w.inner) / 2,
 })
 
+/** The size of a country's code on a blind that is shut, and of the smaller one in the corner while a suspicion sounds:
+ *  they shrink with the tiles, but not below what can be read. */
+export const codeSizes = (w: World): { shut: number; corner: number } => ({ shut: Math.max(10, w.size * 0.4), corner: Math.max(9.5, w.size * 0.3) })
+
 /** How heavy a blind's lines are, as a share of the way from one line to the next: from a hairline at some fifty tests
  *  a day to nearly half for the country tested most, on a logarithmic scale. */
 export function heaviness(tests: number, most: number): number {
