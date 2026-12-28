@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-28",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-28T05:38:03Z",
+    "counts": {
+      "botwall": 23,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 271,
+      "other": 3,
+      "server_error": 0,
+      "unreachable": 3
+    },
+    "decided": 274,
+    "excluded_unverifiable": 26,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0138
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0138
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-26",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-27T05:33:02Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2030,
+      "replaced": 1196,
+      "trivial": 371,
+      "update": 175
+    },
+    "day": "2026-12-27",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Begins",
+          "President"
+        ],
+        "after": "End Of Trump Begins: US Congress Overrides President's Attempt To Veto Epstein Files Transparency Act Version 2",
+        "before": "The End Of Trump: US Congress Overrides Trump's Attempt To Veto Epstein Files Transparency Act (EFTA) Version 2",
+        "detected": "2026-12-27T14:17:08Z",
+        "domain": "freepressjournal.in",
+        "removed": [
+          "The",
+          "Trump",
+          "EFTA"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.freepressjournal.in/analysis/the-end-of-trump-us-congress-overrides-trumps-attempt-to-veto-epstein-files-transparency-act-efta-version-2",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Saudi",
+          "Arabia"
+        ],
+        "after": "2 women killed, 24 people injured in Saudi Arabia by debris from intercepted Houthi missile",
+        "before": "2 women killed, 24 people injured by debris from intercepted Houthi missile in Riyadh",
+        "detected": "2026-12-27T18:47:52Z",
+        "domain": "aa.com.tr",
+        "removed": [
+          "Riyadh"
+        ],
+        "similarity": 0.812,
+        "url": "https://aa.com.tr/en/middle-east/2-women-killed-24-people-injured-by-debris-from-intercepted-houthi-missile-in-riyadh/4171927",
+        "weight": 6,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Louisiana"
+        ],
+        "after": "Tree falls on 85-year-old Louisiana woman's home; police seek repair help",
+        "before": "Tree falls on 85-year-old Port Barre woman's home; police seek repair help",
+        "detected": "2026-12-27T03:02:21Z",
+        "domain": "acadiananewsfirst.com",
+        "removed": [
+          "Port",
+          "Barre"
+        ],
+        "similarity": 0.812,
+        "url": "https://www.acadiananewsfirst.com/2026/12/20/tree-falls-85-year-old-port-barre-womans-home-police-seek-repair-help/",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 8398,
+      "PAGE_TEXTCHANGE": 64900,
+      "PAGE_TITLECHANGE": 25109,
+      "UNCHANGED_CONTENT": 459858
+    },
+    "title_changes_en": 3772,
+    "trace": [
+      {
+        "bytes_billed": 15728640,
+        "created": "1798436044217",
+        "job_id": "world_gdg_counts_20261227",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 139460608,
+        "created": "1798436048752",
+        "job_id": "world_gdg_titles_20261227",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-28T05:38:03Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-27.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
