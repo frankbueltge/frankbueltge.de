@@ -219,7 +219,8 @@ function Running({ id, look, live, preview, stations, frozen, shown, words, widt
   const latest = React.useRef({ marks, live, frozen, still, look })
   React.useLayoutEffect(() => {
     latest.current = { marks, live, frozen, still, look }
-    painter.current?.(moment.current)
+    // the list beside the picture redraws more often; where nothing may move, the picture stays at its last redraw
+    painter.current?.(still ? now : moment.current)
     for (let i = soundedBy(marks, now) - 1; i >= 0 && marks[i]!.at > now - NEW_MS; i--) {
       if (!since.current.has(marks[i]!.key)) since.current.set(marks[i]!.key, performance.now())
     }
