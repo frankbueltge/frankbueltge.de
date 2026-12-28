@@ -1,13 +1,16 @@
-/* src/styles/comma.css — the room of Comma (/comma, 2026-11-13).
+/* src/styles/comma.css — the room of Comma (/comma, 2026-11-13; three pictures since 2026-12-28).
  *
- * The score is drawn in the frame's own mono tokens, and three of its six kinds of page wear a hue: politics, news and
- * rights; identity, body and belief; the tools people speak with. The other three stay in muted ink, because the house
- * caps a figure at four colours (.claude/rules/dataviz-figures.md) and these three are where a block cuts speech.
- * Proof and suspicion are told apart by SHAPE (a diamond on the row, a bar beneath it), never by hue; labels, names and
+ * The score and the world stand on paper and in ink, and three of the six kinds of page wear a hue: politics, news and
+ * rights; identity, body and belief; the tools people speak with. The others stay in ink, because the house caps a
+ * figure at four colours (.claude/rules/dataviz-figures.md) and these three are where a block cuts speech. Proof and
+ * suspicion are told apart by SHAPE (a diamond and a comma; a shut blind and a slipping one), never by hue; names and
  * counts stay in ink, the hue sits only on marks and on the dots of the legend.
  *
- * PALETTE: comma-kinds — the three hexes of the living globe's record `globe-voices`, on the same surface
- * (--color-panel), recorded again for this figure in src/lib/dataviz/palette.ts. No new hue enters the house.
+ * The radio is a lit dial in a dark case under both themes. Its two colours do not say what kind of page: the lamp is
+ * the light of the glass, and the red is a blockpage, which wears a diamond as well.
+ *
+ * PALETTE: comma-kinds — the three hexes of the living globe's record `globe-voices`, recorded for this figure and its
+ * surfaces in src/lib/dataviz/palette.ts. PALETTE: comma-dial — the lamp and the red on the glass, recorded there too.
  */
 
 .cm-room {
@@ -15,12 +18,16 @@
   --cm-muted: var(--color-fg-muted);
   --cm-faint: var(--color-fg-faint);
   --cm-line: var(--color-line);
+  --cm-line-lift: var(--color-line-lift);
   /* PALETTE: comma-kinds — politics, news, rights (the globe's ember) */
   --cm-c0: #b8410e;
   /* PALETTE: comma-kinds — identity, body, belief (the Field's recorded blue) */
   --cm-c1: #2a78d6;
   /* PALETTE: comma-kinds — tools for speaking (the room's live petrol) */
   --cm-c2: #10627a;
+  /* the paper of the score and its ink: warmer than the frame's */
+  --cm-paper: #fbfaf6;
+  --cm-paper-ink: #15140f;
 }
 
 :root:not([data-theme='light']) .cm-room {
@@ -28,6 +35,8 @@
   --cm-c0: #e2691f;
   --cm-c1: #256abf;
   --cm-c2: #7fd0e8;
+  --cm-paper: #0c0c0b;
+  --cm-paper-ink: #eceae4;
 }
 
 :root[data-theme='dark'] .cm-room {
@@ -35,6 +44,8 @@
   --cm-c0: #e2691f;
   --cm-c1: #256abf;
   --cm-c2: #7fd0e8;
+  --cm-paper: #0c0c0b;
+  --cm-paper-ink: #eceae4;
 }
 
 .cm-k0 {
@@ -49,8 +60,13 @@
   --cm-hue: var(--cm-c2);
 }
 
+/* the kinds without a colour: ink on a picture, muted on a dot of the legend */
 .cm-kn {
-  --cm-hue: var(--cm-muted);
+  --cm-hue: var(--cm-plain, var(--cm-muted));
+}
+
+.cm-dot {
+  fill: var(--cm-hue, var(--cm-muted));
 }
 
 .cm-controls {
@@ -84,6 +100,48 @@
   color: var(--color-bg);
 }
 
+/* which picture: three buttons in one frame, the chosen one inked */
+.cm-looks {
+  display: flex;
+  border: 1px solid var(--cm-line-lift);
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+
+.cm-look {
+  border: 0;
+  background: transparent;
+  color: var(--cm-muted);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.cm-look + .cm-look {
+  border-left: 1px solid var(--cm-line-lift);
+}
+
+.cm-look:hover {
+  color: var(--cm-ink);
+  background: var(--color-panel);
+}
+
+.cm-look[aria-pressed='true'] {
+  background: var(--cm-ink);
+  color: var(--color-bg);
+}
+
+.cm-look:focus-visible {
+  outline: 2px solid var(--cm-ink);
+  outline-offset: -4px;
+}
+
+.cm-look[aria-pressed='true']:focus-visible {
+  outline-color: var(--color-bg);
+}
+
 .cm-status {
   margin: 0;
   font-family: var(--font-mono);
@@ -95,144 +153,414 @@
   color: var(--cm-faint);
 }
 
+/* The picture: one box, in one of three dresses, and below it a line that says who a mark is. */
 .cm-figure {
   margin: 0;
-  border: 1px solid var(--cm-line);
-  border-radius: var(--radius-md);
-  background: var(--color-panel);
-  overflow: hidden;
 }
 
-.cm-svg {
+.cm-stage {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.cm-picture {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Until a script has measured the box, the server's two layouts stand here and the box shows the one that fits. The
+   number is TALL_BELOW in src/lib/comma/looks.ts. */
+.cm-for-tall {
+  display: none;
+}
+
+@container (max-width: 639.98px) {
+  .cm-for-wide {
+    display: none;
+  }
+
+  .cm-for-tall {
+    display: block;
+  }
+}
+
+.cm-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 1.5rem;
+  min-height: 1.6rem;
+  margin-top: 0.55rem;
   font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--cm-faint);
 }
 
-.cm-row-name {
-  font-size: 13px;
-  fill: var(--cm-muted);
+.cm-caption a {
+  color: inherit;
 }
 
-.cm-row-line {
-  stroke: var(--cm-line);
-  stroke-width: 1;
+.cm-pointed[data-on] {
+  color: var(--cm-ink);
 }
 
-.cm-ask {
-  fill: var(--cm-faint);
-  opacity: 0.45;
+@media (max-width: 719.98px) {
+  .cm-caption {
+    min-height: 3.9rem;
+    align-content: start;
+  }
 }
 
-.cm-sus line {
-  stroke: var(--cm-hue, var(--cm-ink));
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.cm-w1 line,
-.cm-w1 text {
-  opacity: 0.25;
-}
-
-.cm-w2 line,
-.cm-w2 text {
-  opacity: 0.45;
-}
-
-.cm-w3 line,
-.cm-w3 text {
-  opacity: 0.7;
-}
-
-.cm-w4 line,
-.cm-w4 text {
-  opacity: 0.95;
-}
-
-.cm-cc {
-  font-size: 11px;
-  fill: var(--cm-ink);
-}
-
-.cm-bell polygon {
-  fill: var(--cm-hue, var(--cm-ink));
-}
-
-.cm-dot {
-  fill: var(--cm-hue, var(--cm-muted));
-}
-
-/* Every mark is a link, while the score runs too (2026-12-27). An invisible box around it takes the click; under a
-   pointer the mark and its label show which one it is, and with the keyboard on it, a ring does. */
-.cm-mark-link {
+/* Every mark is a link, while the picture runs too. An invisible ground around it takes the click; under a pointer the
+   mark shows which one it is, and with the keyboard on it a line around its ground does. */
+.cm-link {
   cursor: pointer;
 }
 
-.cm-mark-link:focus-visible {
+.cm-link:focus-visible {
   outline: none;
 }
 
-.cm-hit {
+.cm-ground {
   fill: none;
   pointer-events: all;
 }
 
-.cm-ring {
-  fill: none;
-  stroke: none;
-}
-
-.cm-mark-link:focus-visible .cm-ring {
-  stroke: var(--cm-ink);
+.cm-link:focus-visible .cm-ground {
+  stroke: currentColor;
   stroke-width: 2;
 }
 
-.cm-sus[data-over] line {
-  opacity: 1;
-  stroke-width: 5;
+/* 1 — the score */
+.cm-score {
+  background: var(--cm-paper);
+  color: var(--cm-paper-ink);
+  --cm-plain: var(--cm-paper-ink);
+  font-family: 'Literata Variable', Georgia, serif;
+  fill: currentColor;
 }
 
-.cm-bell[data-over] polygon {
-  stroke: var(--cm-ink);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
+.cm-title {
+  font-weight: 600;
+  font-style: normal;
 }
 
-[data-over] .cm-cc {
-  opacity: 1;
+.cm-side {
+  font-style: italic;
+}
+
+.cm-staff {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.62;
+}
+
+.cm-brace {
+  fill: none;
+  stroke: currentColor;
+}
+
+.cm-stamp {
+  font-style: italic;
+  opacity: 0.72;
+}
+
+.cm-taped {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.cm-held {
+  color: var(--cm-paper-ink);
+}
+
+.cm-held[data-loud='0'] > path {
+  opacity: 0.22;
+}
+
+.cm-held[data-loud='1'] > path {
+  opacity: 0.38;
+}
+
+.cm-held[data-loud='2'] > path {
+  opacity: 0.56;
+}
+
+.cm-held[data-loud='3'] > path {
+  opacity: 0.78;
+}
+
+.cm-note .cm-sign {
+  fill: var(--cm-hue);
+  stroke: var(--cm-hue);
+}
+
+.cm-note .cm-sign path {
+  stroke: none;
+}
+
+.cm-tone line {
+  stroke: var(--cm-hue);
+  stroke-linecap: round;
+}
+
+.cm-tone .cm-wide {
+  stroke: transparent;
+  stroke-linecap: butt;
+  pointer-events: stroke;
+}
+
+.cm-w1 {
+  opacity: 0.58;
+}
+
+.cm-w2 {
+  opacity: 0.72;
+}
+
+.cm-w3 {
+  opacity: 0.86;
+}
+
+.cm-lyric {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.cm-link:hover .cm-lyric {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.cm-now {
-  stroke: var(--cm-ink);
+.cm-note .cm-link:hover .cm-sign {
+  opacity: 1;
   stroke-width: 1.5;
-  opacity: 0.6;
 }
 
-/* the thin rule between the six kinds of page and the two deeper voices */
-.cm-divider {
-  stroke: var(--cm-line);
-  stroke-width: 1;
-  stroke-dasharray: 2 5;
+.cm-note .cm-link:hover .cm-sign path {
+  stroke: currentColor;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 
-/* a stretch played from the house's recording: a dashed line along the top of the score, in muted ink */
-.cm-tape line,
-.cm-key-tape {
-  stroke: var(--cm-muted);
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
+.cm-pen line {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  opacity: 0.55;
 }
 
-.cm-tape-label {
+@media (prefers-reduced-motion: no-preference) {
+  .cm-system {
+    transition: opacity 1.4s linear;
+  }
+}
+
+.cm-system[data-leaving] {
+  opacity: 0;
+}
+
+/* 2 — the world */
+.cm-world {
+  background: var(--cm-ground-of-world);
+  color: var(--cm-ink);
+  --cm-ground-of-world: var(--color-panel);
+  --cm-plain: var(--cm-ink);
+  font-family: var(--font-sans);
+  fill: currentColor;
+}
+
+.cm-unmeasured {
+  fill: currentColor;
+  opacity: 0.34;
+}
+
+.cm-shut > path,
+.cm-stir {
+  fill: var(--cm-hue);
+}
+
+/* the shut blind stands on its own ground, or the lines beneath would show through while its colour goes */
+.cm-code-on {
+  fill: var(--color-panel);
+  font-weight: 700;
+}
+
+.cm-tag {
+  fill: var(--color-panel);
+}
+
+.cm-code {
+  font-weight: 700;
+}
+
+.cm-flag rect {
+  fill: var(--cm-hue);
+}
+
+.cm-flag text {
+  fill: var(--color-panel);
+  font-weight: 700;
+}
+
+.cm-flag:hover text {
+  text-decoration: underline;
+}
+
+.cm-world .cm-link:hover .cm-ground {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.cm-foot {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
   fill: var(--cm-muted);
+}
+
+/* 3 — the radio, a dark case under both themes */
+.cm-radio {
+  --cm-ivory: #e9e2cf;
+  /* PALETTE: comma-dial — the lamp behind a station that is heard */
+  --cm-c-lamp: #fff2cf;
+  /* PALETTE: comma-dial — a blockpage, and the needle */
+  --cm-c-red: #ff5a2a;
+  background: #0e0d0a;
+  color: var(--cm-ivory);
+  font-family: 'Barlow Condensed', var(--font-sans);
+  font-weight: 500;
+  fill: currentColor;
+}
+
+.cm-glass-top {
+  stop-color: #17150f;
+}
+
+.cm-glass-middle {
+  stop-color: #0e0d0a;
+}
+
+.cm-glass-foot {
+  stop-color: #14120d;
+}
+
+.cm-lamp {
+  stop-color: #ffd696;
+  stop-opacity: 0.13;
+}
+
+.cm-lamp-end {
+  stop-color: #ffd696;
+  stop-opacity: 0;
+}
+
+.cm-band[data-loud='0'] {
+  opacity: 0.62;
+}
+
+.cm-band[data-loud='1'] {
+  opacity: 0.7;
+}
+
+.cm-band[data-loud='2'] {
+  opacity: 0.8;
+}
+
+.cm-band[data-loud='3'] {
+  opacity: 0.9;
+}
+
+.cm-scale {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.42;
+}
+
+.cm-band-name {
+  opacity: 0.78;
+  letter-spacing: 0.02em;
+}
+
+.cm-station {
+  opacity: 0.8;
+}
+
+/* the needle passes behind the names: each keeps a little of the dark glass around itself */
+.cm-station,
+.cm-band-name {
+  stroke: #14120d;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.cm-lit {
+  fill: var(--cm-c-lamp);
+  font-weight: 600;
+}
+
+.cm-burning {
+  fill: var(--cm-c-red);
+}
+
+.cm-glow {
+  fill: #ffc46b;
+}
+
+.cm-burning .cm-glow {
+  fill: var(--cm-c-red);
+}
+
+.cm-radio .cm-link:hover .cm-ground {
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.cm-needle line {
+  stroke: var(--cm-c-red);
+  stroke-width: 2;
+}
+
+.cm-needle .cm-needle-glow {
+  stroke-width: 9;
+  opacity: 0.16;
+}
+
+.cm-head {
+  font-weight: 600;
+}
+
+.cm-head-kind {
+  font-weight: 500;
+  fill: var(--cm-ivory);
+  opacity: 0.8;
+}
+
+.cm-eye-tube {
+  fill: #07100a;
+}
+
+.cm-eye {
+  fill: #6dffa8;
+}
+
+.cm-eye-halo {
+  fill: #3dff8e;
+  opacity: 0.45;
+}
+
+.cm-eye-pupil {
+  fill: #0a0a08;
+}
+
+.cm-dial-foot {
+  opacity: 0.72;
 }
 
 .cm-panels {
@@ -392,6 +720,74 @@
   }
 }
 
+.cm-key-dot {
+  margin: 0.25rem 0 0;
+}
+
+.cm-feed-line {
+  grid-column: 2;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-feed-about {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+  font-size: 0.72rem;
+}
+
+.cm-feed a,
+.cm-heard a {
+  color: inherit;
+  text-decoration: underline 1px var(--cm-faint);
+  text-underline-offset: 3px;
+}
+
+.cm-feed a:hover,
+.cm-feed a:focus-visible,
+.cm-heard a:hover,
+.cm-heard a:focus-visible {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.cm-feed-link {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.cm-feed-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cm-feed-link:hover::after,
+.cm-feed-link:focus-visible::after {
+  background: var(--cm-ink);
+  opacity: 0.06;
+}
+
+.cm-feed-cc,
+.cm-feed-host {
+  position: relative;
+  z-index: 1;
+  padding-block: 0.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cm-feed-entry {
+    animation: cm-written 1.4s ease-out;
+  }
+}
+
+@keyframes cm-written {
+  from {
+    background: color-mix(in srgb, var(--cm-ink) 14%, transparent);
+  }
+}
+
 .cm-feed-sus {
   stroke: var(--cm-hue, var(--cm-muted));
   stroke-width: 3;
@@ -427,39 +823,114 @@
 
 .cm-legend-list {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.6rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.cm-legend-list li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.cm-legend-kinds {
+  display: grid;
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+}
+
+.cm-kinds {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cm-kind;
+}
+
+.cm-kinds li {
+  counter-increment: cm-kind;
+}
+
+.cm-kinds li::before {
+  content: counter(cm-kind);
+  display: inline-block;
+  width: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cm-faint);
+}
+
 @media (min-width: 720px) {
+  .cm-legend-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .cm-legend-kinds {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .cm-kinds {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 .cm-legend-note {
+  max-width: 68ch;
   margin: 0.7rem 0 0.45rem;
   color: var(--cm-faint);
 }
 
-.cm-key {
-  display: inline-block;
-  width: 1.5rem;
-  height: 1rem;
-  margin-right: 0.45rem;
-  vertical-align: -0.2rem;
-}
-
-.cm-key-bell {
+.cm-pitches {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
   fill: var(--cm-ink);
+  color: var(--cm-ink);
+  --cm-plain: var(--cm-ink);
 }
 
-.cm-key-sus {
-  stroke: var(--cm-ink);
-  stroke-width: 3;
-  stroke-linecap: round;
+.cm-pitches .cm-held > path {
+  fill: var(--cm-hue);
+}
+
+.cm-pitch-number {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  fill: var(--cm-muted);
+}
+
+.cm-key {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--cm-ink);
+  color: var(--cm-ink);
+  --cm-plain: var(--cm-ink);
+}
+
+.cm-key-wide {
+  width: 2.75rem;
+}
+
+.cm-key-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.cm-key-shut {
+  fill: var(--cm-hue);
+}
+
+.cm-key-red {
+  /* PALETTE: comma-dial — the same red as on the dial */
+  --cm-c-red: #ff5a2a;
+  fill: var(--cm-c-red);
 }
 
 .cm-feed-empty {

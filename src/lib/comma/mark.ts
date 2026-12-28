@@ -67,10 +67,11 @@ export function markOf(item: Planned, place: { key: string; n: number; slot: num
 /** Whether the list tells of a sound. */
 export const isListed = (item: Planned): boolean => item.state === 'confirmed' || item.weight >= AUDIBLE_WEIGHT
 
-/** From `at` on, the broadcast plays from this source. */
+/** From `at` on, the broadcast plays from this source; 'none' is a stretch this page missed: the computer slept, or no
+ *  block came. */
 export interface Turn {
   at: number
-  source: 'live' | 'tape'
+  source: 'live' | 'tape' | 'none'
   /** from the broadcast to the time the tests were run, in milliseconds; 0 while it is live */
   shift: number
 }
@@ -82,6 +83,12 @@ export const turnAt = (turns: readonly Turn[], at: number): Turn | null => turns
 export const SHOWN_MS = 300_000
 /** A sound is remembered for as long as a picture may show it and a little longer. */
 export const REMEMBERED_MS = SHOWN_MS + 45_000
+
+/** The turns that still matter to a picture that shows the moment `picture`: what plays from the beginning of its page. */
+export function turnsSince(turns: readonly Turn[], picture: number): Turn[] {
+  const first = turns.findLastIndex((t) => t.at <= picture - REMEMBERED_MS)
+  return turns.slice(Math.max(0, first))
+}
 
 /** The marks that may not be forgotten yet: the recent ones by the sound's clock, and whatever a held picture or list
  *  still shows. `picture` and `list` are the moments those two show; held, they stand still while the sound goes on, and

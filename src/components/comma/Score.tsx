@@ -92,13 +92,13 @@ export default function Score({ format, width, now, marks, turns, frozen, painte
 
   return (
     <svg ref={root} viewBox={`0 0 ${s.width} ${s.height}`} className="cm-picture cm-score" role={frozen ? 'group' : 'img'} aria-label={label}>
-      <text x={s.width / 2} y={s.top * 0.55} textAnchor="middle" fontSize={s.title} className="cm-title">
+      <text x={s.width / 2} y={at2(s.titleY)} textAnchor="middle" fontSize={s.title} className="cm-title">
         {own.title}
       </text>
-      <text x={s.left} y={s.top * 0.57} fontSize={s.side} className="cm-side">
+      <text x={s.left} y={at2(s.sideY)} fontSize={s.side} className="cm-side">
         {own.scoring}
       </text>
-      <text x={s.right} y={s.top * 0.57} textAnchor="end" fontSize={s.side} className="cm-side">
+      <text x={s.right} y={at2(s.sideY)} textAnchor="end" fontSize={s.side} className="cm-side">
         {fitsBeside(s, own.title, played) ? played : short}
       </text>
 

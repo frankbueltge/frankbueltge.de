@@ -8,6 +8,7 @@
 import { BLOCK_MS, DELAY_MS, MINUTE_MS } from '@/lib/comma/clock'
 import { KEEP_SECONDS } from '@/lib/comma/relay'
 import { GAP_SECONDS, OCTAVES } from '@/lib/comma/rule'
+import { OPENS } from '@/lib/comma/tiles'
 import { VOICE_GAP_SECONDS, VOICE_STRETCH } from '@/lib/comma/voices'
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
@@ -27,15 +28,17 @@ export const COMMA = {
     sub: 'Internet censorship heard as it happens: the small distance between the internet as the world sees it and as a country’s own network shows it',
     badges: ['live data', 'OONI', 'sound'],
   },
-  intro: `Press listen and you join a broadcast that does not end: the world’s censorship tests, ${DELAY} minutes behind the world, the same moment for everyone listening. Use headphones or good speakers: the beats are slow.`,
+  intro: `Press listen and you join a broadcast that does not end: the world’s censorship tests, ${DELAY} minutes behind the world, the same moment for everyone listening. Use headphones or good speakers: the beats are slow. There are three pictures to see with it, and you can change between them while it plays: a score that writes itself, a world of blinds, and the dial of a receiver.`,
   island: {
     listen: 'Listen',
     stop: 'Stop',
-    freeze: 'Freeze the score',
+    freeze: 'Hold the picture',
     unfreeze: 'Let it run',
-    freezeHint: 'The score holds still, and its marks can be reached with the keyboard too; the sound plays on.',
+    freezeHint: 'The picture holds still, and its marks can be reached with the keyboard too.',
+    freezeSound: 'The sound plays on.',
+    looks: { heading: 'The picture', score: 'Score', world: 'World', radio: 'Radio' },
     status: {
-      idle: 'Not listening. The sound starts with your click.',
+      idle: 'Silent. Until you press listen, a recording of {day} runs by.',
       loading: 'Loading the organ and the bells…',
       waiting: 'Waiting for the first block of tests…',
       live: `Live: the tests of {from} to {to} UTC, ${DELAY} minutes ago.`,
@@ -43,20 +46,55 @@ export const COMMA = {
       failed: 'The sounds could not be loaded in this browser.',
       noRule: 'The day’s counts could not be read, so suspicion stays silent; blockpages still ring.',
     },
-    figureLabel:
-      'A live score with eight rows, the newest moment on the right: one row for each of six kinds of page and, below them, one for messengers and one for the ways around a block. A grey band is how many tests of that kind ran in this hour of the counted day; a diamond is a blockpage, with its country; a bar beneath a row is a suspicion, darker the heavier its country’s weight. A dashed line along the top marks a stretch played from the house’s recording. Every mark leads to its entry in OONI Explorer; to reach them with the keyboard, freeze the score, or use the list of what was just heard.',
+    stage: {
+      labels: {
+        score:
+          'A score for organ and bells that writes itself, on several systems of a grand staff. A diamond is a blockpage, with the name of the blocked news outlet below the staff; a comma is a suspicion, larger the heavier its country weighs, with a line as long as it sounds. Every mark leads to its entry in OONI Explorer; to reach them with the keyboard, hold the picture, or use the list of what was just heard.',
+        world:
+          'A map of the world made of tiles, one for each country, each a blind of upright lines, heavier the more often the country was tested on the counted day. A suspicion lets a second set of lines slip over the first; a blockpage shuts the blind. Every tile leads to its country’s last entry in OONI Explorer; to reach them with the keyboard, hold the picture, or use the list of what was just heard.',
+        radio:
+          'The dial of a radio receiver with eight bands, one for each kind of page and each deeper voice, the countries printed on them from west to east. A suspicion makes its station flutter; a blockpage burns it red. Every station that lights up leads to its entry in OONI Explorer; to reach them with the keyboard, hold the picture, or use the list of what was just heard.',
+      },
+      marks: { blockpage: 'blockpage', suspicion: 'suspicion', entry: 'OONI entry' },
+      score: { title: 'Comma', scoring: 'for organ and bells', played: 'played by the world’s networks, {day}', recording: 'recording' },
+      world: {
+        tests: '{n} tests on {day}',
+        untested: 'no test on {day}',
+        country: 'OONI’s page on the country',
+        recording: 'recording',
+      },
+      radio: { west: 'west', east: 'east', recording: 'recording' },
+      hint: 'Point at a mark to see who it is; it leads to its entry in OONI Explorer.',
+      source: 'Data: OONI',
+    },
     legend: {
       heading: 'How to read it',
-      blockpage: 'a blockpage, a state’s own notice: proof (a bell)',
-      suspicion: 'a suspicion, a local answer that differed: a comma lower (darker = the country’s network deviated more often on the counted day; longer = more covert)',
-      asking: 'how many tests of that kind ran in this hour of the counted day (the organ tone’s loudness)',
-      tape: 'a stretch played from the house’s recording, a day in two hours. It plays when OONI, which limits how much it may be asked, does not answer the site; the piece keeps asking and returns to the live tests as soon as it can',
-      tapeLabel: 'recording',
-      links: 'Every mark leads to its entry in OONI Explorer, while the score runs too: point at one and the picture waits for you, the sound plays on.',
-      deep: 'The two rows below are deeper, slower voices from the same tests: a messenger that could not be reached, and a way around a block that was itself blocked. A country sounds in them at most once in five minutes, with a longer tone, and there is no bell, because these tests know no blockpage.',
+      score: {
+        blockpage: 'A blockpage, a state’s own notice: proof, a bell. If the page is a news outlet, its name stands below the staff.',
+        suspicion: 'A suspicion, a local answer that differed: the same tone a comma lower. The larger the comma, the more often the country’s network deviated on the counted day; the line is as long as the tone.',
+        organ: 'The organ’s held tones, at the head of every system: the darker, the more tests of that kind ran in this hour of the counted day.',
+        tape: 'A stretch played from the house’s recording. The time above a system is when its tests were run, UTC.',
+      },
+      world: {
+        tile: 'A country. The heavier its lines, the more often it was tested on the counted day.',
+        suspicion: 'A suspicion, a local answer that differed: a second set of lines slips over the first, as fast as the two tones beat.',
+        blockpage: `A blockpage, a state’s own notice: proof, a bell. The blind shuts and opens again within ${OPENS} seconds; a blocked news outlet is named beside it.`,
+        unmeasured: 'Nobody measured here that day. Untested is not open.',
+      },
+      radio: {
+        station: 'A suspicion, a local answer that differed: the station flutters as fast as its two tones beat, and a comma stands on the scale.',
+        blockpage: 'A blockpage, a state’s own notice: proof, a bell. The station burns red, and a diamond stands on the scale.',
+        eye: 'The magic eye closes with the beat of the heaviest suspicion, as it did when two stations lay too close together.',
+        band: 'A band for each kind of page and each deeper voice: the brighter, the more tests of that kind ran in this hour of the counted day.',
+        guest: 'Printed on a band are the countries heard there most in the house’s recording; any other lights up below the scale. The needle goes to whoever has just answered.',
+      },
+      recording:
+        'The house’s recording, a day in two hours, plays when OONI, which limits how much it may be asked, does not answer the site; the piece keeps asking and returns to the live tests as soon as it can.',
+      deep: 'The last two are deeper, slower voices from the same tests: a messenger that could not be reached, and a way around a block that was itself blocked. A country sounds in them at most once in five minutes, with a longer tone, and there is no bell, because these tests know no blockpage.',
       day: 'The counts in use are those of {day} (UTC).',
+      pitches: 'The tones, and what kind of page each stands for:',
       colours: 'Colour says what kind of page was asked for:',
-      grey: 'Three kinds wear a colour and three stay grey: the house draws no figure with more than four colours, and these three are where a block cuts speech. Shape, not colour, tells proof from suspicion.',
+      grey: 'Three kinds wear a colour and the others stay in ink, because these three are where a block cuts speech. Shape, not colour, tells proof from suspicion.',
     },
     feedHeading: 'Heard just now',
     feedEmpty: 'Nothing yet in this listening.',
@@ -85,6 +123,6 @@ export const COMMA = {
       'It can only hear where people can measure. In the days before it opened, North Korea and Turkmenistan had no tests at all, and China was tested in bursts, mostly from one network. Untested is not open. A state that censors without showing a blockpage is heard as suspicion, never as proof.',
   },
   credits:
-    'Measurements: OONI, the Open Observatory of Network Interference (CC BY-NC-SA 4.0). Categories: Citizen Lab and others, URL testing lists (CC BY-NC-SA 4.0). Sounds: VSCO 2 Community Edition (CC0), an organ and tubular bells.',
-  noscript: 'Comma listens with JavaScript and plays with Web Audio; without them only this page remains.',
+    'Measurements: OONI, the Open Observatory of Network Interference (CC BY-NC-SA 4.0). Categories: Citizen Lab and others, URL testing lists (CC BY-NC-SA 4.0). Sounds: VSCO 2 Community Edition (CC0), an organ and tubular bells. Clefs and accidentals: Noto Music (SIL Open Font License 1.1). A tile, a name or a code stands for a code in OONI’s data and is no claim about a border.',
+  noscript: 'Comma listens with JavaScript and plays with Web Audio; without them it stays silent, and one page of its score, from the house’s recording, is all there is to see.',
 } as const

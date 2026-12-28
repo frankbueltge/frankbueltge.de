@@ -41,6 +41,11 @@ export function dayWords(ms: number, short = false): string {
   return `${d.getUTCDate()} ${short ? month.slice(0, 3) : month} ${d.getUTCFullYear()}`
 }
 
+/** The sound card's clock moves on in steps of up to some fiftieths of a second, too coarse for a line that glides. A
+ *  picture takes the screen's own clock instead, held to the sound's: `was` is the distance between the two that was
+ *  used last (ms), `is` the one just measured. Small differences are evened out, a large one is taken at once. */
+export const steadied = (was: number | null, is: number): number => (was === null || Math.abs(is - was) > 120 ? is : was + (is - was) * 0.04)
+
 /** How soon the page asks again after a refusal, by how many came in a row: soon at first, because a block is
  *  due within the minute, then every half minute, so a listener who waits sends at most two questions a minute. */
 export const RETRY_SECONDS = [5, 10, 20, 30] as const

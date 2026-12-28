@@ -54,6 +54,14 @@ export default function World({ format, width, dots, now, marks, turns, frozen, 
   const cells = React.useMemo(() => cellsOf(format, [...tests.keys(), ...strangers.split(' ').filter(Boolean)]), [format, tests, strangers])
   const most = React.useMemo(() => Math.max(...tests.values(), 1), [tests])
   const base = (cc: string): number => w.pitch * heaviness(tests.get(cc) ?? 0, most)
+  /** what a tile says where nothing has sounded lately */
+  const quiet = React.useMemo(() => {
+    const say = (cc: string): string => {
+      const count = tests.get(cc) ?? 0
+      return `${countryName(cc)} · ${(count ? own.tests.replace('{n}', count.toLocaleString('en-US')) : own.untested).replace('{day}', counted)} · ${own.country}`
+    }
+    return new Map([...cells.keys()].map((cc) => [cc, say(cc)]))
+  }, [cells, tests, counted, own])
 
   const active = [...recent.entries()].flatMap(([cc, { bell, comma, last }]) => {
     const cell = cells.get(cc)
@@ -143,12 +151,10 @@ export default function World({ format, width, dots, now, marks, turns, frozen, 
 
       {[...cells.entries()].map(([cc, cell]) => {
         const last = recent.get(cc)?.last
-        const count = tests.get(cc) ?? 0
-        const quiet = `${countryName(cc)} · ${count ? own.tests.replace('{n}', count.toLocaleString('en-US')).replace('{day}', counted) : own.untested.replace('{day}', counted)}`
         const href = last?.entry ?? countryLink(cc)
         if (!href) return null
         const { x, y } = cornerOf(w, cell)
-        const name = last?.entry ? markName(last, words) : `${quiet} · ${own.country}`
+        const name = last?.entry ? markName(last, words) : (quiet.get(cc) ?? cc)
         return <Tile key={cc} k={last?.key ?? cc} href={href} name={name} x={x} y={y} size={w.inner} keyboard={frozen} />
       })}
 
@@ -156,11 +162,13 @@ export default function World({ format, width, dots, now, marks, turns, frozen, 
         if (!bell!.host || rang >= FLAG || !bell!.entry) return null
         const flag = flagFor(w, corner, bell!.key, bell!.host)
         return (
-          <a key={flag.key} {...linkTo(bell!.entry, markName(bell!, words), false)} aria-hidden="true" data-k={flag.key} className={`cm-link cm-flag ${hueClass(bell!.g)}`} opacity={at2(Math.min(1, FLAG - rang))}>
-            <rect x={at2(flag.x)} y={at2(flag.y)} width={at2(flag.width)} height={at2(flag.height)} />
-            <text x={at2(flag.x + flag.px * 0.5)} y={at2(flag.y + flag.height / 2 + flag.px * 0.35)} fontSize={at2(flag.px)}>
-              {flag.text}
-            </text>
+          <a key={flag.key} {...linkTo(bell!.entry, markName(bell!, words), false)} aria-hidden="true" data-k={flag.key} className={`cm-link cm-flag ${hueClass(bell!.g)}`}>
+            <g opacity={at2(Math.min(1, FLAG - rang))}>
+              <rect x={at2(flag.x)} y={at2(flag.y)} width={at2(flag.width)} height={at2(flag.height)} />
+              <text x={at2(flag.x + flag.px * 0.5)} y={at2(flag.y + flag.height / 2 + flag.px * 0.35)} fontSize={at2(flag.px)}>
+                {flag.text}
+              </text>
+            </g>
           </a>
         )
       })}

@@ -68,6 +68,9 @@ export interface Sheet {
   /** type sizes: the title, the lines beside it, the names under a system, the times above it */
   title: number
   side: number
+  /** the baselines of the title and of the lines beside it; on a phone they stand below it */
+  titleY: number
+  sideY: number
   lyric: number
   stamp: number
   /** how many lines of names fit under a system without reaching the next one's time */
@@ -118,6 +121,8 @@ export function sheetFor(width: number, format: Format): Sheet {
     step,
     title,
     side,
+    titleY: top * (format === 'wide' ? 0.55 : 0.44),
+    sideY: top * (format === 'wide' ? 0.57 : 0.7),
     lyric,
     stamp,
     lanes,
@@ -272,7 +277,7 @@ export interface Stamp {
 
 /** The times above the systems, one at the beginning of each and one wherever the source changes within it; a stretch
  *  that plays from the recording carries the time it was recorded. Nothing stands above a stretch the page knows
- *  nothing of, before this listener came. `word` is what is written before the dashed line. */
+ *  nothing of, because this listener was not there yet or the computer slept. `word` is what is written before the dashed line. */
 export function stamps(s: Sheet, turns: readonly Turn[], now: number, word: string): Stamp[] {
   const since = turns[0]?.at ?? Infinity
   const out: Stamp[] = []
@@ -285,7 +290,7 @@ export function stamps(s: Sheet, turns: readonly Turn[], now: number, word: stri
     const starts = [begin, ...turns.map((t) => t.at).filter((at) => at > begin && at < end)]
     starts.forEach((from, i) => {
       const turn = turnAt(turns, from)
-      if (!turn) return
+      if (!turn || turn.source === 'none') return
       const to = starts[i + 1] ?? end
       const atHead = from === beginOf(s, system)
       const x = atHead ? s.left + s.gap * 3.7 : xOf(s, (from - beginOf(s, system)) / 1000)
