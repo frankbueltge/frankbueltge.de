@@ -60,13 +60,14 @@
   --cm-hue: var(--cm-c2);
 }
 
-/* the kinds without a colour: ink on a picture, muted on a dot of the legend */
+/* the kinds without a colour stand in ink everywhere, on the dots of the legend too: beside a muted grey the petrol
+   could hardly be told apart (src/lib/dataviz/palette.ts, comma-kinds) */
 .cm-kn {
-  --cm-hue: var(--cm-plain, var(--cm-muted));
+  --cm-hue: var(--cm-plain, var(--cm-ink));
 }
 
 .cm-dot {
-  fill: var(--cm-hue, var(--cm-muted));
+  fill: var(--cm-hue, var(--cm-ink));
 }
 
 .cm-controls {
@@ -423,13 +424,17 @@
   fill: var(--cm-muted);
 }
 
-/* 3 — the radio, a dark case under both themes */
-.cm-radio {
+/* 3 — the radio, a dark case under both themes; its signs in the legend stand on a piece of the same glass */
+.cm-radio,
+.cm-key-lit {
   --cm-ivory: #e9e2cf;
   /* PALETTE: comma-dial — the lamp behind a station that is heard */
   --cm-c-lamp: #fff2cf;
   /* PALETTE: comma-dial — a blockpage, and the needle */
   --cm-c-red: #ff5a2a;
+}
+
+.cm-radio {
   background: #0e0d0a;
   color: var(--cm-ivory);
   font-family: 'Barlow Condensed', var(--font-sans);
@@ -721,80 +726,6 @@
 }
 
 .cm-key-dot {
-  margin: 0.25rem 0 0;
-}
-
-.cm-feed-line {
-  grid-column: 2;
-  overflow-x: clip;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cm-feed-about {
-  grid-column: 2 / span 2;
-  grid-row: 2;
-  font-size: 0.72rem;
-}
-
-.cm-feed a,
-.cm-heard a {
-  color: inherit;
-  text-decoration: underline 1px var(--cm-faint);
-  text-underline-offset: 3px;
-}
-
-.cm-feed a:hover,
-.cm-feed a:focus-visible,
-.cm-heard a:hover,
-.cm-heard a:focus-visible {
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
-}
-
-.cm-feed-link {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-.cm-feed-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.cm-feed-link:hover::after,
-.cm-feed-link:focus-visible::after {
-  background: var(--cm-ink);
-  opacity: 0.06;
-}
-
-.cm-feed-cc,
-.cm-feed-host {
-  position: relative;
-  z-index: 1;
-  padding-block: 0.3rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .cm-feed-entry {
-    animation: cm-written 1.4s ease-out;
-  }
-}
-
-@keyframes cm-written {
-  from {
-    background: color-mix(in srgb, var(--cm-ink) 14%, transparent);
-  }
-}
-
-.cm-feed-sus {
-  stroke: var(--cm-hue, var(--cm-muted));
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.cm-key-dot {
   display: inline-block;
   width: 0.7rem;
   height: 0.7rem;
@@ -947,9 +878,16 @@
   fill: var(--cm-hue);
 }
 
+.cm-key-lit {
+  fill: var(--cm-c-lamp);
+  color: var(--cm-ivory);
+}
+
+.cm-key-glass {
+  fill: #0e0d0a;
+}
+
 .cm-key-red {
-  /* PALETTE: comma-dial — the same red as on the dial */
-  --cm-c-red: #ff5a2a;
   fill: var(--cm-c-red);
 }
 

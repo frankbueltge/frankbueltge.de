@@ -67,9 +67,11 @@ function Pitches() {
 const TILE = { ...worldFor(1200, 'wide'), inner: 22, pitch: 22 / 9, lines: 9 }
 const CORNER = { x: 1, y: 1 }
 
-function Key({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
+/** `lit`: a sign of the dial, on a piece of its glass. */
+function Key({ children, wide = false, lit = false }: { children?: React.ReactNode; wide?: boolean; lit?: boolean }) {
   return (
-    <svg viewBox={wide ? '0 0 44 24' : '0 0 24 24'} className={wide ? 'cm-key cm-key-wide' : 'cm-key'} aria-hidden="true">
+    <svg viewBox={wide ? '0 0 44 24' : '0 0 24 24'} className={`cm-key${wide ? ' cm-key-wide' : ''}${lit ? ' cm-key-lit' : ''}`} aria-hidden="true">
+      {lit ? <rect width={wide ? 44 : 24} height="24" rx="3" className="cm-key-glass" /> : null}
       {children}
     </svg>
   )
@@ -135,15 +137,15 @@ export default function Legend({ look, words, day, id }: { look: Look; words: Le
         : [
             {
               key: (
-                <Key>
-                  <path d={COMMA_SIGN} transform="translate(12 9) scale(5)" />
+                <Key lit>
+                  <path d={COMMA_SIGN} transform="translate(12.4 9.4) scale(4.4)" />
                 </Key>
               ),
               text: words.radio.station,
             },
             {
               key: (
-                <Key>
+                <Key lit>
                   <path d={DIAMOND} transform="translate(12 12) scale(7)" className="cm-key-red" />
                 </Key>
               ),
@@ -161,8 +163,8 @@ export default function Legend({ look, words, day, id }: { look: Look; words: Le
             },
             {
               key: (
-                <Key wide>
-                  <path d="M2,18H42M2,18v-9M12,18v-5M22,18v-9M32,18v-5M42,18v-9" className="cm-key-line" />
+                <Key wide lit>
+                  <path d="M4,17H40M4,17v-9M13,17v-5M22,17v-9M31,17v-5M40,17v-9" className="cm-key-line" />
                 </Key>
               ),
               text: words.radio.band,
@@ -177,7 +179,7 @@ export default function Legend({ look, words, day, id }: { look: Look; words: Le
       <ul className="cm-legend-list">
         {items.map(({ key, text }) => (
           <li key={text}>
-            {key ?? <Key>{null}</Key>}
+            {key ?? <Key />}
             <span>{text}</span>
           </li>
         ))}

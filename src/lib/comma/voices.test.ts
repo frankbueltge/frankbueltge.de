@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { F0, GROUPS } from './groups'
-import { rowHarmonic, rowName, rowOfVoice, rowOrganFile, ROWS, testLabel, VOICE_FULL_SHARE, VOICE_GAP_SECONDS, VOICE_SILENT_SHARE, voiceOfRow, voiceOfTest, VOICES } from './voices'
+import { beatOf, rowHarmonic, rowName, rowOfVoice, rowOrganFile, ROWS, testLabel, VOICE_FULL_SHARE, VOICE_GAP_SECONDS, VOICE_SILENT_SHARE, voiceOfRow, voiceOfTest, VOICES } from './voices'
 
 describe('the voices below the pages', () => {
   it('sound lower than every kind of page, the more basic the lower: messengers on the third harmonic, ways around on the second', () => {
@@ -47,5 +47,12 @@ describe('the voices below the pages', () => {
   it('move slowly: one tone per country in the length of a block, and weights between a tenth and a half', () => {
     expect(VOICE_GAP_SECONDS).toBe(300)
     expect(VOICE_SILENT_SHARE).toBeLessThan(VOICE_FULL_SHARE)
+  })
+
+  it('beat the slower the deeper they sound, never too fast to be seen as well', () => {
+    const beats = Array.from({ length: ROWS }, (_, row) => [rowHarmonic(row), beatOf(row)] as const).sort((a, b) => a[0] - b[0])
+    beats.forEach(([, beat], i) => i && expect(beat).toBeGreaterThan(beats[i - 1]![1]))
+    expect(beats[0]![1]).toBeCloseTo(1.36, 1)
+    expect(beats.at(-1)![1]).toBeCloseTo(7.5, 1)
   })
 })

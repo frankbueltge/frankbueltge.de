@@ -766,14 +766,14 @@ export const PALETTES: readonly PaletteSet[] = [
   {
     id: 'comma-kinds',
     description:
-      'Comma (/comma, 2026-11-13), the live score of the world’s censorship tests: three of its six kinds of page wear ' +
-      'a hue — politics, news and rights; identity, body and belief; the tools people speak with — because these are ' +
-      'where a block cuts speech, and the house draws no figure with more than four colours. The other three (culture ' +
-      'and play, porn and gambling, commerce and the rest) wear the declared muted ink. The hue sits on marks only: a ' +
-      'diamond for a blockpage, a bar beneath the row for a suspicion, a dot before a row name and in the legend; every ' +
-      'label and count stays in ink, and proof is told from suspicion by SHAPE, never by colour. Not one hue is new: ' +
-      'all three are the living globe’s record globe-voices, on the same surface (--color-panel), with no other ' +
-      'meaning on this page, so this record is a subset of a validated set and inherits its verdict.',
+      'Comma (/comma, 2026-11-13; three pictures since 2026-12-28), the world’s censorship tests as a score and as a map ' +
+      'of blinds: three of its six kinds of page wear a hue — politics, news and rights; identity, body and belief; the ' +
+      'tools people speak with — because these are where a block cuts speech, and the house draws no figure with more ' +
+      'than four colours. Everything else, the other three kinds and the two deeper voices, stands in ink. The hue sits ' +
+      'on marks only: a diamond or a shut blind for a blockpage, a comma or a slipping blind for a suspicion, a sign in ' +
+      'the list, a dot in the legend; every label and count stays in ink, and proof is told from suspicion by SHAPE, ' +
+      'never by colour. Not one hue is new: all three are the living globe’s record globe-voices, with no other meaning ' +
+      'on this page.',
     slots: [
       { name: 'politics, news, rights — the globe’s ember', light: '#b8410e', dark: '#e2691f' },
       { name: 'identity, body, belief — the Field’s recorded blue', light: '#2a78d6', dark: '#256abf' },
@@ -781,20 +781,24 @@ export const PALETTES: readonly PaletteSet[] = [
     ],
     neutrals: [
       {
-        name: 'culture and play, porn and gambling, commerce and the rest — muted ink',
-        light: '#54555c',
-        dark: '#a3a3a8',
-        note: 'the frame’s own --color-fg-muted, referenced not restated; greyness IS the meaning — a kind of page the figure does not single out, kept apart from the three where a block cuts speech, and porn and gambling never painted like political speech.',
+        name: 'culture and play, porn and gambling, commerce and the rest, and the two deeper voices — ink',
+        light: '#15140f',
+        dark: '#eceae4',
+        note: 'the ink of the score’s paper; on the map, in the list and in the legend the frame’s own --color-fg. No colour IS the meaning — a kind the figure does not single out, kept apart from the three where a block cuts speech, and porn and gambling never painted like political speech. Until 2026-12-28 this was a muted grey, from which the petrol stood only ΔE 7.6 apart (5.1 under protan); from ink it stands 28.5 apart in light and 15.3 in dark (10.5 under protan).',
       },
     ],
-    surfaces: { light: ['#f7f8fa'], dark: ['#141414'] },
+    // the paper of the score, the panel under the map, the page under the legend and the list
+    surfaces: { light: ['#fbfaf6', '#f7f8fa', '#edeef0'], dark: ['#0c0c0b', '#141414', '#0a0a0a'] },
     pairs: 'all',
-    validatedOn: '2026-11-13',
+    validatedOn: '2026-12-28',
     validator:
-      'validate_palette.js did not run for this record: it reuses the three hexes of globe-voices (validated ' +
-      '2026-09-03) on the same declared surfaces, so it inherits that verdict, and the distances below are ' +
-      'palette.test.ts’s own re-derivation of the same three pairs (sRGB → linear → Machado 2009 protan/deutan → OKLab ' +
-      'ΔE ×100; WCAG against the surface of each mode), which the test re-checks on every run. No hue here is used as text.',
+      'validate_palette.js --pairs all ran for the first time on 2026-12-28, per mode against each of the three ' +
+      'surfaces. It passes both modes on CVD separation, the normal-vision floor and contrast, and it FAILS the petrol ' +
+      'on two checks of a hue by itself: the chroma floor (0.081 in light, 0.086 in dark, against 0.10) and in dark the ' +
+      'lightness band (0.81 against 0.70). Kept, and said here: the only steps beside this ember and this blue that pass ' +
+      'everything in light are greens, and on a map of censorship a green tile reads as open. What the chroma floor ' +
+      'guards against, a hue taken for grey, is answered by the neutral, which is ink and not grey (above). The ' +
+      'distances below are re-derived by palette.test.ts on every run. No hue here is used as text.',
     worst: [
       {
         mode: 'light',
@@ -813,6 +817,58 @@ export const PALETTES: readonly PaletteSet[] = [
         tritan: 29.39,
         normal: 30.01,
         normalPair: '#7fd0e8↔#e2691f',
+      },
+    ],
+    warns: [],
+    usedBy: ['src/styles/comma.css'],
+  },
+  {
+    id: 'comma-dial',
+    description:
+      'Comma’s third picture, the dial of a radio receiver (/comma, 2026-12-28): a dark case under both themes, so both ' +
+      'modes wear the same two values. They do not say what kind of page was asked for, that is what the eight bands ' +
+      'are for; they say what was found. The lamp behind the glass lights a station that is suspected, the red is a ' +
+      'blockpage, and so is the diamond that stands on the scale with it, where a suspicion has a comma. The needle ' +
+      'wears the same red, as needles do. The green of the magic eye is no identity: it is one tube, and what it says ' +
+      'it says by closing.',
+    slots: [
+      { name: 'a station that is heard: suspicion — the lamp', light: '#fff2cf', dark: '#fff2cf' },
+      { name: 'a blockpage — red', light: '#ff5a2a', dark: '#ff5a2a' },
+    ],
+    neutrals: [
+      {
+        name: 'what is printed on the glass — ivory',
+        light: '#e9e2cf',
+        dark: '#e9e2cf',
+        note: 'scales, band names and the stations at rest; a station that is heard is brighter, bolder, glows and has its sign on the scale.',
+      },
+    ],
+    surfaces: { light: ['#17150f', '#0e0d0a', '#14120d'], dark: ['#17150f', '#0e0d0a', '#14120d'] },
+    pairs: 'all',
+    validatedOn: '2026-12-28',
+    validator:
+      'validate_palette.js --pairs all --mode dark, run on 2026-12-28 against the three tones of the glass: CVD ' +
+      'separation, normal-vision floor and contrast pass; the lightness band and the chroma floor fail for the lamp, ' +
+      'which is no hue but light, an incandescent near-white (L 0.96, chroma 0.05). The figure has one hue, and the ' +
+      'pair that must be told apart is this one. The distances below are re-derived by palette.test.ts on every run.',
+    worst: [
+      {
+        mode: 'light',
+        cvd: 28.0,
+        cvdPair: '#ff5a2a↔#fff2cf',
+        cvdType: 'deutan',
+        tritan: 38.2,
+        normal: 33.5,
+        normalPair: '#ff5a2a↔#fff2cf',
+      },
+      {
+        mode: 'dark',
+        cvd: 28.0,
+        cvdPair: '#ff5a2a↔#fff2cf',
+        cvdType: 'deutan',
+        tritan: 38.2,
+        normal: 33.5,
+        normalPair: '#ff5a2a↔#fff2cf',
       },
     ],
     warns: [],

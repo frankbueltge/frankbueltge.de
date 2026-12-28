@@ -1,72 +1,83 @@
-// Comma's server render is the honest floor of a live work with no archive: before a click, the six rows, the button
-// and the empty score are real markup, never a style attribute (the CSP would drop it), never a hex (comma.css aliases
-// the frame's own tokens and the one recorded live ink).
+// Comma's server render is the floor of a live work with no archive: before a click, a page of the score, the buttons, the
+// choice of pictures and the legend are real markup, never a style attribute (the CSP would drop it), never a hex.
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import { COMMA } from '@/config/comma-wording'
+import { previewFixture, stationsFixture } from '@/lib/comma/fixture'
 import { GROUPS } from '@/lib/comma/groups'
+import { LOOKS } from '@/lib/comma/looks'
 import { VOICES } from '@/lib/comma/voices'
 
 import Comma, { type CommaWording } from './Comma'
 
-const wording: CommaWording = {
-  listen: COMMA.island.listen,
-  stop: COMMA.island.stop,
-  freeze: COMMA.island.freeze,
-  unfreeze: COMMA.island.unfreeze,
-  freezeHint: COMMA.island.freezeHint,
-  status: { ...COMMA.island.status },
-  figureLabel: COMMA.island.figureLabel,
-  legend: { ...COMMA.island.legend },
-  feedHeading: COMMA.island.feedHeading,
-  feedEmpty: COMMA.island.feedEmpty,
-  feedBlockpage: COMMA.island.feedBlockpage,
-  feedSuspicion: COMMA.island.feedSuspicion,
-  feedEntry: COMMA.island.feedEntry,
-  counters: { ...COMMA.island.counters },
-}
-
-const render = () => renderToStaticMarkup(<Comma wording={wording} id="comma-room" />)
+const wording: CommaWording = COMMA.island
+const render = (preview: typeof previewFixture | null = previewFixture) =>
+  renderToStaticMarkup(<Comma wording={wording} id="comma-room" preview={preview} stations={stationsFixture} />)
 
 describe('Comma, rendered on the server (nothing has sounded yet)', () => {
   it('is deterministic', () => {
     expect(render()).toBe(render())
   })
 
-  it('draws the eight rows, the button and the idle status', () => {
+  it('has the button, says that it is silent and what the picture is', () => {
     const html = render()
-    for (const g of GROUPS) expect(html).toContain(g.name)
-    for (const v of VOICES) expect(html).toContain(v.name)
-    expect(html).toContain('cm-divider')
     expect(html).toContain('>Listen<')
-    expect(html).toContain(COMMA.island.status.idle)
+    expect(html).toContain('Silent until you press listen. What you see is a recording of 20 December 2026.')
     expect(html).toContain(COMMA.island.feedEmpty)
+  })
+
+  it('opens with the score and offers the two others', () => {
+    const html = render()
+    const choice = LOOKS.map((look) => new RegExp(`<button type="button" class="cm-look" aria-pressed="(true|false)">${COMMA.island.looks[look]}</button>`).exec(html)?.[1])
+    expect(choice).toEqual(['true', 'false', 'false'])
+    expect(html).toContain('cm-picture cm-score')
+    expect(html).toContain(COMMA.island.stage.labels.score)
   })
 
   it('carries its legend before anything sounds, with a colour key for every kind of page', () => {
     const html = render()
+    for (const g of GROUPS) expect(html).toContain(g.name)
+    for (const v of VOICES) expect(html).toContain(v.name)
     expect(html).toContain(COMMA.island.legend.heading)
-    expect(html).toContain(COMMA.island.legend.blockpage)
-    expect(html).toContain(COMMA.island.legend.grey)
-    expect(html).toContain(COMMA.island.legend.tape)
+    expect(html).toContain(COMMA.island.legend.score.blockpage)
+    expect(html).toContain(COMMA.island.legend.recording)
     expect(html).toContain(COMMA.island.legend.deep)
     // the day the counts are from is data: the island reads it from the committed file
     expect(html).toMatch(/The counts in use are those of \d{1,2} [A-Z][a-z]+ \d{4} \(UTC\)\./)
-    expect(html.match(/cm-dot cm-k0/g)?.length).toBeGreaterThanOrEqual(2)
-    expect(html.match(/cm-dot cm-kn/g)?.length).toBeGreaterThanOrEqual(6)
   })
 
-  it('offers the freeze only while listening, and no link while nothing has sounded', () => {
+  it('has marks to follow before a script runs, and the picture can be held from the start', () => {
     const html = render()
-    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Freeze the score<\/button>/)
-    expect(html).not.toContain('explorer.ooni.org')
+    expect(html).toContain('https://explorer.ooni.org/m/')
+    expect(html).toMatch(/<button type="button" class="cm-button cm-button-quiet" aria-pressed="false">Hold the picture<\/button>/)
   })
 
   it('carries no style attribute and no colour of its own', () => {
-    const html = render()
-    expect(html).not.toMatch(/\sstyle=/)
-    expect(html).not.toMatch(/#[0-9a-f]{3,6}\b/i)
+    for (const html of [render(), render(null)]) {
+      expect(html).not.toMatch(/\sstyle=/)
+      expect(html).not.toMatch(/="#[0-9a-f]{3,8}"/i)
+    }
+  })
+
+  it('stands without a recording too: an empty sheet and the button', () => {
+    const html = render(null)
+    expect(html).toContain('Silent until you press listen.')
+    expect(html).not.toContain('What you see is')
+    expect(html).not.toContain('explorer.ooni.org')
+    expect(html).toContain('cm-picture cm-score')
+  })
+})
+
+describe('the page around it', () => {
+  const page = readFileSync('src/components/pages/CommaPage.astro', 'utf8')
+  const css = readFileSync('src/styles/comma.css', 'utf8')
+  it('loads every face its pictures are set in from this site', () => {
+    expect(css).toContain("'Literata Variable'")
+    expect(css).toContain("'Barlow Condensed'")
+    expect(page).toContain('@fontsource-variable/literata/')
+    for (const weight of [500, 600]) expect(page).toContain(`@fontsource/barlow-condensed/latin-${weight}.css`)
   })
 })
 
@@ -82,10 +93,15 @@ describe('the wording', () => {
     expect(`${COMMA.honesty.method} ${COMMA.honesty.proof} ${COMMA.honesty.deep} ${COMMA.honesty.rule}`).not.toMatch(/\d/)
   })
 
-  it('credits OONI, Citizen Lab and the sound library with their licences', () => {
+  it('credits OONI, Citizen Lab, the sound library and the signs with their licences', () => {
     expect(COMMA.credits).toContain('OONI')
     expect(COMMA.credits).toContain('Citizen Lab')
     expect(COMMA.credits.match(/CC BY-NC-SA 4\.0/g)).toHaveLength(2)
     expect(COMMA.credits).toContain('CC0')
+    expect(COMMA.credits).toContain('Noto Music (SIL Open Font License 1.1)')
+  })
+
+  it('makes no claim about a border: a tile stands for a code in the data', () => {
+    expect(COMMA.credits).toContain('no claim about a border')
   })
 })

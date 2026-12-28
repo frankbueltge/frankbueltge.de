@@ -36,8 +36,10 @@ export interface CommaWording {
   freezeSound: string
   looks: { heading: string } & Readonly<Record<Look, string>>
   status: {
-    /** {day}: the recorded day that runs by in silence */
+    /** {day}: the recorded day that is shown in silence */
     idle: string
+    /** the same without a recording */
+    silent: string
     loading: string
     waiting: string
     /** {from} and {to} are replaced with the block playing, HH:MM UTC */
@@ -135,7 +137,9 @@ export default function Comma({ wording, id, preview, stations }: CommaProps) {
     text.replace('{day}', dayWords(from)).replace('{from}', hhmm(from)).replace('{to}', hhmm(from + BLOCK_MS))
   const status =
     phase === 'idle'
-      ? wording.status.idle.replace('{day}', preview ? dayWords(preview.from) : '')
+      ? preview
+        ? span(wording.status.idle, preview.from)
+        : wording.status.silent
       : phase !== 'playing'
         ? wording.status[phase]
         : info && sounding === info.source

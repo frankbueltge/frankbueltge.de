@@ -38,7 +38,8 @@ export const COMMA = {
     freezeSound: 'The sound plays on.',
     looks: { heading: 'The picture', score: 'Score', world: 'World', radio: 'Radio' },
     status: {
-      idle: 'Silent. Until you press listen, a recording of {day} runs by.',
+      idle: 'Silent until you press listen. What you see is a recording of {day}.',
+      silent: 'Silent until you press listen.',
       loading: 'Loading the organ and the bells…',
       waiting: 'Waiting for the first block of tests…',
       live: `Live: the tests of {from} to {to} UTC, ${DELAY} minutes ago.`,

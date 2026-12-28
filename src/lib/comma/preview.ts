@@ -8,7 +8,7 @@
 
 import { decodeTape, type Recording } from './block'
 import { BLOCK_MS } from './clock'
-import { markOf, type Mark, type Turn } from './mark'
+import { markOf, outletOf, type Mark, type Turn } from './mark'
 import { planOf, type Planned, type Rules } from './plan'
 import type { Stations } from './dial'
 import { ROWS } from './voices'
@@ -23,7 +23,7 @@ export interface Preview {
 const soundsOf = (recording: Recording, rules: Rules): Planned[] => planOf(recording.deviations, recording.from, recording.from, rules)
 
 /** The outlets a block names with a bell. */
-const named = (sounds: readonly Planned[]): number => new Set(sounds.filter((s) => s.state === 'confirmed' && s.site).map((s) => s.site)).size
+const named = (sounds: readonly Planned[]): number => new Set(sounds.filter((s) => s.state === 'confirmed').map((s) => outletOf(s.site)).filter(Boolean)).size
 
 export function previewOf(recordings: readonly Recording[], rules: Rules): Preview | null {
   let best: { recording: Recording; sounds: Planned[]; outlets: number } | null = null

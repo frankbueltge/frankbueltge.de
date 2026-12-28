@@ -2,7 +2,10 @@
 //
 // The tests never lean on the committed day or recording: both are replaced by a workflow that runs these tests on what
 // it has just fetched (.github/workflows/comma-record.yml).
+import type { Stations } from './dial'
 import type { Mark } from './mark'
+import type { Preview } from './preview'
+import { ROWS } from './voices'
 
 /** The beginning of a block, and of a system on either page of the score. */
 export const T0 = Date.UTC(2026, 11, 20, 12, 10)
@@ -51,3 +54,7 @@ export function crowd(size: number, seed = 1): Mark[] {
     return markAt(Math.floor(roll() * 300), { kind: bell ? 'bell' : 'comma', w, g, cc: one(CODES), host: g === 0 ? one(HOSTS) : '', seconds: (1.6 + 1.6 * w) * (g > 5 ? 3 : 1) })
   }).sort((a, b) => a.at - b.at)
 }
+
+/** Five recorded minutes as the page gets them from the server, and the stations of the dial. */
+export const previewFixture: Preview = { from: T0, marks: crowd(170, 2).map((m, i) => ({ ...m, key: `p${i}`, n: -1 })) }
+export const stationsFixture: Stations = Array.from({ length: ROWS }, (_, row) => CODES.slice(0, row < 6 ? 12 : 4).map((cc, i) => [cc, 40 - i] as const))
