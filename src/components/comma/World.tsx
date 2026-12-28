@@ -102,6 +102,7 @@ export default function World({ format, width, dots, now, marks, turns, frozen, 
   const turn = turnAt(turns, now)
   const utc = now + (turn?.shift ?? 0)
   const { shut: code, corner: small } = codeSizes(w)
+  const plate = (cc: string): number => Math.min(w.inner, widthOf(cc, code, SIGN) + code * 0.4)
   const loud = active.filter((a) => a.bell && a.shut > 0)
 
   return (
@@ -113,9 +114,13 @@ export default function World({ format, width, dots, now, marks, turns, frozen, 
           <g key={bell!.key} className={`cm-shut ${hueClass(bell!.g)}`} opacity={at2(colourAt(rang))}>
             <path data-live={bell!.key} d={blind(w, corner, base(cc) + (w.pitch - base(cc)) * shut, dots)} />
             {shut > 0.75 && w.size > 18 ? (
-              <text x={at2(corner.x + w.inner / 2)} y={at2(corner.y + w.inner / 2 + code * 0.35)} fontSize={at2(code)} textAnchor="middle" className="cm-code-on">
-                {cc}
-              </text>
+              <>
+                {/* a plate in the blind's own colour: when it opens again, no gap runs through the letters */}
+                <rect x={at2(corner.x + (w.inner - plate(cc)) / 2)} y={at2(corner.y + w.inner / 2 - code * 0.6)} width={at2(plate(cc))} height={at2(code * 1.2)} />
+                <text x={at2(corner.x + w.inner / 2)} y={at2(corner.y + w.inner / 2 + code * 0.35)} fontSize={at2(code)} textAnchor="middle" className="cm-code-on">
+                  {cc}
+                </text>
+              </>
             ) : null}
           </g>
         ))}
