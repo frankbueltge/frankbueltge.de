@@ -18,7 +18,7 @@
 // Tor over Snowflake (158 of 228). OONI's STUN, DNS and middlebox tests are not about a block of speech and stay
 // silent. These tests know no blockpage, so the deeper voices have suspicion only and no bell.
 
-import { GROUPS } from './groups'
+import { COMMA, F0, GROUPS } from './groups'
 
 export interface Voice {
   id: 'talk' | 'around'
@@ -61,6 +61,9 @@ export const voiceOfRow = (row: number): Voice | null => VOICES[row - GROUPS.len
 export const rowName = (row: number): string => GROUPS[row]?.name ?? voiceOfRow(row)?.name ?? ''
 export const rowHarmonic = (row: number): number => GROUPS[row]?.harmonic ?? voiceOfRow(row)?.harmonic ?? GROUPS[GROUPS.length - 1]!.harmonic
 export const rowOrganFile = (row: number): string => `/comma/organ-h${rowHarmonic(row)}.mp3`
+/** How many times a second a suspicion beats against its row: the distance between the two tones, in Hz. The deeper
+ *  the row, the slower: from seven and a half times for the eleventh harmonic to once and a third for the second. */
+export const beatOf = (row: number): number => F0 * rowHarmonic(row) * (1 - COMMA)
 
 /** The deeper voice a test sounds in, as an index into VOICES; null for the web test and for tests that stay silent. */
 export function voiceOfTest(test: string): number | null {

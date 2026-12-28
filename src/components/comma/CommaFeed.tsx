@@ -6,7 +6,9 @@
 // Explorer; the country and an outlet's own site are links in it.
 import * as React from 'react'
 
+import { countryName } from '@/lib/comma/countries'
 import { ageTier, AIM_MS, type Place } from '@/lib/comma/feed'
+import { COMMA_SIGN, DIAMOND } from '@/lib/comma/glyphs'
 import { countryLink } from '@/lib/comma/links'
 import type { Mark } from '@/lib/comma/mark'
 import { rowName } from '@/lib/comma/voices'
@@ -42,19 +44,15 @@ function Entry({ m, age, words }: { m: Mark; age: number; words: CommaFeedProps[
   return (
     <div className="cm-feed-entry" data-age={age} onClickCapture={meant}>
       <svg viewBox="0 0 12 12" className="cm-key-dot" aria-hidden="true">
-        {m.kind === 'bell' ? (
-          <polygon points="6,1 11,6 6,11 1,6" className={`cm-dot ${hueClass(m.g)}`} />
-        ) : (
-          <line x1="1" x2="11" y1="6" y2="6" className={`cm-feed-sus ${hueClass(m.g)}`} />
-        )}
+        <path d={m.kind === 'bell' ? DIAMOND : COMMA_SIGN} transform={m.kind === 'bell' ? 'translate(6 6) scale(5)' : 'translate(6 3.6) scale(2.9)'} className={`cm-dot ${hueClass(m.g)}`} />
       </svg>
       <span className="cm-feed-line">
         {country ? (
           <a href={country} target="_blank" rel="noopener noreferrer" className="cm-feed-cc">
-            {m.cc}
+            {countryName(m.cc)}
           </a>
         ) : (
-          <span className="cm-feed-cc">{m.cc}</span>
+          <span className="cm-feed-cc">{countryName(m.cc)}</span>
         )}
         {m.what ? ` · ${m.what}` : ''}
         {m.site ? (

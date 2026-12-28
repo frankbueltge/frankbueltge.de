@@ -6,7 +6,7 @@ import dayJson from '@/data/comma/day.json'
 
 import { GROUPS } from './groups'
 import type { State } from './ooni'
-import { ASK_FULL, balance, commaSeconds, dayOf, GAP_SECONDS, prune, ruleOf, ruleOfDay, ruleOfVoice, tideLevel, tideOf, voiceCountriesOf, voiceLevel, voiceTideOf, weightOf, type Heard } from './rule'
+import { ASK_FULL, balance, commaSeconds, dayOf, GAP_SECONDS, prune, ruleOf, ruleOfDay, ruleOfVoice, tideLevel, testsByCountry, tideOf, voiceCountriesOf, voiceLevel, voiceTideOf, weightOf, type DayCounts, type Heard } from './rule'
 import { VOICE_FULL_SHARE, VOICE_GAP_SECONDS, VOICE_SILENT_SHARE, VOICES } from './voices'
 
 const STATE: Record<string, State> = { c: 'confirmed', a: 'anomaly', f: 'failure', o: 'open' }
@@ -177,6 +177,24 @@ describe('the committed day', () => {
     expect(tideLevel(made, 0, at(7))).toBeCloseTo(1)
     expect(tideLevel(made, 1, at(7))).toBe(0)
     expect(tideLevel(null, 0, at(7))).toBe(0)
+  })
+})
+
+describe('how often a country was tested', () => {
+  const tide = Array.from({ length: 24 }, () => 0)
+  const day: DayCounts = {
+    v: 2,
+    day: '2026-12-26',
+    countries: [['DE', 100, 1, 0], ['FR', 7, 0, 0]],
+    tide: tide.map(() => GROUPS.map(() => 0)),
+    voices: [
+      { id: 'talk', countries: [['DE', 20, 0], ['IS', 5, 1]], tide },
+      { id: 'around', countries: [['DE', 3, 0], ['IS', 1, 0], ['LR', 0, 0]], tide },
+    ],
+  }
+  it('counts pages, messengers and ways around together, so whoever was heard at all is not called untested', () => {
+    expect(Object.fromEntries(testsByCountry(day))).toEqual({ DE: 123, FR: 7, IS: 6 })
+    expect(testsByCountry(null).size).toBe(0)
   })
 })
 

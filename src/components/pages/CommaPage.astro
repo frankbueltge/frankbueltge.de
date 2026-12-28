@@ -6,8 +6,8 @@
  *  stand-in, not an archive of the work: the counts of one whole day (the ground of its rules) and a recording of
  *  two hours of that day, which plays, labelled, when OONI will not answer. So the page carries the live mark and
  *  says in its own words what is kept, instead of the shared sentence, which says nothing is. The server render is
- *  the floor in the only sense open to a live work: the rule, the six rows, the button and the notice are real
- *  markup before a script runs; the score fills only once something has been heard.
+ *  the floor: a page of the score, drawn from five minutes of that recording, the legend, the buttons and the notice
+ *  are real markup before a script runs (since 2026-12-28; src/lib/comma/preview-data.ts).
  *
  *  `notice` is threaded in as a prop from src/pages/comma/index.astro, so the literal token `UNARCHIVED_NOTICE` sits in
  *  the page file itself, the surface werke.test.ts reads for every work that declares `unarchived: true`.
@@ -16,6 +16,10 @@ import SheetHead from '@/components/experiments/SheetHead.astro'
 import SheetFoot from '@/components/experiments/SheetFoot.astro'
 import { UNARCHIVED_NOTICE } from '@/lib/experiments/unarchived'
 import { COMMA } from '@/config/comma-wording'
+import { readPreview } from '@/lib/comma/preview-data'
+import '@fontsource-variable/literata/opsz-italic.css'
+import '@fontsource/barlow-condensed/latin-500.css'
+import '@fontsource/barlow-condensed/latin-600.css'
 import '@/styles/comma.css'
 
 import Comma, { type CommaWording } from './Comma'
@@ -25,26 +29,12 @@ interface Props {
 }
 const { notice } = Astro.props
 
-const wording: CommaWording = {
-  listen: COMMA.island.listen,
-  stop: COMMA.island.stop,
-  freeze: COMMA.island.freeze,
-  unfreeze: COMMA.island.unfreeze,
-  freezeHint: COMMA.island.freezeHint,
-  status: { ...COMMA.island.status },
-  figureLabel: COMMA.island.figureLabel,
-  legend: { ...COMMA.island.legend },
-  feedHeading: COMMA.island.feedHeading,
-  feedEmpty: COMMA.island.feedEmpty,
-  feedBlockpage: COMMA.island.feedBlockpage,
-  feedSuspicion: COMMA.island.feedSuspicion,
-  feedEntry: COMMA.island.feedEntry,
-  counters: { ...COMMA.island.counters },
-}
+const wording: CommaWording = COMMA.island
+const { preview, stations } = readPreview()
 ---
 
 <main id="main" class="flex-1">
-  <article class="sheet-body mx-auto max-w-5xl px-4 py-14">
+  <article class="sheet-body mx-auto max-w-7xl px-4 py-14">
     <SheetHead kicker={COMMA.sheet.kicker} title={COMMA.sheet.title} sub={COMMA.sheet.sub} badges={[...COMMA.sheet.badges]} />
 
     <p class="mb-6 max-w-2xl text-body text-fg-muted">{COMMA.intro}</p>
@@ -53,7 +43,7 @@ const wording: CommaWording = {
       <p class="mb-8 max-w-2xl rounded-md border border-line bg-panel p-4 text-body text-fg-muted">{COMMA.noscript}</p>
     </noscript>
 
-    <Comma client:visible id="comma-room" wording={wording} />
+    <Comma client:visible id="comma-room" wording={wording} preview={preview} stations={stations} />
 
     <section class="mt-10 max-w-2xl" aria-labelledby="comma-honesty-heading">
       <h2 class="kicker" id="comma-honesty-heading">{COMMA.honesty.heading}</h2>

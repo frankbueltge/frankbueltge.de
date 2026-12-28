@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { COMMA, GROUPS, groupOf, hzOf, OTHER } from './groups'
-import { hostOf, stateOf, testsOf, timeOf } from './ooni'
+import { hostOf, isList, stateOf, testsOf, timeOf } from './ooni'
 
 describe('the state of a test', () => {
   it('takes the strongest that applies: blockpage, anomaly, failure, open', () => {
@@ -48,6 +48,10 @@ describe('a minute of OONI rows', () => {
     expect(testsOf({ standby: 'rate-limit' }, 0, 1)).toEqual([])
   })
 
+  it('tells an answer without deviations from half an answer', () => {
+    expect(isList({ results: [] })).toBe(true)
+    for (const broken of [null, undefined, '', 5, {}, { results: null }, { error: 'x' }, []]) expect(isList(broken)).toBe(false)
+  })
   it('names an outlet by its host', () => {
     expect(hostOf('https://www.bbc.com/news')).toBe('bbc.com')
     expect(hostOf('not a url')).toBe('')

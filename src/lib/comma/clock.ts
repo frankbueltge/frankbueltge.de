@@ -29,6 +29,22 @@ export const worldAt = (now: number): number => now - DELAY_MS
 
 /** "23:35" for a moment, UTC. */
 export const hhmm = (ms: number): string => new Date(ms).toISOString().slice(11, 16)
+/** "23:35:07" for a moment, UTC. */
+export const hhmmss = (ms: number): string => new Date(ms).toISOString().slice(11, 19)
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+/** "20 December 2026" for a moment, UTC; short, "20 Dec 2026". Written out here, because a browser's own dates differ
+ *  from the server's in small things, and the page must read the same in both. */
+export function dayWords(ms: number, short = false): string {
+  const d = new Date(ms)
+  const month = MONTHS[d.getUTCMonth()]!
+  return `${d.getUTCDate()} ${short ? month.slice(0, 3) : month} ${d.getUTCFullYear()}`
+}
+
+/** The sound card's clock moves on in steps of up to some fiftieths of a second, too coarse for a line that glides. A
+ *  picture takes the screen's own clock instead, held to the sound's: `was` is the distance between the two that was
+ *  used last (ms), `is` the one just measured. Small differences are evened out, a large one is taken at once. */
+export const steadied = (was: number | null, is: number): number => (was === null || Math.abs(is - was) > 120 ? is : was + (is - was) * 0.04)
 
 /** How soon the page asks again after a refusal, by how many came in a row: soon at first, because a block is
  *  due within the minute, then every half minute, so a listener who waits sends at most two questions a minute. */

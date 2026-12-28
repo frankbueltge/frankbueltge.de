@@ -175,6 +175,16 @@ export function dayOf(json: unknown): DayCounts | null {
   return { v: 2, day: d.day, countries, tide: d.tide, voices }
 }
 
+/** How many tests each country ran on the counted day, of all the kinds this piece hears: pages, messengers and ways
+ *  around a block. A country missing here ran none of these; it may still have run a test of another kind. */
+export function testsByCountry(day: DayCounts | null): Map<string, number> {
+  const out = new Map<string, number>()
+  for (const [cc, tests] of [...(day?.countries ?? []), ...(day?.voices ?? []).flatMap((v) => v.countries)]) {
+    if (tests > 0) out.set(cc, (out.get(cc) ?? 0) + tests)
+  }
+  return out
+}
+
 /** The weights of a deeper voice, from the committed day. Not the pages' rule: a page's deviation rate means
  *  little by itself, because the lists differ by country and some deviation is normal everywhere, so the pages are
  *  weighed against the day's median. A messenger or Tor either connects or it does not, and where it works almost

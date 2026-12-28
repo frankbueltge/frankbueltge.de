@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { BLOCK_MS, blockPlaying, DELAY_MS, hhmm, MINUTE_MS, playedAt, readableFrom, RETRY_SECONDS, retrySeconds, SETTLE_MS, SLACK_MS, worldAt } from './clock'
+import { BLOCK_MS, blockPlaying, dayWords, DELAY_MS, hhmm, hhmmss, MINUTE_MS, playedAt, readableFrom, RETRY_SECONDS, retrySeconds, SETTLE_MS, SLACK_MS, steadied, worldAt } from './clock'
 
 describe('the broadcast clock', () => {
   const at = (iso: string) => Date.parse(iso)
@@ -40,5 +40,39 @@ describe('asking again', () => {
   it('fits four questions into the minute before a block is due', () => {
     const asked = RETRY_SECONDS.slice(0, 3).reduce((sum, s) => sum + s, 0)
     expect(asked * 1000).toBeLessThan(SLACK_MS)
+  })
+})
+
+describe('a moment in words', () => {
+  it('is the same on every machine: UTC, and months written out here', () => {
+    const ms = Date.parse('2026-12-20T23:59:07.900Z')
+    expect([hhmm(ms), hhmmss(ms)]).toEqual(['23:59', '23:59:07'])
+    expect([dayWords(ms), dayWords(ms, true)]).toEqual(['20 December 2026', '20 Dec 2026'])
+    expect(dayWords(Date.parse('2027-03-01T00:00:00Z'), true)).toBe('1 Mar 2027')
+  })
+})
+
+describe('the picture’s clock', () => {
+  it('evens out the small steps of the sound card’s clock', () => {
+    // a sound card that moves on every 21 ms, read sixty times a second
+    let apart: number | null = null
+    let was: number | null = null
+    let coarse = 0
+    let fine = 0
+    for (let screen = 1000; screen < 6000; screen += 1000 / 60) {
+      const card = Math.floor(screen / 21.3) * 21.3 + 400
+      apart = steadied(apart, card - screen)
+      const shown = screen + apart
+      if (was !== null && screen > 3000) fine = Math.max(fine, Math.abs(shown - was - 1000 / 60))
+      coarse = Math.max(coarse, Math.abs(shown - card))
+      was = shown
+    }
+    expect(fine).toBeLessThan(1)
+    expect(coarse).toBeLessThan(30)
+  })
+  it('takes a real jump at once: a computer that slept, a sound that begins anew', () => {
+    expect(steadied(null, 5000)).toBe(5000)
+    expect(steadied(10, 5000)).toBe(5000)
+    expect(steadied(10, 20)).toBeCloseTo(10.4)
   })
 })
