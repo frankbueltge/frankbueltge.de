@@ -16,6 +16,7 @@ import {
   GOES_OUT,
   headline,
   onAir,
+  STANDS,
   westToEast,
   type Stations,
 } from './dial'
@@ -93,6 +94,14 @@ describe('who is on the air', () => {
     expect(onAir(wide, [bell, after], T0 + 5500).map((o) => o.mark)).toEqual([bell])
     const late = markAt(15)
     expect(onAir(wide, [bell, late], T0 + 16_000).map((o) => o.mark)).toEqual([late])
+  })
+  it('a blockpage that has just rung keeps its place below the scale when a neighbour answers', () => {
+    const bell = bellAt(1, { cc: 'NP' })
+    const next = markAt(2, { cc: 'BD', seconds: 20 })
+    // the two names touch: alone, the later one would stand there
+    expect(onAir(tall, [markAt(1, { cc: 'NP', seconds: 20 }), next], T0 + 3000).map((o) => o.name)).toEqual(['Bangladesh'])
+    expect(onAir(tall, [bell, next], T0 + 3000).map((o) => o.name)).toEqual(['Nepal'])
+    expect(onAir(tall, [bell, next], T0 + (1 + STANDS) * 1000).map((o) => o.name)).toEqual(['Bangladesh'])
   })
   it('nobody before the first sound, and nobody long after the last', () => {
     expect(onAir(wide, [markAt(5)], T0 + 4000)).toEqual([])

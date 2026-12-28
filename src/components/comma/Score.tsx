@@ -15,6 +15,7 @@ import {
   BOTTOM,
   brace,
   chord,
+  drawingOrder,
   fitsBeside,
   isLeaving,
   lyrics,
@@ -209,7 +210,8 @@ const Tones = React.memo(function Tones({ s, system, notes, words }: Written) {
 
 const Notes = React.memo(function Notes({ s, system, notes, ground, frozen, words }: Written & { ground: ReturnType<typeof grounds>; frozen: boolean }) {
   const thin = Math.max(0.6, s.gap * 0.09)
-  return notes.map((note, i) => {
+  return drawingOrder(s, notes).map((i) => {
+    const note = notes[i]!
     if (note.system !== system) return null
     const { mark: m, x, y, r, up } = note
     const name = markName(m, words)

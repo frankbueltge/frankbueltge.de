@@ -312,6 +312,12 @@
   stroke: none;
 }
 
+/* a sign may reach over its neighbour's ground; the click belongs to the ground (src/lib/comma/reach.ts) */
+.cm-note .cm-sign,
+.cm-note .cm-staff {
+  pointer-events: none;
+}
+
 .cm-tone {
   color: var(--cm-hue);
 }

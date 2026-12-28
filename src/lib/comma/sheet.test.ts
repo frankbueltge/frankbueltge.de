@@ -8,6 +8,7 @@ import {
   bars,
   beginOf,
   BOTTOM,
+  drawingOrder,
   FADE_MS,
   isLeaving,
   lyrics,
@@ -162,6 +163,28 @@ describe('what is written', () => {
     expect(after.lines).toHaveLength(2)
     expect(after.lines[1]!.row).not.toBe(after.row)
     expect(after.lines[1]!.x1).toBeCloseTo(xOf(wide, 7))
+  })
+  it('draws no comma over a diamond, and otherwise in the order they sounded', () => {
+    let met = 0
+    for (const s of [wide, tall]) {
+      const notes = written(s, crowd(260, 5), T0 + 249_000)
+      const order = drawingOrder(s, notes)
+      expect([...order].sort((a, b) => a - b)).toEqual(notes.map((_, i) => i))
+      const drawn = order.map((i) => notes[i]!)
+      drawn.forEach((bell, i) => {
+        if (bell.mark.kind !== 'bell') return
+        for (const later of drawn.slice(i + 1)) {
+          if (later.system !== bell.system || later.mark.kind === 'bell') continue
+          expect(later.x - bell.x).toBeGreaterThanOrEqual(2 * s.gap)
+        }
+        // suspicions that sounded after it, often in the same second one line further, and are drawn before it
+        met += drawn.slice(0, i).filter((n) => n.system === bell.system && notes.indexOf(n) > notes.indexOf(bell)).length
+      })
+      const commas = drawn.filter((n) => n.mark.kind === 'comma')
+      commas.forEach((n, i) => i && expect(n.system > commas[i - 1]!.system || n.x >= commas[i - 1]!.x).toBe(true))
+    }
+    // the crowd does hold such pairs, or this would show nothing
+    expect(met).toBeGreaterThan(0)
   })
   it('turns the stems of high notes down, so that they stay in the staff', () => {
     const notes = written(wide, Array.from({ length: 6 }, (_, g) => bellAt(3 + g * 3, { g })), T0 + 30_000)

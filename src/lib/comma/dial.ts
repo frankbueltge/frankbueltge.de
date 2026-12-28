@@ -1,10 +1,11 @@
 // src/lib/comma/dial.ts — Comma as the dial of a world receiver (2026-12-28). Pure.
 //
-// Eight wave bands, one for each kind of page and each deeper voice. The stations printed on a band are the countries
-// heard there most in the house's recording (src/lib/comma/preview.ts), from west to east. A suspicion makes its
-// station flutter as fast as its two tones beat, and the magic eye closes with it, as it did when two stations lay too
-// close together. A blockpage burns its station red. A country that is not printed on a band lights up below its scale
-// while it is heard. The needle goes to whoever has just answered.
+// Eight wave bands, one for each kind of page and each deeper voice. The stations printed on a band are countries heard
+// there in the house's recording (src/lib/comma/preview.ts), chosen from the one heard most down, as long as a name finds
+// room at its place from west to east. A suspicion makes its station flutter as fast as its two tones beat, and the magic
+// eye closes with it, as it did when two stations lay too close together. A blockpage burns its station red. A country
+// that is not printed on a band lights up below its scale while it is heard. The needle goes to whoever has just
+// answered.
 
 import { dialName } from './countries'
 import { DIAL, fitTo, widthOf } from './lettering'
@@ -126,6 +127,8 @@ const placed = (middle: number, width: number, left: number, right: number): num
 /** Seconds a blockpage burns at full, and until it has gone out. */
 export const BURNS = 4
 export const GOES_OUT = 30
+/** For so long nothing takes a blockpage's place on the dial, neither its own country's suspicions nor a neighbour. */
+export const STANDS = BURNS + 4
 /** Seconds a suspicion is still seen after its tone. */
 export const DIES = 5
 
@@ -152,7 +155,8 @@ export interface OnAir {
   guest: boolean
 }
 /** The stations that light up at a moment, one for each country and band: a blockpage while it burns, otherwise the last
- *  suspicion. Of two names below a scale that would touch, the later one stands there. */
+ *  suspicion. Of two names below a scale that would touch, the later one stands there, unless the earlier one is a
+ *  blockpage that has just rung: proof does not give way to a suspicion next to it. */
 export function onAir(dial: Dial, marks: readonly Mark[], now: number): OnAir[] {
   const lit = new Map<string, Mark>()
   for (const m of marks) {
@@ -161,11 +165,12 @@ export function onAir(dial: Dial, marks: readonly Mark[], now: number): OnAir[] 
     const here = `${m.g} ${m.cc}`
     const was = lit.get(here)
     // a bell burns brighter than the suspicions that follow it; only its afterglow gives way
-    if (was?.kind === 'bell' && m.kind === 'comma' && now - was.at < (BURNS + 4) * 1000) continue
+    if (was?.kind === 'bell' && m.kind === 'comma' && now - was.at < STANDS * 1000) continue
     lit.set(here, m)
   }
   const out: OnAir[] = []
-  for (const m of [...lit.values()].sort((a, b) => b.at - a.at)) {
+  const stands = (m: Mark): number => (m.kind === 'bell' && now - m.at < STANDS * 1000 ? 1 : 0)
+  for (const m of [...lit.values()].sort((a, b) => stands(b) - stands(a) || b.at - a.at)) {
     const band = dial.bands[m.g]
     if (!band) continue
     const printed = band.stations.find((s) => s.cc === m.cc)

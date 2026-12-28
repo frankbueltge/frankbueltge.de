@@ -62,6 +62,10 @@ export function timeOf(stamp: unknown): number | null {
 /** A test's name as OONI writes it; anything else is not passed on. */
 export const TEST_NAME = /^[a-z][a-z0-9_]{1,39}$/
 
+/** Whether an answer is a list of measurements at all. An empty list is one: nothing deviated. A body that broke off on
+ *  the way, or that says something else, is none, and must not be taken for five quiet minutes. */
+export const isList = (json: unknown): boolean => Array.isArray((json as { results?: unknown } | null)?.results)
+
 /** The tests of one window [from, to) in OONI's measurement list. Anything malformed is skipped, never guessed. */
 export function testsOf(json: unknown, from: number, to: number): Test[] {
   const results = (json as { results?: unknown } | null)?.results

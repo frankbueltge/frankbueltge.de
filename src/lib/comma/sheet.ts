@@ -233,6 +233,13 @@ export function written(s: Sheet, marks: readonly Mark[], now: number): Note[] {
   })
 }
 
+/** In which order the notes are drawn, as places in `notes`: as they sounded, but a blockpage after the suspicions that
+ *  stand close enough behind it to touch it, so that no comma covers a diamond. The keyboard goes the same way. */
+export function drawingOrder(s: Sheet, notes: readonly Note[]): number[] {
+  const place = (n: Note): number => n.x + (n.mark.kind === 'bell' ? UNISON * s.gap : 0)
+  return notes.map((_, i) => i).sort((a, b) => notes[a]!.system - notes[b]!.system || place(notes[a]!) - place(notes[b]!) || a - b)
+}
+
 export interface Lyric {
   key: string
   row: number

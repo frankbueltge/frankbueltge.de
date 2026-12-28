@@ -136,8 +136,8 @@ describe('the world', () => {
   it('shows a country nobody counted that day, and a code no tile was made for', () => {
     const html = draw('world', { now: T0 + 13_000, marks })
     expect(html).toContain('QQ · politics, news, rights · suspicion')
-    expect(html).toContain('North Korea · no test on 19 December 2026')
-    expect(html).toContain('United States · 60,000 tests on 19 December 2026')
+    expect(html).toContain('North Korea · no test counted on 19 December 2026')
+    expect(html).toContain('United States · 60,000 tests counted on 19 December 2026')
   })
 })
 

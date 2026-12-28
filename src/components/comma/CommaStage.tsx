@@ -16,6 +16,7 @@ import { FREE, holdAfter, holding } from '@/lib/comma/hold'
 import { formatFor, type Format, type Look } from '@/lib/comma/looks'
 import type { Mark, Turn } from '@/lib/comma/mark'
 import { BEGINS_MS, passOf, type Preview } from '@/lib/comma/preview'
+import { testsByCountry } from '@/lib/comma/rule'
 import { PAPER } from '@/lib/comma/sheet'
 import { onMotionChange, reducedMotion } from '@/lib/dataviz/runtime'
 
@@ -58,7 +59,7 @@ const STILL_MS = 1000
 const NEW_MS = 3000
 const KEPT = 400
 
-const TESTS: ReadonlyMap<string, number> = new Map(DAY?.countries.map(([cc, tests]) => [cc, tests]) ?? [])
+const TESTS: ReadonlyMap<string, number> = testsByCountry(DAY)
 const COUNTED = DAY ? dayWords(Date.parse(`${DAY.day}T00:00:00Z`)) : ''
 
 type Common = Omit<PictureProps, 'label' | 'words'>

@@ -14,7 +14,7 @@ import dayJson from '@/data/comma/day.json'
 import { decodeTape, deviationsOf, tapeFile, tapeHour, WEB_TEST, type Deviation, type Recording } from '@/lib/comma/block'
 import { BLOCK_MS, blockPlaying, playedAt, readableFrom, retrySeconds, steadied, worldAt } from '@/lib/comma/clock'
 import { isListed, markOf, remembered, turnsSince, type Mark, type Turn } from '@/lib/comma/mark'
-import { testsOf, type Test } from '@/lib/comma/ooni'
+import { isList, testsOf, type Test } from '@/lib/comma/ooni'
 import { panOf } from '@/lib/comma/places'
 import { levelsAt, nothingHeard, planOf, rulesOf, type Planned } from '@/lib/comma/plan'
 import { dayOf, GAP_SECONDS } from '@/lib/comma/rule'
@@ -206,7 +206,10 @@ export function useBroadcast(shown: React.RefObject<Shown>, places: number): Bro
       if (Number.isFinite(at) && at > 0) offset.current = at - Date.now()
       const block = Date.parse(response.headers.get('x-comma-block') ?? '')
       if (response.ok && Number.isFinite(block)) {
-        const tests = testsOf(await response.json().catch(() => null), block, block + BLOCK_MS)
+        // half an answer is a refusal: the recording plays on, and the page asks again
+        const json: unknown = await response.json()
+        if (!isList(json)) throw new Error('not a list of measurements')
+        const tests = testsOf(json, block, block + BLOCK_MS)
         await loadLists(tests)
         if (!alive.current) return
         loaded.current.set(block, { source: 'live', from: block, deviations: deviationsOf(tests, block, lists.current) })
