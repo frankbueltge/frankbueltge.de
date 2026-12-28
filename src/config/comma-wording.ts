@@ -88,7 +88,7 @@ export const COMMA = {
         blockpage: 'A blockpage, a state’s own notice: proof, a bell. The station burns red, and a diamond stands on the scale.',
         eye: 'The magic eye closes with the beat of the heaviest suspicion, as it did when two stations lay too close together.',
         band: 'A band for each kind of page and each deeper voice: the brighter, the more tests of that kind ran in this hour of the counted day.',
-        guest: 'The countries printed on a band were heard there in the house’s recording, chosen from the one heard most down, as long as a name found room at its place from west to east. Any other lights up below the scale. The needle goes to whoever has just answered.',
+        guest: 'The countries printed on a band are the ones heard there most often in the house’s recording, less those whose names would run into another’s. Any other lights up below the scale. The needle goes to whoever has just answered.',
       },
       recording:
         'The house’s recording, a day in two hours, plays when OONI, which limits how much it may be asked, does not answer the site; the piece keeps asking and returns to the live tests as soon as it can.',
