@@ -28,7 +28,7 @@ export const COMMA = {
     sub: 'Internet censorship heard as it happens: the small distance between the internet as the world sees it and as a country’s own network shows it',
     badges: ['live data', 'OONI', 'sound'],
   },
-  intro: `Press listen and you join a broadcast that does not end: the world’s censorship tests, ${DELAY} minutes behind the world, the same moment for everyone listening. Use headphones or good speakers: the beats are slow. There are three pictures to see with it, and you can change between them while it plays: a score that writes itself, a world of blinds, and the dial of a receiver.`,
+  intro: `Press listen and you join a broadcast that does not end: the world’s censorship tests, ${DELAY} minutes behind the world, the same moment for everyone listening. Use headphones or good speakers: the beats are slow. Three pictures go with it; change between them while it plays.`,
   island: {
     listen: 'Listen',
     stop: 'Stop',
@@ -65,7 +65,8 @@ export const COMMA = {
         recording: 'recording',
       },
       radio: { west: 'west', east: 'east', country: 'OONI’s page on the country', recording: 'recording' },
-      hint: 'Every mark leads to its entry in OONI Explorer. Point at one to see who it is.',
+      hint: 'Every mark leads to its entry in OONI Explorer.',
+      point: 'Point at one to see who it is.',
       source: 'Data: OONI',
     },
     legend: {

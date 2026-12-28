@@ -34,6 +34,8 @@ export interface StageWords {
   radio: RadioWords
   /** what stands below the picture while nobody points at a mark */
   hint: string
+  /** and what a pointer does there; left out where there is none */
+  point: string
   source: string
 }
 
@@ -178,7 +180,11 @@ export default function CommaStage(props: StageProps) {
       </div>
       <figcaption className="cm-caption">
         <span className="cm-pointed" data-on={pointed ? '' : undefined}>
-          {pointed ?? words.hint}
+          {pointed ?? (
+            <>
+              {words.hint} <span className="cm-with-pointer">{words.point}</span>
+            </>
+          )}
         </span>
         <a href="https://ooni.org/" target="_blank" rel="noopener noreferrer">
           {words.source}

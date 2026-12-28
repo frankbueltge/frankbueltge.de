@@ -4,7 +4,7 @@
     "sources": [
       {
         "file": "src/data/werke.ts",
-        "sha256": "cf57571957c075a5"
+        "sha256": "13bac8d7e1eaa88f"
       },
       {
         "file": "docs/audits/2026-08-09-usp-audit.md",
@@ -12,7 +12,7 @@
       },
       {
         "file": "docs/decision-log.md",
-        "sha256": "55a4c3d7321ff3a8"
+        "sha256": "3b8bd8ece10331b3"
       },
       {
         "file": "src/data/post/ledger.json",
@@ -57,10 +57,10 @@
       }
     ],
     "counts": {
-      "nodes": 683,
-      "edges": 600,
+      "nodes": 684,
+      "edges": 601,
       "nodesByKind": {
-        "decision": 208,
+        "decision": 209,
         "encounter": 6,
         "neighbor": 161,
         "practice": 10,
@@ -75,7 +75,7 @@
         "made-by": 254,
         "neighbor-of": 163,
         "participates": 17,
-        "touches": 146
+        "touches": 147
       }
     }
   },
@@ -2158,6 +2158,16 @@
       "source": {
         "file": "docs/decision-log.md",
         "quote": "Ducking plays the last week, or every day so far"
+      }
+    },
+    {
+      "id": "decision:2026-12-28-1",
+      "kind": "decision",
+      "label": "Comma has three pictures, and whoever listens changes between them while it plays",
+      "date": "2026-12-28",
+      "source": {
+        "file": "docs/decision-log.md",
+        "quote": "Comma has three pictures, and whoever listens changes between them while it plays"
       }
     },
     {
@@ -14338,6 +14348,15 @@
       "source": {
         "file": "docs/decision-log.md",
         "quote": "scripts/ducking/night.py"
+      }
+    },
+    {
+      "kind": "touches",
+      "from": "decision:2026-12-28-1",
+      "to": "work:comma",
+      "source": {
+        "file": "docs/decision-log.md",
+        "quote": "src/components/comma/"
       }
     }
   ]
