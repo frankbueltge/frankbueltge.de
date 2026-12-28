@@ -4,6 +4,7 @@
 // Everything here stands on the broadcast's own clock, in milliseconds (src/lib/comma/clock.ts). Until 2026-12-28 a mark
 // stood on the clock of the sound card, which begins anew with every listening and stops while a computer sleeps.
 
+import { BLOCK_MS } from './clock'
 import { hostOf } from './ooni'
 import { entryLink } from './links'
 import type { Planned } from './plan'
@@ -78,6 +79,14 @@ export interface Turn {
 
 /** What plays at a moment: the last turn before it, or the first one for a moment before all of them. */
 export const turnAt = (turns: readonly Turn[], at: number): Turn | null => turns.findLast((t) => t.at <= at) ?? turns[0] ?? null
+
+/** The five minutes that are playing at a moment: where they come from, and when their tests were run. Null before the
+ *  first turn and in a stretch the page missed. */
+export function slotAt(turns: readonly Turn[], at: number): { source: 'live' | 'tape'; from: number } | null {
+  const turn = turns.length && at >= turns[0]!.at ? turnAt(turns, at) : null
+  if (!turn || turn.source === 'none') return null
+  return { source: turn.source, from: Math.floor(at / BLOCK_MS) * BLOCK_MS + turn.shift }
+}
 
 /** The longest stretch a picture shows: the wide page of the score. */
 export const SHOWN_MS = 300_000

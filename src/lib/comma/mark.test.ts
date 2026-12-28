@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { places } from './feed'
 import { markAt, T0 } from './fixture'
-import { AUDIBLE_WEIGHT, isListed, markOf, outletOf, REMEMBERED_MS, remembered, SHOWN_MS, turnAt, turnsSince, type Mark, type Turn } from './mark'
+import { AUDIBLE_WEIGHT, isListed, markOf, outletOf, REMEMBERED_MS, remembered, SHOWN_MS, slotAt, turnAt, turnsSince, type Mark, type Turn } from './mark'
 import type { Planned } from './plan'
 import { onPage, sheetFor, systemOf, written } from './sheet'
 import { SHUTS, OPENS } from './tiles'
@@ -61,6 +61,21 @@ describe('what plays when', () => {
     expect(turnAt(turns, at(100))!.source).toBe('live')
     expect(turnAt(turns, at(1000))!.source).toBe('none')
     expect(turnAt([], at(5))).toBeNull()
+  })
+  it('names the five minutes that play: the broadcast’s own, or those of the recorded day', () => {
+    const shift = Date.UTC(2026, 11, 13, 4, 10) - (T0 + 300_000)
+    const mixed: Turn[] = [
+      { at: at(0), source: 'live', shift: 0 },
+      { at: at(300), source: 'tape', shift },
+      { at: at(420), source: 'live', shift: 0 },
+      { at: at(600), source: 'none', shift: 0 },
+    ]
+    expect(slotAt(mixed, at(299))).toEqual({ source: 'live', from: T0 })
+    expect(slotAt(mixed, at(301))).toEqual({ source: 'tape', from: Date.UTC(2026, 11, 13, 4, 10) })
+    expect(slotAt(mixed, at(430))).toEqual({ source: 'live', from: at(300) })
+    expect(slotAt(mixed, at(700))).toBeNull()
+    expect(slotAt(mixed, at(-1))).toBeNull()
+    expect(slotAt([], at(5))).toBeNull()
   })
   it('and a turn is forgotten once no picture can show what played from it', () => {
     expect(turnsSince(turns, at(200))).toEqual(turns)

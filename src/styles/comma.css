@@ -150,7 +150,7 @@
   color: var(--cm-muted);
 }
 
-.cm-note {
+.cm-aside {
   color: var(--cm-faint);
 }
 
@@ -295,17 +295,23 @@
   opacity: 0.78;
 }
 
+/* the lines take their hue as a colour, not as a stroke: the frame fades colours when its theme changes, never strokes */
 .cm-note .cm-sign {
+  color: var(--cm-hue);
   fill: var(--cm-hue);
-  stroke: var(--cm-hue);
+  stroke: currentColor;
 }
 
 .cm-note .cm-sign path {
   stroke: none;
 }
 
+.cm-tone {
+  color: var(--cm-hue);
+}
+
 .cm-tone line {
-  stroke: var(--cm-hue);
+  stroke: currentColor;
   stroke-linecap: round;
 }
 
@@ -343,7 +349,7 @@
 }
 
 .cm-note .cm-link:hover .cm-sign path {
-  stroke: currentColor;
+  stroke: var(--cm-paper-ink);
   stroke-width: 2.5px;
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;

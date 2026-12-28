@@ -23,7 +23,7 @@ import { places } from '@/lib/comma/feed'
 import { FREE, holdAfter, holding } from '@/lib/comma/hold'
 import { countryLink } from '@/lib/comma/links'
 import { LOOKS, lookOf, type Look } from '@/lib/comma/looks'
-import { turnAt } from '@/lib/comma/mark'
+import { slotAt } from '@/lib/comma/mark'
 import type { Preview } from '@/lib/comma/preview'
 
 export interface CommaWording {
@@ -132,7 +132,7 @@ export default function Comma({ wording, id, preview, stations }: CommaProps) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
 
-  const sounding = turnAt(turns, listNow)?.source ?? null
+  const sounding = playing ? slotAt(turns, listNow) : null
   const span = (text: string, from: number): string =>
     text.replace('{day}', dayWords(from)).replace('{from}', hhmm(from)).replace('{to}', hhmm(from + BLOCK_MS))
   const status =
@@ -142,8 +142,8 @@ export default function Comma({ wording, id, preview, stations }: CommaProps) {
         : wording.status.silent
       : phase !== 'playing'
         ? wording.status[phase]
-        : info && sounding === info.source
-          ? span(info.source === 'live' ? wording.status.live : wording.status.tape, info.from)
+        : sounding
+          ? span(wording.status[sounding.source], sounding.from)
           : wording.status.waiting
   const counted = DAY ? dayWords(Date.parse(`${DAY.day}T00:00:00Z`)) : ''
 
@@ -165,8 +165,8 @@ export default function Comma({ wording, id, preview, stations }: CommaProps) {
         </div>
         <p className="cm-status" role="status" aria-live="polite">
           {status}
-          {DAY ? null : <span className="cm-note"> {wording.status.noRule}</span>}
-          {frozen ? <span className="cm-note">{` ${wording.freezeHint}${playing ? ` ${wording.freezeSound}` : ''}`}</span> : null}
+          {DAY ? null : <span className="cm-aside"> {wording.status.noRule}</span>}
+          {frozen ? <span className="cm-aside">{` ${wording.freezeHint}${playing ? ` ${wording.freezeSound}` : ''}`}</span> : null}
         </p>
       </div>
 

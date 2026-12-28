@@ -54,7 +54,7 @@ export const COMMA = {
         world:
           'A map of the world made of tiles, one for each country, each a blind of upright lines, heavier the more often the country was tested on the counted day. A suspicion lets a second set of lines slip over the first; a blockpage shuts the blind. Every tile leads to its country’s last entry in OONI Explorer; to reach them with the keyboard, hold the picture, or use the list of what was just heard.',
         radio:
-          'The dial of a radio receiver with eight bands, one for each kind of page and each deeper voice, the countries printed on them from west to east. A suspicion makes its station flutter; a blockpage burns it red. Every station that lights up leads to its entry in OONI Explorer; to reach them with the keyboard, hold the picture, or use the list of what was just heard.',
+          'The dial of a radio receiver with eight bands, one for each kind of page and each deeper voice, the countries printed on them from west to east. A suspicion makes its station flutter; a blockpage burns it red. Every station leads to its country’s last entry in OONI Explorer; to reach them with the keyboard, hold the picture, or use the list of what was just heard.',
       },
       marks: { blockpage: 'blockpage', suspicion: 'suspicion', entry: 'OONI entry' },
       score: { title: 'Comma', scoring: 'for organ and bells', played: 'played by the world’s networks, {day}', recording: 'recording' },
@@ -64,7 +64,7 @@ export const COMMA = {
         country: 'OONI’s page on the country',
         recording: 'recording',
       },
-      radio: { west: 'west', east: 'east', recording: 'recording' },
+      radio: { west: 'west', east: 'east', country: 'OONI’s page on the country', recording: 'recording' },
       hint: 'Every mark leads to its entry in OONI Explorer. Point at one to see who it is.',
       source: 'Data: OONI',
     },

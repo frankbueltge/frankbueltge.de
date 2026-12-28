@@ -4,6 +4,7 @@ import { dialName } from './countries'
 import {
   aimOf,
   beatAt,
+  behind,
   BURNS,
   burnAt,
   dialFor,
@@ -97,6 +98,28 @@ describe('who is on the air', () => {
     expect(onAir(wide, [markAt(5)], T0 + 4000)).toEqual([])
     expect(onAir(wide, [markAt(5, { seconds: 3 })], T0 + (5 + 3 + DIES) * 1000)).toEqual([])
     expect(onAir(wide, [bellAt(5)], T0 + (5 + GOES_OUT) * 1000)).toEqual([])
+  })
+})
+
+describe('what a printed name leads to', () => {
+  const at = (marks: Parameters<typeof behind>[2], second: number, cc = 'RU'): ReturnType<typeof behind>[number] =>
+    behind(wide, onAir(wide, marks, T0 + second * 1000), marks, T0 + second * 1000).find((b) => b.row === 0 && b.cc === cc)!
+  it('is the mark it shows, then the last one heard there, and nothing before the first', () => {
+    const bell = bellAt(5)
+    const russia = { ...bell, cc: 'RU' }
+    const later = markAt(8, { cc: 'RU' })
+    expect(at([russia, later], 4)).toMatchObject({ mark: null, lit: false })
+    // the blockpage still burns when a suspicion follows it: the link is the one that is shown
+    expect(at([russia, later], 9)).toMatchObject({ mark: russia, lit: true })
+    expect(at([russia, later], 14)).toMatchObject({ mark: later, lit: true })
+    expect(at([russia, later], 200)).toMatchObject({ mark: later, lit: false })
+    expect(at([russia, later], 200, 'IR').mark).toBeNull()
+  })
+  it('has every printed name once, and none of the guests', () => {
+    const marks = crowd(200, 6)
+    const all = behind(wide, onAir(wide, marks, T0 + 250_000), marks, T0 + 250_000)
+    expect(all).toHaveLength(wide.bands.reduce((n, band) => n + band.stations.length, 0))
+    expect(new Set(all.map((b) => `${b.row} ${b.cc}`)).size).toBe(all.length)
   })
 })
 

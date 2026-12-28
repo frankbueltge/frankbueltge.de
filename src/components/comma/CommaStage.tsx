@@ -119,7 +119,7 @@ export default function CommaStage(props: StageProps) {
     say()
   }
   const point = (e: React.PointerEvent): void => {
-    const on = e.target instanceof Element && e.target.closest('.cm-link') !== null
+    const on = e.target instanceof Element && e.target.closest('.cm-link[data-lit]') !== null
     hold.current = holdAfter(hold.current, { type: e.type, x: e.clientX, y: e.clientY, on }, performance.now())
     if (e.type === 'pointerleave') away()
   }
@@ -230,7 +230,7 @@ function Running({ id, look, live, preview, stations, frozen, shown, words, widt
       const { marks: all, live: sounding, frozen: held, still: quiet, look: seenAs } = latest.current
       const passed = Math.min(100, Math.max(0, screen - last))
       last = screen
-      // on the dial a station is lit only while it is heard, so the dial waits for whoever points at one
+      // on the dial a station is lit only while it is heard, so the dial waits for whoever points at one that is
       if (held || !seen.current || (seenAs === 'radio' && holding(hold.current, performance.now()))) return
       if (!sounding && quiet) return
       moment.current = sounding ? sounding.clock() : moment.current + passed

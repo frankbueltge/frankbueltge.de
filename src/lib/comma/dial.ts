@@ -182,6 +182,29 @@ export function onAir(dial: Dial, marks: readonly Mark[], now: number): OnAir[] 
   return out.sort((a, b) => a.mark.at - b.mark.at)
 }
 
+export interface Behind {
+  row: number
+  cc: string
+  x: number
+  width: number
+  mark: Mark | null
+  lit: boolean
+}
+/** What stands behind each name printed on the glass: the mark it shows while it is lit, afterwards the last one that was
+ *  heard there and is still remembered, and none where nothing was. So a name can be followed at any time, and whoever
+ *  reaches for one that is just going out still gets it. */
+export function behind(dial: Dial, lit: readonly OnAir[], marks: readonly Mark[], now: number): Behind[] {
+  const last = new Map<string, Mark>()
+  for (const m of marks) if (m.at <= now) last.set(`${m.g} ${m.cc}`, m)
+  const shown = new Map(lit.filter((o) => !o.guest).map((o) => [`${o.row} ${o.mark.cc}`, o.mark]))
+  return dial.bands.flatMap((band) =>
+    band.stations.map(({ cc, x, width }) => {
+      const here = `${band.row} ${cc}`
+      return { row: band.row, cc, x, width, mark: shown.get(here) ?? last.get(here) ?? null, lit: shown.has(here) }
+    }),
+  )
+}
+
 /** Where the needle should stand: at the last country that was heard; in the middle before the first. */
 export function aimOf(dial: Dial, last: Mark | null): number {
   if (!last) return (dial.left + dial.right) / 2

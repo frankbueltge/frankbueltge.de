@@ -4,9 +4,11 @@
 import * as React from 'react'
 
 import { dayWords, hhmmss } from '@/lib/comma/clock'
+import { countryName } from '@/lib/comma/countries'
 import {
   aimOf,
   beatAt,
+  behind,
   burnAt,
   dialFor,
   eyeAt,
@@ -21,6 +23,7 @@ import {
 } from '@/lib/comma/dial'
 import { COMMA_SIGN, DIAMOND } from '@/lib/comma/glyphs'
 import { DIAL, widthOf } from '@/lib/comma/lettering'
+import { countryLink } from '@/lib/comma/links'
 import { turnAt } from '@/lib/comma/mark'
 import { levelsAt } from '@/lib/comma/plan'
 import type { DayCounts } from '@/lib/comma/rule'
@@ -31,6 +34,8 @@ import { at2, linkTo, markName, soundedBy, type PictureProps } from './picture'
 export interface RadioWords {
   west: string
   east: string
+  /** what a station leads to where nothing has sounded */
+  country: string
   recording: string
 }
 
@@ -82,6 +87,8 @@ export default function Radio({ id, format, width, now, marks, turns, frozen, st
   const utc = now + (turn?.shift ?? 0)
   const head = last ? headline(d, last, `${last.kind === 'bell' ? words.blockpage : words.suspicion} · ${rowName(last.g)}`) : null
   const levels = levelsAt(day, now)
+  /** how far a click may miss a name by, upwards and downwards */
+  const reach = Math.max(12, d.name * 0.8)
 
   return (
     <svg ref={root} viewBox={`0 0 ${d.width} ${d.height}`} className="cm-picture cm-radio" role={frozen ? 'group' : 'img'} aria-label={label}>
@@ -131,21 +138,25 @@ export default function Radio({ id, format, width, now, marks, turns, frozen, st
             <path d={m.kind === 'bell' ? DIAMOND : COMMA_SIGN} transform={`translate(${at2(middle)} ${at2(scaleY - (m.kind === 'bell' ? 0 : size))}) scale(${at2(size)})`} />
           </g>
         )
-        const reach = 5
-        const name = markName(m, words)
         return (
           <g key={m.key} className={m.kind === 'bell' ? 'cm-lit cm-burning' : 'cm-lit'}>
-            {m.entry ? (
-              <a {...linkTo(m.entry, name, frozen)} data-k={m.key}>
-                <title>{name}</title>
-                <rect x={at2(middle - Math.max(13, o.width / 2 + reach))} y={at2(o.y - Math.max(12, d.name * 0.8))} width={at2(Math.max(26, o.width + 2 * reach))} height={at2(Math.max(24, d.name * 1.6))} className="cm-ground" />
+            {o.guest && m.entry ? (
+              <Way k={m.key} href={m.entry} name={markName(m, words)} middle={middle} width={o.width} y={o.y - reach} height={2 * reach} keyboard={frozen} lit>
                 {lamp}
-              </a>
+              </Way>
             ) : (
-              lamp
+              <g aria-hidden="true">{lamp}</g>
             )}
           </g>
         )
+      })}
+
+      {behind(d, lit, marks.slice(0, heard), now).map(({ row, cc, x, width: wide, mark: m, lit: burning }) => {
+        const href = m?.entry ?? countryLink(cc)
+        if (!href) return null
+        const { y, scaleY } = d.bands[row]!
+        const name = m?.entry ? markName(m, words) : `${countryName(cc)} · ${rowName(row)} · ${own.country}`
+        return <Way key={`${row} ${cc}`} k={m?.key ?? `${row} ${cc}`} href={href} name={name} middle={x + wide / 2} width={wide} y={y - reach} height={scaleY + 2 - y + reach} keyboard={frozen} lit={burning} />
       })}
 
       <g aria-hidden="true">
@@ -181,6 +192,30 @@ export default function Radio({ id, format, width, now, marks, turns, frozen, st
         ) : null}
       </g>
     </svg>
+  )
+}
+
+interface WayProps {
+  k: string
+  href: string
+  name: string
+  middle: number
+  width: number
+  y: number
+  height: number
+  keyboard: boolean
+  lit: boolean
+  children?: React.ReactNode
+}
+/** The way from a name on the dial to its entry. The dial waits for a pointer on a name that is lit (CommaStage.tsx). */
+function Way({ k, href, name, middle, width, y, height, keyboard, lit, children }: WayProps) {
+  const half = Math.max(13, width / 2 + 5)
+  return (
+    <a {...linkTo(href, name, keyboard)} data-k={k} data-lit={lit ? '' : undefined}>
+      <title>{name}</title>
+      <rect x={at2(middle - half)} y={at2(y)} width={at2(2 * half)} height={at2(height)} className="cm-ground" />
+      {children}
+    </a>
   )
 }
 

@@ -151,6 +151,13 @@ describe('the radio', () => {
     expect(comma).not.toContain('cm-burning')
     expect(sign(bell)).not.toBe(sign(comma))
   })
+  it('lets every printed name be followed: to its last entry, or to the country’s page', () => {
+    const html = draw('radio', { now: T0 + 60_000, marks: [markAt(5, { cc: 'RU' })] })
+    expect(html).toContain('Russia · politics, news, rights · suspicion')
+    expect(html).toContain('Iran · politics, news, rights · OONI’s page on the country')
+    expect(links(html).filter((a) => a.includes('data-lit'))).toHaveLength(0)
+    expect(links(draw('radio', { now: T0 + 6000, marks: [markAt(5, { cc: 'RU' }), markAt(5, { cc: 'NP' })] })).filter((a) => a.includes('data-lit'))).toHaveLength(2)
+  })
   it('lights a country that is not printed on the band below the scale', () => {
     const html = draw('radio', { now: T0 + 6000, marks: [markAt(5, { cc: 'NP' })] })
     expect(html).toMatch(/>Nepal<\/text>/)
