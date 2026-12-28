@@ -27,9 +27,10 @@ export interface LegendWords {
   grey: string
 }
 
+/** the space between two lines of the small staff, and the scale of the signs on it */
 const GAP = 4
-const SIGNS = { scale: GAP / SPACE }
-const placed = (d: string, on: number, x: number, y: number) => <path d={d} transform={`translate(${x} ${Math.round((y - on * SIGNS.scale) * 100) / 100}) scale(${SIGNS.scale})`} />
+const SCALE = GAP / SPACE
+const placed = (d: string, on: number, x: number, y: number) => <path d={d} transform={`translate(${x} ${Math.round((y - on * SCALE) * 100) / 100}) scale(${SCALE})`} />
 
 /** The eight tones on the staff, each with the kind of page it stands for: read off here, it can be found in the score. */
 function Pitches() {
@@ -97,7 +98,14 @@ export default function Legend({ look, words, day, id }: { look: Look; words: Le
             ),
             text: words.score.suspicion,
           },
-          { key: <Key>{placed(WHOLE_NOTE, ON.wholeNote, 7, 12)}</Key>, text: words.score.organ },
+          {
+            key: (
+              <Key>
+                <path d={WHOLE_NOTE} transform={`translate(3 ${12 - ON.wholeNote * 0.042}) scale(0.042)`} />
+              </Key>
+            ),
+            text: words.score.organ,
+          },
           {
             key: (
               <Key wide>
@@ -192,9 +200,14 @@ export default function Legend({ look, words, day, id }: { look: Look; words: Le
           </div>
         </div>
       )}
-      <p className="cm-legend-note">{words.recording}</p>
-      <p className="cm-legend-note">{look === 'radio' ? words.deep : `${words.deep} ${words.grey}`}</p>
-      {day ? <p className="cm-legend-note">{words.day.replace('{day}', day)}</p> : null}
+      <div className="cm-legend-notes">
+        <p className="cm-legend-note">{words.deep}</p>
+        <p className="cm-legend-note">
+          {look === 'radio' ? '' : `${words.grey} `}
+          {words.recording}
+          {day ? ` ${words.day.replace('{day}', day)}` : ''}
+        </p>
+      </div>
     </section>
   )
 }

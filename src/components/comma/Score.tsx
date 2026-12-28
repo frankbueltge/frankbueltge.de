@@ -87,6 +87,7 @@ export default function Score({ format, width, now, marks, turns, frozen, painte
   })
 
   const known = turns.length > 0
+  const times = stamps(s, turns, now, own.recording)
   const played = known ? own.played.replace('{day}', dayWords(now + (turnAt(turns, now)?.shift ?? 0))) : ''
   const short = known ? dayWords(now + (turnAt(turns, now)?.shift ?? 0), true) : ''
 
@@ -104,22 +105,19 @@ export default function Score({ format, width, now, marks, turns, frozen, painte
 
       <Staves s={s} />
 
-      {systems.map((system) =>
-        known && beginOf(s, system) >= turns[0]!.at ? <Chord key={system} s={s} row={rowOf(s, system)} day={day} at={beginOf(s, system)} /> : null,
-      )}
-      {stamps(s, turns, now, own.recording).map((stamp) => (
-        <g key={stamp.key} className="cm-stamp">
-          <text x={at2(stamp.x)} y={at2(stamp.y)} fontSize={s.stamp}>
-            {stamp.taped ? `${stamp.text}  ${own.recording}` : stamp.text}
-          </text>
-          {stamp.taped && stamp.taped.x1 - stamp.taped.x0 > 4 ? (
-            <line x1={at2(stamp.taped.x0)} x2={at2(stamp.taped.x1)} y1={at2(stamp.y - s.stamp * 0.3)} y2={at2(stamp.y - s.stamp * 0.3)} className="cm-taped" />
-          ) : null}
-        </g>
-      ))}
-
       {systems.map((system) => (
         <g key={system} className="cm-system" data-leaving={isLeaving(s, system, now) ? '' : undefined}>
+          {known && beginOf(s, system) >= turns[0]!.at ? <Chord s={s} row={rowOf(s, system)} day={day} at={beginOf(s, system)} /> : null}
+          {times.map((stamp) =>
+            stamp.system === system ? (
+              <g key={stamp.key} className="cm-stamp">
+                <text x={at2(stamp.x)} y={at2(stamp.y)} fontSize={s.stamp}>
+                  {stamp.text}
+                </text>
+                {stamp.taped ? <line x1={at2(stamp.taped.x0)} x2={at2(stamp.taped.x1)} y1={at2(stamp.y - s.stamp * 0.3)} y2={at2(stamp.y - s.stamp * 0.3)} className="cm-taped" /> : null}
+              </g>
+            ) : null,
+          )}
           <Tones s={s} system={system} notes={notes} words={words} />
           <Notes s={s} system={system} notes={notes} ground={ground} frozen={frozen} words={words} />
           <Names s={s} system={system} notes={notes} names={names} words={words} />

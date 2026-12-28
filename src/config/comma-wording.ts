@@ -64,7 +64,7 @@ export const COMMA = {
         recording: 'recording',
       },
       radio: { west: 'west', east: 'east', recording: 'recording' },
-      hint: 'Point at a mark to see who it is; it leads to its entry in OONI Explorer.',
+      hint: 'Every mark leads to its entry in OONI Explorer. Point at one to see who it is.',
       source: 'Data: OONI',
     },
     legend: {
@@ -90,7 +90,7 @@ export const COMMA = {
       },
       recording:
         'The house’s recording, a day in two hours, plays when OONI, which limits how much it may be asked, does not answer the site; the piece keeps asking and returns to the live tests as soon as it can.',
-      deep: 'The last two are deeper, slower voices from the same tests: a messenger that could not be reached, and a way around a block that was itself blocked. A country sounds in them at most once in five minutes, with a longer tone, and there is no bell, because these tests know no blockpage.',
+      deep: 'Messengers and ways around a block are deeper, slower voices from the same tests: a messenger that could not be reached, a way around a block that was itself blocked. A country sounds in them at most once in five minutes, with a longer tone, and there is no bell, because these tests know no blockpage.',
       day: 'The counts in use are those of {day} (UTC).',
       pitches: 'The tones, and what kind of page each stands for:',
       colours: 'Colour says what kind of page was asked for:',

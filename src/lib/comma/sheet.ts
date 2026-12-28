@@ -189,8 +189,8 @@ export interface Note {
   lines: Line[]
 }
 
-/** Notes that stand on the same second of the same tone stand side by side, as in any score. */
-const UNISON = 2.35
+/** Notes on the same second of the same tone stand side by side, as in any score: this many gaps apart. */
+const UNISON = 2.3
 
 /** What is written on the page: every mark that has sounded and stands in a system that is still there. */
 export function written(s: Sheet, marks: readonly Mark[], now: number): Note[] {
@@ -202,21 +202,23 @@ export function written(s: Sheet, marks: readonly Mark[], now: number): Note[] {
     const full = Math.max(x0, end)
     return { row, y, x0, x1: row === pen.row ? Math.max(x0, Math.min(full, pen.x)) : full, full }
   }
-  const beside = new Map<string, number>()
-  const notes: Note[] = []
-  for (const mark of marks) {
-    if (mark.at > now) continue
+  const here = marks.filter((m) => m.at <= now && systemOf(s, m.at) >= first && systemOf(s, m.at) <= last)
+  const unison = (m: Mark): string => `${m.g} ${m.at}`
+  const sizes = new Map<string, number>()
+  for (const m of here) sizes.set(unison(m), (sizes.get(unison(m)) ?? 0) + 1)
+  const placed = new Map<string, number>()
+  return here.map((mark) => {
     const system = systemOf(s, mark.at)
-    if (system < first || system > last) continue
     const second = (mark.at - beginOf(s, system)) / 1000
-    const here = `${mark.g} ${mark.at}`
-    const nth = beside.get(here) ?? 0
-    beside.set(here, nth + 1)
+    const nth = placed.get(unison(mark)) ?? 0
+    placed.set(unison(mark), nth + 1)
     const row = rowOf(s, system)
     const place = placeOf(mark.g)
     const bell = mark.kind === 'bell'
     const r = bell ? s.gap * 0.98 : s.gap * (0.34 + 0.42 * mark.w)
-    const x = xOf(s, second) + nth * UNISON * s.gap * (bell ? 1 : 0.75)
+    // several at the end of a system would run off the page: they begin further left
+    const begins = Math.min(xOf(s, second), s.right - s.gap - (sizes.get(unison(mark))! - 1) * UNISON * s.gap)
+    const x = begins + nth * UNISON * s.gap
     const y = staffY(s, row) + place * s.gap
     const lines: Line[] = []
     if (!bell) {
@@ -227,9 +229,8 @@ export function written(s: Sheet, marks: readonly Mark[], now: number): Note[] {
         lines.push(line(next, staffY(s, next) + place * s.gap, s.first - s.gap * 0.6, xOf(s, end - s.seconds)))
       }
     }
-    notes.push({ mark, system, row, x, y, r, up: place > 2, lines })
-  }
-  return notes
+    return { mark, system, row, x, y, r, up: place > 2, lines }
+  })
 }
 
 export interface Lyric {
@@ -266,38 +267,43 @@ export function lyrics(s: Sheet, notes: readonly Note[]): Lyric[] {
 
 export interface Stamp {
   key: string
-  row: number
+  system: number
   x: number
   y: number
-  /** hours, minutes and seconds, UTC, at which the tests of this stretch were run */
+  /** hours, minutes and seconds, UTC, at which the tests of this stretch were run; with a word if they are recorded */
   text: string
   /** a stretch from the house's recording: a dashed line above the staff, from here to there */
   taped: { x0: number; x1: number } | null
 }
 
 /** The times above the systems, one at the beginning of each and one wherever the source changes within it; a stretch
- *  that plays from the recording carries the time it was recorded. Nothing stands above a stretch the page knows
- *  nothing of, because this listener was not there yet or the computer slept. `word` is what is written before the dashed line. */
+ *  that plays from the recording carries the time it was recorded, and `word`. Nothing stands above a stretch the page
+ *  knows nothing of, because this listener was not there yet or the computer slept. */
 export function stamps(s: Sheet, turns: readonly Turn[], now: number, word: string): Stamp[] {
   const since = turns[0]?.at ?? Infinity
   const out: Stamp[] = []
   for (const system of onPage(s, now)) {
-    const begin = Math.max(beginOf(s, system), since)
-    const end = Math.min(beginOf(s, system + 1), now)
-    if (begin >= end && begin !== now) continue
-    const row = rowOf(s, system)
-    const y = staffY(s, row) - s.gap * 0.8
-    const starts = [begin, ...turns.map((t) => t.at).filter((at) => at > begin && at < end)]
-    starts.forEach((from, i) => {
-      const turn = turnAt(turns, from)
+    const begins = beginOf(s, system)
+    const ends = beginOf(s, system + 1)
+    const from = Math.max(begins, since)
+    const to = Math.min(ends, now)
+    if (from > to) continue
+    const y = staffY(s, rowOf(s, system)) - s.gap * 0.8
+    const stretches = [from, ...turns.map((t) => t.at).filter((at) => at > from && at < to)]
+    let free = s.left + s.gap * 3.7
+    stretches.forEach((start, i) => {
+      const turn = turnAt(turns, start)
       if (!turn || turn.source === 'none') return
-      const to = starts[i + 1] ?? end
-      const atHead = from === beginOf(s, system)
-      const x = atHead ? s.left + s.gap * 3.7 : xOf(s, (from - beginOf(s, system)) / 1000)
-      const text = hhmmss(from + turn.shift)
-      const x0 = x + widthOf(`${text}  ${word}`, s.stamp, TITLE) + s.stamp * 0.6
-      const x1 = to >= beginOf(s, system + 1) ? s.right : xOf(s, (to - beginOf(s, system)) / 1000)
-      out.push({ key: `${from}`, row, x, y, text, taped: turn.source === 'tape' ? { x0, x1: Math.max(x0, x1) } : null })
+      const end = stretches[i + 1] ?? to
+      const tape = turn.source === 'tape'
+      const text = `${hhmmss(start + turn.shift)}${tape ? ` ${word}` : ''}`
+      const x = start === begins ? free : Math.max(free, xOf(s, (start - begins) / 1000))
+      const x0 = x + widthOf(text, s.stamp, TITLE) + s.stamp * 0.6
+      // too late in the system for a time of its own: the next one begins with it
+      if (x0 > s.right) return
+      free = x0
+      const x1 = end >= ends ? s.right : xOf(s, (end - begins) / 1000)
+      out.push({ key: `${start}`, system, x, y, text, taped: tape && x1 > x0 ? { x0, x1 } : null })
     })
   }
   return out

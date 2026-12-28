@@ -2,7 +2,9 @@
 //
 // The longitude of each country's centre, rounded to whole degrees, from the country table of Google's Dataset
 // Publishing Language (github.com/google/dspl, samples/google/canonical/countries.csv). Facts, rounded; only the pan of
-// a sound depends on them: west sounds left, east sounds right. A country missing here sounds in the middle.
+// a sound and the place on the dial (src/lib/comma/dial.ts) depend on them: west sounds left, east sounds right. The last
+// line was added by hand on 2026-12-28: South Sudan and a few islands got their codes after that table was made. A code
+// missing here sounds in the middle.
 
 export const LONGITUDE: Readonly<Record<string, number>> = {
   AD: 2, AE: 54, AF: 68, AG: -62, AI: -63, AL: 20, AM: 45, AN: -69, AO: 18, AQ: 0, AR: -64, AS: -170,
@@ -26,6 +28,7 @@ export const LONGITUDE: Readonly<Record<string, number>> = {
   TM: 60, TN: 10, TO: -175, TR: 35, TT: -61, TV: 178, TW: 121, TZ: 35, UA: 31, UG: 32, US: -96, UY: -56,
   UZ: 65, VA: 12, VC: -61, VE: -67, VG: -65, VI: -65, VN: 108, VU: 167, WF: -177, WS: -172, XK: 21, YE: 49,
   YT: 45, ZA: 23, ZM: 28, ZW: 29,
+  AX: 20, BL: -63, BQ: -68, CW: -69, MF: -63, SS: 30, SX: -63,
 }
 
 /** −1 (far west) … 1 (far east), held inside 0.9 so nothing sits on one ear only. */

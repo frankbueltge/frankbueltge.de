@@ -842,6 +842,12 @@
   margin-top: 1rem;
 }
 
+.cm-legend-notes {
+  display: grid;
+  gap: 0 2rem;
+  margin-top: 0.4rem;
+}
+
 .cm-kinds {
   display: grid;
   gap: 0.25rem 1.5rem;
@@ -869,14 +875,28 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .cm-legend-kinds {
+  .cm-legend-kinds,
+  .cm-legend-notes {
     grid-template-columns: 1fr 1fr;
-    align-items: center;
+    align-items: start;
   }
 
   .cm-kinds {
     grid-template-columns: 1fr 1fr;
   }
+
+  .cm-legend[data-look='world'] .cm-legend-kinds {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-legend[data-look='world'] .cm-kinds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* the numbers are those of the tones on the small staff */
+.cm-legend[data-look='world'] .cm-kinds li::before {
+  display: none;
 }
 
 .cm-legend-note {
