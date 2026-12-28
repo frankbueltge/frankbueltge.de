@@ -508,15 +508,6 @@
   opacity: 0.8;
 }
 
-/* the needle passes behind the names: each keeps a little of the dark glass around itself */
-.cm-station,
-.cm-band-name {
-  stroke: #14120d;
-  stroke-width: 5px;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-
 .cm-lit {
   fill: var(--cm-c-lamp);
   font-weight: 600;
@@ -526,12 +517,21 @@
   fill: var(--cm-c-red);
 }
 
-.cm-glow {
-  fill: #ffc46b;
+/* the light around what shines, and the shade a printed name stands on */
+.cm-light-shade stop {
+  stop-color: #14120d;
 }
 
-.cm-burning .cm-glow {
-  fill: var(--cm-c-red);
+.cm-light-glow stop {
+  stop-color: #ffc46b;
+}
+
+.cm-light-burn stop {
+  stop-color: var(--cm-c-red);
+}
+
+.cm-light-halo stop {
+  stop-color: #3dff8e;
 }
 
 .cm-radio .cm-link:hover .cm-ground {
@@ -542,11 +542,6 @@
 .cm-needle line {
   stroke: var(--cm-c-red);
   stroke-width: 2;
-}
-
-.cm-needle .cm-needle-glow {
-  stroke-width: 9;
-  opacity: 0.16;
 }
 
 .cm-head {
@@ -565,11 +560,6 @@
 
 .cm-eye {
   fill: #6dffa8;
-}
-
-.cm-eye-halo {
-  fill: #3dff8e;
-  opacity: 0.45;
 }
 
 .cm-eye-pupil {

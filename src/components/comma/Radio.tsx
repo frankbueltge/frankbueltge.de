@@ -102,21 +102,32 @@ export default function Radio({ id, format, width, now, marks, turns, frozen, st
           <stop offset="0" className="cm-lamp" />
           <stop offset="1" className="cm-lamp-end" />
         </radialGradient>
-        <filter id={`${id}-glow`} x="-40%" y="-120%" width="180%" height="340%">
-          <feGaussianBlur stdDeviation={at2(d.name * 0.42)} />
-        </filter>
-        <filter id={`${id}-halo`} x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation={at2(d.eye.r * 0.22)} />
-        </filter>
+        {/* the light around what shines and the shade behind a printed name: gradients, because a blur, or an outline
+            around letters, is worked out anew in every frame, and WebKit loses a third of its frames to it */}
+        {(['glow', 'burn', 'halo', 'shade'] as const).map((light) => (
+          <radialGradient key={light} id={`${id}-${light}`} className={`cm-light-${light}`}>
+            <stop offset="0" stopOpacity="1" />
+            <stop offset="0.5" stopOpacity={light === 'shade' ? 0.9 : 0.5} />
+            <stop offset="1" stopOpacity="0" />
+          </radialGradient>
+        ))}
+        <linearGradient id={`${id}-beam`} className="cm-light-burn">
+          <stop offset="0" stopOpacity="0" />
+          <stop offset="0.35" stopOpacity="0.12" />
+          <stop offset="0.5" stopOpacity="0.5" />
+          <stop offset="0.65" stopOpacity="0.12" />
+          <stop offset="1" stopOpacity="0" />
+        </linearGradient>
       </defs>
       <rect width={d.width} height={d.height} fill={`url(#${id}-glass)`} />
       <rect width={d.width} height={d.height} fill={`url(#${id}-lamp)`} />
 
       <g ref={needle} transform={`translate(${at2(way.current?.x ?? aim)} 0)`} className="cm-needle" aria-hidden="true">
-        <line x1={0} x2={0} y1={at2(d.top)} y2={at2(d.bottom)} className="cm-needle-glow" />
+        <rect x={-11} width={22} y={at2(d.top)} height={at2(d.bottom - d.top)} fill={`url(#${id}-beam)`} />
         <line x1={0} x2={0} y1={at2(d.top)} y2={at2(d.bottom)} />
       </g>
 
+      <Shades id={id} d={d} />
       {d.bands.map((band) => (
         <g key={band.row} className="cm-band" data-loud={Math.min(4, Math.floor((levels[band.row] ?? 0) * 5))}>
           <Printed d={d} row={band.row} />
@@ -131,9 +142,7 @@ export default function Radio({ id, format, width, now, marks, turns, frozen, st
         const text = { x: at2(o.x), y: at2(o.y + d.name * 0.35), fontSize: at2(d.name) }
         const lamp = (
           <g data-live={m.key} opacity={at2(lightOf(o, now, still))}>
-            <text {...text} className="cm-glow" filter={`url(#${id}-glow)`}>
-              {o.name}
-            </text>
+            <ellipse cx={at2(middle)} cy={at2(o.y)} rx={at2(o.width / 2 + d.name * 1.1)} ry={at2(d.name * 1.15)} fill={`url(#${id}-${m.kind === 'bell' ? 'burn' : 'glow'})`} opacity={0.72} />
             <text {...text}>{o.name}</text>
             <path d={m.kind === 'bell' ? DIAMOND : COMMA_SIGN} transform={`translate(${at2(middle)} ${at2(scaleY - (m.kind === 'bell' ? 0 : size))}) scale(${at2(size)})`} />
           </g>
@@ -175,7 +184,7 @@ export default function Radio({ id, format, width, now, marks, turns, frozen, st
             </text>
           </g>
         ) : null}
-        <circle cx={at2(d.eye.x)} cy={at2(d.eye.y)} r={at2(d.eye.r * 0.86)} className="cm-eye-halo" filter={`url(#${id}-halo)`} />
+        <circle cx={at2(d.eye.x)} cy={at2(d.eye.y)} r={at2(d.eye.r * 1.55)} fill={`url(#${id}-halo)`} opacity={0.5} />
         <circle cx={at2(d.eye.x)} cy={at2(d.eye.y)} r={at2(d.eye.r)} className="cm-eye-tube" />
         <path ref={eye} d={eyeShape(d.eye.x, d.eye.y, d.eye.r * 0.92, eyeAt(near, now, () => RESTING))} className="cm-eye" />
         <circle cx={at2(d.eye.x)} cy={at2(d.eye.y)} r={at2(d.eye.r * 0.34)} className="cm-eye-pupil" />
@@ -218,6 +227,21 @@ function Way({ k, href, name, middle, width, y, height, keyboard, lit, children 
     </a>
   )
 }
+
+/** The needle passes behind the names: each stands on a little of the dark glass, however faint its band is lit. */
+const Shades = React.memo(function Shades({ id, d }: { id: string; d: Dial }) {
+  const shade = (key: string, x: number, middle: number, width: number, size: number) => (
+    <ellipse key={key} cx={at2(x + width / 2)} cy={at2(middle)} rx={at2(width / 2 + size * 0.7)} ry={at2(size * 0.85)} fill={`url(#${id}-shade)`} />
+  )
+  return (
+    <g aria-hidden="true">
+      {d.bands.flatMap((band) => [
+        shade(`${band.row}`, d.left, band.labelY, widthOf(rowName(band.row), d.label, DIAL), d.label),
+        ...band.stations.map((s) => shade(`${band.row} ${s.cc}`, s.x, band.y, s.width, d.name)),
+      ])}
+    </g>
+  )
+})
 
 /** A band as it is printed on the glass: its name, its scale, its stations. */
 const Printed = React.memo(function Printed({ d, row }: { d: Dial; row: number }) {
