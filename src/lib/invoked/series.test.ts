@@ -211,6 +211,34 @@ describe('the series stylesheet inherits invoked-memory, it does not extend it',
   })
 })
 
+describe('the plot makes room for the names', () => {
+  // `n` different years, each the standout of two days
+  const recurring = (n: number) =>
+    standoutSeries(
+      files(
+        ...Array.from({ length: 2 * n }, (_, i) =>
+          day(new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), { year: 1810 + (i % n) }),
+        ),
+      ),
+    )
+
+  it('keeps its usual height while they fit', () => {
+    const m = buildStandoutFigure(recurring(27))
+    expect(m.labels).toHaveLength(27)
+    expect(m.plotBottom - m.plotTop).toBe(300)
+  })
+
+  it.each([28, 60, 150])('names all of %i recurring years inside the plot, none on another', (n) => {
+    const m = buildStandoutFigure(recurring(n))
+    const ys = m.labels.map((l) => l.y).sort((a, b) => a - b)
+    expect(ys).toHaveLength(n)
+    expect(ys[0]).toBeGreaterThanOrEqual(m.plotTop)
+    expect(ys[n - 1]).toBeLessThanOrEqual(m.plotBottom)
+    for (let i = 1; i < n; i++) expect(ys[i] - ys[i - 1]).toBeGreaterThanOrEqual(10.99)
+    expect(m.height).toBeGreaterThan(m.plotBottom)
+  })
+})
+
 // ——— the committed archive ————————————————————————————————————————————————————————
 
 const archive = import.meta.glob('/src/data/invoked/2*.json', { eager: true, import: 'default' })
