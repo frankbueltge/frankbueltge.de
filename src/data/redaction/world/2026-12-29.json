@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-29",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-29T05:36:52Z",
+    "counts": {
+      "botwall": 19,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 278,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 3
+    },
+    "decided": 278,
+    "excluded_unverifiable": 22,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0136
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0136
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-27",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-28T05:34:16Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2711,
+      "replaced": 1975,
+      "trivial": 1491,
+      "update": 349
+    },
+    "day": "2026-12-28",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Elon",
+          "Musk"
+        ],
+        "after": "Elon Musk : Two states in America, Nebraska and Minnesota, reject 'free offer' from Elon Musk's Starlink; plan to reopen bidding as they are unhappy with the clause allowing ... |",
+        "before": "Starlink Bead Funding Agreement: Two states in America, Nebraska and Minnesota, reject 'free offer' from Elon Musk's Starlink; plan to reopen bidding as they are unhappy with the clause allowing ...",
+        "detected": "2026-12-28T04:32:35Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Bead",
+          "Funding",
+          "Agreement",
+          "Starlink"
+        ],
+        "similarity": 0.9,
+        "url": "https://timesofindia.indiatimes.com/technology/tech-news/two-states-in-america-nebraska-and-minnesota-reject-free-offer-from-elon-musks-starlink-plan-to-reopen-bidding-as-they-are-unhappy-with-the-clause-allowing-/articleshow/136908525.cms",
+        "weight": 12,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Strictly",
+          "Come",
+          "Dancing",
+          "filmed"
+        ],
+        "after": "Lacey Turner and Vito Coppola share unseen dress rehearsal footage of their Strictly Come Dancing semi-final dance filmed hours before she suffered an injury - after fans said they were 'robbed of the Glitterball'",
+        "before": "Lacey Turner and Vito Coppola share unseen dress rehearsal footage of their semi-final dance just hours before she suffered an injury - after fans said they were 'robbed of the Glitterball'",
+        "detected": "2026-12-28T22:32:36Z",
+        "domain": "dailymail.com",
+        "removed": [
+          "just"
+        ],
+        "similarity": 0.853,
+        "url": "https://www.dailymail.com/tvshowbiz/article-16386745/Lacey-Turner-Vito-Coppola-unseen-footage-injury.html",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "SNF"
+        ],
+        "after": "NFL Playoff Picture 2026-27 and AFC, NFC Bracket Standings After Week 15 SNF",
+        "before": "NFL Playoff Picture 2026-27 and AFC, NFC Bracket Standings After Week 15 Early Slate",
+        "detected": "2026-12-28T00:31:33Z",
+        "domain": "bleacherreport.com",
+        "removed": [
+          "Early",
+          "Slate"
+        ],
+        "similarity": 0.812,
+        "url": "https://bleacherreport.com/articles/25547535-nfl-playoff-picture-2026-27-and-afc-nfc-bracket-standings-after-week-15-early-slate",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 10685,
+      "PAGE_TEXTCHANGE": 88429,
+      "PAGE_TITLECHANGE": 33252,
+      "UNCHANGED_CONTENT": 547707
+    },
+    "title_changes_en": 6526,
+    "trace": [
+      {
+        "bytes_billed": 18874368,
+        "created": "1798522350095",
+        "job_id": "world_gdg_counts_20261228",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 169869312,
+        "created": "1798522354618",
+        "job_id": "world_gdg_titles_20261228",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-29T05:36:52Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-28.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
