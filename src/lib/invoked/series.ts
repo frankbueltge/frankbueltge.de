@@ -278,6 +278,9 @@ export interface StandoutFigureOptions {
 
 const r2 = (n: number) => +n.toFixed(2)
 
+/** the first label's baseline below the top of the plot */
+const LABEL_TOP = 8
+
 /** Spread label baselines at least `gap` apart inside [lo, hi], each as near its target as the
  *  others allow. Order is kept: a label never jumps over its neighbour. Pure 1-D packing. */
 export function dodge(targets: readonly number[], gap: number, lo: number, hi: number): number[] {
@@ -300,8 +303,11 @@ export function buildStandoutFigure(series: StandoutSeries, opts: StandoutFigure
   const padLeft = opts.padLeft ?? 44
   const padRight = opts.padRight ?? 100
   const padTop = opts.padTop ?? 12
-  const plotHeight = opts.plotHeight ?? 300
   const labelGap = opts.labelGap ?? 11
+  // Every recurring year is named at the right, and the archive finds new ones for as long as it runs: the plot
+  // grows by a line once the names need more room than its usual height gives them.
+  const labelRoom = LABEL_TOP + Math.max(0, series.recurring.length - 1) * labelGap
+  const plotHeight = Math.max(opts.plotHeight ?? 300, labelRoom)
 
   const plotLeft = padLeft
   const plotRight = width - padRight
@@ -378,7 +384,7 @@ export function buildStandoutFigure(series: StandoutSeries, opts: StandoutFigure
   })
 
   const labelTargets = series.recurring.map((r) => yOf(r.year) + 3.5)
-  const placed = dodge(labelTargets, labelGap, plotTop + 8, plotBottom)
+  const placed = dodge(labelTargets, labelGap, plotTop + LABEL_TOP, plotBottom)
   const labels: YearLabel[] = series.recurring.map((r, k) => ({
     year: r.year,
     days: r.days,
