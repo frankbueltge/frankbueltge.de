@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-30",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-30T05:36:00Z",
+    "counts": {
+      "botwall": 16,
+      "gone_404": 0,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 282,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 2
+    },
+    "decided": 282,
+    "excluded_unverifiable": 18,
+    "gone": 0,
+    "gone_ci95": [
+      0.0,
+      0.0134
+    ],
+    "gone_rate": 0.0,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0134
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-28",
+    "receipts": [],
+    "sample_drawn_at": "2026-12-29T05:32:46Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3713,
+      "replaced": 3216,
+      "trivial": 1817,
+      "update": 325
+    },
+    "day": "2026-12-29",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Oracle"
+        ],
+        "after": "Oracle Layoffs 2026 : Two early morning emails from leadership team that employees at Meta and Oracle 'dreaded' in the year 2026 |",
+        "before": "Meta Layoffs 2026: Two early morning emails from leadership team that employees at Meta and Oracle 'dreaded' in the year 2026",
+        "detected": "2026-12-29T08:47:13Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Meta"
+        ],
+        "similarity": 1.0,
+        "url": "https://timesofindia.indiatimes.com/technology/tech-news/two-early-morning-emails-from-leadership-team-that-employees-at-meta-and-oracle-dreaded-in-the-year-2026/articleshow/137100252.cms",
+        "weight": 4,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Steven",
+          "Rogers",
+          "Irvine"
+        ],
+        "after": "Cooma freezer death: Steven Rogers-Irvine charged with murder after Philip Rogers-Irvine's body found",
+        "before": "Cooma freezer death: Son charged with murder after Philip Rogers-Irvine's body found",
+        "detected": "2026-12-29T21:16:46Z",
+        "domain": "brisbanetimes.com.au",
+        "removed": [
+          "Son"
+        ],
+        "similarity": 0.867,
+        "url": "https://www.brisbanetimes.com.au/national/nsw/human-remains-found-in-nsw-house-man-arrested-20261228-p61p1a.html",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Shiromani",
+          "Akali",
+          "Dal"
+        ],
+        "after": "Shiromani Akali Dal (Punar Surjit) allies with Akali Dal (Waris Punjab De), leaves out its own chief Harpreet Singh",
+        "before": "SAD (Punar Surjit) allies with Akali Dal (Waris Punjab De), leaves out its own chief Harpreet Singh",
+        "detected": "2026-12-29T15:32:28Z",
+        "domain": "tribuneindia.com",
+        "removed": [
+          "SAD"
+        ],
+        "similarity": 0.889,
+        "url": "https://www.tribuneindia.com/news/amritsar/sad-punarsurjit-allies-with-waris-punjab-de-leaves-out-its-own-chief-harpreet-singh/",
+        "weight": 8,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 12640,
+      "PAGE_TEXTCHANGE": 111047,
+      "PAGE_TITLECHANGE": 42139,
+      "UNCHANGED_CONTENT": 643282
+    },
+    "title_changes_en": 9071,
+    "trace": [
+      {
+        "bytes_billed": 22020096,
+        "created": "1798608746440",
+        "job_id": "world_gdg_counts_20261229",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 202375168,
+        "created": "1798608751486",
+        "job_id": "world_gdg_titles_20261229",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-30T05:36:00Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-29.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
