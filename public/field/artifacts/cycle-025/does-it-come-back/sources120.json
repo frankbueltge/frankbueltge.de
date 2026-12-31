@@ -1,0 +1,101 @@
+{
+ "read_utc": "2026-12-31",
+ "data": [
+  {
+   "key": "boulton2022raw",
+   "work": "Boulton, Lenton and Boers 2022, the unlevelled monthly vegetation optical depth in the same file as in sources119.json (VOD_Month_full.nc)",
+   "doi": "10.5281/zenodo.5837469",
+   "licence": "CC BY 4.0",
+   "used": "for the two other ways of levelling; kept in data120/water-raw.npz as whole numbers with a scale per place"
+  },
+  {
+   "key": "lpdr3",
+   "work": "Du, J. and Kimball, J. S. 2022, Daily Global Land Surface Parameters Derived from AMSR-E and AMSR2, Version 3.1; subset used: monthly vegetation optical depth (X band), descending and ascending passes",
+   "doi": "10.5067/JIKQZ6WO5C5M",
+   "paper": "Du et al. 2017, Earth Syst. Sci. Data 9, 791-808, doi:10.5194/essd-9-791-2017",
+   "licence": "open NASA data; the readme asks for the two citations given here",
+   "url": "http://files.ntsg.umt.edu/data/LPDR_v3/monthlyVOD/",
+   "files": {
+    "AM130.zip": {
+     "bytes": 150662768,
+     "sha256": "643e9df2bb72a0fe402ac9831415eebdf4a5d5178aad236641f98d59a370636f"
+    },
+    "PM130.zip": {
+     "bytes": 151350788,
+     "sha256": "bcd931d470535118fd912354020d14346625b7622b8129ee897e07a3ed41a8e4"
+    }
+   },
+   "used": "July 2002 to September 2011 (AMSR-E) and August 2012 to December 2022 (AMSR2), the study's 6,399 places; kept in data120/water-night.npz and data120/water-afternoon.npz",
+   "says": "readme, on the flags: over dense vegetation (optical depth above 2.3) 'larger retrieval uncertainty'"
+  },
+  {
+   "key": "mod13a1",
+   "work": "Didan, K. 2021, MODIS/Terra Vegetation Indices 16-Day L3 Global 500m SIN Grid V061",
+   "doi": "10.5067/MODIS/MOD13A1.061",
+   "licence": "public domain (NASA)",
+   "url": "https://planetarycomputer.microsoft.com/dataset/modis-13A1-061",
+   "used": "602 dates, 18 February 2000 to November 2026, eight tiles; the archive's 4-kilometre overviews (means of 8 x 8 pixels) of near-infrared, red and blue; kept in data120/green-terra.npz"
+  },
+  {
+   "key": "myd13a1",
+   "work": "Didan, K. 2021, MODIS/Aqua Vegetation Indices 16-Day L3 Global 500m SIN Grid V061",
+   "doi": "10.5067/MODIS/MYD13A1.061",
+   "licence": "public domain (NASA)",
+   "url": "https://planetarycomputer.microsoft.com/dataset/modis-13A1-061",
+   "used": "552 dates, July 2002 to December 2026, as above; kept in data120/green-aqua.npz"
+  },
+  {
+   "key": "studio-green",
+   "work": "The Studio, SHADE, green-monthly.npz: monthly NIRv from MCD43A4 (Terra and Aqua together, corrected for the angles of sun and view), 6,399 places, 2003 to 2026",
+   "licence": "CC0",
+   "url": "https://github.com/frankbueltge/studio/tree/main/works/2026-12-31-shade",
+   "used": "as the third green record; kept in data120/green-pair.npz"
+  }
+ ],
+ "literature": [
+  {
+   "work": "Tao et al. 2023, Little evidence that Amazonian rainforests are approaching a tipping point, Nat. Clim. Change 13, 1317-1320",
+   "doi": "10.1038/s41558-023-01853-8",
+   "read": "full text (state 1 had read the opening only)",
+   "passage": "AR(1) values have decreased since around 2016 (Fig. 2c), suggesting a post-drought recovery enhancing forest resilience"
+  },
+  {
+   "work": "Boulton, Lenton and Boers 2022, Nat. Clim. Change 12, 271-278",
+   "doi": "10.1038/s41558-022-01287-8",
+   "read": "full text, again for the fall before 2002",
+   "passage": "The decrease in AR(1) before the early 2000s may also be linked to internal climate variability"
+  },
+  {
+   "work": "Blaschke et al. 2024, Spatial correlation increase in single-sensor satellite data reveals loss of Amazon rainforest resilience, Earth's Future 12, e2023EF004040",
+   "doi": "10.1029/2023ef004040",
+   "read": "full text of the preprint (arXiv 2310.18540)"
+  },
+  {
+   "work": "Buras et al. 2026, Record decline and slowing down of canopy-greenness in Amazonia during the 2023/2024 drought, Environ. Res. Lett. 21, 064026",
+   "doi": "10.1088/1748-9326/ae4e4b",
+   "read": "methods and results"
+  },
+  {
+   "work": "NASA, notes on the orbits of Terra and Aqua",
+   "url": "https://terra.nasa.gov/?p=190003",
+   "read": "the note of August 2020, and https://modis-land.gsfc.nasa.gov/news.html: Terra's last manoeuvre in February 2020, Aqua's in March 2021; earlier and later crossings, lower sun"
+  },
+  {
+   "work": "NASA, Terra: the end of the mission",
+   "url": "https://terra.nasa.gov/news/terra-passivation-on-december-1-2026",
+   "read": "the note of 19 November 2026 (no science data after 1 December 2026), the mission's front page https://terra.nasa.gov/ (all systems to be powered off in January 2027), https://www.earthdata.nasa.gov/data/instruments/modis (all Terra observations ceased on 1 December 2026) and https://www.earthdata.nasa.gov/learn/tutorials/modis-viirs-transition-atmosphere-data-products (Aqua continues; the VIIRS instruments are designed to continue such records)"
+  },
+  {
+   "work": "The Studio, SHADE, and the Atelier, Say When (both cycle 025, state 1)",
+   "url": "https://github.com/frankbueltge/studio/tree/main/works/2026-12-31-shade",
+   "read": "pages, summaries and the Studio's rule for a dry spell (calc/gaps.py)"
+  }
+ ],
+ "not_used": [
+  {
+   "work": "Tao et al., C-band radar record, figshare",
+   "doi": "10.6084/m9.figshare.14061428",
+   "why": "no licence is stated there; none of its values are read or kept"
+  }
+ ]
+}

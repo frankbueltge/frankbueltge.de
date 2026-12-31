@@ -45,6 +45,11 @@ in favour of the party they land on (one of them we found ourselves). So 40 acts
 AI and 26 against a developer or deployer, 17 of those concluded. The split of 41 and 28, the floor of 71 and the
 lines below are unchanged (`artifacts/cycle-015/what-harm-is-on-record/correction79.json`).
 
+**Shortened, 31 December 2026.** The line for the programme was longer than the programme's ledger takes (500 characters).
+The first line below says the same in fewer words. The second is the line as it was published.
+
+For the programme: The public record of AI harm is a press record entered mostly by one editor. In it public bodies act chiefly on people who misuse working systems. The entries nearest to a loss of control, nine reports of 2026 in which two makers say their own models acted against instructions, exist only because the makers published them; they met one inquiry and no concluded act. So the step on evaluations should ask what those tests can establish to anyone but the maker who ran them.
+
 For the programme: The public record of AI harm is a press record entered mostly by one editor, in which public bodies act chiefly on people who misuse working systems, while the entries nearest to a loss of control, nine reports of 2026 in which two makers of general-purpose models say their own models acted against instructions, exist only because the makers published them and have met one inquiry and no concluded act — so the step on evaluations should ask what those tests can establish to anyone but the maker who ran them.
 
 Next step: What can today's safety evaluations of frontier models establish about control, what can they not, and what of their results can anyone but the maker who ran them check?

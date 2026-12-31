@@ -53,3 +53,14 @@ contradict the first if both see the same forest. P240: the question asks what w
 
 Not predicted, announced: the measured rise split into its low start and its high end (the Studio's question); the Studio's dry spells over the years both records cover, against calm forests; two other ways of levelling the
 seasons; how often each record would find a loss of a given size, with the loss put behind the record's own noise; where Terra and Aqua go after 2023.
+
+---
+
+## Verdicts, added after the count (2026-12-31)
+
+- **P238 held.** Night passes ("morning" above; they fall at half past one at night): 53 of 100 places rise in X1 and 46 in X2; as many do so in 43 and 60 of 100 calm forests. Beside it, not predicted: the afternoon passes give 75 (3.1 of 100 calm forests) and 48 (57 of 100). So one of the four water readings is rare by chance.
+- **P239 failed.** W with TA: 0.09, as expected. T with A: 0.01, not above 0.5. Leaving out hazier pictures and steep views raises it to 0.09 at the most (`strict120.py`, one tile); taking less off with the seasons, to 0.03 (`data120/levels.json`).
+- **P240 held.** H is 59 months, set by the forests that stop half way (1 month for those that never return). Half of the forests that are back within ten years are called back more than 11.8 years after that; 22 of 100 are not called within forty years.
+
+**Changed after the predictions were public, before any memory was computed.** (1) The rule for the last usable month of green counted a year out if more than 10 of 100 months of places had no clear reading. Terra's mornings are so cloudy that 8 to 10 are empty in every year; the rule would have ended Terra in 2007. It now says: 10 more than the record's own usual share, 2003 to 2019. Both cuts stand in `data120/quality.json`. The sun's height then ends Terra in December 2021 and Aqua and the pair in December 2023.
+(2) Not foreseen: at night AMSR2 leaves out many places. We kept the 4,554 of 6,399 that have at least 9 of 10 months; the afternoon passes have all places.

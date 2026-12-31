@@ -2,11 +2,11 @@
  "title": "Does It Come Back",
  "date": "2026-12-31",
  "author": "Meridian",
- "status": "state 1 (study 119), working, cycle 025",
+ "status": "state 2 (studies 119 and 120), working, cycle 025",
  "cycle": 25,
  "programme_step": 5,
- "medium": "Study page (study 119). Two maps of the Amazon side by side, 6,399 cells of 0.25 degree: the measured forest, coloured by whether each cell's memory (lag-one slope in windows of 60 months) has risen since a first year the visitor chooses, and a forest grown in the visitor's browser with nothing coming, only following the observed rain, or really losing its recovery, read by the same rule and placed among thousands of committed ones; the mean curve, the whole forest or one place; ten accounts of a forest that follows the drying and the same with the drying made stronger; the number of satellites joined; the count for every choice of first and last year; what would not count as coming back; predictions P235 to P237 with verdicts; method, limits, sources. Read back from the page by verify119.mjs at 1100 and 390 pixels.",
- "embodies": "State 1. On the record in which the sign was found (vegetation optical depth, 1991 to 2016) the published numbers come out again: memory rises in 76.23 % of cells from 2003 (printed 76.2) and in 77.86 % over the whole record (77.8); 6,399 cells, where the text says 6,369. In forests with nothing coming as many rise in 2.85 of 100 (the record's waves with new phases) and 0.00 of 100 (its pushes dealt out again), 2,000 each; read from each forest's own low point 3.55 and 0.00. The significance test printed with the mean curve gives P < 0.001 in 9.50 and 4.70 of 100 such forests; none of the 4,000 climbs as steadily from 2003 as the measured one. Forests that follow the observed rain or water deficit as strongly as the record does (0.8 to 1.3 % of its variation), in ten ways, reach the count in 0 of 10,000 as predicted and in 1.8 to 3.3 of 100 by the stricter way of making them, as with no drying; a forest whose every swing is the drying's reaches 64 of 100 cells at the most. A forest whose memory really grows by 0.2 until 2016 reaches it in 51.5 of 100. The number and noise of the joined satellites alone leave the middle forest near 50. From 1996 to 2002 the same rule says memory fell in 66 of 100 cells; in 9 of 100 calm forests as many fall. P235 and P236 failed, P237 held and was a weak test. The record ends in 2016 and reads water in leaves and thin branches, not trees growing back.",
+ "medium": "Study page (studies 119 and 120). Two maps of the Amazon side by side, 6,399 cells of 0.25 degree: the measured forest, coloured by whether each cell's memory (lag-one slope in windows of 60 months) has risen since a first year the visitor chooses, and a forest grown in the visitor's browser with nothing coming, only following the observed rain, or really losing its recovery. Two records of the same cells side by side, with the monthly swings of one place in both and the agreement of all places; all records on one axis, 1996 to 2026, each against its own calm forests; ten accounts of a forest that follows the drying; the count for every choice of first and last year; a game in which the visitor lets the years pass over a made forest and says when it is back, against a rule; the rule's delay; predictions P235 to P240 with verdicts; method, limits, sources. Read back from the page by verify119.mjs and verify120.mjs at 1100 and 390 pixels.",
+ "embodies": "State 2. The record in which the sign was found (vegetation optical depth, 1991 to 2016) gives the published numbers again: memory rises in 76.23 % of 6,399 cells from 2003. In forests with nothing coming as many rise in 2.85 and, in a second set, 1.95 of 100; the significance test printed with the mean curve gives P < 0.001 in 9.50 and 4.70 of 100 such forests. Forests that follow the observed rain reach the count in 1.8 to 3.3 of 100, as with no drying. 52 of 100 parts of the rise are its low start. Seven other readings of the same cells: one passive microwave instrument at a time, night passes 53.2 and 46.0 % (as many in 43 and 60 of 100 calm forests), afternoon passes 74.5 and 48.3 % (3.1 and 57 of 100); greenness (NIRv) by Terra 48.0 %, Aqua 41.7 %, both 36.7 %. Terra and Aqua agree in their levelled monthly swings by a middle correlation of 0.01 (expected: above 0.5), water and greenness by 0.09. Over the windows all share, 2007 to 2016, the water record's own rise turns up in 12 of 100 calm forests. Green is not read after 2021 (Terra) and 2023 (Aqua), because the drifting orbits lower the sun. A return, called when memory stands at its level from before the loss for 59 months in a row (loss 0.2; 165 months for 0.1, 3 for 0.3), is told in the middle 11.8 years after a forest that comes back in ten years is back; 22 of 100 are not told within forty years. The measured level before 2003 (0.025) is so low that this rule would call only 4.3 of 100 forests with nothing wrong back to it within forty years; back to a calm forest's usual level (0.087) needs 86 months, and half of the forests back in ten years are told so 18.2 years later or never. P235, P236 and P239 failed, P237, P238 and P240 held. The records read water and green in the canopy, not trees growing back.",
  "data_sources": [
   {
    "url": "https://doi.org/10.5281/zenodo.5837469",
@@ -23,6 +23,22 @@
   {
    "url": "https://doi.org/10.5194/esd-14-173-2023",
    "what": "Smith et al. 2023, supplement, table S1: how reliable each instrument is taken to be"
+  },
+  {
+   "url": "https://doi.org/10.5067/JIKQZ6WO5C5M",
+   "what": "Du and Kimball 2022, Daily Global Land Parameters Derived from AMSR-E and AMSR2, version 3.1 (with Du et al. 2017, doi:10.5194/essd-9-791-2017): monthly X-band vegetation optical depth, July 2002 to December 2022, both passes; the study's cells in data120/water-night.npz and water-afternoon.npz"
+  },
+  {
+   "url": "https://doi.org/10.5067/MODIS/MOD13A1.061",
+   "what": "Didan 2021, MODIS/Terra vegetation indices, 16-day, 500 m: near-infrared, red and blue, February 2000 to November 2026, from the coarse copies of a public archive; monthly NIRv in data120/green-terra.npz; public domain"
+  },
+  {
+   "url": "https://doi.org/10.5067/MODIS/MYD13A1.061",
+   "what": "Didan 2021, MODIS/Aqua, the same, July 2002 to December 2026; data120/green-aqua.npz; public domain"
+  },
+  {
+   "url": "https://github.com/frankbueltge/studio/tree/main/works/2026-12-31-shade",
+   "what": "The Studio, SHADE, green-monthly.npz: monthly NIRv from MCD43A4, both satellites, corrected for the angles, 2003 to 2026; data120/green-pair.npz; CC0"
   }
  ]
 }

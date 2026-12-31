@@ -1,5 +1,5 @@
 // Study 119: read what the page shows a visitor at two widths, compare it with the committed counts in data119/, and grow forests in the page
-// to see that they fall where the committed ones do. Usage: node verify119.mjs [--shot DIR]   (--shot writes process/1.png at 1100 px, and shot-390.png into DIR)
+// to see that they fall where the committed ones do. Usage: node verify119.mjs [--shot DIR]   (--shot writes shot-1100.png and shot-390.png into DIR; process/1.png was taken so in state 1)
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { readFileSync, mkdirSync } from "node:fs";
@@ -22,9 +22,10 @@ async function look(browser, width, dark) {
   page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("request", (q) => { if (!/^(file|blob|data):/.test(q.url())) outside.push(q.url()); });
   await page.goto(pathToFileURL(path.join(here, "index.html")).href);
+  await page.$$eval("details", (e) => e.forEach((d) => { d.open = true; }));          // since state 2 some of these figures lie folded
   const grown = () => page.evaluate(() => +document.body.dataset.grown || 0), rest = async (k) => page.waitForFunction((k) => +document.body.dataset.grown >= k && !document.body.dataset.busy, k, { timeout: 60000 });
   await rest(1);
-  if (shot > 0 && !dark) { const out = width === 1100 ? path.join(here, "process/1.png") : path.join(process.argv[shot + 1], `shot-${width}.png`); mkdirSync(path.dirname(out), { recursive: true }); await page.screenshot({ path: out, fullPage: true }); }
+  if (shot > 0 && !dark) { const out = path.join(process.argv[shot + 1], `shot-${width}.png`); mkdirSync(path.dirname(out), { recursive: true }); await page.screenshot({ path: out, fullPage: true }); }
   const text = async (s) => (await page.textContent(s)).replace(/\s+/g, " ").trim(), v = async (k) => { const all = await page.$$eval(`[data-v="${k}"]`, (e) => e.map((x) => x.textContent)); return new Set(all).size === 1 ? all[0] : all.join("|"); };
 
   // the numbers in the text, each worked out here from the committed forests
