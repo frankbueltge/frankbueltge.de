@@ -1,4 +1,4 @@
-// Study 116, the page: seven tests on daily sea ice, one borehole on New Year's Day, and what "irreversible" says of years and people.
+// Study 116, the page: seven tests on daily sea ice, one borehole on New Year's Day, and the putting back. The sentences are drawn by page117.js since the check.
 (function () {
   "use strict";
   const D = window.DATA116, { $, el, put, path, buttons, narrow, f, r0, minus } = window.DRAW;
@@ -73,9 +73,6 @@
 
   // ---------- putting the ice back ----------
   const BACK = D.putting_back, NAME = { west: "West Antarctica", greenland: "Greenland" }, HORIZON = [10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400, 500, 700, 1000, 1200, 1500, 2000, 3000, 5000, 10000];
-  const spans = [], seen = new Set();
-  for (const r of D.census.rows) if (r.covers && !seen.has(r.title)) { seen.add(r.title); spans.push(r); }
-  spans.sort((a, b) => a.covers[0] - b.covers[0] || (a.covers[1] || 1e5) - (b.covers[1] || 1e5));
   let h = HORIZON.indexOf(80);
   const balances = (k) => window.DATA115.records["long " + k];
   function drawBack() {
@@ -98,76 +95,31 @@
     const against = (b, need) => (b.best_ten <= 0 ? `Its best ten years in a row, ${b.best_ten_from} to ${b.best_ten_to}, still lost ${f(-b.best_ten, 0)} a year.` : `Its best ten years in a row, ${b.best_ten_from} to ${b.best_ten_to}, gained ${f(b.best_ten, 0)} a year, ${need > b.best_ten ? "too little" : "enough"}.`);
     const n = (v) => (v < 10 ? f(v, 1) : th(v));
     says.textContent = `To have back within ${th(years)} years what it lost from ${w.first} to ${w.last}, West Antarctica would have to gain ${n(w.lost / years)} billion tonnes every year. ${against(w, w.lost / years)} Greenland would have to gain ${n(g.lost / years)}. ${against(g, g.lost / years)}`;
-    drawSpans(years);
-  }
-  const EL = { A: "Antarctica", G: "Greenland", I: "ice sheets in general", P: "permafrost", B: "ice sheets and permafrost" };
-  function drawSpans(years) {
-    const thin = narrow(), W = thin ? 390 : 1000, L = thin ? 8 : 430, R = 14, ROW = thin ? 32 : 21, TOP = 26, svg = $("spans"), H = TOP + spans.length * ROW + 24; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const X = (v) => L + (Math.log10(v) - 1) / 3 * (W - L - R);
-    el(svg, "text", { x: 4, y: 14 }, thin ? "years during which it cannot be undone" : "what the text says, and the years it covers");
-    for (const v of [10, 100, 1000, 10000]) { el(svg, "line", { class: "grid", x1: X(v), x2: X(v), y1: TOP - 4, y2: H - 20 }); el(svg, "text", { x: X(v), y: H - 5, "text-anchor": v === 10 ? "start" : v === 10000 ? "end" : "middle" }, th(v)); }
-    spans.forEach((r, i) => {
-      const y = TOP + i * ROW, words = r.span.length > (thin ? 52 : 62) ? r.span.slice(0, thin ? 50 : 60) + "…" : r.span;
-      el(svg, "text", { x: thin ? L : L - 10, y: thin ? y + 11 : y + 13, "text-anchor": thin ? "start" : "end" }, words);
-      const b = el(svg, "rect", { class: r.el === "P" ? "spanp" : "spani", x: X(r.covers[0]).toFixed(1), y: thin ? y + 16 : y + 5, width: (r.covers[1] ? X(r.covers[1]) - X(r.covers[0]) : 26).toFixed(1), height: 9 });
-      if (!r.covers[1]) for (const k of [30, 37, 44]) el(svg, "rect", { class: r.el === "P" ? "spanp" : "spani", x: (X(r.covers[0]) + k).toFixed(1), y: thin ? y + 16 : y + 5, width: 3, height: 9 });
-      el(b, "title", {}, `${EL[r.el]}: ${r.title} (${r.year})`);
-    });
-    el(svg, "line", { class: "stopline", x1: X(years), x2: X(years), y1: TOP - 6, y2: H - 20 });
-    const sure = spans.filter((r) => r.covers[0] >= years).length, s = $("spans-says"); s.dataset.beyond = sure; s.dataset.n = spans.length;
-    s.textContent = `${sure === 0 ? "None" : sure} of the ${spans.length} texts that give a number ${sure < 2 ? "means" : "mean"} at least ${th(years)} years.`;
+    window.DRAW.years = years;
   }
   $("back-h").max = HORIZON.length - 1; $("back-h").value = h; $("back-h").addEventListener("input", (e) => { h = +e.target.value; drawBack(); });
 
-  // ---------- 259 sentences ----------
-  const C = D.census, ROWS = C.rows, KEEP = { years: (r) => r.y, whom: (r) => r.w, loss: (r) => r.l, all: () => 1 };
-  let show = "years", cur = 0; const inShow = () => ROWS.map((r, i) => i).filter((i) => KEEP[show](ROWS[i]));
-  const cells = [];
-  function drawCensus() {
-    const thin = narrow(), W = thin ? 390 : 1000, L = thin ? 6 : 200, size = thin ? 17 : 19, per = Math.floor((W - L - 6) / size), svg = $("census"); svg.replaceChildren(); cells.length = 0; let y = 6;
-    for (const k of "AGIPB") {
-      const mine = ROWS.map((r, i) => i).filter((i) => ROWS[i].el === k); mine.sort((a, b) => ROWS[b].y - ROWS[a].y || ROWS[b].w - ROWS[a].w || ROWS[a].year - ROWS[b].year);
-      if (thin) { el(svg, "text", { x: L, y: y + 11 }, `${EL[k]}, ${mine.length}`); y += 17; } else { el(svg, "text", { x: L - 10, y: y + 13, "text-anchor": "end" }, `${EL[k]}, ${mine.length}`); }
-      mine.forEach((i, n) => { const c = el(svg, "rect", { x: L + (n % per) * size, y: y + Math.floor(n / per) * size, width: size - 3, height: size - 3, rx: 2, "data-i": i }); c.addEventListener("click", () => { cur = i; if (!KEEP[show](ROWS[i])) { show = "all"; pick.show("all"); } mark(); }); cells[i] = c; });
-      y += Math.ceil(mine.length / per) * size + 8;
-    }
-    svg.setAttribute("viewBox", `0 0 ${W} ${y}`); mark();
-  }
-  function mark() {
-    ROWS.forEach((r, i) => { cells[i].setAttribute("class", (r.y ? "cy" : r.w ? "cw" : "cn") + (KEEP[show](r) ? "" : " dim") + (i === cur ? " now" : "")); });
-    const r = ROWS[cur], list = inShow(), box = $("c-text"); box.dataset.i = cur;
-    put("c-s", r.s); put("c-where", `${r.title}${r.year ? ", " + r.year : ""}. ${EL[r.el][0].toUpperCase() + EL[r.el].slice(1)}.`);
-    $("c-doi").href = r.doi;
-    put("c-mark", [r.y ? `For how long: “${r.span}”${r.elsewhere ? ", said elsewhere in the same summary" : ""}.` : "For how long: not said.", r.w ? `For whom: “${r.people}”.` : "For whom: not said."].join(" ") + (r.l ? " A span is given only for the loss itself." : ""));
-    put("c-count", `${list.indexOf(cur) + 1} of ${list.length}`);
-  }
-  const pick = buttons($("c-show"), [["years", `say for how long (${C.years.n})`], ["whom", `say for whom (${C.whom.n})`], ["loss", `only how long the loss takes (${C.loss_only.n})`], ["all", `all ${C.counted}`]], show, (k) => { show = k; cur = inShow()[0]; mark(); });
-  const go = (d) => { const l = inShow(), at = l.indexOf(cur); cur = l[(at + d + l.length) % l.length]; mark(); };
-  $("c-next").addEventListener("click", () => go(1)); $("c-prev").addEventListener("click", () => go(-1));
-  cur = inShow()[0];
-
   // ---------- figures in the text ----------
-  const A = SEA.arctic, S = SEA.antarctic, W = BACK.west, G = BACK.greenland, w = NY["without the doubted"], all = NY.all;
+  const A = SEA.arctic, S = SEA.antarctic, W = BACK.west, G = BACK.greenland, C = D.census, w = NY["without the doubted"], all = NY.all;
   const text = {
-    "x-years": C.years.n, "x-whom": C.whom.n, "x-n": C.counted, "x-n2": C.counted, "x-sea": many(S.sounding_at_that_reading), "x-made3": r0(S.made_as_many_or_more), "x-gyears": G.n,
+    "x-sea": many(S.sounding_at_that_reading), "x-made3": r0(S.made_as_many_or_more), "x-gyears": G.n,
     "x-made1": r0(S.made_any), "x-lines": many(S.lines.sounding_at_that_reading), "x-linesa": many(A.lines.sounding_at_that_reading), "sea-lines": many(S.lines.sounding_at_that_reading), "sea-linesa": many(A.lines.sounding_at_that_reading), "sea-linesmade": r0(S.lines.made_as_many_or_more), "sea-linesmadea": r0(A.lines.made_any), "sea-antoften": S.readings_that_sounded, "sea-antof": S.readings_so_far, "sea-antoftenmade": r0(S.made_sounded_as_often),
-    "sea-slo": f(Math.min(...A.lines.slope_per_decade.map(Math.abs)), 1), "sea-shi": f(Math.max(...A.lines.slope_per_decade.map(Math.abs)), 1), "c-else": ROWS.filter((r) => r.elsewhere).length, "c-vague": C.vague, "sea-made": r0(S.made_any), "sea-made3": r0(S.made_as_many_or_more), "sea-often": A.readings_that_sounded, "sea-of": A.readings_so_far, "sea-oftenmade": r0(A.made_sounded_as_often), "sea-ever": r0(S.made_ever_by_then), "sea-run": S.run_at_that_reading, "sea-runmade": r0(S.made_run_as_long),
+    "sea-slo": f(Math.min(...A.lines.slope_per_decade.map(Math.abs)), 1), "sea-shi": f(Math.max(...A.lines.slope_per_decade.map(Math.abs)), 1), "sea-made": r0(S.made_any), "sea-made3": r0(S.made_as_many_or_more), "sea-often": A.readings_that_sounded, "sea-of": A.readings_so_far, "sea-oftenmade": r0(A.made_sounded_as_often), "sea-ever": r0(S.made_ever_by_then), "sea-run": S.run_at_that_reading, "sea-runmade": r0(S.made_run_as_long),
     "ny-lo": w.open_and_closed_after_all.n, "ny-hi": all.open_and_closed_after_all.n, "ny-of": w.open_and_closed_after_all.of,
-    "c-works": C.works, "c-texts": C.texts, "c-texts2": C.texts, "x-n3": C.years.n, "c-word": C.sentences_with_the_word, "c-from": C.texts_with_a_counted_sentence, "c-y": C.years.n, "c-n": C.counted, "c-ytexts": C.years.texts, "c-yboth": C.years.both_readers, "c-w": C.whom.n, "c-wboth": C.whom.both_readers, "c-green": C.by_element.G.n,
-    "c-wide": `${C.years.widest.n} and ${C.whom.widest.n} of ${C.years.widest.of}`, "c-kappa": f(C.kappa, 2), "c-took1": C.reader_1_took, "c-took2": C.reader_2_took, "c-both": C.both_took, "c-recent": C.since_2025.years, "c-recentn": C.since_2025.n,
+    "c-works": C.works, "c-texts": C.texts, "c-texts2": C.texts, "c-word": C.sentences_with_the_word,
     "b-w": th(W.years_at_best_year), "b-g": th(G.years_at_best_year), "b-wy": W.best_year_is, "b-gy": G.best_year_is, "b-gten": th(G.years_at_best_ten), "b-werr": f(W.best_ten_error, 0), "b-gerr": f(G.best_ten_error, 0) };
   for (const k in text) put(k, text[k]);
 
   const V = D.verdicts, P = [["P226", "On the Arctic record to the end of 2025 at least one of the seven tests sounds.", `${many(A.sounding_at_that_reading)[0].toUpperCase() + many(A.sounding_at_that_reading).slice(1)} does. Read at the end of 2023, one would have; with each month's own trend taken off, ${many(A.lines.sounding_at_that_reading)} does.`],
     ["P227", "On the Antarctic record as it stood at the end of 2015, before the fall, at least one of the seven sounds.", `${many(S.sounding_at_that_reading)[0].toUpperCase() + many(S.sounding_at_that_reading).slice(1)} do. With nothing coming at least one would in ${r0(S.made_any)} of 100. With each month's own trend taken off, ${many(S.lines.sounding_at_that_reading)} do.`],
-    ["P228", "Of the sentences that call this ice irreversible, fewer than one in three say for how long and fewer than one in ten for whom.", `${C.years.n} and ${C.whom.n} of ${C.counted}: ${f(C.years.per_100, 1)} and ${f(C.whom.per_100, 1)} in 100.`]];
+    ["P228", "Of the sentences that call this ice irreversible, fewer than one in three say for how long and fewer than one in ten for whom.", `${C.years.n} and ${C.whom.n} of ${C.counted}: ${f(C.years.per_100, 1)} and ${f(C.whom.per_100, 1)} in 100. In the check: 23 and 6 of 295.`]];
   for (const [id, said, found] of P) {
     const tr = document.createElement("tr"); tr.dataset.pred = id; tr.dataset.held = V[id];
     [id, said, V[id], found].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i === 2) td.className = V[id]; tr.appendChild(td); });
     $("ptable").appendChild(tr);
   }
 
-  function drawAll() { drawSea(); drawNewYear(); drawBack(); drawCensus(); }
+  function drawAll() { drawSea(); drawNewYear(); drawBack(); }
   drawAll();
   let was = narrow(); window.addEventListener("resize", () => { if (narrow() !== was) { was = narrow(); drawAll(); } });
 })();

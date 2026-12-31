@@ -128,7 +128,7 @@ async function look(browser, width) {
   eq(n("errors"), errors.length, 0); eq(n("outside requests"), outside.length, 0);
   eq(n("no sideways scroll"), await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   const links = await page.$$eval("main a[href]", (e) => e.map((x) => x.getAttribute("href")).filter((h) => !/^https?:/.test(h)));
-  for (const h of links) { let ok = true; try { readFileSync(path.join(here, h.endsWith("/") ? h + "index.html" : h)); } catch { ok = false; } eq(n("link " + h), ok, true); }
+  for (const h of links) { let ok = true; if (h[0] === "#") { eq(n("link " + h), !!(await page.$(h)), true); continue; } try { readFileSync(path.join(here, h.endsWith("/") ? h + "index.html" : h)); } catch { ok = false; } eq(n("link " + h), ok, true); }
   await page.close();
 }
 

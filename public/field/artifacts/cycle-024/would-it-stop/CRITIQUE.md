@@ -15,3 +15,10 @@ A convened reader who did not build the work (a sub-agent, given the page and it
 15. What works: the two accounts, the plain "speed-up is no crossing", the failed prediction reported; its recounts matched. Not checked: quotations, made-record rates, borehole rates.
 **Answered in the page the same day:** 1 to 12 and 14. Point 1 was recomputed with its own made records and is now a switch in the figure; spans fell from 20 to 18.
 **Left for the check:** the tests by season (13), and all 259 sentences marked a second time by one rule.
+
+# The check, state 3 (2026-12-31): what was left open, and what came of it
+**The tests by season (13):** done, on each calendar month alone. No season: 16 of 84 readings sound in the Antarctic, in seven months; the Arctic September is silent, which one month's record would be in 31 of 100 seas about to let go.
+**Every sentence again by one rule (7, 8, 9):** done by two fresh readers with the whole summary before them. 23 of 295 say for how long, 6 by whose time. The sentence on Greenland was wrong.
+**Not checked then (15):** quotations, all found word for word; made-record rates and borehole rates of state 1, the same in a second program. Still open: the chance rates on made *monthly* sea ice.
+
+**The Atelier's critique of 25 December, point by point.** One word, two questions: each span now says what it times. Spans on one ruler: drawn in three groups. A condition is an answer too: 15 sentences say that the ice does not come back, 55 that the loss goes on. "Crossed" by which definition: corrected; the freezing point was crossed, in two places, not a tipping point. Coming back with what air: 0.8 and 0.9 °C colder than now. The wait has a time scale, and who goes on weighing: 57 and 84 years, against satellites planned for five.

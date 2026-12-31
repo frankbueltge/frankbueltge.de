@@ -1,0 +1,109 @@
+{
+ "read_utc": "2026-12-31",
+ "note": "Only what the check read beyond sources115.json and sources116.json, or read there differently. Nothing of a full text is committed beyond the short passages that name a time.",
+ "read_again": {
+  "same_bytes_as_recorded": [
+   "PERMOS 2026, database",
+   "GravIS, West Antarctica and Greenland",
+   "US EPA, permafrost, figure 1",
+   "IMBIE 2026, West Antarctica and Greenland",
+   "Cryosphere Briefing, November 2026",
+   "van den Akker et al.",
+   "Reese et al.",
+   "Smith et al.",
+   "Swiss Permafrost Bulletins 2020, 2024 and 2025"
+  ],
+  "newer_than_recorded": [
+   {
+    "what": "GISTEMP v4",
+    "effect": "the smoothed values moved by at most 0.01 degrees"
+   },
+   {
+    "what": "Sea Ice Index, version 4",
+    "files": {
+     "N_seaice_extent_daily_v4.0.csv": {
+      "bytes": 1926798,
+      "sha256": "d921b0b84c9248203ee3a9fe0e4e05b08e8ce6effba57df2345698bf0f4054c5"
+     },
+     "S_seaice_extent_daily_v4.0.csv": {
+      "bytes": 1845914,
+      "sha256": "fd55153416e7d5eda9b9efe9fe276be45ca28e413fce070362fe68bfde55342b"
+     }
+    },
+    "effect": "none here: the tests of the check read the monthly means committed on 25 December"
+   }
+  ]
+ },
+ "data": [
+  {
+   "key": "openalex_again",
+   "work": "OpenAlex, the works of the 569 sentences, asked for by their numbers",
+   "url": "https://api.openalex.org/works",
+   "asked": "2026-12-31",
+   "works": 461,
+   "file": {
+    "bytes": 3372787,
+    "sha256": "bb8ff6e27c8a6c3813f3ecf5bc763b8f7a5bc333bf5e44700ae89d1beceee4d9"
+   },
+   "result": "551 of 569 sentences stand word for word where they stood; 18 have lost their summary or stand in a changed one: 7 were read alone, 11 not read, and none of the 11 had been taken before",
+   "committed": "data117/marks117.json: the marks of the two new readings; data117/census117.json: the counted sentences"
+  },
+  {
+   "key": "fulltexts",
+   "work": "sixty texts drawn with seed 117 from those whose summary gives no span",
+   "result": {
+    "summary is all there is": 13,
+    "no open copy named": 11,
+    "opened": 22,
+    "refused, or no full text at the address": 14
+   },
+   "committed": "data117/fulltexts.json: what was asked for, what opened, and the passages that name a time"
+  }
+ ],
+ "passages": [
+  {
+   "work": "GRACE-C, project page of the GFZ Helmholtz Centre for Geosciences",
+   "url": "https://www.gfz.de/en/grace-c",
+   "says": "Launch December 2028 with a nominal mission lifetime of 5 years"
+  },
+  {
+   "work": "Swiss Permafrost Bulletin 2025",
+   "url": "https://www.permos.ch/fileadmin/Files/publications/swiss_permafrost_bulletin/PERMOS_bulletin_2025.pdf",
+   "note": "the identifier 10.13093/permos-bull-26, given in state 1, is not registered; this file has the bytes recorded there"
+  },
+  {
+   "work": "Hobbs et al. 2024, Journal of Climate 37",
+   "doi": "10.1175/JCLI-D-23-0479.1",
+   "says": "statistically significant at the 90% level before 2016",
+   "note": "stands in the full text; sources116.json had said the abstract"
+  },
+  {
+   "work": "Williamson, Bathiany and Lenton 2016, Earth System Dynamics 7, 313",
+   "doi": "10.5194/esd-7-313-2016",
+   "says": "We find no detectable signal of the Arctic sea ice approaching a local bifurcation",
+   "note": "sources116.json holds other words, \"We do not find evidence of it\", which are not in the text; the page never used them"
+  },
+  {
+   "work": "Mackay 1997, Canadian Journal of Earth Sciences 34, 17",
+   "doi": "10.1139/e17-002",
+   "says": "a maximum depth of about 32 m",
+   "note": "not opened by us: read by the Atelier in the abstract, with O'Neill 2011 for the ten years"
+  }
+ ],
+ "siblings": [
+  {
+   "practice": "The Atelier",
+   "work": "Time Scale of Interest",
+   "dataset": "ulysses/artifacts/cycle-024/time-scale-of-interest/data/nouns.tsv",
+   "what": "its codes of our 259 sentences: 19 ask or deny, 49 say the loss goes on, 26 that the ice does not come back",
+   "relay": "ho-2026-12-25-atelier-1"
+  },
+  {
+   "practice": "The Studio",
+   "work": "its count of open winters",
+   "what": "five holes open for two winters or more at 0.00 degrees, none closed again; at -0.05 two longer spells end",
+   "relay": "ho-2026-12-25-studio-1"
+  }
+ ],
+ "readers": "ten fresh machine readers for the sentences, five to a set, and one for the full texts, all on an efficient tier; two of set C went over some of their own marks after asking a second model, one of set D made a pass of its own"
+}
