@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "deletion": {
     "available": true,
-    "checked_at": "2026-12-30T05:36:00Z",
+    "checked_at": "2026-12-31T05:36:56Z",
     "counts": {
       "botwall": 16,
-      "gone_404": 0,
+      "gone_404": 1,
       "gone_410": 0,
       "legal_451": 0,
-      "ok": 282,
-      "other": 0,
+      "ok": 278,
+      "other": 1,
       "server_error": 0,
-      "unreachable": 2
+      "unreachable": 4
     },
-    "decided": 282,
-    "excluded_unverifiable": 18,
-    "gone": 0,
+    "decided": 280,
+    "excluded_unverifiable": 20,
+    "gone": 1,
     "gone_ci95": [
-      0.0,
-      0.0134
+      0.0006,
+      0.0199
     ],
-    "gone_rate": 0.0,
+    "gone_rate": 0.0036,
     "legal_451": 0,
     "legal_451_ci95": [
       0.0,
-      0.0134
+      0.0135
     ],
     "legal_451_rate": 0.0,
     "notes": [
@@ -33,102 +33,113 @@
       "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
       "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
     ],
-    "pool_day": "2026-12-28",
-    "receipts": [],
-    "sample_drawn_at": "2026-12-29T05:32:46Z",
+    "pool_day": "2026-12-29",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "magic93fm.com",
+        "first_seen": "20261229160000",
+        "http_code": 404,
+        "title": "Dua Lipa and Callum Turner Spend First Christmas as Newlyweds in Ireland",
+        "url": "https://www.magic93fm.com/2026/12/29/dua-lipa-and-callum-turner-spend-first-christmas-as-newlyweds-in-ireland/"
+      }
+    ],
+    "sample_drawn_at": "2026-12-30T05:32:42Z",
     "sample_size": 300
   },
   "filter_version": "v1",
   "gdg": {
     "available": true,
     "classes": {
-      "reframing": 3713,
-      "replaced": 3216,
-      "trivial": 1817,
-      "update": 325
+      "reframing": 3856,
+      "replaced": 3391,
+      "trivial": 1084,
+      "update": 320
     },
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
     "register": [
       {
         "added": [
-          "Oracle"
+          "Yechan",
+          "C"
         ],
-        "after": "Oracle Layoffs 2026 : Two early morning emails from leadership team that employees at Meta and Oracle 'dreaded' in the year 2026 |",
-        "before": "Meta Layoffs 2026: Two early morning emails from leadership team that employees at Meta and Oracle 'dreaded' in the year 2026",
-        "detected": "2026-12-29T08:47:13Z",
+        "after": "Yechan C.: 'Humko bachcha sulane ka ek jadui tareeka mila hai': 'Korean Bihari' YouTuber Yechan C. Lee's unusual trick to get his crying baby to sleep in just 3 minutes goes viral",
+        "before": "Podaegi Baby Carrier: 'Humko bachcha sulane ka ek jadui tareeka mila hai': 'Korean Bihari' YouTuber Yechan C. Lee's unusual trick to get his crying baby to sleep in just 3 minutes goes viral",
+        "detected": "2026-12-30T03:48:28Z",
         "domain": "indiatimes.com",
         "removed": [
-          "Meta"
+          "Podaegi",
+          "Carrier",
+          "baby"
         ],
-        "similarity": 1.0,
-        "url": "https://timesofindia.indiatimes.com/technology/tech-news/two-early-morning-emails-from-leadership-team-that-employees-at-meta-and-oracle-dreaded-in-the-year-2026/articleshow/137100252.cms",
-        "weight": 4,
-        "window": "24h"
+        "similarity": 0.938,
+        "url": "https://timesofindia.indiatimes.com/etimes/trending/korean-bihari-youtuber-yechan-c-lees-unusual-trick-to-get-his-crying-baby-to-sleep-in-just-3-minutes-goes-viral/articleshow/136958610.cms",
+        "weight": 9,
+        "window": "1w"
       },
       {
         "added": [
-          "Steven",
-          "Rogers",
-          "Irvine"
+          "Extends",
+          "Work",
+          "Timings"
         ],
-        "after": "Cooma freezer death: Steven Rogers-Irvine charged with murder after Philip Rogers-Irvine's body found",
-        "before": "Cooma freezer death: Son charged with murder after Philip Rogers-Irvine's body found",
-        "detected": "2026-12-29T21:16:46Z",
-        "domain": "brisbanetimes.com.au",
+        "after": "Madhya Pradesh Extends Work Timings For Government Offices To 8.5 Hours From January 1; Employees To Get 121 Holidays In 2027",
+        "before": "Madhya Pradesh Government Offices To Operate For 8.5 Hours From January 1; Employees To Get 121 Holidays In 2027",
+        "detected": "2026-12-30T12:46:28Z",
+        "domain": "freepressjournal.in",
         "removed": [
-          "Son"
+          "Operate"
         ],
-        "similarity": 0.867,
-        "url": "https://www.brisbanetimes.com.au/national/nsw/human-remains-found-in-nsw-house-man-arrested-20261228-p61p1a.html",
+        "similarity": 0.818,
+        "url": "https://www.freepressjournal.in/bhopal/madhya-pradesh-government-offices-to-operate-for-85-hours-from-january-1-employees-to-get-121-holidays-in-2027",
         "weight": 8,
-        "window": "24h"
+        "window": "1w"
       },
       {
         "added": [
-          "Shiromani",
-          "Akali",
-          "Dal"
+          "Los",
+          "Angeles"
         ],
-        "after": "Shiromani Akali Dal (Punar Surjit) allies with Akali Dal (Waris Punjab De), leaves out its own chief Harpreet Singh",
-        "before": "SAD (Punar Surjit) allies with Akali Dal (Waris Punjab De), leaves out its own chief Harpreet Singh",
-        "detected": "2026-12-29T15:32:28Z",
-        "domain": "tribuneindia.com",
+        "after": "AP Interview: California's Newsom says Los Angeles wildfires changed his approach to Trump",
+        "before": "AP Interview: California's Newsom says LA wildfires changed his approach to Trump",
+        "detected": "2026-12-30T12:31:27Z",
+        "domain": "clickorlando.com",
         "removed": [
-          "SAD"
+          "LA"
         ],
-        "similarity": 0.889,
-        "url": "https://www.tribuneindia.com/news/amritsar/sad-punarsurjit-allies-with-waris-punjab-de-leaves-out-its-own-chief-harpreet-singh/",
-        "weight": 8,
+        "similarity": 0.8,
+        "url": "https://www.clickorlando.com/news/politics/2026/12/23/ap-interview-californias-newsom-says-la-wildfires-changed-his-approach-to-trump/",
+        "weight": 6,
         "window": "1w"
       }
     ],
     "status_counts": {
-      "HTTP_REDIRECT": 12640,
-      "PAGE_TEXTCHANGE": 111047,
-      "PAGE_TITLECHANGE": 42139,
-      "UNCHANGED_CONTENT": 643282
+      "HTTP_REDIRECT": 12451,
+      "PAGE_TEXTCHANGE": 107392,
+      "PAGE_TITLECHANGE": 41210,
+      "UNCHANGED_CONTENT": 656384
     },
-    "title_changes_en": 9071,
+    "title_changes_en": 8651,
     "trace": [
       {
         "bytes_billed": 22020096,
-        "created": "1798608746440",
-        "job_id": "world_gdg_counts_20261229",
+        "created": "1798695148638",
+        "job_id": "world_gdg_counts_20261230",
         "project": "gen-lang-client-0843427097"
       },
       {
-        "bytes_billed": 202375168,
-        "created": "1798608751486",
-        "job_id": "world_gdg_titles_20261229",
+        "bytes_billed": 205520896,
+        "created": "1798695153086",
+        "job_id": "world_gdg_titles_20261230",
         "project": "gen-lang-client-0843427097"
       }
     ]
   },
-  "generated_at": "2026-12-30T05:36:00Z",
+  "generated_at": "2026-12-31T05:36:56Z",
   "pipeline_version": "0.1.0",
   "register_bound": 3,
-  "sample_committed": "src/data/redaction/world/samples/2026-12-29.json",
+  "sample_committed": "src/data/redaction/world/samples/2026-12-30.json",
   "schema_version": "1",
   "selection_version": "v1"
 }

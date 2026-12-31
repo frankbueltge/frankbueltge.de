@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-31",
+  "deletion": {
+    "available": true,
+    "checked_at": "2026-12-31T05:36:56Z",
+    "counts": {
+      "botwall": 16,
+      "gone_404": 1,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 278,
+      "other": 1,
+      "server_error": 0,
+      "unreachable": 4
+    },
+    "decided": 280,
+    "excluded_unverifiable": 20,
+    "gone": 1,
+    "gone_ci95": [
+      0.0006,
+      0.0199
+    ],
+    "gone_rate": 0.0036,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0135
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-29",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "magic93fm.com",
+        "first_seen": "20261229160000",
+        "http_code": 404,
+        "title": "Dua Lipa and Callum Turner Spend First Christmas as Newlyweds in Ireland",
+        "url": "https://www.magic93fm.com/2026/12/29/dua-lipa-and-callum-turner-spend-first-christmas-as-newlyweds-in-ireland/"
+      }
+    ],
+    "sample_drawn_at": "2026-12-30T05:32:42Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3856,
+      "replaced": 3391,
+      "trivial": 1084,
+      "update": 320
+    },
+    "day": "2026-12-30",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Yechan",
+          "C"
+        ],
+        "after": "Yechan C.: 'Humko bachcha sulane ka ek jadui tareeka mila hai': 'Korean Bihari' YouTuber Yechan C. Lee's unusual trick to get his crying baby to sleep in just 3 minutes goes viral",
+        "before": "Podaegi Baby Carrier: 'Humko bachcha sulane ka ek jadui tareeka mila hai': 'Korean Bihari' YouTuber Yechan C. Lee's unusual trick to get his crying baby to sleep in just 3 minutes goes viral",
+        "detected": "2026-12-30T03:48:28Z",
+        "domain": "indiatimes.com",
+        "removed": [
+          "Podaegi",
+          "Carrier",
+          "baby"
+        ],
+        "similarity": 0.938,
+        "url": "https://timesofindia.indiatimes.com/etimes/trending/korean-bihari-youtuber-yechan-c-lees-unusual-trick-to-get-his-crying-baby-to-sleep-in-just-3-minutes-goes-viral/articleshow/136958610.cms",
+        "weight": 9,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Extends",
+          "Work",
+          "Timings"
+        ],
+        "after": "Madhya Pradesh Extends Work Timings For Government Offices To 8.5 Hours From January 1; Employees To Get 121 Holidays In 2027",
+        "before": "Madhya Pradesh Government Offices To Operate For 8.5 Hours From January 1; Employees To Get 121 Holidays In 2027",
+        "detected": "2026-12-30T12:46:28Z",
+        "domain": "freepressjournal.in",
+        "removed": [
+          "Operate"
+        ],
+        "similarity": 0.818,
+        "url": "https://www.freepressjournal.in/bhopal/madhya-pradesh-government-offices-to-operate-for-85-hours-from-january-1-employees-to-get-121-holidays-in-2027",
+        "weight": 8,
+        "window": "1w"
+      },
+      {
+        "added": [
+          "Los",
+          "Angeles"
+        ],
+        "after": "AP Interview: California's Newsom says Los Angeles wildfires changed his approach to Trump",
+        "before": "AP Interview: California's Newsom says LA wildfires changed his approach to Trump",
+        "detected": "2026-12-30T12:31:27Z",
+        "domain": "clickorlando.com",
+        "removed": [
+          "LA"
+        ],
+        "similarity": 0.8,
+        "url": "https://www.clickorlando.com/news/politics/2026/12/23/ap-interview-californias-newsom-says-la-wildfires-changed-his-approach-to-trump/",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 12451,
+      "PAGE_TEXTCHANGE": 107392,
+      "PAGE_TITLECHANGE": 41210,
+      "UNCHANGED_CONTENT": 656384
+    },
+    "title_changes_en": 8651,
+    "trace": [
+      {
+        "bytes_billed": 22020096,
+        "created": "1798695148638",
+        "job_id": "world_gdg_counts_20261230",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 205520896,
+        "created": "1798695153086",
+        "job_id": "world_gdg_titles_20261230",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2026-12-31T05:36:56Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-30.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
