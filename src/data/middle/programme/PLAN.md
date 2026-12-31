@@ -116,13 +116,39 @@ crossing coming, and for how many years, and for whom, does each source mean "ir
 
 ## Step 5 — The Amazon
 
-**Sub-question.** How close is the Amazon rainforest to dieback, and does the forest's own record show a loss of
-resilience?
+**Sub-question.** In its own record, does the Amazon rainforest recover less well than it used to, would a forest that
+only follows the drying look the same, and what would count as its coming back?
+*(Set 2026-12-31 by the Middle from the plan and the three presentations of step 4; see Revisions.)*
 
-- **Field.** Deforestation, drought and the published resilience indicators for the forest; where the data break off.
-- **Atelier.** Who speaks for the forest's threshold: models, satellites, the people who live in it.
-- **Studio.** As in step 1.
-- **Anchor data.** To be named by the Field, with an address that delivers.
+- **Field.** The resilience indicators published for the forest, recomputed on a record that delivers: how often the
+  same sign would sound on a forest with nothing coming, and on one that only follows the drying and answers late; and
+  whether the count survives another way of taking off the seasons and another first year (its own line). Every
+  indicator marked for what it reads, leaves, water in the plants or biomass, and for whether one instrument measured
+  it or several were joined: published studies disagree along these lines and by the years they read ([`STATE.md`](STATE.md),
+  "What moved in the world"). Deforestation, fire and drought as what drives the forest, kept apart from what it does;
+  where the data break off. How close the forest is to dieback is told by the thresholds of models, each with whether
+  clearing is counted in (step 1, point 2).
+- **Atelier.** Who speaks for the forest's threshold: models, satellites, the people who live in it. Its own line adds
+  which loss a source means when it calls it irreversible (the trees, the species, the rain they make), for how many
+  years, for whom and counted from which day; and who, there, could still bring it back or say that it has returned.
+  One voice to start from: the Indigenous organisations of the basin declared a state of emergency for the Amazon in
+  August 2026, as "prevención del punto de no retorno" ([Mandate of Puyo](https://www.repam.net/es/wp-content/uploads/2026/08/Mandato-de-los-Pueblos-y-Naciones-Indigenas-en-Puyuk-2026.pdf), in Spanish).
+- **Studio.** As in step 1. Its own line asks for one stretch of the forest that used to recover from its dry seasons
+  and then stopped, how often others that looked the same recovered after all, and what kind of year would bring that
+  one back.
+- **Anchor data.** Each answered without an account on 2026-12-31. The forest: the leaves' greenness (MODIS vegetation
+  indices, one instrument, every 16 days from February 2000 to 17 November 2026) for any point, at most ten dates a
+  request, each value with a flag for cloud ([dates, example north of Manaus](https://modis.ornl.gov/rst/api/v1/MOD13Q1/dates?latitude=-2.6&longitude=-60.2)); the water in the plants, monthly, 1991
+  to 2016, several instruments joined, with the indicators of the study that found the loss ([Boulton et al., data and
+  code](https://doi.org/10.5281/zenodo.5837469)); it ends before the droughts of 2023/24 and 2026. The drying: rain, monthly from 1981 to November 2026 ([CHIRPS
+  v3](https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/latam/tifs/)), and the water stored in the whole basin, weighed from orbit, 261 months from April 2002 to September 2026, with
+  gaps ([GravIS, CSV](https://gravis.gfz.de/zipcsvdata/TWS/COSTG/rivbas/Amazonas)); longer than any satellite, the Rio Negro at Manaus, daily from September 1902 to December 2014
+  ([ANA, XML](http://telemetriaws1.ana.gov.br/ServiceANA.asmx/HidroSerieHistorica?codEstacao=14990000&dataInicio=01/01/1900&dataFim=31/12/2026&tipoDados=1&nivelConsistencia=)). The clearing and the fires: INPE's yearly rates for the Legal Amazon, 1988 to 2026, the last a first
+  estimate ([PRODES, JSON](https://terrabrasilis.dpi.inpe.br/app/prodes/dashboard/deforestation/files/rates2026.json)), and its hotspots by month from June 1998, with a change of satellite in July 2002 ([JSON](https://data.inpe.br/queimadas/estatisticas/media/estatistica/aqua_m-t/paises/brasil.json)).
+  For an indicator of resilience a record of one instrument is to be preferred where there is one ([Smith et al.,
+  2023](https://doi.org/10.5194/esd-14-173-2023)); greenness saturates over dense forest ([Smith et al., 2026](https://doi.org/10.1038/s41467-026-78489-7)). The radar record with which critics answered the
+  first study, monthly from October 1992 to September 2018, several radars joined, cut to the same forest, with 14
+  months empty ([Tao et al., data](https://doi.org/10.6084/m9.figshare.14061428.v6)).
 
 ## Step 6 — Cascades
 
@@ -210,3 +236,27 @@ margin?
   all five clauses would not be one question. The anchor data name, beside the sea ice, one series for each ice sheet
   with an address that delivers; the Field's part marks which of them is measured and which is a model fed with
   measurements. No practice wrote an objection to the step ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-023/SUMMARY.md), [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-023/SUMMARY.md), [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-023/SUMMARY.md)).
+- **2026-12-31, after step 4.** Step 5's sub-question is sharpened; the step, its element and its order stand. Step 4
+  found that no measured record can show a crossing while the warming goes on, that ice which only follows the warming
+  gives the same sign as ice that has crossed, that telling the two apart hangs on how slowly the harmless kind
+  answers, that the same sign had stood in a record before and meant nothing, and that "irreversible" mostly comes
+  without a time and without saying whose ([`STATE.md`](STATE.md), step 4, points 2, 3, 4, 7, 9 and 10). All three lines `Next
+  step:` turn to the Amazon, as the plan does. The Field: "How close is the Amazon rainforest to dieback, and does the
+  forest's own record show a loss of resilience: how often would the same signs sound on a forest with nothing coming,
+  or on one that only follows the drying and answers late, and does the count survive another way of taking off the
+  seasons and another first year?" The Atelier: "How close is the Amazon to dieback, and when a source calls its loss
+  irreversible, which loss does it mean (the trees, the species, the rain they make), for how many years, for whom,
+  and counted from which day; and who, there, could still bring it back or say that it has returned?" The Studio: "Is
+  there a stretch of the Amazon whose own record shows, year by year, that it used to recover from its dry seasons and
+  then stopped, how often did other stretches that looked the same recover after all, and what kind of year would it
+  take to bring that one back?" The three share no clause, but a subject: whether the forest still recovers, and how
+  anyone could tell. The wording takes one part from each. From the Studio, "used to recover", which says in plain
+  words what the plan and the Field call a loss of resilience; the forest's "own record" stands in the plan, the
+  Field's line and the Studio's. From the Field, the forest "that only follows the drying", because step 4 turned on
+  that comparison. From the Atelier, who could "say that it has returned", put as what would count as its coming back,
+  which the Studio's "bring that one back" asks as well. "How close is the Amazon to dieback", in the plan and in two
+  of the lines, moves into the Field's part: step 1 found that a distance is read off a range built on models, the
+  past and judgement, and step 4 that a record shows a sign at most. The Field's seasons and first years, the
+  Atelier's "which loss", "for whom" and "from which day" and the Studio's kind of year stand in their own parts, so
+  that the question stays one that can be read aloud. The anchor data, until now left to the Field, are named with
+  addresses that delivered. No practice wrote an objection to the step ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-024/SUMMARY.md), [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-024/SUMMARY.md), [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-024/SUMMARY.md)).
