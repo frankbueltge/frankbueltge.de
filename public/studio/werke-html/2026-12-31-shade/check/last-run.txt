@@ -1,116 +1,262 @@
-SHADE, check.mjs, last run: session 290, 2026-12-31, in the browser installed on this machine, without a window. A copy with two faults put in on purpose (every light five months late; the hundred lights a month too long) does not pass.
+SHADE, state 2 of 4, session 291. Run on 31 December 2026, 20:36 UTC, a desktop browser without a window, WebGL2 on a graphics card; no real phone.
+node check.mjs, in 11 parts, two at a time: 212 checks hold, 0 do not.
+Four faults were put into a copy on purpose. Three were found: every light on the walk five months late; the hundred lights a month too long; one count in the account. The fourth, a figure quoted from another study, was not: the check could not know it. Since then it holds the quoted figures to what was read, and those of Boulton, Leitold, Bai, Zotta and the World Meteorological Organization were compared with their sources by eye.
+The light on the ground is measured with the eye of the picture held still, the contrast of the words as a visitor sees them.
 
-ok   6,399 places, 312 months, 90,382 gaps
+## count
+ok   two records of the same 6,399 places: 90,382 gaps from 1991 to 2016, 34,318 from August 2012 to 2022
 ok   no gap of a place begins before the last one closed
-ok   then and now, counted here and in summary.json  [20.71 and 36.72]
-ok   most places open at once
-ok   longest gap, and gaps of a place
-ok   made forests: their list gives the same count as their summary
-     drawn by a graphics card
+ok   every year July to June, months 2 to 6, counted here and in years.json  [20 27 31 30 25 29 19 20 19 20 21 26 27 25 28 24 36 27 37 39 24 36 30 32 48]
+ok   the single satellite's years, counted here and in band.json  [34 35 33 33 34 50]
+ok   of the 25 years 1997/98 is the lowest and 2015/16 the highest
+ok   the 2,000 computed forests (rain), counted again  [1, 1, 93, 82, 8]
+ok   the 2,000 computed forests (nothing), counted again  [1, 1, 100, 67, 3]
+ok   the first state's 21 and 37, and their weakness
+
+8 hold, 0 do not. (count)
+
+## visit
+drawn by a graphics card
+ok   a visit nobody touches goes through the three El Niños and the year after, in this order, and ends in December 2026  [the stops begin at 0.0, 25.4, 52.4, 66.7 s, the end at 94.7 s]
+ok   it takes about a minute and a half
+ok   after the first El Niño the dark stays for more than three seconds, and says so
+ok   the forest of July to October 2015 is seen whole for more than three seconds before the hundred
+ok   the lights of the sixth month still stand when one walks on  [0, 2, 4, 2]
+ok   in each stop the six months are said, with what is counted here  [100 50 19 6 1 none; 100 64 37 19 8 2; 100 73 48 26 11 4; 100 76 34 14 5 2]
+ok   a bar rises only after its third month has begun
+ok   the picture keeps moving  [16.7 thousandths of a second between two pictures, at the middle]
+ok   the end says so itself
+ok   and one can begin again
+ok   no error, and nothing fetched from anywhere else
+
+11 hold, 0 do not. (visit)
+
+## 1100x700
 ok   it says at the top that it is in progress, with increment and date
-ok   the face: 21 and 37 of 100 at the strip; at the end that the record ends in 2016, and that the years around 2000 were its quickest
-ok   the strip: one bar a year, and the two lines, at the height of what is counted here  [28 25 26 28 31 22 31 20 19 21 18 24 31 29 21 31 23 36 39 34 30 34 22 32 47 44]
-ok   the strip as it is drawn: every bar as high as its number
-ok   the face: made forests that changed as much
-ok   the face: the green record shows no change  [32.4 then 31.8]
-     words on the face, all of them: 128
-ok   the page's own count of open and long-standing gaps
+     words on the face, all of them: 215
+ok   the face: less rain from July to November than in any year since 1981  [556 mm]
+ok   the face: more slowly each time, and one computed forest of 2,000
+ok   the face: one satellite by itself
+ok   the face: in the years between, now slower, now quicker
+ok   the face: when a first reading can come, and that it needs a satellite  [September 2027]
+ok   the face: 1998 is the quickest year on this record
+ok   the stops: how many lights opened, and how many places were back a year after  [2,969, 4,191, 5,212, 3,799]
+ok   the face: how much less rain, in each stop
+ok   the page's own bars are those counted here
 ok   the earth cracks from the third month on, never before, and heals
-ok   the line below the date says what a light is; that half of the forest opened, in July 1991, and only then; and what the bars are, once they are there  [3126 of 6399 places]
-ok   the visit opens on the hole, and the look follows its light down to the ground
-ok   a visit takes about a minute  [47 s through the years, 18 s for the hundred lights]
-ok   one stands at an ordinary place: open there as long as in the whole forest  [6.77 / 6.80, 1.95 / 1.96, 3.51 / 3.37, 1.10 / 1.05]
+ok   the line below the date: July 1991, an ordinary month, and where the record ends
 ok   time runs by itself
 ok   space holds it
-ok   an arrow key goes on by a month, and says so  [June 1999. Of 100 lights that went on in 1999, 19 lasted three months or longer.]
+ok   an arrow key goes on by a month, and says so  [June 2004. Of 100 lights that opened in these twelve months from July, 27 still stood in the third month.]
 ok   the strip goes where it is pulled
-ok   1100x700: light where the record has a gap, dark where it has none  [middle brightness 95 over 312 gaps, 35 over 1104 closed places; 64 % of the gaps bright where they are drawn (leaves and trunks hide some), 98 % of the others dark]
-ok   1100x700: a touch on a light goes to that light
-ok   1100x700: it says since when it is open  [Lit since August 2010.]
-ok   1100x700: and after how long it was dark again  [Dark again after three months.]
-ok   1100x700: its other lights are counted right  [A place 28 km wide at 5.9° S, 68.1° W. Below, its 14 lights since 1991; the 3 broad ones lasted three months or longer.]
+ok   1100x700: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   1100x700: those that last are lit, the others dark  [middle brightness 141 and 48; 83 % of those that last are bright where they are drawn (leaves hide some), 96 % of the others dark]
+ok   1100x700: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, March 2016]
+ok   1100x700: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after three months. A place 28 km wide at 0.9° S, 74.4° W; its roof opened in January 2016. Below, its 16 lights from 1991 to 2016: 5 stood three months or longer.]
+ok   1100x700: and one can go back to the hundred
+ok   1100x700: on the walk light where the record has a gap, dark where it has none  [middle brightness 136 over 239 gaps, 35 over 961 closed places; 86 % of the gaps bright where they are drawn, 88 % of the others dark (shafts of light pass before some)]
+ok   1100x700: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   1100x700: and after how long it was dark again, and counts its other lights right  [Dark again after one month. A place 28 km wide at 7.1° S, 70.1° W; its roof opened in September 2012. Below, its 13 lights from 1991 to 2016: 2 stood three months or longer.]
+ok   1100x700: with a light every word stands free
 ok   1100x700: Escape leaves it
-ok   1100x700: the hundred lights last as long as those of the record, and the words count them  [Second month: 49 still lit; Third month: 21 still lit; Second month: 64 still lit; Third month: 37 still lit]
-ok   1100x700: and those that last are lit, the others dark  [97 % of those that last are bright where they are drawn (leaves hide some), 99 % of the others dark]
-ok   1100x700: in 1991 and at the end every word stands where it should, none on another, none cut off; 21 and 37 stand on their lines
-ok   1100x700: no error, and nothing fetched from anywhere else
+ok   1100x700: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   1100x700: in the mist no light is left
+ok   1100x700: every bar is drawn as high as its number
+ok   1100x700: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   1100x700: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [9 px beside it]
+ok   1100x700: no word lies on another, none is cut off, in nine moments of a visit
+ok   1100x700: every word stands out from what is behind it  [looking up, the roof open: 10.6 to 1, what; the third month of 2015/16: 10.5 to 1, What is measured, ; the sixth: 10.9 to 1, What is measured, ; the year after: 10.6 to 1, What is measured, ; on the walk: 8.4 to 1, What is measured, ; September 2015, whole: 9.3 to 1, What is measured, ; July 1991: 7.7 to 1, date; in the mist: 9.7 to 1, What is measured, ; the end: 9.5 to 1, El Niño again, the]
 ok   1100x700: one can look up
-ok   1100x700: every word stands out from what is behind it, looking up too  [July 1991: least 5.8 to 1, what; November 2015: least 9.3 to 1, 2000; December 2016: least 9.8 to 1, what; looking up: least 7.4 to 1, state]
-ok   a touch on a hole goes to the light it lets in
-ok   390x844: light where the record has a gap, dark where it has none  [middle brightness 113 over 92 gaps, 35 over 278 closed places; 77 % of the gaps bright where they are drawn (leaves and trunks hide some), 99 % of the others dark]
-ok   390x844: a touch on a light goes to that light
-ok   390x844: it says since when it is open  [Lit since September 2010.]
-ok   390x844: and after how long it was dark again  [Dark again after three months.]
-ok   390x844: its other lights are counted right  [A place 28 km wide at 5.9° S, 67.9° W. Below, its 16 lights since 1991; the 6 broad ones lasted three months or longer.]
-ok   390x844: Escape leaves it
-ok   390x844: the hundred lights last as long as those of the record, and the words count them  [Second month: 49 still lit; Third month: 21 still lit; Second month: 64 still lit; Third month: 37 still lit]
-ok   390x844: and those that last are lit, the others dark  [81 % of those that last are bright where they are drawn (leaves hide some), 100 % of the others dark]
-ok   390x844: in 1991 and at the end every word stands where it should, none on another, none cut off; 21 and 37 stand on their lines
-ok   390x844: no error, and nothing fetched from anywhere else
-ok   390x844: one can look up
-ok   390x844: every word stands out from what is behind it, looking up too  [July 1991: least 9.8 to 1, what; November 2015: least 6.0 to 1, what; December 2016: least 6.3 to 1, what; looking up: least 6.7 to 1, now]
-ok   768x1024: light where the record has a gap, dark where it has none  [middle brightness 99 over 166 gaps, 35 over 490 closed places; 66 % of the gaps bright where they are drawn (leaves and trunks hide some), 98 % of the others dark]
-ok   768x1024: a touch on a light goes to that light
-ok   768x1024: it says since when it is open  [Lit since August 2010.]
-ok   768x1024: and after how long it was dark again  [Dark again after three months.]
-ok   768x1024: its other lights are counted right  [A place 28 km wide at 5.9° S, 68.1° W. Below, its 14 lights since 1991; the 3 broad ones lasted three months or longer.]
-ok   768x1024: Escape leaves it
-ok   768x1024: the hundred lights last as long as those of the record, and the words count them  [Second month: 49 still lit; Third month: 21 still lit; Second month: 64 still lit; Third month: 37 still lit]
-ok   768x1024: and those that last are lit, the others dark  [90 % of those that last are bright where they are drawn (leaves hide some), 99 % of the others dark]
-ok   768x1024: in 1991 and at the end every word stands where it should, none on another, none cut off; 21 and 37 stand on their lines
-ok   768x1024: no error, and nothing fetched from anywhere else
-ok   768x1024: one can look up
-ok   768x1024: every word stands out from what is behind it, looking up too  [July 1991: least 9.5 to 1, what; November 2015: least 5.4 to 1, what; December 2016: least 5.4 to 1, what; looking up: least 8.5 to 1, state]
-ok   1440x900: light where the record has a gap, dark where it has none  [middle brightness 99 over 320 gaps, 35 over 1132 closed places; 64 % of the gaps bright where they are drawn (leaves and trunks hide some), 98 % of the others dark]
-ok   1440x900: a touch on a light goes to that light
-ok   1440x900: it says since when it is open  [Lit since August 2010.]
-ok   1440x900: and after how long it was dark again  [Dark again after three months.]
-ok   1440x900: its other lights are counted right  [A place 28 km wide at 5.9° S, 68.1° W. Below, its 14 lights since 1991; the 3 broad ones lasted three months or longer.]
-ok   1440x900: Escape leaves it
-ok   1440x900: the hundred lights last as long as those of the record, and the words count them  [Second month: 49 still lit; Third month: 21 still lit; Second month: 64 still lit; Third month: 37 still lit]
-ok   1440x900: and those that last are lit, the others dark  [86 % of those that last are bright where they are drawn (leaves hide some), 97 % of the others dark]
-ok   1440x900: in 1991 and at the end every word stands where it should, none on another, none cut off; 21 and 37 stand on their lines
-ok   1440x900: no error, and nothing fetched from anywhere else
-ok   1440x900: one can look up
-ok   1440x900: every word stands out from what is behind it, looking up too  [July 1991: least 6.2 to 1, what; November 2015: least 9.3 to 1, 2000; December 2016: least 10.2 to 1, what; looking up: least 8.4 to 1, state]
-ok   1920x1080: light where the record has a gap, dark where it has none  [middle brightness 98 over 363 gaps, 35 over 1265 closed places; 63 % of the gaps bright where they are drawn (leaves and trunks hide some), 98 % of the others dark]
-ok   1920x1080: a touch on a light goes to that light
-ok   1920x1080: it says since when it is open  [Lit since August 2010.]
-ok   1920x1080: and after how long it was dark again  [Dark again after three months.]
-ok   1920x1080: its other lights are counted right  [A place 28 km wide at 5.9° S, 68.1° W. Below, its 14 lights since 1991; the 3 broad ones lasted three months or longer.]
-ok   1920x1080: Escape leaves it
-ok   1920x1080: the hundred lights last as long as those of the record, and the words count them  [Second month: 49 still lit; Third month: 21 still lit; Second month: 64 still lit; Third month: 37 still lit]
-ok   1920x1080: and those that last are lit, the others dark  [88 % of those that last are bright where they are drawn (leaves hide some), 96 % of the others dark]
-ok   1920x1080: in 1991 and at the end every word stands where it should, none on another, none cut off; 21 and 37 stand on their lines
-ok   1920x1080: no error, and nothing fetched from anywhere else
-ok   1920x1080: one can look up
-ok   1920x1080: every word stands out from what is behind it, looking up too  [July 1991: least 7.5 to 1, what; November 2015: least 9.2 to 1, 2000; December 2016: least 10.3 to 1, what; looking up: least 7.5 to 1, state]
-ok   for those who asked for less motion the visit begins on the ground
-ok   without sway
-ok   and without the fast walk: the picture goes dark and is there
-ok   without WebGL2 a picture stands in, with the words
-ok   record: the table  [28.0 20.7 26.7 36.7]
-ok   record: every year
-ok   record: around 2000 is the record's own low  [19.8]
-ok   record: the last years apart  [from 2012 to 2014 it is 30 of 100, in 2015 and 2016, the years of a great drought, 46. From 2008 to 2011 it was 35.]
-ok   record: then and now  [Around 2000, 21 of 100 stood for three months or longer; from 2012 to 2016, 37.]
-ok   record: the hundred lights, second month  [In the second month 49 and 64 are still lit]
-ok   record: the hundred lights, third month  [in the third 21 and 37.]
-ok   record: gaps, and of each place  [90,382 gaps, between 7 and 20 for each place. The longest stood for 10 months.]
-ok   record: July 1991  [In July 1991 3,126 places are open at once]
-ok   record: the standing place  [open for 6.8 months from 2012 to 2016, and for 3.5 of them in 2015 and 2016. In the whole forest it is 6.8 and 3.4.]
-ok   record: both ends by themselves
-ok   record: a level that never moved  [568 places a month would stand open in 1996, and 199 in 1998]
-ok   record: the noise of the instruments  [The 21 of 100 became 22, not 37.]
-ok   record: rain  [or a larger one, came in 5. Measured from each computed forest’s own lowest five years, it came in 10. In 2,000 forests in which nothing happens at all it came in 1.]
-ok   record: losing  [it came in 195.]
-ok   record: green, both ends  [From 2003 to 2007, 32 of 100 gaps stood for three months or longer; from 2019 to 2023 again 32.]
-ok   record: water and green in the years both cover  [the water goes from 27 to 37, the green from 32 to 31.]
-ok   record: green, its strength  [in all but 1 of 400 trials]
-ok   record: green, missing in 2025  [39 of 100 are missing in 2025]
-ok   record: six months, dealt out  [reach it in 2 of 100]
-ok   record: other lengths come about as rarely  [0.15, 0.25]
-ok   record: no script, no error, nothing from elsewhere
-ok   record: fits a phone
+ok   1100x700: no error, and nothing fetched from anywhere else
 
-110 hold, 0 do not.
+35 hold, 0 do not. (1100x700)
+
+## 390x844
+ok   390x844: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   390x844: those that last are lit, the others dark  [middle brightness 172 and 60; 97 % of those that last are bright where they are drawn (leaves hide some), 89 % of the others dark]
+ok   390x844: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, March 2016]
+ok   390x844: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after three months. A place 28 km wide at 0.9° S, 74.4° W; its roof opened in January 2016. Below, its 16 lights from 1991 to 2016: 5 stood three months or longer.]
+ok   390x844: and one can go back to the hundred
+ok   390x844: on the walk light where the record has a gap, dark where it has none  [middle brightness 134 over 23 gaps, 48 over 98 closed places; 91 % of the gaps bright where they are drawn, 81 % of the others dark (shafts of light pass before some)]
+ok   390x844: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   390x844: and after how long it was dark again, and counts its other lights right  [Dark again after one month. A place 28 km wide at 7.6° S, 69.6° W; its roof opened in September 2012. Below, its 14 lights from 1991 to 2016: one stood three months or longer.]
+ok   390x844: with a light every word stands free
+ok   390x844: Escape leaves it
+ok   390x844: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   390x844: in the mist no light is left
+ok   390x844: every bar is drawn as high as its number
+ok   390x844: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   390x844: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [5 px beside it]
+ok   390x844: no word lies on another, none is cut off, in nine moments of a visit
+ok   390x844: every word stands out from what is behind it  [looking up, the roof open: 6.5 to 1, You stand in the A; the third month of 2015/16: 10.0 to 1, What is measured, ; the sixth: 10.7 to 1, what; the year after: 10.1 to 1, What is measured, ; on the walk: 9.9 to 1, What is measured, ; September 2015, whole: 8.5 to 1, m2; July 1991: 9.0 to 1, You stand in the A; in the mist: 9.7 to 1, What is measured, ; the end: 5.4 to 1, m0]
+ok   390x844: one can look up
+ok   390x844: no error, and nothing fetched from anywhere else
+
+19 hold, 0 do not. (390x844)
+
+## 768x1024
+ok   768x1024: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   768x1024: those that last are lit, the others dark  [middle brightness 141 and 52; 87 % of those that last are bright where they are drawn (leaves hide some), 93 % of the others dark]
+ok   768x1024: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, March 2016]
+ok   768x1024: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after three months. A place 28 km wide at 0.9° S, 74.4° W; its roof opened in January 2016. Below, its 16 lights from 1991 to 2016: 5 stood three months or longer.]
+ok   768x1024: and one can go back to the hundred
+ok   768x1024: on the walk light where the record has a gap, dark where it has none  [middle brightness 140 over 40 gaps, 53 over 175 closed places; 83 % of the gaps bright where they are drawn, 80 % of the others dark (shafts of light pass before some)]
+ok   768x1024: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   768x1024: and after how long it was dark again, and counts its other lights right  [Dark again after one month. A place 28 km wide at 7.4° S, 69.9° W; its roof opened in September 2012. Below, its 11 lights from 1991 to 2016: 4 stood three months or longer.]
+ok   768x1024: with a light every word stands free
+ok   768x1024: Escape leaves it
+ok   768x1024: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   768x1024: in the mist no light is left
+ok   768x1024: every bar is drawn as high as its number
+ok   768x1024: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   768x1024: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [5 px beside it]
+ok   768x1024: no word lies on another, none is cut off, in nine moments of a visit
+ok   768x1024: every word stands out from what is behind it  [looking up, the roof open: 9.9 to 1, You stand in the A; the third month of 2015/16: 9.9 to 1, Corrected on 31 De; the sixth: 10.7 to 1, what; the year after: 10.4 to 1, What is measured, ; on the walk: 10.1 to 1, Corrected on 31 De; September 2015, whole: 9.0 to 1, What is measured, ; July 1991: 8.9 to 1, What is measured, ; in the mist: 9.4 to 1, What is measured, ; the end: 9.4 to 1, El Niño again, the]
+ok   768x1024: one can look up
+ok   768x1024: no error, and nothing fetched from anywhere else
+
+19 hold, 0 do not. (768x1024)
+
+## 844x390
+ok   844x390: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   844x390: those that last are lit, the others dark  [middle brightness 128 and 48; 85 % of those that last are bright where they are drawn (leaves hide some), 97 % of the others dark]
+ok   844x390: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, March 2016]
+ok   844x390: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after three months. A place 28 km wide at 0.9° S, 74.4° W; its roof opened in January 2016. Below, its 16 lights from 1991 to 2016: 5 stood three months or longer.]
+ok   844x390: and one can go back to the hundred
+ok   844x390: on the walk light where the record has a gap, dark where it has none  [middle brightness 91 over 119 gaps, 43 over 501 closed places; 66 % of the gaps bright where they are drawn, 83 % of the others dark (shafts of light pass before some)]
+ok   844x390: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   844x390: and after how long it was dark again, and counts its other lights right  [Dark again after three months. A place 28 km wide at 6.9° S, 70.4° W; its roof opened in September 2012. Below, its 14 lights from 1991 to 2016: 6 stood three months or longer.]
+ok   844x390: with a light every word stands free
+ok   844x390: Escape leaves it
+ok   844x390: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   844x390: in the mist no light is left
+ok   844x390: every bar is drawn as high as its number
+ok   844x390: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   844x390: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [9 px beside it]
+ok   844x390: no word lies on another, none is cut off, in nine moments of a visit
+ok   844x390: every word stands out from what is behind it  [looking up, the roof open: 8.7 to 1, 31 December 2026; the third month of 2015/16: 10.5 to 1, 31 December 2026; the sixth: 11.1 to 1, what; the year after: 10.6 to 1, What is measured, ; on the walk: 7.9 to 1, date; September 2015, whole: 10.0 to 1, What is measured, ; July 1991: 9.4 to 1, 31 December 2026; in the mist: 9.8 to 1, 31 December 2026; the end: 6.1 to 1, In 1998, 2010 and ]
+ok   844x390: one can look up
+ok   844x390: no error, and nothing fetched from anywhere else
+
+19 hold, 0 do not. (844x390)
+
+## 667x375
+ok   667x375: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   667x375: those that last are lit, the others dark  [middle brightness 117 and 45; 85 % of those that last are bright where they are drawn (leaves hide some), 97 % of the others dark]
+ok   667x375: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, October 2015]
+ok   667x375: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after four months. A place 28 km wide at 9.6° S, 52.1° W; its roof opened in August 2015. Below, its 14 lights from 1991 to 2016: 12 stood three months or longer.]
+ok   667x375: and one can go back to the hundred
+ok   667x375: on the walk light where the record has a gap, dark where it has none  [middle brightness 99 over 102 gaps, 44 over 402 closed places; 67 % of the gaps bright where they are drawn, 84 % of the others dark (shafts of light pass before some)]
+ok   667x375: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   667x375: and after how long it was dark again, and counts its other lights right  [Dark again after one month. A place 28 km wide at 7.1° S, 70.1° W; its roof opened in September 2012. Below, its 13 lights from 1991 to 2016: 2 stood three months or longer.]
+ok   667x375: with a light every word stands free
+ok   667x375: Escape leaves it
+ok   667x375: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   667x375: in the mist no light is left
+ok   667x375: every bar is drawn as high as its number
+ok   667x375: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   667x375: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [10 px beside it]
+ok   667x375: no word lies on another, none is cut off, in nine moments of a visit
+ok   667x375: every word stands out from what is behind it  [looking up, the roof open: 8.7 to 1, In progress: incre; the third month of 2015/16: 10.4 to 1, In progress: incre; the sixth: 11.0 to 1, what; the year after: 10.7 to 1, 31 December 2026; on the walk: 7.7 to 1, date; September 2015, whole: 9.9 to 1, 31 December 2026; July 1991: 9.5 to 1, In progress: incre; in the mist: 9.9 to 1, In progress: incre; the end: 5.9 to 1, In 1998, 2010 and ]
+ok   667x375: one can look up
+ok   667x375: no error, and nothing fetched from anywhere else
+
+19 hold, 0 do not. (667x375)
+
+## 1440x900
+ok   1440x900: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   1440x900: those that last are lit, the others dark  [middle brightness 138 and 50; 83 % of those that last are bright where they are drawn (leaves hide some), 97 % of the others dark]
+ok   1440x900: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, March 2016]
+ok   1440x900: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after three months. A place 28 km wide at 0.9° S, 74.4° W; its roof opened in January 2016. Below, its 16 lights from 1991 to 2016: 5 stood three months or longer.]
+ok   1440x900: and one can go back to the hundred
+ok   1440x900: on the walk light where the record has a gap, dark where it has none  [middle brightness 125 over 93 gaps, 49 over 392 closed places; 83 % of the gaps bright where they are drawn, 79 % of the others dark (shafts of light pass before some)]
+ok   1440x900: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   1440x900: and after how long it was dark again, and counts its other lights right  [Dark again after three months. A place 28 km wide at 6.9° S, 70.4° W; its roof opened in September 2012. Below, its 14 lights from 1991 to 2016: 6 stood three months or longer.]
+ok   1440x900: with a light every word stands free
+ok   1440x900: Escape leaves it
+ok   1440x900: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   1440x900: in the mist no light is left
+ok   1440x900: every bar is drawn as high as its number
+ok   1440x900: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   1440x900: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [14 px beside it]
+ok   1440x900: no word lies on another, none is cut off, in nine moments of a visit
+ok   1440x900: every word stands out from what is behind it  [looking up, the roof open: 10.6 to 1, 2000; the third month of 2015/16: 10.1 to 1, What is measured, ; the sixth: 10.9 to 1, What is measured, ; the year after: 10.5 to 1, Corrected on 31 De; on the walk: 8.4 to 1, What is measured, ; September 2015, whole: 9.0 to 1, What is measured, ; July 1991: 8.8 to 1, What is measured, ; in the mist: 9.8 to 1, What is measured, ; the end: 9.4 to 1, El Niño again, the]
+ok   1440x900: one can look up
+ok   1440x900: no error, and nothing fetched from anywhere else
+
+19 hold, 0 do not. (1440x900)
+
+## 1920x1080
+ok   1920x1080: four times a hundred lights, one from every hundredth part of all lights of those twelve months, and the words count them  [19, 37, 48, 34]
+ok   1920x1080: those that last are lit, the others dark  [middle brightness 154 and 51; 82 % of those that last are bright where they are drawn (leaves hide some), 95 % of the others dark]
+ok   1920x1080: a touch on a light in a stop goes to it, a month lasts about seven seconds, and no word is said while it stands  [7.0 s, March 2016]
+ok   1920x1080: when it is dark, it says how long it stood, where it was measured, when it opened, and counts that place's lights  [Dark again after three months. A place 28 km wide at 0.9° S, 74.4° W; its roof opened in January 2016. Below, its 16 lights from 1991 to 2016: 5 stood three months or longer.]
+ok   1920x1080: and one can go back to the hundred
+ok   1920x1080: on the walk light where the record has a gap, dark where it has none  [middle brightness 124 over 106 gaps, 47 over 430 closed places; 81 % of the gaps bright where they are drawn, 82 % of the others dark (shafts of light pass before some)]
+ok   1920x1080: a touch on a light on the walk goes to it, and no word is said while it stands
+ok   1920x1080: and after how long it was dark again, and counts its other lights right  [Dark again after three months. A place 28 km wide at 6.9° S, 70.4° W; its roof opened in September 2012. Below, its 14 lights from 1991 to 2016: 6 stood three months or longer.]
+ok   1920x1080: with a light every word stands free
+ok   1920x1080: Escape leaves it
+ok   1920x1080: the lights that still stand in the sixth month are in the picture, from below and from above  [2009/10 down: 2 of 2; 2009/10 up: 2 of 2; 2015/16 down: 4 of 4; 2015/16 up: 4 of 4]
+ok   1920x1080: in the mist no light is left
+ok   1920x1080: every bar is drawn as high as its number
+ok   1920x1080: 19, 37, 48, 34 and, for 2021/22, 50 stand on their bars  [19, 37, 48, 34, 50]
+ok   1920x1080: once the first bar stands, words beside it say what the numbers count; at the end the sentence above does  [18 px beside it]
+ok   1920x1080: no word lies on another, none is cut off, in nine moments of a visit
+ok   1920x1080: every word stands out from what is behind it  [looking up, the roof open: 10.7 to 1, what; the third month of 2015/16: 10.7 to 1, what; the sixth: 10.7 to 1, what; the year after: 10.6 to 1, Corrected on 31 De; on the walk: 8.6 to 1, Corrected on 31 De; September 2015, whole: 7.1 to 1, hint; July 1991: 9.2 to 1, Corrected on 31 De; in the mist: 9.8 to 1, Corrected on 31 De; the end: 7.3 to 1, El Niño again, the]
+ok   1920x1080: one can look up
+ok   1920x1080: no error, and nothing fetched from anywhere else
+
+19 hold, 0 do not. (1920x1080)
+
+## calm
+ok   for those who asked for less motion: all four stops, no look up, no walk, dark between them, and the end  [65 s]
+ok   without sway
+ok   no error
+ok   without WebGL2 a picture stands in, and all words of the end can be read
+ok   and none lies on another
+
+5 hold, 0 do not. (calm)
+
+## account
+ok   account: the three waits
+ok   account: that one
+ok   account: the table of the hundred lights  [2,969 50 19 6 1 0; 4,191 64 37 19 8 2; 5,212 73 48 26 11 4; 3,799 76 34 14 5 2]
+ok   account: every year, both records
+ok   account: the others
+ok   account: the rain of the three
+ok   account: chance
+ok   account: 2009/10 between the two
+ok   account: chance, any two years
+ok   account: chance, the two ends
+ok   account: chance, to be back
+ok   account: one satellite by itself
+ok   account: the satellite before it
+ok   account: the passes at night
+ok   account: the year after  [56 45 55 58; 9 45 7 11; 11 47 12 9; 39 47 39 39]
+ok   account: by the published rule the answer is neither
+ok   account: the records contradict each other
+ok   account: the rain of 2026
+ok   account: the next driest
+ok   account: in this order
+ok   account: the driest places
+ok   account: gaps, and of each place
+ok   account: July 1991
+ok   account: that month
+ok   account: a level that never moved
+ok   account: the noise of the instruments
+ok   account: the first state's weakness
+ok   account: the first state's table  [28.0 20.7 26.7 36.7]
+ok   account: the first state's computed forests
+ok   account: the clock of a visit
+ok   account: lights of a year, and why they are not counted against each other
+ok   account: the lights that stood when the second record ended
+ok   account: how far apart the usual years lie
+ok   account: figures quoted from others stand as they were read
+ok   account: a first reading, and why it would be weak
+ok   account: not back, and between
+ok   account: the green, corrected and dated
+ok   account: no script, no error, nothing from elsewhere
+ok   account: fits a phone
+
+39 hold, 0 do not. (account)
