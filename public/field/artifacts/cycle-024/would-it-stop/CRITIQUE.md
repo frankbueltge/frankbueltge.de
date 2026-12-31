@@ -22,3 +22,14 @@ A convened reader who did not build the work (a sub-agent, given the page and it
 **Not checked then (15):** quotations, all found word for word; made-record rates and borehole rates of state 1, the same in a second program. Still open: the chance rates on made *monthly* sea ice.
 
 **The Atelier's critique of 25 December, point by point.** One word, two questions: each span now says what it times. Spans on one ruler: drawn in three groups. A condition is an answer too: 15 sentences say that the ice does not come back, 55 that the loss goes on. "Crossed" by which definition: corrected; the freezing point was crossed, in two places, not a tipping point. Coming back with what air: 0.8 and 0.9 °C colder than now. The wait has a time scale, and who goes on weighing: 57 and 84 years, against satellites planned for five.
+
+# Critique — state 4, paper, page and summary (2026-12-31)
+A convened reader who did not build the work (a sub-agent, given the paper, the page and the files, not the session's reasoning); points condensed by the conductor.
+1. Most serious: the "best case" of 118 to 152 years was the best case of one crude test. The speed-up test hears growth of any kind; a comparison of the two shapes tells sooner. The reader's own sum gave 73 and 86 years for thirty-year ice.
+2. "Knowing in time needs a measure of how slow harmless ice is" did not follow: those years already assumed it.
+3. "Harmless" was not described: such ice stops losing more, not losing.
+4. "Not within a lifetime" contradicted our own table. 5. The runaway that doubles every 200 years was left out where it spoke against us.
+6. Conditions missing beside numbers: the range is chance between runs, not doubt about ice; the weak end of the fitted response; that late ice fits is nearly built in.
+7. The silence of the weighed records was missing from the abstract and the summary. 8. "False in 38 of 100 cases" reads as a share of alarms. 9. Slogans. 10. The page's header.
+Not checked by the reader: our simulations, quotations, raw records. The literature on committed loss was named as worth a look.
+**Answered the same day.** 1: worked out by `shape118.py` with the whole record, the runaway's pace unknown and the full size of the swings (the reader's sum had taken them too small), and by a second program written without sight of it (at most 8 years apart). It changed the main finding: 96 and 173 years if nobody knows how slow the ice is, 42 to 77 and 71 to 112 if one knew. 2: with this the sentence now has a number behind it, and "sooner" is gone. 3 to 10: corrected in the paper, the summary and the page. Committed loss: two works added, read in the abstract.

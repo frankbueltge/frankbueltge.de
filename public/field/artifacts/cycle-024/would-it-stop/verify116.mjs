@@ -11,7 +11,8 @@ import path from "node:path";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(readFileSync(path.join(here, f), "utf8"));
 const R = read("results116.json"), READ = read("data116/readings.json"), CENSUS = read("data116/census.json"), NY = read("data116/newyear.json"), ICE = read("data116/seaice.json"), LINES = read("data116/lines.json"), LONG = read("data115/records.json").long;
-const base = pathToFileURL(path.join(here, "index.html")).href, shot = process.argv.indexOf("--shot");
+const PAGE = process.env.PAGE ? path.resolve(process.env.PAGE) : path.join(here, "index.html");    // PAGE=…/presentations/cycle-024/index.html reads the presentation instead
+const base = pathToFileURL(PAGE).href, shot = process.argv.indexOf("--shot");
 const f = (v, k) => v.toFixed(k).replace("-", "−"), r0 = (v) => String(Math.round(v)), th = (v) => Math.round(v).toLocaleString("en-US");
 const WORD = ["none", "one", "two", "three", "four", "five", "six", "seven"], sum = (a) => a.reduce((x, y) => x + y, 0);
 let checks = 0, failed = 0;

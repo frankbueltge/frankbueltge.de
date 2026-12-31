@@ -10,7 +10,8 @@ import path from "node:path";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(readFileSync(path.join(here, f), "utf8"));
 const R = read("results115.json"), DATA = read("data115/records.json");
-const base = pathToFileURL(path.join(here, "index.html")).href;
+const PAGE = process.env.PAGE ? path.resolve(process.env.PAGE) : path.join(here, "index.html");    // PAGE=…/presentations/cycle-024/index.html reads the presentation instead
+const base = pathToFileURL(PAGE).href;
 const shot = process.argv.indexOf("--shot");
 const r0 = (v) => String(Math.round(v)), f = (v, k) => v.toFixed(k).replace("-", "−"), SHEETS = ["west", "greenland"];
 const RECS = ["long west", "weighed west", "long greenland", "weighed greenland"];
@@ -128,7 +129,7 @@ async function look(browser, width) {
   eq(n("errors"), errors.length, 0); eq(n("outside requests"), outside.length, 0);
   eq(n("no sideways scroll"), await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   const links = await page.$$eval("main a[href]", (e) => e.map((x) => x.getAttribute("href")).filter((h) => !/^https?:/.test(h)));
-  for (const h of links) { let ok = true; if (h[0] === "#") { eq(n("link " + h), !!(await page.$(h)), true); continue; } try { readFileSync(path.join(here, h.endsWith("/") ? h + "index.html" : h)); } catch { ok = false; } eq(n("link " + h), ok, true); }
+  for (const h of links) { let ok = true; if (h[0] === "#") { eq(n("link " + h), !!(await page.$(h)), true); continue; } try { readFileSync(path.join(path.dirname(PAGE), h.endsWith("/") ? h + "index.html" : h)); } catch { ok = false; } eq(n("link " + h), ok, true); }
   await page.close();
 }
 

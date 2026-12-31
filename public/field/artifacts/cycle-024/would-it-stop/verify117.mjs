@@ -8,8 +8,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url)), read = (f) => JSON.parse(readFileSync(path.join(here, f), "utf8"));
-const OLD = read("data116/marks.json"), NEW = read("data117/marks117.json"), SET = read("data117/settled.json"), CEN = read("data117/census117.json"), C116 = read("data116/census.json"), FULL = read("data117/fulltexts.json"), MON = read("data117/months.json"), MADE = read("data117/months_made.json"), GROUND = read("data117/ground.json"), SECOND = read("data117/second.json"), AGAIN = read("data117/again.json"), R = read("results117.json");
-const base = pathToFileURL(path.join(here, "index.html")).href, shot = process.argv.indexOf("--shot");
+const OLD = read("data116/marks.json"), NEW = read("data117/marks117.json"), SET = read("data117/settled.json"), CEN = read("data117/census117.json"), C116 = read("data116/census.json"), FULL = read("data117/fulltexts.json"), MON = read("data117/months.json"), MADE = read("data117/months_made.json"), GROUND = read("data118/ground.json") /* since state 4 without two faulty stretches */, SECOND = read("data117/second.json"), AGAIN = read("data117/again.json"), R = read("results117.json");
+const PAGE = process.env.PAGE ? path.resolve(process.env.PAGE) : path.join(here, "index.html");    // PAGE=…/presentations/cycle-024/index.html reads the presentation instead
+const base = pathToFileURL(PAGE).href, shot = process.argv.indexOf("--shot");
 const WORD = "none one two three four five six seven eight nine".split(" "), word = (n) => WORD[n] || String(n), cap = (s) => s[0].toUpperCase() + s.slice(1), r0 = (v) => String(Math.round(v)), th = (v) => Math.round(v).toLocaleString("en-US"), sum = (a) => a.reduce((x, y) => x + y, 0);
 let checks = 0, failed = 0;
 function eq(name, got, want) { checks++; if (String(got) !== String(want)) { failed++; console.log("FAIL", name, "got", got, "want", want); } }
@@ -65,9 +66,9 @@ async function look(browser, width) {
   eq(n("three yearly reports stayed closed"), F.filter((r) => /State of the Cryosphere Report/.test(r.title) && r.status.startsWith("refused")).length, 3);
   eq(n("September silent, June to August not, two months of autumn"), months("arctic 2025").map((v) => (v ? 1 : 0)).join(""), "000001110110"); eq(n("winter months too in the Antarctic"), months("antarctic 2015")[7] > 0 && months("antarctic 2015")[8] > 0, true);
   const runs = Object.entries(AGAIN["antarctic 2015"].means), snd = (q) => Object.values(q).filter((v) => v.sounds).length;
-  eq(n("three tests with every draw, two with the second program"), runs.map(([k, q]) => (k === "second code" ? "s" : "") + snd(q)).sort().join(), [...Array(runs.length - 1).fill("3"), "s2"].join()); eq(n("missed by two hundredths"), runs.find(([k]) => k === "second code")[1]["DD23 var"] && /0\.9[78]/.test(JSON.stringify(runs.find(([k]) => k === "second code")[1]["DD23 var"])), true);
+  eq(n("three tests with every draw, two with the second program"), runs.map(([k, q]) => (k === "second code" ? "s" : "") + snd(q)).sort().join(), [...Array(runs.length - 1).fill("3"), "s2"].join()); { const v = runs.find(([k]) => k === "second code")[1]["DD23 var"].errors_above_both; eq(n("missed by half, not by two hundredths: corrected in state 4"), v > .95 && v < 1 && body.includes("It misses by half."), true); }
   eq(n("Tsaté in 2025, the Schilthorn before"), JSON.stringify(SECOND["yearly means near 10 m"]["rose to 0 or above"].TSA_0117) + JSON.stringify(SECOND["yearly means near 10 m"]["rose to 0 or above"].SCH_5198), "[2025][2023]");
-  eq(n("57 and 84 years, both programs"), SECOND.sheets.west["years to wait"]["100"] + "/" + SECOND.sheets.greenland["years to wait"]["100"] + "/" + body.includes("57 years without a gap in West Antarctica and 84 in Greenland"), "57/84/true");
+  eq(n("57 and 84 years, both programs"), SECOND.sheets.west["years to wait"]["100"] + "/" + SECOND.sheets.greenland["years to wait"]["100"] + "/" + body.includes("The years to wait come out as 57 and 84 again"), "57/84/true");
 
   // the sentences on the page
   const COUNT = { years: long.length, whom: whom.length, on: p["k-on"], back: p["k-back"], no: p["k-no"], hit: hit.length, takes: rows.filter((r) => r.takes).length, word: none, all: ids.size };
@@ -90,7 +91,7 @@ async function look(browser, width) {
   for (const line of Object.keys(winters)) {
     await page.click(`#w-line [data-k="${line}"]`); const o = winters[line], g = await page.$eval("#w-says", (e) => e.dataset.single + "|" + e.dataset.more);
     eq(n("winters at " + line), g, `${o.single[1]}/${o.single[0]}|${o.more[1]}/${o.more[0]}`);
-    eq(n("cells at " + line), await page.$$eval("#winters rect", (e) => e.filter((x) => x.getAttribute("class") !== "cellx").map((x) => x.dataset.hole + x.dataset.y + x.getAttribute("class")).sort().join()), Object.entries(o.cells).flatMap(([h, c]) => Object.entries(c).filter(([y]) => y >= 1996).map(([y, v]) => h + y + v)).sort().join());
+    eq(n("cells at " + line), await page.$$eval("#winters rect:not(.doubt)", (e) => e.filter((x) => x.getAttribute("class") !== "cellx").map((x) => x.dataset.hole + x.dataset.y + x.getAttribute("class")).sort().join()), Object.entries(o.cells).flatMap(([h, c]) => Object.entries(c).filter(([y]) => y >= 1996).map(([y, v]) => h + y + v)).sort().join());
   }
   eq(n("five longer spells at 0, none closed; the same five holes"), winters["+0.00"].more.join() + winters["+0.00"].long.sort().join(), "5,0MUR_0299,SCH_5198,SCH_5200,SCH_5318,TSA_0117");
   const c5 = winters["-0.05"].cells; eq(n("Lapires and Gentianes close again at -0.05"), c5.GEN_0102[2019] + c5.GEN_0102[2020] + c5.GEN_0102[2021] + c5.GEN_0102[2022] + "/" + c5.LAP_0198[2018] + c5.LAP_0198[2019] + c5.LAP_0198[2020] + "/" + winters["-0.05"].more[1], "cell1cell1cell1cell0/cell1cell1cell0/2");
@@ -104,7 +105,7 @@ async function look(browser, width) {
   eq(n("rows of the check"), await page.$$eval("#ktable tbody tr", (e) => e.map((x) => x.dataset.verdict).join()), R.table.map((r) => r[2]).join());
   const open = times("open") * 2 >= long.length, V = { P229: long.length / ids.size < .1 && open ? "held" : "failed", P230: 1 * 2 < status("opened") ? "held" : "failed", P231: months("arctic 2025")[8] === 0 && [11, 0, 1].some((m) => months("antarctic 2015")[m]) ? "held" : "failed" };
   for (const id in V) eq(n(id), await page.getAttribute(`tr[data-pred=${id}]`, "data-held"), V[id]);
-  eq(n("nine predictions"), await page.$$eval("#ptable tr", (e) => e.length), 9); eq(n("the link to the check"), await page.$eval('#answer a[href="#check"]', (e) => !!document.querySelector(e.getAttribute("href"))), true);
+  eq(n("nine predictions of states 1 to 3, three of state 4"), await page.$$eval("#ptable tr", (e) => e.length), 12); eq(n("the link to the check"), await page.$eval('#answer a[href="#check"]', (e) => !!document.querySelector(e.getAttribute("href"))), true);
   eq(n("errors"), errors.join(), ""); eq(n("outside requests"), outside.length, 0); eq(n("no sideways scroll"), await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   await page.close();
 }

@@ -1,4 +1,4 @@
-// Study 115, the page: four figures and three tables from data115.js; the test itself stands in speed115.js.
+// Study 115, the page: four figures and three tables from data115.js; the test itself stands in speed115.js. Since state 4 the blue ice may answer late (data118.js, PREDICTIONS118.md).
 (function () {
   "use strict";
   const D = window.DATA115, T = window.SPEED115, $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
@@ -33,19 +33,30 @@
 
   // ---------- figure 1: let the warming stop ----------
   const END = 2150, STOPS = [...new Set(D.stop.west.cases.map((c) => c.stop))];
-  const st = { sheet: "west", stop: 0, dbl: "100", watch: 30, seed: 7 };
+  const st = { sheet: "west", stop: 0, dbl: "100", watch: 30, seed: 7, late: "0" };
+  const LATE = window.DATA118, TAUS = ["0", "10", "30", "100", "300"];
+  // the temperature that late ice has answered to, year by year from 1880: each year it closes the share 1 - exp(-1/tau) of its distance to the temperature
+  function answered(tau, temp) {
+    const w = LATE.warming, rest = w.slice(0, 30).reduce((a, v) => a + v, 0) / 30, out = []; let now = rest;
+    for (let y = 1880; y <= END; y++) { now += (1 - Math.exp(-1 / tau)) * ((y <= 2025 ? w[y - 1880] : temp(y)) - now); out.push(now); }
+    return (y) => out[y - 1880];
+  }
   const dblLabel = (k) => k === "fit" ? `${Math.round(D.stop[st.sheet].fitted_doubling)} years, as so far` : k + (k === "400" ? " years" : "");
   const sheets = buttons($("s-sheet"), [["west", NAME.west], ["greenland", NAME.greenland]], st.sheet, (k) => { st.sheet = k; dbl.made[0].textContent = dblLabel("fit"); drawStop(); });
   const dbl = buttons($("s-dbl"), ["fit", "25", "50", "100", "200", "400"].map((k) => [k, dblLabel(k)]), st.dbl, (k) => { st.dbl = k; drawStop(); });
+  buttons($("s-late"), TAUS.map((k) => [k, k === "0" ? "at once" : k === "300" ? "in 300 years" : k]), st.late, (k) => { st.late = k; if (k !== "0" && st.watch < 60) st.watch = Math.min(c0().years, END - STOPS[st.stop]); $("s-watch").value = st.watch; drawStop(); });
+  const c0 = () => caseOf(st.sheet, STOPS[st.stop], st.dbl === "fit" ? null : +st.dbl);
   function drawStop() {
     const s = st.sheet, acc = D.accounts["long " + s], rec = D.records["long " + s], stop = STOPS[st.stop], q = D.stop[s];
     const c = caseOf(s, stop, st.dbl === "fit" ? null : +st.dbl), d = c.doubling || q.fitted_doubling, first = rec.years[0], per = q.warming_per_decade / 10;
     const temp = (y) => (y <= 2025 ? D.warming[y] : D.warming[2025] + per * (y - 2025));
-    const follows = (y) => acc.follows.a + acc.follows.b * temp(Math.min(y, stop));
+    const tau = st.late, lf = LATE.late[s].fits[tau], blue = tau === "0" ? acc.follows : lf, warm = tau === "0" ? null : answered(+tau, (y) => temp(Math.min(y, stop)));
+    const follows = (y) => (tau === "0" ? acc.follows.a + acc.follows.b * temp(Math.min(y, stop)) : lf.a + lf.b * warm(y));
     const feeds = (y) => (y <= stop ? acc.feeds.r0 * Math.exp(acc.feeds.growth * (y - first)) : c.level * Math.pow(2, (y - stop) / d));
     const last = Math.min(END, stop + st.watch), n = last - stop, told = stop + c.years;
+    const lc = LATE.late[s].cases.find((x) => x[0] === stop && x[1] === c.doubling), t = TAUS.indexOf(tau), lateFalse = lc[3][t] > 99 ? "more than 99" : r0(lc[3][t]);
     const thin = narrow(), W = thin ? 390 : 1000, H = thin ? 420 : 440, L = 46, R = thin ? 8 : 16, TOP = thin ? 62 : 42, B = 30;
-    const floor = -Math.ceil((1.9 * Math.max(-c.level, -c.flat) + 160) / 100) * 100;
+    const floor = -Math.ceil((1.9 * Math.max(-c.level, -c.flat, tau === "0" ? 0 : -follows(Math.min(END, told)) / 1.35) + 160) / 100) * 100;
     const X = (y) => L + (y - 1970) / (END - 1970) * (W - L - R), Y = (v) => TOP + (150 - v) / (150 - floor) * (H - TOP - B);
     const svg = $("stop"); svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const clip = el(el(svg, "defs", {}), "clipPath", { id: "frame" }); el(clip, "rect", { x: L, y: TOP, width: W - L - R, height: H - TOP - B });
@@ -55,7 +66,7 @@
     el(svg, "text", { x: 4, y: 14 }, thin ? "billion tonnes of ice, gained or lost in the year" : "billion tonnes of ice gained (above 0) or lost (below 0) in the year");
     for (let y = 1980; y <= END; y += thin ? 40 : 20) el(svg, "text", { x: X(y), y: H - 10, "text-anchor": "middle" }, y);
     const g = el(svg, "g", { "clip-path": "url(#frame)" });
-    const made = (k, mean) => T.noise(END - stop, acc[k].rho, acc[k].sd, st.seed * 2 + (k === "feeds")).map((e, i) => mean(stop + 1 + i) + e);
+    const made = (k, mean) => T.noise(END - stop, (k === "feeds" ? acc.feeds : blue).rho, (k === "feeds" ? acc.feeds : blue).sd, st.seed * 2 + (k === "feeds")).map((e, i) => mean(stop + 1 + i) + e);
     const madeF = made("follows", follows).slice(0, n), madeG = made("feeds", feeds).slice(0, n), after = madeF.map((_, i) => stop + 1 + i);
     madeF.forEach((v, i) => el(g, "circle", { class: "fdot", cx: X(after[i]), cy: Y(v), r: 2.6 }));
     madeG.forEach((v, i) => el(g, "circle", { class: "gdot", cx: X(after[i]), cy: Y(v), r: 2.6 }));
@@ -68,15 +79,17 @@
     if (told <= END) {
       el(svg, "line", { class: "told", x1: X(told), x2: X(told), y1: TOP - (thin ? 24 : 8), y2: H - B });
       const right = X(told) < W - 150;
-      el(svg, "text", { class: "strong", x: X(told) + (right ? 5 : -5), y: TOP - (thin ? 20 : 4), "text-anchor": right ? "start" : "end" }, `the test can tell: ${told}`);
-    } else el(svg, "text", { class: "strong", x: W - R, y: TOP - (thin ? 20 : 4), "text-anchor": "end" }, `the test can tell: ${told} →`);
+      el(svg, "text", { class: "strong", x: X(told) + (right ? 5 : -5), y: TOP - (thin ? 20 : 4), "text-anchor": right ? "start" : "end" }, tau === "0" ? `the test can tell: ${told}` : `${thin ? "" : `after ${c.years} years: `}false for ${lateFalse} of 100`);
+    } else el(svg, "text", { class: "strong", x: W - R, y: TOP - (thin ? 20 : 4), "text-anchor": "end" }, tau === "0" ? `the test can tell: ${told} →` : `${thin ? "" : `after ${c.years} years: `}false for ${lateFalse} of 100 →`);
     put("s-stopv", String(stop)); put("s-watchv", `${last}, ${n} years`);
     $("s-watch").max = END - stop; $("s-watch").setAttribute("aria-valuetext", `until ${last}`); $("s-stop").setAttribute("aria-valuetext", String(stop));
     const says = $("s-says");
-    says.dataset.years = c.years; says.dataset.told = told;
-    says.textContent = `${NAME[s]}, warming stopped with ${stop}: whether the loss still feeds on itself could be told only in ${told}, after ${c.years} years of measuring${c.years === 10 ? ", the shortest reading we allow" : ""}, and then in ${c.share > 90 ? "more than 90" : "80"} of 100 cases. Read that long, the alarm also sounds for ${r0(c.false)} of 100 ice sheets whose loss has stopped growing.`;
+    says.dataset.years = c.years; says.dataset.told = told; says.dataset.blue = follows(Math.min(told, END)).toFixed(1);
+    const shape = LATE.shape[s]; says.dataset.false = lc[3][t];
+    if (tau !== "0") says.textContent = `${NAME[s]}, warming stopped with ${stop}, and blue ice that answers in ${tau} years: read ${c.years} years after the stop, ${lateFalse} of 100 such ice sheets set off a false alarm, though nothing in them was crossed. ` + (!lc[4] ? `How long a better test would take we worked out for a stop in 2026 and a doubling every 50, 100 or 200 years.` : `A better test, which compares the two shapes, would tell after about ${shape.knows[tau][c.doubling][1]} years if one knew how slow the ice is, and after about ${shape.unknown[c.doubling][1]} if not.`);
+    else says.textContent = `${NAME[s]}, warming stopped with ${stop}: whether the loss still feeds on itself could be told only in ${told}, after ${c.years} years of measuring${c.years === 10 ? ", the shortest reading we allow" : ""}, and then in ${c.share > 90 ? "more than 90" : "80"} of 100 cases. Read that long, the alarm also sounds for ${r0(c.false)} of 100 ice sheets whose loss has stopped growing.`;
     let sf = 0, sg = 0; for (let y = stop + 1; y <= 2100; y++) { sf -= follows(y); sg -= feeds(y); }
-    put("s-sea", `Neither stops losing. From the stop to 2100 the blue ice adds ${r0(sf / MM)} millimetres to the sea, the red ice ${r0(sg / MM)}.`);
+    put("s-sea", `${tau === "0" ? "Neither stops losing." : "Neither stops losing, and both lose more each year for a time."} From the stop to 2100 the blue ice adds ${r0(sf / MM)} millimetres to the sea, the red ice ${r0(sg / MM)}.`);
     const zf = T.speedUp(madeF, after), zg = T.speedUp(madeG, after), word = (z) => (z.sounds ? "sounds" : "stays silent"), thr = $("s-throw");
     thr.dataset.f = zf.sounds; thr.dataset.g = zg.sounds;
     thr.textContent = `On the dots drawn here, measured until ${last}, the test ${word(zf)} for the ice that follows and ${word(zg)} for the ice that feeds on itself.` + (zg.sounds && !zf.sounds ? " It tells them apart." : zf.sounds ? " The first alarm is false." : " It does not tell them apart.");

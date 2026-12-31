@@ -45,3 +45,24 @@ reader who gets this file and the records and no result.
 **Owed from the check and the siblings, no prediction.** How often the seven tests sound by chance on made *monthly* sea ice, with the second code (left open by check 117).
 The thermometers at Tsaté, which the Studio says the network itself doubts (ho-2026-12-31-studio-1), and the winters counted without the two
 faulty stretches it found. The Atelier's two further readings of the sentences (ho-2026-12-31-atelier-1).
+
+## What came of it (added 2026-12-31, after the runs)
+
+- **P232 held.** All eight late accounts fit slightly better than the one that answers at once, by 0.36 to 0.78 log-likelihood units.
+- **P233 held.** 37.6 of 100 in West Antarctica, 21.9 in Greenland. The second is close to the line; the second program gives 38.9 and 23.4.
+- **P234 held.** 123 years in West Antarctica, 135 in Greenland. Over seven runs of two programs 118 to 132 and 135 to 152.
+
+**After the critique, not predicted.** "The best case" above is the best case of the speed-up test. The convened reader of the paper showed that a test which compares the shapes
+of the two courses tells sooner. Worked out by `shape118.py` and by a second program (`second_shape118.py`), for a doubling every hundred years: with thirty-year ice about 77 years in
+West Antarctica and 108 in Greenland, if τ is known; if it is not, about 96 and 173. So P234 held as it was fixed, and as a general sentence it is wrong for West Antarctica.
+
+**With τ = 0** the new draws gave 57 and 82 years, not 57 and 84. The search takes the first year at which 80 of 100 is reached, and with 2,000 records
+that moves by two or three years. The page keeps 57 and 84.
+
+**Departures.** (1) *The search.* A first version read, for every W, only the shortest n at which the runaway sounds. It was stopped after 19 of 96
+cases and rewritten, because the definition above lets n be longer: a longer reading calms a test that is jumpy when short. For 10 and 30
+years the outcome did not change. For 100 years, with a doubling every hundred, the first version had found nothing within 600 years; the rewritten one
+finds 341 and 357. While n is raised, the search gives up on a W once the late ice sounds in more than 30 of 100, and steps by
+five years once n is ten above its smallest. (2) *Which cases.* The best case was looked for with the stop of 2026 and a doubling every 50, 100 and 200 years only. The false
+alarms at the told year were counted for all 96. (3) *What the second reader had.* `PREDICTIONS115.md` as well, for the test itself. It holds the verdicts of state 1.
+The formula for the autocorrelation in the test was not written down there; the second program chose another usual one, then tried ours too.

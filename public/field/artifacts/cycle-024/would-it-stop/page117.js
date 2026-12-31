@@ -82,17 +82,19 @@
   $("sea-level").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { how = b.dataset.k; drawMonths(); } });
 
   // ---------- winters that did not close the ground ----------
-  const LINES = Object.keys(D.ground).sort((a, b) => a - b), Y0 = 1996, Y1 = 2025; let line = "+0.00";
+  const GROUND = window.DATA118.ground, DOUBTED = { TSA_0117: 2023 };     // since state 4 counted without two faulty stretches (ground118.py); Tsaté from 2023 on is doubted by its own network
+  const LINES = Object.keys(GROUND).sort((a, b) => a - b), Y0 = 1996, Y1 = 2025; let line = "+0.00";
   const deg = (k) => (+k === 0 ? "0" : (+k > 0 ? "+" : "−") + Math.abs(+k).toFixed(2)) + " °C";
   function drawWinters() {
-    const g = D.ground[line], thin = narrow(), W = thin ? 390 : 1000, L = thin ? 8 : 230, R = 8, size = (W - L - R) / (Y1 - Y0 + 1), ROW = thin ? 34 : 22, TOP = 22, svg = $("winters"), H = TOP + g.rows.length * ROW + 6; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const g = GROUND[line], thin = narrow(), W = thin ? 390 : 1000, L = thin ? 8 : 230, R = 8, size = (W - L - R) / (Y1 - Y0 + 1), ROW = thin ? 34 : 22, TOP = 22, svg = $("winters"), H = TOP + g.rows.length * ROW + 6; svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     for (let y = 2000; y <= Y1; y += 5) el(svg, "text", { x: L + (y - Y0 + .5) * size, y: 13, "text-anchor": "middle" }, y);
     [...g.rows].sort((a, b) => a.site.localeCompare(b.site) || a.hole.localeCompare(b.hole)).forEach((r, j) => {
       const y = TOP + j * ROW + (thin ? 14 : 0), name = `${r.site} ${r.hole.split("_")[1]}, ${th(r.metres)} m`;
       el(svg, "text", { x: thin ? L : L - 10, y: thin ? y - 3 : y + 13, "text-anchor": thin ? "start" : "end" }, name);
       for (let t = Y0; t <= Y1; t++) {
         const s = r.states[t], c = el(svg, "rect", { class: s === undefined || s === null ? "cellx" : ["cell0", "half", "cell1"][s], x: (L + (t - Y0) * size + .8).toFixed(1), y, width: (size - 1.6).toFixed(1), height: 17, "data-hole": r.hole, "data-y": t });
-        el(c, "title", {}, `${name}, winter ${t - 1}/${String(t).slice(2)}: ${s === undefined || s === null ? "not read" : ["closed", "open by one of the two rules", "stayed open"][s]}`);
+        el(c, "title", {}, `${name}, winter ${t - 1}/${String(t).slice(2)}: ${s === undefined || s === null ? "not read" : ["closed", "open by one of the two rules", "stayed open"][s]}${t >= DOUBTED[r.hole] && s !== undefined && s !== null ? "; its network calls the reading unreliable" : ""}`);
+        if (t >= DOUBTED[r.hole] && s !== undefined && s !== null) el(svg, "rect", { class: "doubt", x: (L + (t - Y0) * size + 1.6).toFixed(1), y: y + .8, width: (size - 3.2).toFixed(1), height: 15.4 });
       }
     });
     const o = g.sure, says = $("w-says"); Object.assign(says.dataset, { single: `${o.single.closed_again}/${o.single.n}`, more: `${o.two_or_more.closed_again}/${o.two_or_more.n}` });
@@ -107,7 +109,7 @@
     "k-hit": n.hit, "k-hitlong": cap(word(ROWS.filter((r) => r.hit && r.times).length)), "k-in": C.came_in, "k-green": C.by_element.G.n, "k-no": n.no, "k-on": n.on, "k-back": n.back, "k-word": n.word, "k-only": word(F.counts["summary is all there is"]), "k-open": cap(word(F.counts.opened)), "k-open2": F.counts.opened, "k-shut": 60 - F.counts.opened - F.counts["summary is all there is"],
     "k-after": cap(word(C.how_long.times.after)), "k-ret": word(C.how_long.times.back), "k-opn": word(C.how_long.times.open), "k-tie": C.two_against_two.in + C.two_against_two.out, "k-ktake": f(cd["takes the sentence"].kappa, 2), "k-kyears": f(cd["for how long"].kappa, 2), "k-kwhom": f(cd["by whose time"].kappa, 2), "k-khit": f(cd["who is hit"].kappa, 2),
     "k-kon": f(cd["goes on"].kappa, 2), "k-kback": f(cd["does not come back"].kappa, 2), "k-aton": both(at["goes on"]), "k-atback": both(at["does not come back"]), "k-airw": f(D.air.west.colder, 1), "k-airg": f(D.air.greenland.colder, 1), "k-deaf": r0(100 - N.letting_go_whole_record), "k-deaf2": r0(100 - S.letting_go_whole_record),
-    "mo-s": S.means.readings, "mo-blind": sum(S.means.no_alarm_line), "mo-blind2": word(sum(N.means.no_alarm_line)), "mo-sm": word(S.means.months_with_any), "mo-sc": Math.ceil(S.means.chance_of_as_many), "mo-a": word(N.means.readings), "mo-ac": r0(N.means.chance_of_as_many), "mo-deaf": r0(100 - N.letting_go_in_one_month[8]), "w-fixed": word(D.ground["+0.00"].as_fixed.two_or_more.n), "w-upper": word(D.ground["+0.00"].uppermost.two_or_more.n), "w-upper1": word(D.ground["+0.00"].uppermost.two_or_more.closed_again),
+    "mo-s": S.means.readings, "mo-blind": sum(S.means.no_alarm_line), "mo-blind2": word(sum(N.means.no_alarm_line)), "mo-sm": word(S.means.months_with_any), "mo-sc": Math.ceil(S.means.chance_of_as_many), "mo-a": word(N.means.readings), "mo-ac": r0(N.means.chance_of_as_many), "mo-deaf": r0(100 - N.letting_go_in_one_month[8]), "w-fixed": word(GROUND["+0.00"].as_fixed.two_or_more.n), "w-upper": word(GROUND["+0.00"].uppermost.two_or_more.n), "w-upper1": word(GROUND["+0.00"].uppermost.two_or_more.closed_again),
     "mo-la": N.lines.readings, "mo-ls": S.lines.readings, "mo-lac": r0(N.lines.chance_of_as_many), "mo-lsc": Math.ceil(S.lines.chance_of_as_many) };
   for (const k in text) put(k, text[k]);
 
