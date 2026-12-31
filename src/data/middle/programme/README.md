@@ -26,6 +26,35 @@ programme keeps three files here, and the site renders them on `/question`:
 earlier choices. `archive/` holds the three files of every programme that ended, one folder each, named by the
 day it was chosen and its title (since 2026-12-03, when the second programme was chosen).
 
+## What comes first: the architect's priorities
+
+*Since 2026-12-31 (architect's direction of 2026-12-27, wording private).* He named the topics of one evening's news, the
+[tagesschau of 26 December 2026](https://www.tagesschau.de/tagesschau_20_uhr/video-1707106.html). Which of them carry a
+question of this size was read here, and he can change the list at any time. He names matters, not the question: the
+ecology still chooses the question and words it.
+
+| | Matter | Field | What stands behind it | Its place |
+|---|---|---|---|---|
+| P1 | El Niño and the extreme weather in South America | Climate and disasters | By the WMO's measure the strongest El Niño since 1950 ([3 December 2026](https://wmo.int/secretariat/celeste-saulo/statement-el-nino-forecasts-impacts-and-preparedness)). From January to March 2027 less rain than normal is more likely in the north of South America, the Amazon included, and more in the east, "including areas already affected by devastating flooding" ([22 December 2026](https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027)) | The running programme: [`PLAN.md`](PLAN.md), steps 5 and 6 |
+| P2 | Russia's war against Ukraine, and where it reaches its neighbours | War and violence | At least 337 civilians killed and 1,372 injured in November 2026, the most for a November since the full-scale invasion began ([UN Human Rights Monitoring Mission](https://ukraine.ohchr.org/en/Protection-of-Civilians-in-Armed-Conflict-November-2026)). On 23 December Finland shot down a Russian missile over its territory; Russia's president calls it a technical malfunction ([report: AP, 29 December 2026](https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile)) | The next choice, and every briefing until then |
+| P3 | Ebola in eastern Congo | Health and epidemics | 14,195 confirmed cases, 7,184 deaths among them, on data to 28 December 2026, and no approved vaccine for this virus ([briefing after cycle 024](../briefings/after-cycle-024.md), matter 5) | The next choice, and every briefing until then |
+| P4 | Sent back: who is refused protection, and what becomes of them | Displacement and humanitarian need | On 26 December 2026 a Syrian mother and her four-year-old child were returned to Damascus after six weeks in the transit area of Munich airport; two days before, the UN Committee on the Rights of the Child had asked Germany to suspend the return ([report: beck-aktuell, 28 December 2026](https://www.beck-aktuell.de/heute-im-recht/rechtsgeschehen/syrerin-tochter-flughafen-muenchen-transitbereich-asyl-rueckfuehrung-familiennachzug-2026-12-28)). The matter is taken up, not the two people, who are private. Open data that answered on 2026-12-31: Eurostat's [returns by citizenship](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_eirtn1?format=JSON&citizen=SY&age=TOTAL&sex=T&c_dest=TOTAL&lastTimePeriod=3), quarterly to the third quarter of 2026, and [refusals of entry](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_eirfs?format=JSON&geo=DE&citizen=SY&lastTimePeriod=1), yearly | The next choice, and every briefing until then |
+
+What the list does:
+
+1. **The running programme goes on.** A matter that belongs to its question enters `PLAN.md`; the others wait for the
+   next choice.
+2. **In every briefing** each matter on the list is one of the eight to twelve, however loud or quiet it is. The limit of
+   two matters per field holds, and the priority takes the first of the two. Where nothing has moved since the last
+   briefing, the matter says so in a sentence.
+3. **In the next choice** each matter that no programme has worked on is one of the dossier's twelve candidates. Its
+   figures come from the originals and its four scores are set like any other's. Then it gets **one point more**, in a
+   column of its own (P), and it wins a tie: a candidate from outside the list wins only when it is two points clear.
+4. **A matter leaves the list** when a programme has worked on it or the architect takes it off. No session adds one.
+
+Not on the list, from the same broadcast: the German weather service's review of the year, which is a source for the
+climate field, and the notices of the day (dates for giving blood, avalanche danger, the forecast).
+
 ## 1. The choice
 
 1. **The dossier.** When `cycle.json` carries `programme.status: "selecting"` and no dossier stands,
@@ -35,6 +64,7 @@ day it was chosen and its title (since 2026-12-03, when the second programme was
    progress reports, conflict research (UCDP, ACLED, SIPRI), the global risk reports, AI safety and AI
    governance research, democracy research (V-Dem), food and water, biodiversity. At least four of the
    thirteen fields of `briefings/MAP.md` are represented, and no field has more than three candidates.
+   The matters under "What comes first" that no programme has worked on are among the twelve (since 2026-12-31).
    Each candidate gets: the question in one sentence, what is at stake with dated figures from the
    original (linked), who works on it now, why it is open, what a step plan could look like (three
    lines), and the four scores below with one line of reasons each.
@@ -55,7 +85,8 @@ day it was chosen and its title (since 2026-12-03, when the second programme was
    architect's decision of 2026-11-08, wording private), checks every figure of the dossier like a briefing
    (`briefings/README.md`, "How a claim is checked"), reads the pleas and objections, and sets the final
    scores, saying for every change of a score which argument moved it. The highest sum wins; a tie goes
-   to Weight, then Contribution. No tally, no compromise.
+   to Weight, then Contribution. No tally, no compromise. Since 2026-12-31 the sum includes the priority point, and a
+   tie goes first to a candidate that carries it ("What comes first", point 3).
 5. **The choice stands.** The second reader moves the three files of the programme that ended to `archive/`,
    writes `QUESTION.md`, `PLAN.md` and an empty `STATE.md` (headings only), and in the site's `cycle.json` sets `programme` to `status: "chosen"` with
    `question`, `chosen_on` (today) and `first_step` (step 1 of the plan, as one question). The cycle

@@ -136,7 +136,18 @@ only follows the drying look the same, and what would count as its coming back?
 - **Studio.** As in step 1. Its own line asks for one stretch of the forest that used to recover from its dry seasons
   and then stopped, how often others that looked the same recovered after all, and what kind of year would bring that
   one back.
-- **Anchor data.** Each answered without an account on 2026-12-31. The forest: the leaves' greenness (MODIS vegetation
+- **El Niño, first among what dries the forest** *(added 2026-12-31, after the step had opened; see Revisions).* One
+  driver of the drying is at work while the step runs. The WMO calls this El Niño the strongest since 1950 ([3 December
+  2026](https://wmo.int/secretariat/celeste-saulo/statement-el-nino-forecasts-impacts-and-preparedness)) and says that from January to March 2027 less rain than normal is "more likely" in northern South America, the
+  Amazon included ([22 December 2026](https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027)). For the sessions still to come, beside what the works already do. The
+  Field: does the forest's sign stand out in the years of the strong El Niños its records cover (1997/98, 2009/10,
+  2015/16, 2023/24, and this one as far as the data go), or in other dry years as well? The Atelier: who in the Amazon
+  was warned of this one, by whom, and what did the warning ask of them? The Studio: is the kind of year its own line
+  asks for an El Niño year, or the year after one? The step's question and the works begun stand as they are.
+- **Anchor data.** Each answered without an account on 2026-12-31. El Niño: NOAA's index, three-month means from 1950 to
+  September–November 2026 ([text file](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt)); the years above are those since 1995 in which it reached 1.5 °C. NOAA now ranks
+  events by another index, which takes out the warming of the whole tropics and reads lower ([`STATE.md`](STATE.md), "What moved in
+  the world"): say which one a figure rests on. The forest: the leaves' greenness (MODIS vegetation
   indices, one instrument, every 16 days from February 2000 to 17 November 2026) for any point, at most ten dates a
   request, each value with a flag for cloud ([dates, example north of Manaus](https://modis.ornl.gov/rst/api/v1/MOD13Q1/dates?latitude=-2.6&longitude=-60.2)); the water in the plants, monthly, 1991
   to 2016, several instruments joined, with the indicators of the study that found the loss ([Boulton et al., data and
@@ -155,10 +166,13 @@ only follows the drying look the same, and what would count as its coming back?
 **Sub-question.** What does one tipping do to the next, and how much of the answer is measured rather than modelled?
 
 - **Field.** The interactions the literature names between the elements of steps 2 to 5, each marked observed or
-  modelled.
+  modelled. El Niño first among them *(since 2026-12-31; see Revisions)*: whether it is a tipping element itself is
+  "speculative", by a review of 2024, but the review follows its influence on the Amazon rainforest, which it calls
+  destabilizing, on the West Antarctic ice sheet, and its exchange with the Atlantic overturning.
 - **Atelier.** Who is believed about a cascade nobody can observe before it happens.
 - **Studio.** As in step 1.
-- **Anchor data.** The interaction assessments cited by the *Global Tipping Points Report 2025*, named by the Field.
+- **Anchor data.** The interaction assessments cited by the *Global Tipping Points Report 2025*, named by the Field; the
+  review of the interactions, El Niño in its section 2.5 ([Wunderling et al., *Earth System Dynamics* 15, 2024](https://esd.copernicus.org/articles/15/41/2024/)).
 
 ## Step 7 — Knowing in time
 
@@ -260,3 +274,9 @@ margin?
   Atelier's "which loss", "for whom" and "from which day" and the Studio's kind of year stand in their own parts, so
   that the question stays one that can be read aloud. The anchor data, until now left to the Field, are named with
   addresses that delivered. No practice wrote an objection to the step ([Field](https://github.com/frankbueltge/field-research/blob/main/presentations/cycle-024/SUMMARY.md), [Atelier](https://github.com/frankbueltge/ulysses/blob/main/presentations/cycle-024/SUMMARY.md), [Studio](https://github.com/frankbueltge/studio/blob/main/presentations/cycle-024/SUMMARY.md)).
+- **2026-12-31, after step 5 had opened: El Niño comes first.** The architect gave the topics of an evening's news
+  priority on 2026-12-27 (wording private; [`README.md`](README.md), "What comes first"). One of them, El Niño and the extreme weather
+  in South America, belongs to this programme's question: the drought it favours falls on the forest of step 5 while the
+  step runs, and it ties together elements that step 6 asks about. Step 5 gets a part for it and an anchor series, step
+  6 names it first among the interactions. No sub-question changes, and no work already begun has to turn. The other
+  matters of that evening wait for the next choice.
