@@ -74,3 +74,22 @@ of its mean curve among the windows that end from January 1997 to December 2006.
 **Why these.** P235 asks whether three quarters of a forest is many: neighbouring places share their weather, so 6,369 cells are far
 fewer than 6,369 witnesses. P236 asks what "P < 0.001" is worth when the copies are made from the curve that is to be judged. P237 is the
 step's second clause. We expect the published count to stand and the published certainty not to; either may be wrong.
+
+---
+
+## Verdicts, added 2026-12-31 after the results; nothing above was changed
+
+**The gate.** Counts and curve come out as printed: 76.23 and 77.86 % (printed 76.2 and 77.8), τ 0.911 and 0.587 (0.913 and 0.589). The number of
+cells does not: the authors' files and rules give 6,399, the text says 6,369. The critics' file holds 6,399 for the same mask. We went on with 6,399.
+
+- **P235 failed.** First half held: 2.85 and 0.00 of 100 forests with nothing coming reach 76.2 % from 2003. Second half failed: 3.55 and 0.00 when each is
+  read from its own low point, where we expected 5 or more. The choice of the first year matters less than we thought.
+- **P236 failed, narrowly.** The authors' test gives P < 0.001 in 9.50 of 100 (new phases) and in 4.70 of 100 (pushes dealt out again); 5 were needed in both.
+- **P237 held.** In none of the ten accounts does one of 1,000 forests reach 76.2 %. It was a weak test: rain and deficit explain 0.8 to 1.3 % of the record's
+  swings, so the forests made to follow them hardly do.
+
+**Thought of after the results, not predicted.** (1) New phases keep the slow swings that run through the whole forest at once, dealing out the pushes loses them; so
+the drying was also made with new phases for what it leaves unexplained (`made-waves.json`), and so were the forests that really lose their hold.
+The forests that follow the drying more and more strongly, announced above without a prediction, were first made with pushes dealt out (100 per setting) and then,
+after we had seen that, again with new phases (200 per setting); only the second set is kept. The middle forest reaches 64.5 of 100 cells at the most in both.
+(2) A noise of its own for each satellite, by the reliabilities in table S1 of Smith et al. 2023. (3) The count for every choice of first and last year.

@@ -1,0 +1,92 @@
+{
+ "read_utc": "2026-12-31",
+ "data": [
+  {
+   "key": "boulton2022data",
+   "work": "Boulton, C. A., Lenton, T. M. and Boers, N. 2022, data and code of 'Pronounced loss of Amazon rainforest resilience since the early 2000s', Zenodo",
+   "doi": "10.5281/zenodo.5837469",
+   "licence": "CC BY 4.0",
+   "files": {
+    "Amazon_Basin_Mask.nc": {
+     "bytes": 97740,
+     "sha256": "8866df873abe449ea4d6b7c184d3b89e8fe0271582831d164f90dec07c0a26e8"
+    },
+    "BL_2001_fraction.nc": {
+     "bytes": 97740,
+     "sha256": "84b9f884c3d153e0de91c9a7af8c282dd645fda111e25e3fc001e1d2e84fc27d"
+    },
+    "HLU_fraction.nc": {
+     "bytes": 1394383,
+     "sha256": "84d903d6017be21870e09fc876ec2dfa4063b75bc7b6fa0bc5a3ea04d7b19bb0"
+    },
+    "VOD_Month_full.nc": {
+     "bytes": 107843937,
+     "sha256": "207c9cdd7a6c719d47bed0e58719027ebed700921105c0162193b161ed2cdebf"
+    }
+   },
+   "used": "the levelled vegetation optical depth (Ku band, from VODCA) of the cells inside the study's mask, January 1991 to December 2016; kept in data119/forest.npz as whole numbers with a scale per cell"
+  },
+  {
+   "key": "chirps3",
+   "work": "Climate Hazards Center InfraRed Precipitation with Stations, version 3, monthly, Latin America, 0.05 degree; Funk et al. 2026, Sci. Data 13, 718, doi:10.1038/s41597-026-07096-4",
+   "doi": "10.15780/G2JQ0P",
+   "licence": "public domain, also under CC BY 4.0",
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/latam/tifs/",
+   "used": "372 monthly files, January 1986 to December 2016, averaged over 5 x 5 cells onto the forest's grid; kept in data119/rain.npz in tenths of a millimetre"
+  }
+ ],
+ "literature": [
+  {
+   "work": "Boulton, Lenton and Boers 2022, Pronounced loss of Amazon rainforest resilience since the early 2000s, Nat. Clim. Change 12, 271-278",
+   "doi": "10.1038/s41558-022-01287-8",
+   "read": "full text"
+  },
+  {
+   "work": "Smith, T. et al. 2023, Reliability of resilience estimation based on multi-instrument time series, Earth Syst. Dynam. 14, 173-183",
+   "doi": "10.5194/esd-14-173-2023",
+   "read": "full text and supplement (table S1)"
+  },
+  {
+   "work": "Moesinger et al. 2020, The global long-term microwave Vegetation Optical Depth Climate Archive (VODCA), Earth Syst. Sci. Data 12, 177-196",
+   "doi": "10.5194/essd-12-177-2020",
+   "read": "table 1 and figure 1, for the dates of the instruments"
+  },
+  {
+   "work": "Grodofzig, Renoult and Mauritsen 2024, Observation-inferred resilience loss of the Amazon rainforest possibly due to internal climate variability, Earth Syst. Dynam. 15, 913-927",
+   "doi": "10.5194/esd-15-913-2024",
+   "read": "full text; the nearest neighbour"
+  },
+  {
+   "work": "Tao et al. 2023, Little evidence that Amazonian rainforests are approaching a tipping point, Nat. Clim. Change 13, 1317-1320",
+   "doi": "10.1038/s41558-023-01853-8",
+   "read": "opening paragraph and figure titles only; the rest is behind a paywall"
+  },
+  {
+   "work": "Blaschke et al. 2024, Spatial correlation increase in single-sensor satellite data reveals loss of Amazon rainforest resilience, Earth's Future 12, e2023EF004040",
+   "doi": "10.1029/2023ef004040",
+   "read": "abstract"
+  },
+  {
+   "work": "Van Passel et al. 2024, Critical slowing down of the Amazon forest after increased drought occurrence, PNAS 121, e2316924121",
+   "doi": "10.1073/pnas.2316924121",
+   "read": "abstract"
+  },
+  {
+   "work": "Buras et al. 2026, Record decline and slowing down of canopy-greenness in Amazonia during the 2023/2024 drought, Environ. Res. Lett. 21, 064026",
+   "doi": "10.1088/1748-9326/ae4e4b",
+   "read": "abstract"
+  },
+  {
+   "work": "Song et al. 2026, Physiological fidelity of a satellite-derived forest resilience indicator in the Amazon, Nat. Ecol. Evol. 10, 1682-1693",
+   "doi": "10.1038/s41559-026-03116-z",
+   "read": "abstract and introduction"
+  }
+ ],
+ "not_used": [
+  {
+   "work": "Tao et al., long-term C-band radar record of tropical forests, figshare",
+   "doi": "10.6084/m9.figshare.14061428",
+   "why": "downloaded; so far only its number of cells inside the same mask was looked at (6,399); no licence is stated there, so none of its values are kept here"
+  }
+ ]
+}

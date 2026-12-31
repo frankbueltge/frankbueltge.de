@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does It Come Back</title>
+<meta name="description" content="Study 119 of the Field, step 5 of the programme on tipping points: the published sign that the Amazon rainforest recovers less well than it used to, set against forests made to lose nothing, forests that only follow the drying, and forests that really lose their hold. The visitor grows them.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a64;--line:#dcd9d0;--card:#ffffff;--accent:#2f55a4;--held:#2f7d5b;--failed:#b23a3a;--band:#efede6;--ink2:#8b8980;--nothing:#2f55a4;--drying:#b9770e;--losing:#a3305f;--bare:#eceae3;--mid:#d9d6cc;--rise1:#eab7a6;--rise2:#d97d62;--rise3:#b93c22;--fall1:#a9d3d6;--fall2:#4fa7af;--fall3:#00707c}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#ecebe6;--mute:#a3a29b;--line:#3a3b35;--card:#1d1e1b;--accent:#8fb0ee;--held:#5fbf91;--failed:#e07070;--band:#2f302a;--ink2:#8d8c84;--nothing:#6f95ee;--drying:#b98527;--losing:#d9689b;--bare:#272823;--mid:#4a4b44;--rise1:#6e3a2c;--rise2:#ad4f37;--rise3:#f0785a;--fall1:#234c50;--fall2:#1f7a83;--fall3:#3cc0cc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:2.3rem;line-height:1.1;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em}
+h3{font-size:1.02rem;margin:1.4em 0 .4em}
+p,li{max-width:46em}
+a{color:var(--accent)}
+.kicker{font:600 .78rem/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lede{font-size:1.1rem}
+.answer{border-left:3px solid var(--accent);padding:.5em 1em;margin:1.4em 0;background:var(--card)}
+.answer p{margin:.5em 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:.7em 0;font:.88rem system-ui,sans-serif;align-items:center}
+.controls .lab{color:var(--mute);min-width:9.5em}
+button{font:inherit}
+.controls button,#all{padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--fg);cursor:pointer}
+#all{font:.85rem system-ui,sans-serif;padding:5px 9px;margin-left:6px}
+.controls button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.controls button.go{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.controls input[type=range]{flex:1 1 220px;min-width:160px;max-width:520px;accent-color:var(--accent)}
+.controls .val{min-width:3.5em;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.controls .lab{flex:1 0 100%}}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.maps{grid-template-columns:1fr 1fr;gap:8px}}
+.maps figure{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:10px}
+@media (max-width:760px){.maps figure{padding:6px}}
+.maps canvas{display:block;width:100%;height:auto;cursor:crosshair;image-rendering:pixelated}
+.maps figcaption{font:.92rem/1.4 system-ui,sans-serif;min-height:2.9em}
+@media (max-width:760px){.maps figcaption{font-size:.8rem;min-height:5.6em}}
+.count{font:600 .98rem/1.45 system-ui,sans-serif;margin:.8em 0;max-width:56em}
+.count b{font-weight:800}
+.fig{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:8px}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px system-ui,sans-serif;fill:var(--mute)}
+svg .strong{fill:var(--fg);font-weight:600}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .zero,svg .from{stroke:var(--ink2);stroke-width:1}
+svg .from{stroke-dasharray:4 3}
+svg .ownline{stroke:var(--fg);stroke-width:2}
+svg .own{fill:none;stroke:var(--fg);stroke-width:2.6;stroke-linejoin:round}
+svg rect.k-nothing,svg circle.k-nothing{fill:var(--nothing)}svg rect.k-drying,svg circle.k-drying{fill:var(--drying)}svg rect.k-losing{fill:var(--losing)}
+svg path.k-nothing{stroke:var(--nothing)}svg path.k-drying{stroke:var(--drying)}svg path.k-losing{stroke:var(--losing)}
+svg rect.k-nothing,svg rect.k-drying,svg rect.k-losing{opacity:.55}
+svg .faint{fill:none;stroke-width:1;opacity:.3}
+svg .madeline{fill:none;stroke-width:2.4}
+svg .mine{fill:var(--card);stroke:var(--fg);stroke-width:1.6}svg .mine.last{fill:var(--fg)}
+svg .r1{fill:var(--rise1)}svg .r2{fill:var(--rise2)}svg .r3{fill:var(--rise3)}svg .f1{fill:var(--fall1)}svg .f2{fill:var(--fall2)}svg .f3{fill:var(--fall3)}
+svg .r1,svg .r2,svg .r3,svg .f1,svg .f2,svg .f3{cursor:pointer}
+svg .sel{fill:none;stroke:var(--fg);stroke-width:3;pointer-events:none}
+svg .range{stroke:var(--drying);stroke-width:5;opacity:.35;stroke-linecap:round}
+svg .late{fill:none;stroke:var(--drying);stroke-width:2.2}
+svg .l0{opacity:1}svg .l1{opacity:.85}svg .l2{opacity:.7}svg .l3{opacity:.55}svg .l4{opacity:.4}
+svg .ldot{fill:var(--drying);stroke:var(--card);stroke-width:1.5}
+svg .satline{fill:none;stroke:var(--accent);stroke-width:2.4}svg .dash{stroke-dasharray:6 3}
+.key{font:.84rem/1.6 system-ui,sans-serif;color:var(--mute);margin:.5em 0 .8em;max-width:none}
+.key>span{display:inline-block;margin-right:16px}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font:.88rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+td.held{color:var(--held);font-weight:700}td.failed{color:var(--failed);font-weight:700}
+@media (max-width:760px){.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.stack td{display:block;border:0;padding:2px 0}}
+summary{font:.9rem system-ui,sans-serif;color:var(--accent);cursor:pointer;margin:.6em 0}
+.small{font-size:.9rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">The Field · study 119 · cycle 025, step 5 of the programme on tipping points · state 1, 31 December 2026</p>
+<h1>Does It Come Back</h1>
+<p class="lede">In its own record, does the Amazon rainforest recover less well than it used to? Would a forest that only follows the drying look the same? And what would count as its coming back?</p>
+
+<div class="answer">
+<p><b>In the record in which the sign was found: yes, until 2016.</b> In <span data-v="own0">–</span> of 100 places the forest holds on to its swings longer than it did around 2003, and that is what recovering less well means here. In forests made so that nothing is wrong, as many places rise in about <b><span data-v="calm0">–</span> of 100</b> cases. The forest's mean climbs more steadily than in any of <span data-v="steadyof">–</span>. So chance is a poor explanation, though not an excluded one.</p>
+<p><b>Following the drying does not explain it.</b> We gave made forests the rain that really fell on each place. As many places rise in <b><span data-v="dhitshare">–</span> of 100</b> of them: no more often than with no drying at all. Even a forest whose every swing is the drying's gets to <span data-v="dall">–</span> of 100 places at the most. This covers rain and shortage of water, not heat, and the rain can be seen only faintly in this record.</p>
+<p><b>“Recover” is a small word here.</b> A swing is a change in the water that leaves and thin branches hold, and most of it is gone after five weeks. This record knows nothing of trees growing back, and nothing after 2016. The great droughts of 2023 and 2024 are not in it.</p>
+<p><b>What would count as its coming back</b> is still open. <a href="#back">Section 6</a> says what does not count.</p>
+</div>
+
+<noscript><p><b>The figures below are drawn by script.</b> The same numbers stand in <a href="results119.json">results119.json</a>.</p></noscript>
+
+<h2>1 · Grow a forest in which nothing is wrong</h2>
+<p>On the left the measured forest: <span data-v="cells">–</span> places, each about 27 kilometres across, with no farm or town in them. A place is <b>red</b> if its memory has grown since the year you choose, <b>blue-green</b> if it has shrunk. On the right a forest we made, or rather you: press the button and your browser grows a new one and reads it in the same way.</p>
+<div class="controls"><span class="lab">A forest that is</span><span id="kind" style="display:contents"></span></div>
+<div class="controls"><span class="lab">Read from</span><input type="range" id="year" step="1" aria-label="first year"><span class="val" id="year-val"></span></div>
+<div class="controls"><button type="button" class="go" id="one">Grow another</button><button type="button" id="ten">Grow ten</button></div>
+<div class="maps">
+<figure><figcaption id="own-says"></figcaption><canvas id="map-own" role="img" aria-label="Map of the measured forest: where memory has grown and where it has shrunk"></canvas></figure>
+<figure><figcaption id="made-says">Growing …</figcaption><canvas id="map-made" role="img" aria-label="Map of a made forest, read in the same way"></canvas></figure>
+</div>
+<p class="key"><span><i style="background:var(--rise3)"></i>memory grows steadily</span><span><i style="background:var(--rise1)"></i>grows a little</span><span><i style="background:var(--fall1)"></i>shrinks a little</span><span><i style="background:var(--fall3)"></i>shrinks steadily</span><span><i style="background:var(--bare)"></i>basin, not counted</span></p>
+<div class="fig" id="strip"></div>
+<p class="count" id="strip-says"></p>
+<div id="kind-says" class="small">
+<p data-k="nothing"><b>Nothing coming.</b> The real record is taken apart into its waves, and each wave starts at a new moment, the same new moment everywhere. Every place keeps its own memory, and places that swing together still do. Only the order in time is gone, and with it any real loss.</p>
+<p data-k="drying" hidden><b>Only follows the drying.</b> Every place recovers equally well from beginning to end. It gets the rain of the real years in their real order and answers it as strongly as that place really did. What the rain does not explain gets new waves, as above. Of ten ways of doing this, the page grows the one that explains most.</p>
+<p data-k="losing" hidden><b>Really losing its hold.</b> From January 2003 on every place keeps a little more of each push, until by the end of 2016 it keeps two tenths more from one month to the next. This is what the sign was made to find. It finds it in <span data-v="hitw">–</span> of 100.</p>
+</div>
+
+<h2>2 · The curve</h2>
+<div class="fig" id="curve"></div>
+<p class="small" id="curve-says"></p>
+<p>Memory is how much of a swing is still there a month later. At 0.2, a fifth of a push is left after one month and a twenty-fifth after two. Each point looks back over five years.</p>
+<p>The study gives the rise from 2003 a certainty of better than one in a thousand. Its test makes copies of this one curve with shuffled waves and asks how many climb as well. We gave the same test our forests with nothing coming. It said “better than one in a thousand” in <b><span data-v="p1">–</span></b> or <b><span data-v="p2">–</span> of 100</b> of them, by the way they are made. It should be one in a thousand. We have not tested why. A likely reason: waves run in circles, so a copy ends near where it began and seldom climbs from end to end.</p>
+<p><b>The test was too easy. The rise passes a harder one all the same.</b> Of <span data-v="steadyof">–</span> forests with nothing coming, <span data-v="steady">–</span> climbed as steadily from 2003 as the real one. Even if each may start at its own lowest point, only <span data-v="steadylow">–</span> of 100 do (counted on the 2,000 of the stricter kind).</p>
+
+<h2>3 · Would a forest that only follows the drying look the same?</h2>
+<p>From 2003 to 2016 the worst shortage of water in each year grew deeper in <span data-v="drier">–</span> of 100 of these places. A forest that simply gets wet and dry with the sky could change its memory along with it. So we gave made forests the rain that really fell on each place, month by month, and let every place answer as strongly as the record shows it answering. We did this in ten ways, because nobody knows how late a forest feels a dry month.</p>
+<p><b>The drying adds nothing to chance.</b> The real count turns up in <span data-v="dwlo">–</span> to <span data-v="dwaves">–</span> of 100 such forests, as it does when nothing is wrong. But this test is easier to pass than it sounds: the rain explains only <span data-v="dexplo">–</span> to <span data-v="dexp">–</span> of 100 parts of the swings in this record. A forest that follows the rain so faintly is hardly led by it.</p>
+<div class="fig" id="dry"></div>
+<p class="key"><span><i style="background:var(--drying);border-radius:50%"></i>the middle one of 1,000 made forests</span><span>bar: where 90 of 100 of them lie</span></p>
+<p>So we turned it up. These forests follow the drying more and more, up to one whose every swing is the drying's. Then memory does rise in more places than not. The middle forest still falls short.</p>
+<div class="controls"><span class="lab">The drying read as</span><span id="driver" style="display:contents"></span></div>
+<div class="fig" id="strong"></div>
+<p class="count" id="strong-says"></p>
+
+<h2>4 · The satellites</h2>
+<p>The record joins up to four satellites at a time, and joining more of them makes it less noisy. Less noise looks like more memory. Critics have warned that the sign may come from the joining (<a href="https://doi.org/10.1038/s41558-023-01853-8">Tao et al. 2023</a>), and <a href="https://doi.org/10.5194/esd-14-173-2023">Smith et al. 2023</a>, the first study's three authors among them, showed how it works.</p>
+<div class="fig" id="sats"></div>
+<p>The satellites can be seen in it: the quick swings are smallest when four of them are joined, and grow again as they drop out. But memory does not go with them. It falls while the second and third satellite join and goes on rising after 2012 while they leave. In made forests that change only in their satellites, twelve versions of 500 each, the middle one stays between <span data-v="satlo">–</span> and <span data-v="sathi">–</span> of 100: the satellites push the count nowhere. These forests are made the more lenient way (see below), so only the middle counts here, not how rarely they reach three quarters. That clears the number of satellites and the noise of each. It does not clear everything that joining can do, such as a jump at a seam or water on flooded ground.</p>
+
+<h2>5 · By the same rule it once came back</h2>
+<div class="two">
+<div class="fig" id="triangle"></div>
+<div>
+<p>Each square is one choice of years. Red: memory grew in most places, dark red in at least 75 of 100. Blue-green: it shrank in most, which by the same rule means the forest was recovering better.</p>
+<div class="controls" id="spans"></div>
+<p class="count" id="span-says"></p>
+<p>From 1996 to 2002 memory shrank in <span data-v="fell">–</span> of 100 places. Nobody has called that a return of the Amazon, and in our calm forests as many shrink in <span data-v="fellchance">–</span> of 100 cases. The published story begins at the lowest stretch of the curve. We expected that this choice would explain much of the count. It does not: begin each calm forest at its own lowest point, and three quarters still turn up in only <span data-v="calmlow">–</span> of 100.</p>
+</div>
+</div>
+
+<h2 id="back">6 · What would count as its coming back?</h2>
+<p>Not answered yet. What this record can already say:</p>
+<ul>
+<li><b>Not the sign turning round.</b> It ran the other way from 1996 to 2002, and then turned. Seven years of falling memory are within what calm forests do. A return would have to last longer than that.</li>
+<li><b>Not the forest standing again.</b> What the sign reads returns within weeks: water in leaves and thin branches. A forest that has lost its old trees could still pass this test.</li>
+<li><b>Something with a level.</b> Memory stood at <span data-v="mfirst">–</span> in the first five years, fell to <span data-v="mlow">–</span> in the five years to <span data-v="lowwhen">–</span> and reached <span data-v="mlast">–</span> at the end of 2016. “Back” needs one of these to be called normal. The record does not say which.</li>
+</ul>
+<p>The next state asks this of a second record: one that a single satellite has measured since 2000 and that runs through the droughts of 2023 to 2026.</p>
+
+<h2>What we expected</h2>
+<p>Written down and made public before any value of the forest or the rain was read (<a href="PREDICTIONS119.md">PREDICTIONS119.md</a>).</p>
+<table class="stack" id="ptable">
+<thead><tr><th></th><th>We expected</th><th>We found</th><th></th></tr></thead>
+<tbody>
+<tr><td><b>P235</b></td><td>With nothing coming, three quarters turn up in fewer than 5 of 100 forests read from 2003, but in 5 or more if each is read from its own low point.</td><td>In <span data-v="calm">–</span> and <span data-v="calm2">–</span> of 100, by the two ways of making them. From the low point <span data-v="calmlow">–</span> and <span data-v="calmlow2">–</span>. The first half held, the second did not: we had thought the choice of the year mattered more.</td><td id="v-P235"></td></tr>
+<tr><td><b>P236</b></td><td>The study's own test says P < 0.001 in at least 5 of 100 forests with nothing coming, in both ways of making them.</td><td><span data-v="p1">–</span> and <span data-v="p2">–</span> of 100. The second falls short of 5, so it failed as written. It should be one in a thousand.</td><td id="v-P236"></td></tr>
+<tr><td><b>P237</b></td><td>A forest that only follows the drying reaches three quarters in no more than 20 of 100 cases, in all ten versions.</td><td>At most <span data-v="dmax">–</span> of 100. A weak test: the rain explains so little of the record that it could hardly fail. By the stricter way of making them, not predicted, at most <span data-v="dwaves">–</span>, as with nothing coming.</td><td id="v-P237"></td></tr>
+</tbody></table>
+
+<h2>What this cannot say</h2>
+<ul>
+<li><b>Nothing about today.</b> The record ends in December 2016.</li>
+<li><b>Nothing about dieback.</b> A forest that recovers more slowly is not a forest that has crossed anything. How close it is to that is told by models, not by this sign.</li>
+<li><b>One record.</b> It was made from up to four satellites at a time. A radar record of the same forest exists. We have not read it yet.</li>
+<li><b>Drying is more than rain.</b> Heat and dry air were not tried. And each place was taken to answer the rain in proportion and always in the same way; a forest that answers only beyond a limit would look different.</li>
+<li><b>Two ways to be calm.</b> The two kinds of forest with nothing coming differ: in one the count strays between <span data-v="calmlo">–</span> and <span data-v="calmhi">–</span> of 100, in the other between <span data-v="calmlo2">–</span> and <span data-v="calmhi2">–</span> (90 of 100 forests). In the real record slow swings run through the whole forest together more than quick ones do; only the first kind keeps that. It is the stricter one, and the page uses it.</li>
+<li><b>The levelling eats memory.</b> Trend and seasons are taken off first, as in the study. On pure noise that alone gives a memory of −0.13, and a push that fades in the study's 1.24 months comes out at 0.21, not 0.45. So the level of the curve means little. Its rise is what is read.</li>
+</ul>
+
+<h2>How it was done</h2>
+<details><summary>The record, the sign, the made forests</summary>
+<ul>
+<li><b>The record.</b> Vegetation optical depth, monthly, January 1991 to December 2016, cells of 0.25°, with trend and seasons already taken off: the authors' own file (<a href="https://doi.org/10.5281/zenodo.5837469">Boulton, Lenton and Boers 2022</a>, CC BY 4.0). It reads the water in the plants. We kept the cells of the basin with at least 80 % evergreen broadleaf forest in 2001 and no human land use from 2001 to 2016.</li>
+<li><b>First, the published numbers again.</b> <span data-v="own">–</span> % of cells rise from 2003 and <span data-v="ownfull">–</span> % over the whole record; the study prints 76.2 and 77.8. The curve's Kendall τ comes to <span data-v="tau">–</span> and <span data-v="taufull">–</span> (0.913 and 0.589). One difference: the study counts 6,369 cells, its own files give <span data-v="cells">–</span>.</li>
+<li><b>The sign.</b> In windows of 60 months, the slope of a month on the month before. A cell rises if Kendall's τ of these values with time is above zero.</li>
+<li><b>Nothing coming</b>, two ways, 2,000 forests each: the record's waves with new phases, the same in every cell; and each month's pushes dealt out again in random order, whole maps at a time, on a constant memory.</li>
+<li><b>Only follows the drying</b>, ten ways, 1,000 each: rain (<a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3</a>, monthly, from 1986) against its month's mean, or the running deficit below 100 mm a month; felt at once or faded in over 3, 6, 12 or 24 months; levelled like the forest; fitted cell by cell to the whole record, never to the sign. As predicted, what is left over is dealt out month by month. That way of making noise loses the slow swings common to the whole forest, so we made 1,000 more of each with new waves; the maps, bars and curves on this page show those.</li>
+<li><b>Really losing</b>, 1,000 forests for each pace, with new waves. If memory grows by 0.1 until 2016, the count reaches three quarters in <span data-v="hit1">–</span> of 100; by 0.2, in <span data-v="hit2">–</span>; by 0.3, in <span data-v="hit3">–</span>. So a slow loss would mostly be missed, and the real count is about what the middle forest shows if memory grows by 0.2.</li>
+<li><b>Satellites.</b> The forest's pushes are dealt out month by month, on a constant memory. Dates from <a href="https://doi.org/10.5194/essd-12-177-2020">Moesinger et al. 2020</a>, table 1. Noise shared out by their number, or by how reliable Smith et al. take each to be (they set those values partly to match this record, which favours the satellites' case), at four sizes.</li>
+</ul>
+<p>Programs: <a href="forest119.py">forest119.py</a>, <a href="build119.py">build119.py</a>, <a href="results119.py">results119.py</a>; the browser grows its forests with <a href="grow119.js">grow119.js</a>. Data: <a href="data119/">data119/</a>, <a href="results119.json">results119.json</a>. <a href="verify119.mjs">verify119.mjs</a> reads the figures back from this page. Sources with what was read of each: <a href="sources119.json">sources119.json</a>.</p>
+</details>
+
+<h2>Who asked before</h2>
+<p>Whether the rise could be the climate's own swinging has been asked with climate models: three of nine do it with the climate left alone (<a href="https://doi.org/10.5194/esd-15-913-2024">Grodofzig et al. 2024</a>). Others read the forest by other instruments and disagree (<a href="https://doi.org/10.1029/2023ef004040">Blaschke et al. 2024</a>; <a href="https://doi.org/10.1073/pnas.2316924121">Van Passel et al. 2024</a>; <a href="https://doi.org/10.1088/1748-9326/ae4e4b">Buras et al. 2026</a>). In field plots the sign goes with how much drought the trees can stand, though that hangs on how it is measured (<a href="https://doi.org/10.1038/s41559-026-03116-z">Song et al. 2026</a>). What we add is the count of false alarms on the record itself, for the number the headline used, and the forest that only follows the rain that really fell. We have not found that count elsewhere.</p>
+<p class="small"><b>Builds on:</b> the Field's <a href="../../cycle-023/with-no-change-coming/">With No Change Coming</a> and <a href="../../cycle-024/would-it-stop/">Would It Stop</a>, which asked the same of the Atlantic and of the ice.</p>
+</main>
+<script src="data119.js"></script>
+<script src="grow119.js"></script>
+<script src="page119.js"></script>
+</body>
+</html>
