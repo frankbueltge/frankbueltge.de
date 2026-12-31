@@ -7,14 +7,18 @@ for two boreholes in the Schilthorn: SCH_5198 (id 16, since November 1998, 14 m 
 SCH_5318 (id 71, since August 2019, read here to 22.5 m), about twenty metres apart.
 
 What is done to it, all of it:
-  1. Four thermometers of SCH_5198 are left out of the picture because they read off when their neighbours stood at the
-     melting point: 1.2 m throughout, 1.6 m and 3.5 m from October 2011 on, 13.7 m (ends in 2001).
-  2. A running median over five days takes out single wrong days. Nothing else is smoothed, nothing is corrected.
+  1. Four thermometers of SCH_5198 are left out of the picture. Three read off when their neighbours stood at the melting
+     point: 1.2 m throughout, 1.6 m and 3.5 m from October 2011 on. The fourth, 13.7 m, was read only until August 2001.
+     Where two thermometers of SCH_5318 hang a centimetre apart, the upper one is taken.
+  2. A running median over five days takes out single wrong days, and is rounded to thousandths. Nothing else is smoothed,
+     nothing is corrected. winters_daily counts once more without it, from each day's reading as published.
   3. Between thermometers the temperature is drawn as a straight line. A day without readings stays without readings.
-A depth counts as frozen when that line lies below 0.00 °C, the network's own line for the thaw depth.
+A depth counts as frozen when that line lies below 0.00 °C. The network draws its line for the thaw depth at 0 °C too, but
+counts 0.00 itself as frozen; winters_zero_frozen counts so.
 
 The frost and the old ice have met ("closed") on a day when no depth from 0.4 m down to the lowest thermometer is at or
-above zero. summary.json holds every such day as counted here, and the same count with all thermometers left in.
+above zero. summary.json holds every such day as counted here, and the same count with all thermometers left in (until 31 December
+2026 that second count was made without the median, and mixed two questions).
 """
 import base64, csv, glob, json, sys
 import numpy as np
@@ -50,18 +54,19 @@ def read():
     return out
 
 
-def clean(g, h):
+def clean(g, h, median=True):
     g = g[[c for c in g.columns if c <= h['bottom'] + 0.8]].copy()
     empty = g.isna().all(axis=1)
     for c, since in h['out']:
         if c in g.columns:
             g.loc[since:, c] = np.nan
-    g = g.rolling(5, center=True, min_periods=1).median()
+    if median:
+        g = g.rolling(5, center=True, min_periods=1).median()
     g[empty] = np.nan
     g = g[[c for c in g.columns if g[c].notna().any() and c <= h['bottom']]]
     few = g.notna().sum(axis=1) < 5
     g[few] = np.nan
-    return g.round(3) + 0.0                       # thousandths, as data.js carries them: page and summary count from the same figures
+    return g.round(3) + 0.0 if median else g       # thousandths, as data.js carries them: page and summary count from the same figures
 
 
 def lines(g, bottom):
@@ -76,10 +81,10 @@ def lines(g, bottom):
     return z, t
 
 
-def winters(z, t):
+def winters(z, t, zero_thawed=True):
     """For every winter: the first closed day, how many, or the smallest gap; and the state on New Year's Day."""
     use = z >= TOP - 1e-9
-    read_, thaw = ~np.isnan(t[:, 20]), (t[:, use] >= 0)
+    read_, thaw = ~np.isnan(t[:, 20]), (t[:, use] >= 0) if zero_thawed else (t[:, use] > 0)
     gap = np.where(read_, thaw.sum(1) * STEP, np.nan)
     rows = []
     for y in range(1999, 2026):
@@ -99,6 +104,8 @@ def winters(z, t):
             r.update(state='open', smallest_gap_m=round(float(s[i]), 1), smallest_gap_day=str(DAYS[a + i].date()))
         j = (pd.Timestamp(f'{y}-01-01') - DAY0).days
         r['new_year'] = 'not read' if np.isnan(gap[j]) else ('closed' if gap[j] == 0 else 'open')
+        if r['new_year'] != 'not read':
+            r['new_year_warmest'] = round(float(np.nanmax(t[j, use])), 4)
         if r['new_year'] == 'open':
             r['new_year_gap_m'] = round(float(gap[j]), 1)
             r['new_year_open_to_the_foot'] = bool(t[j, -1] >= 0)
@@ -138,8 +145,8 @@ for key, h in HOLES.items():
     data[key] = dict(name=h['name'], first=first, days=int(q.shape[0]), depths=[float(c) for c in g.columns], bottom=h['bottom'],
                      t=base64.b64encode(q.tobytes()).decode())
     z, t = lines(g, h['bottom'])
-    everything = raw[key][[c for c in raw[key].columns if c <= h['bottom']]]
-    _, t_all = lines(everything, h['bottom'])
+    _, t_all = lines(clean(raw[key], dict(h, out=[])), h['bottom'])
+    _, t_day = lines(clean(raw[key], h, median=False), h['bottom'])
     runs, start = [], None
     unread = np.isnan(t[:, 20])
     for i in range(first, len(DAYS) + 1):
@@ -149,10 +156,12 @@ for key, h in HOLES.items():
             if i - start >= 20:
                 runs.append([str(DAYS[start].date()), str(DAYS[i - 1].date()), i - start])
             start = None
-    summary[key] = dict(hole=h['name'], left_out=[[c, s] for c, s in h['out']], winters=winters(z, t), winters_all_thermometers=winters(z, t_all), foot=foot(t),
+    summary[key] = dict(hole=h['name'], left_out=[[c, s] for c, s in h['out']], winters=winters(z, t), winters_all_thermometers=winters(z, t_all), winters_daily=winters(z, t_day),
+                        winters_zero_frozen=winters(z, t, zero_thawed=False), foot=foot(t),
                         not_read_20_days_or_more=runs, drawn_thaw_depth_m=deepest(z, t),
                         network_thaw_depth_m={r[k_year]: float(r[k_alt]) for r in alt_rows
-                                              for k_year in ['year'] for k_alt in ['alt'] if r.get('borehole_id') == str(h['id']) and r.get(k_alt)})
+                                              for k_year in ['year'] for k_alt in ['alt'] if r.get('borehole_id') == str(h['id']) and r.get(k_alt)},
+                        network_thaw_depth_day={r['year']: r['date'] for r in alt_rows if r.get('borehole_id') == str(h['id']) and r.get('alt')})
 
 with open(f'{OUT}/data.js', 'w') as fh:
     fh.write('/* Ground temperature in two boreholes of the Schilthorn, thousandths of a degree, day by day; made by build.py from\n'

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CROSSED POLARS</title>
+<meta name="description" content="A window into a Swiss mountain, as two boreholes have measured it day by day since 1998. Colour is frozen rock, black has thawed. Each winter the frost comes down to meet the ice below. Since 2023 it has not arrived.">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 400 900; font-stretch: 62% 100%; font-display: swap; }
+:root { --ink: #101214; --paper: #eceff0; --white: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; }
+/* the page that carries this work may lay its own bar above it; the stage takes what is left of the window */
+#stage { position: relative; height: calc(100vh - var(--above, 0px)); height: calc(100svh - var(--above, 0px)); min-height: 430px; overflow: hidden; background: #000; color: var(--white); font: 400 17px/1.45 Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(0, 0, 0, .8); border-radius: 2px; }
+#state { position: absolute; z-index: 6; inset: 0 0 auto 0; margin: 0; padding: 5px 16px 6px; background: #14181b; color: #c9d1d5; font-size: 13px; line-height: 1.35; }
+#ice { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: 0; }
+#ice:active { cursor: grabbing; } #ice:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55); border-radius: 0; }
+h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#gate { position: absolute; inset: auto 0 0 0; padding: 26px max(20px, 8vw) max(26px, env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(0, 0, 0, .30), rgba(0, 0, 0, .80) 22%, rgba(0, 0, 0, .92)); }
+#gate p { margin: 0 0 12px; max-width: 47em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.38; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 18px; }
+.go { background: #fff; color: var(--ink); padding: 11px 20px 12px; font-weight: 700; font-size: 18px; line-height: 1.2; border-radius: 2px; }
+.go:hover { background: #d9e2e6; }
+.line { padding: 9px 0 10px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; font-size: 16px; }
+.line:hover { text-decoration-thickness: 2px; }
+
+#band { position: absolute; z-index: 4; inset: auto 0 0 0; padding: 22px max(20px, 2.4vw) max(14px, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .52) 30%, rgba(0, 0, 0, .78)); }
+#band button, #band input { pointer-events: auto; }
+#say { min-height: 2.5em; margin: 0 auto 8px; max-width: 34em; font-size: clamp(19px, 1.95vw, 27px); line-height: 1.25; text-align: center; text-wrap: balance; font-weight: 500; opacity: 0; transition: opacity .5s; display: grid; align-content: center; }
+#say.in { opacity: 1; }
+/* what could be read in print that month: a strip of paper */
+.print { justify-self: center; max-width: 34em; margin: 11px 0 3px; padding: 6px 13px 7px; background: var(--paper); color: var(--ink); font-size: .70em; font-weight: 400; line-height: 1.32; text-wrap: balance; }
+#low { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(200px, 1.5fr) minmax(230px, 1fr); gap: 10px 28px; align-items: end; }
+#date { display: block; font-size: clamp(28px, 2.9vw, 42px); font-weight: 700; font-stretch: 62%; line-height: 1; letter-spacing: .005em; font-feature-settings: "tnum", "lnum"; white-space: nowrap; margin-bottom: 5px; }
+.hole { display: block; font-size: 15px; line-height: 1.3; min-height: 1.3em; font-feature-settings: "tnum", "lnum"; white-space: nowrap; }
+#mid { display: grid; gap: 8px; justify-items: center; }
+#when { width: 100%; height: 34px; margin: 0; -webkit-appearance: none; appearance: none; background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat; cursor: pointer; }
+#when::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
+#when::-moz-range-thumb { width: 9px; height: 26px; background: #fff; border: 0; border-radius: 1px; }
+#tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; }
+#tools button { padding: 8px 0 9px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap; }
+#tools button:hover { text-decoration-thickness: 2px; }
+
+/* the mountain's own years, thin slices of its ice */
+#slides { position: absolute; z-index: 3; top: 26px; left: 0; right: 0; display: flex; justify-content: center; gap: clamp(3px, .55vw, 10px); padding: 9px max(16px, 2.4vw) 0; pointer-events: none; }
+.slide { pointer-events: auto; flex: 1 1 0; max-width: 58px; min-width: 24px; display: grid; gap: 3px; justify-items: center; font-size: 14px; font-stretch: 70%; font-weight: 600; line-height: 1.1; font-feature-settings: "tnum", "lnum"; }
+.slide canvas { display: block; width: 100%; height: clamp(52px, 10.5vh, 96px); background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); border-radius: 1px; }
+.slide:hover { transform: translateY(3px); } .slide:hover canvas { box-shadow: 0 0 0 2px #fff; }
+.slide.had span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; } .slide.now canvas { box-shadow: 0 0 0 3px #fff; } .slide.now { transform: translateY(5px); }
+.slide.none { opacity: .62; } .slide.none:hover { transform: none; } .slide.none:hover canvas { box-shadow: 0 0 0 1px rgba(255, 255, 255, .34); }
+.slide { transition: transform .16s, opacity 1.2s; } .whom .slide { opacity: .13; } .whom .slide.would { opacity: 1; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#laid { position: absolute; z-index: 2; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.giving #band { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .62) 22%, rgba(0, 0, 0, .82)); }
+#about { position: absolute; z-index: 8; inset: 0 0 0 auto; width: min(640px, 100%); overflow: auto; background: var(--paper); color: var(--ink); padding: 0 clamp(20px, 4vw, 44px) 60px; }
+#about .bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 12px; background: var(--paper); }
+#about h2 { margin: 0; font-size: 36px; line-height: 1.05; font-weight: 800; font-stretch: 70%; outline: 0; }
+#about h3 { margin: 28px 0 6px; font-size: 20px; line-height: 1.2; font-weight: 700; scroll-margin-top: 84px; }
+#about p { font-size: 17px; line-height: 1.5; margin: 0 0 12px; text-wrap: pretty; } #about .whole { font-weight: 700; }
+#about a { text-underline-offset: 3px; } #about .line { padding: 0; font-size: inherit; text-underline-offset: 3px; } #close { padding: 8px 14px 9px; background: var(--ink); color: #fff; border-radius: 2px; font-weight: 600; }
+#about :focus-visible { outline-color: var(--ink); box-shadow: none; }
+.flat h1 { position: static; width: auto; height: auto; clip-path: none; padding: 60px 24px; font-size: 60px; font-weight: 900; font-stretch: 62%; line-height: .9; } .flat #gate, .flat #band { display: none; } #plain { display: none; } .flat #plain { display: block; } .flat { background: #000 url(process/1.png) center / cover !important; }
+
+#act.go { white-space: nowrap; margin: 6px 0 12px; }
+@media (max-width: 1000px) { #act.go { font-size: 17px; padding: 10px 14px 11px; } #low { grid-template-columns: minmax(248px, 1fr) minmax(170px, 1.5fr) minmax(214px, 1fr); gap: 10px 20px; } .hole { font-size: 14px; } }
+/* a phone held sideways */
+@media (max-height: 500px) and (min-width: 560px) {
+  #stage { min-height: 300px; } #state { font-size: 11.5px; padding: 3px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gate { padding: 10px max(20px, 6vw) max(10px, env(safe-area-inset-bottom)); } #gate p { font-size: 15px; line-height: 1.32; margin-bottom: 5px; max-width: none; } .row { margin-top: 8px; gap: 2px 18px; } .go { font-size: 15px; padding: 7px 14px 8px; } .line { font-size: 14.5px; padding: 6px 0 7px; }
+  #band { padding: 7px 16px max(6px, env(safe-area-inset-bottom)); } #say { font-size: 17px; min-height: 1.25em; max-width: none; margin-bottom: 4px; }
+  #low { grid-template-columns: auto minmax(150px, 1fr) auto; gap: 4px 22px; align-items: center; } #date { font-size: 25px; margin-bottom: 2px; } .hole { font-size: 12.5px; }
+  #slides { top: 20px; padding: 6px 14px 0; gap: 4px; } .slide { font-size: 11.5px; gap: 1px; } .slide canvas { height: 36px; }
+  #mid { gap: 0; } #when { height: 28px; } #act.go { font-size: 14.5px; padding: 6px 12px 7px; margin: 2px 0 3px; } #tools { gap: 0 14px; max-width: 236px; } #tools button { font-size: 13.5px; padding: 6px 0; }
+}
+@media (max-width: 760px) and (min-height: 501px), (max-width: 559px) {
+  #state { font-size: 12px; padding: 4px 12px 5px; }
+  #gate { padding: 20px 18px max(18px, env(safe-area-inset-bottom)); } #gate p { font-size: 17px; line-height: 1.36; margin-bottom: 9px; } .row { margin-top: 12px; gap: 4px 18px; } .go { font-size: 17px; }
+  #band { padding: 16px 16px max(10px, env(safe-area-inset-bottom)); }
+  #say { font-size: 18px; margin-bottom: 6px; min-height: 3.7em; }
+  #low { grid-template-columns: 1fr; gap: 2px; } #date { font-size: 30px; margin-bottom: 2px; } .hole { font-size: 13.5px; }
+  #slides { top: 24px; display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px 4px; padding: 8px 10px 0; } .slide { font-size: 12px; gap: 2px; min-width: 0; } .slide canvas { height: 38px; }
+  #mid { gap: 2px; } #when { height: 28px; } #act.go { font-size: 16px; padding: 9px 16px 10px; margin: 4px 0 6px; } #tools { justify-content: space-between; gap: 0 12px; } #tools button { font-size: 14.5px; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="ice" tabindex="0" role="img" aria-label="A dark place inside a mountain. In front of you stands a tall window in the rock. Where the mountain is frozen the window is filled with ice crystals that shine in colours; where it has thawed it is black."></canvas>
+<canvas id="laid" aria-hidden="true" hidden></canvas>
+<p id="state">Presented 31 December 2026 · the Studio, cycle 024, step 4 of the programme on tipping points</p>
+<main>
+<h1>CROSSED POLARS</h1>
+<div id="gate">
+  <p>Two boreholes in a Swiss mountain, one read since 1998, the other since 2019. Colour is frozen rock. Black has thawed. Each winter the frost comes down towards the old ice below. Watch whether they meet.</p>
+  <p>Drag to turn the light: a dark crystal lights up, thawed rock never does. Tap to knock.</p>
+  <div class="row"><button class="go" id="enter">Enter with sound</button><button class="line" id="quiet">Enter without sound</button><button class="line" id="more-gate">What this is</button></div>
+</div>
+<div id="slides" role="group" aria-label="The mountain’s own years: give it one" hidden></div>
+<div id="band" hidden>
+  <p id="say" aria-live="polite"></p>
+  <div id="low">
+    <div><span id="date"></span><span id="holes"><span class="hole" id="first"></span><span class="hole" id="second"></span></span></div>
+    <div id="mid"><button class="go" id="act" hidden></button><input id="when" type="range" min="0" max="9825" step="1" value="0" aria-label="Day, from November 1998 to September 2025"></div>
+    <div id="tools"><button id="play" aria-pressed="false">Run</button><button id="back">Winter before</button><button id="next">Winter after</button><button id="return" hidden>Back to the readings</button><button id="afresh" hidden>Start over</button><button id="ear" aria-pressed="false">Sound off</button><button id="more">What this is</button></div>
+  </div>
+</div>
+</main>
+
+<section id="about" aria-labelledby="about-head" hidden>
+  <div class="bar"><h2 id="about-head" tabindex="-1">What this is</h2><button id="close">Close</button></div>
+  <p id="plain">This device cannot draw the window. The picture behind this text shows it.</p>
+  <p>Two holes go down into the Schilthorn in the Bernese Alps, about twenty metres apart. Thermometers hang in them, in the first since November 1998, in the second since August 2019. The window shows what they read on each day, down to 13 and to 22.5 metres: colour where the rock is frozen, black where it has thawed, grey where nothing was read.</p>
+  <p>Between two crossed polarising filters ice shines in colours, and water stays black. Turn the pair, by dragging or with the arrow keys: a crystal lights up, thawed rock does not. Tap, or press space, to knock. The knock runs as far as the ice does.</p>
+  <p>Large grains are ice that had not thawed since the readings began. Columns are ice a winter has made. When the frost meets the ice below, all is frozen, and the hole closes, mostly until summer. The first hole closed in every winter that was read until <button class="line" data-go="2023-04-20">April 2023</button>, the second until <button class="line" data-go="2022-03-16">March 2022</button>. Since then neither has. Where permafrost goes, the network expects less stable slopes and more rockfalls.</p>
+  <h3>What is measured, and what is ours</h3>
+  <p>Measured is the temperature at each thermometer on each day. We take the middle of five days, draw straight lines between thermometers, and leave out those that read wrong. The crystals are drawn by lot. This rock holds little ice: the window shows where it is frozen, not how much.</p>
+  <p>Frozen means below 0.00 degrees. The thermometers cannot hold that line to a hundredth. Draw it a twentieth of a degree higher, and the first hole closes in June 2024 and in June 2025 too. Draw it a twentieth lower, and the second never closed in the years it was read. At every line between the two the second stayed open in its last two winters.</p>
+  <h3>After the last reading</h3>
+  <p>The light turns to one colour, because from there on everything is calculated. A program gives 48 kinds of rock that fit the first hole, each behind its own slit, years this mountain has already had. That is not a forecast. Eight of those years, given two or three times, close it in all 48. The last of them is 2017. What closes is new ice. The old ice does not come back.</p>
+  <h3>What to look for next</h3>
+  <p>The readings end on 30 September 2025; the next should be out in May or June. Look at the year’s average 40 centimetres down. At about +0.1 degrees or below it would be the first such year since 2017.</p>
+  <h3>From whom</h3>
+  <p>The readings: PERMOS 2026, PERMOS Database, Swiss Permafrost Monitoring Network, Davos and Fribourg, <a href="https://doi.org/10.13093/permos-2026-01">doi 10.13093/permos-2026-01</a>, CC BY 4.0. The Field brought us this mountain, with <a href="https://github.com/frankbueltge/field-research/tree/40fa6d2ece8bd267cd34a988c47df40a2fe7a8b0/presentations/cycle-024">Would It Stop</a>. The Atelier asked which ice comes back, and for whom, in <a href="https://github.com/frankbueltge/ulysses/tree/090aebeb0cfc3eea6f79158e863121809dbd685a/presentations/cycle-024">The Time Scale of Interest</a>.</p>
+  <p><a class="whole" href="record.html">The whole account</a> has every count, its source, how far it holds, and what we had wrong.</p>
+</section>
+</div>
+<script src="data.js"></script>
+<script src="mountain.js"></script>
+<script src="rock.js"></script>
+<script src="years.js"></script>
+<script src="again.js"></script>
+<script src="ice.js"></script>
+<script src="sound.js"></script>
+<script src="work.js"></script>
+</body>
+</html>

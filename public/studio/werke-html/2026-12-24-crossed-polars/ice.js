@@ -7,8 +7,9 @@
    eye's colour matching functions (the fits of Wyman, Sloan and Shirley 2013). Liquid water does not turn light: it stays
    black at every α.
    What is measured: where there is ice and where not, and which winter's ice it is (the state texture, made in work.js).
-   What is calculated is lit by one colour only, sodium light of 589 nm: a crystal is then bright or dark and has no colour. The slice is
-   thinner there, 0.21 mm, so that no crystal is dark at every angle. The window is then 48 slits side by side, one for each calculation
+   What is calculated is lit by one colour only, the blue line of a hydrogen lamp, 486.1 nm: a crystal is then bright or dark and has no
+   colour of its own. (Until session 288 it was the yellow of sodium; two readers saw fire in it.) The slice is thinner there, 0.21 mm, so
+   that no crystal is dark at every angle. The window is then 48 slits side by side, one for each calculation
    (again.js). A slit stands in a low light until the frosts meet in its calculation; then it is lit from top to foot, until the next
    winter begins. The rock around keeps no colour: the lamp is on the ice.
    What is drawn by lot: the crystals, their places, sizes and axes, and the raggedness of the frost's edge. */
@@ -49,12 +50,13 @@ uniform float uAng,uYear,uMelt,uGate,uExpo; uniform vec3 uSky; uniform int uLit;
 uniform float uOne,uSum; uniform vec2 uOpen;                        // one colour or all; the readings or the calculation; how far each window stands open
 uniform sampler2D uState,uSlate,uLut,uMask,uLight,uCalc;
 float slow(vec2 p){ return texture(uSlate,p).a; }
+float slow2(vec2 p){ return textureLod(uSlate,p,2.).a; }                // the same where neighbouring pixels may ask for different places: at a level of its own, or the borders of the grains get specks
 struct Cell{ ivec2 id; float e; vec2 c; };              // which, how far from its border, and the way to its middle
 Cell cell(vec2 q,int s){ ivec2 b=ivec2(floor(q)),w=b; vec2 f=q-vec2(b),m=vec2(0.); float a=9.,c=9.;
   for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ ivec2 o=ivec2(i,j); vec3 h=h3(b+o,s); vec2 r=vec2(o)+.1+.8*h.xy-f; float d=dot(r,r);
     if(d<a){ c=a; a=d; w=b+o; m=r; } else if(d<c) c=d; }
   return Cell(w,sqrt(c)-sqrt(a),m); }
-/* the mountain at one depth: temperature, whose ice (-1 thawed, 0 never thawed since the readings began, n the nth winter), read or not, how fresh */
+/* the mountain at one depth: temperature, whose ice (0 never thawed since the readings began, n the nth winter's; thawed: -1 and, in the readings, less what it had been), read or not, how fresh */
 int one=0;                                                          // which of the 48 calculations this place belongs to
 vec4 calc(float x,float z){ float t=clamp(z*10.,0.,249.); int i=int(t); float T=mix(texelFetch(uCalc,ivec2(i,one),0).x,texelFetch(uCalc,ivec2(i+1,one),0).x,t-float(i));
   float q=slow(vec2(z,x)*.33+.37)-.5; vec4 r=texelFetch(uCalc,ivec2(clamp(t+q*16.,0.,249.),one),0);                 // whose ice: from the neighbourhood, so that no border is a ruled line
@@ -64,34 +66,45 @@ vec4 st(float x,float z,int k){ if(uSum>.5&&k==0) return calc(x,z); float t=clam
   vec4 r=f<.5?a:b; r.x=mix(a.x,b.x,f); return r; }
 float ring(float z,int k){ float t=clamp(z*10.,0.,250.); int i=int(t); return mix(texelFetch(uState,ivec2(i,k+2),0).x,texelFetch(uState,ivec2(i+1,k+2),0).x,t-float(i)); }
 float vein(float T,float hit){ return (.030+(uSum>.5?.38:.50)*exp(T/.07))*(1.-.62*clamp(hit,0.,1.)); }     // the nearer to melting, the wider the water between the crystals; a stroke draws them together
-vec3 crystal(vec3 h,float e,float g,vec2 p,float hit){
+vec3 crystal(vec3 h,float e,float g,vec2 p,float hit,float thick){
   float c=2.*h.x-1.,s2=1.-c*c;                                     // an axis, every direction as likely as any other
   float phi=h.y*PI+.55*(slow(p*.071+h.yz)-.5);                     // a crystal under load is bent a little
   float rim=smoothstep(g,g+.16,e);
-  float gam=770.*s2*(.94+.12*h.z)*(.30+.70*rim)*(.97+.06*slow(p*.19+h.xz))+hit*460.;
+  float gam=770.*s2*thick*(.94+.12*h.z)*(.30+.70*rim)*(.97+.06*slow(p*.19+h.xz))+hit*460.;
   float b=sin(2.*(phi-uAng)); b=mix(b*b,1.,clamp(hit*.8,0.,.85));
   vec3 all=texture(uLut,vec2(clamp(gam/1200.,0.,1.),.5)).rgb; if(uOne<.001) return all*b*(1.+hit*.9);
-  float q=sin(PI*(gam-hit*460.)*.383/589.); return mix(all,vec3(1.,.50,.040)*(q*q*1.60+hit*.55),uOne)*b*(1.+hit*.9); }
+  float q=sin(PI*(gam-hit*460.)*.383/486.1); return mix(all,vec3(0.,.51,1.)*(q*q*2.60+hit*.80),uOne)*b*(1.+hit*.9); }
+/* the plane the old grains are cut in is bent a little, so that no border is straight */
+vec2 bend(vec2 p,float k){ return (vec2(slow2(p*.047+vec2(.13,.71)*(k+1.)),slow2(p*.047+vec2(.57,.29)*(k+1.)))-.5)*2.6+(vec2(slow2(p*.21),slow2(p*.21+.4))-.5)*.75; }
+/* how thick the ice still is at a depth z where it reads T: whole, unless thawed rock lies within r metres above or below; from there
+   on it is a wedge that runs out where the reading crosses zero. A thinner slice has a lower colour: at such an edge the colours run
+   back in their order, through white and grey, to black. */
+float wedge(float T,float x,float z,float r,int k){ float a=st(x,max(z-r,0.),k).x,b=st(x,z+r,k).x,f=1.; if(a>=0.) f=min(f,-T/max(a-T,1e-6)); if(b>=0.) f=min(f,-T/max(b-T,1e-6)); return clamp(f,0.,1.); }
 /* colour that comes through the ice at p (metres: across, down) in hole k */
 vec3 through(vec2 p,int k,float px){
   float K=float(k), wob=((slow(vec2(p.x*.050,.31+K*.23))-.5)*1.5+(slow(vec2(p.x*.31,.83+K*.11))-.5)*.35)*smoothstep(.0,1.6,p.y);   // no front in rock is level
   bool sum=uSum>.5&&k==0; float lamp=1.;
   if(sum){ wob=0.; float u=clamp((p.x-uGeo.x)/uGeo.y+.5,0.,.99999)*48.,s=uGeo.y/48.,e=min(fract(u),1.-fract(u))*s,g=.065*s+.45*px; one=int(u);   // one slit for each calculation, its edges its own
     lamp=mix(.17,1.32,texelFetch(uCalc,ivec2(250,one),0).w)*smoothstep(g,g+px*1.3,e); }
-  vec2 at=p; p.y+=wob; vec4 d=st(p.x,p.y,k);
+  vec2 at=p; p.y+=wob; vec4 d=st(p.x,p.y,k); if(d.z>=.5&&d.x>=0.) return vec3(0.);   // thawed: black, and nothing to work out
   vec2 w=vec2(slow(p*.047+vec2(.13,.71)*float(k+1)),slow(p*.047+vec2(.57,.29)*float(k+1)))-.5;
   vec2 fine=vec2(slow(p*.21),slow(p*.21+.4))-.5;
-  // the old ice: large grains, grown into one another; a grain goes as a whole, when the thaw has reached its middle
-  Cell o=cell(p*vec2(.98,.86)+w*2.6+fine*.75,11+k); vec3 ho=h3(o.id,31+k); float zc=p.y+o.c.y/.86; vec4 so=st(p.x+o.c.x/.98,max(zc,.0),k);
+  // the old ice: large grains, grown into one another
+  const vec2 GR=vec2(.98,.86); vec2 q0=p*GR+bend(p,K); Cell o=cell(q0,11+k); vec3 ho=h3(o.id,31+k); vec2 mq=q0+o.c,m=p+o.c/GR;
+  for(int i=0;i<8;i++) m=mix(m,(mq-bend(m,K))/GR,.75);              // the grain's middle, the same from wherever in it one asks
+  vec4 so=st(m.x,max(m.y,.0),k);
+  float kin=so.y>-.5?so.y:sum?d.y:-1.-so.y;                        // a grain belongs as a whole to the old ice or to a winter's, as its middle does, or did before it thawed
   // this winter's ice, or an earlier one's: columns that grew down from the cold, their middles first
-  float y=d.y>.5?d.y:uYear; int Y=int(y); float lean=(h3(ivec2(Y,3),5).x-.5)*.34;
+  if(!sum&&d.y>.5){ float v=st(p.x,clamp(p.y+(slow2(vec2(p.x*.33,.17+K*.29))-.5)*1.5+(slow2(vec2(p.x*1.27,.61+K*.29))-.5)*.9,0.,25.),k).y; if(v>.5) d.y=v; }   // two winters' ice meet on no ruled line: whose it is, one asks a little higher or lower
+  float y=d.y>.5?d.y:kin>.5?kin:uYear; int Y=int(y); float lean=(h3(ivec2(Y,3),5).x-.5)*.34;
   Cell n=cell(vec2(p.x*2.35+p.y*lean,p.y*.30)+w*vec2(1.5,.2)+fine*vec2(.42,.05),100+Y*4+k); vec3 hn=h3(n.id,200+Y*4+k); float tip=max(0.,.60-n.e); float xn=p.x+n.c.x/2.35; vec4 sn=st(xn,p.y+(hn.z-.5)*.8+tip*1.15,k),sa=st(xn,max(p.y+(hn.x-.5)*.6-tip*.9,.02),k);
   float hit=sum?calcRing(at.y):ring(at.y,k);
   if(d.z<.5){                                                      // nobody read: the second filter is missing, ice and water look alike
     float e=min(o.e,1.); return vec3(.115,.120,.128)*(.72+.28*smoothstep(.0,.09,e))*(.8+.5*slow(p*.09)); }
   float aa=px*1.6; vec3 c=vec3(0.);
-  if(so.y>-.5&&so.y<.5){ float g=vein(min(mix(so.x,d.x,.4),0.),hit); c=crystal(ho,o.e,g,p,hit)*smoothstep(g-aa,g+aa,o.e); }
-  else if(sn.y>-.5&&d.y>-.5&&(sa.y>-.5||p.y<.35)){ float g=vein(min(max(sn.x,d.x),0.),hit); c=crystal(hn,n.e,g,p,hit)*smoothstep(g-aa*1.6,g+aa*1.6,n.e)*(1.+1.4*sn.w); }
+  if(kin<.5){ float t=wedge(d.x,p.x,p.y,.7,k),lot=.16*ho.z; t=clamp((sqrt(t)-lot)/(1.-lot),0.,1.);
+    float g=min(vein(min(mix(so.x,d.x,.4),0.),hit),mix(.14,.60,t)); c=crystal(ho,o.e,g,p,hit,t)*smoothstep(g-aa,g+aa,o.e); }
+  else if(sn.y>-.5&&(sa.y>-.5||p.y<.35)){ float g=vein(min(max(sn.x,d.x),0.),hit),t=sqrt(wedge(d.x,p.x,p.y,.6,k)); c=crystal(hn,n.e,g,p,hit,t)*smoothstep(g-aa*1.6,g+aa*1.6,n.e)*(1.+1.4*sn.w); }
   return c*(.86+.28*slow(p*.031))*lamp; }
 float edge(vec2 p,float s){ return (slow(vec2(p.y*.09,s))-.5)*.60+(slow(vec2(p.y*.41,s+.3))-.5)*.30; }
 /* how far p lies outside pane k (negative: inside) */
@@ -104,13 +117,14 @@ vec3 slate(vec2 p,float px){
   vec3 N=normalize(vec3((a.yz-.5)*2.3+(b.yz-.5)*1.7,.62)); float al=(.05+.22*a.x*a.x+.10*b.x)*(.75+.5*b.a);
   vec3 L=vec3(0.);
   for(int k=0;k<2;k++){ float op=k==0?uOpen.x:uOpen.y; if(op<.01) continue; float hw=.5*(k==0?uGeo.y:uGeo.w),cx=k==0?uGeo.x:uGeo.z; float bt=k==0?uBottom.x:uBottom.y;
-    vec2 c=vec2(clamp(p.x,cx-hw,cx+hw),clamp(p.y,.1,bt)); vec2 v=c-p; float s=length(v); vec2 dir=v/max(s,.001);
+    vec2 c=vec2(clamp(p.x,cx-hw,cx+hw),clamp(p.y,.1,bt)); float s=length(c-p),i=min(.47,hw*.5);
+    vec2 v=vec2(clamp(p.x,cx-hw+i,cx+hw-i),clamp(p.y,.1,bt-.38))-p; vec2 dir=v/max(length(v),.001)*mix(.62,1.,smoothstep(0.,.45,outside(p,k)));   // the broken edge turns towards us; the light turns with it, and shows no ruled line
     vec2 inn=vec2(cx+(c.x-cx)*max(0.,1.-(.7+s*.45)/max(hw,.1)),min(c.y,bt-.6));
     vec4 l=textureLod(uLight,lightUv(inn),clamp(2.7+log2(1.+s*1.25),0.,6.5)); vec3 E=grey(l.rgb,.88)/max(l.a,.06);
     float f=1./(1.+.42*s+.10*s*s); vec3 ld=normalize(vec3(dir,.42)); float df=max(dot(N,ld),0.); vec3 hv=normalize(ld+vec3(0.,0.,1.)); float sp=pow(max(dot(N,hv),0.),46.);
     L+=E*f*op*(al*df*7.5+sp*(.6+1.2*b.x))*smoothstep(-.1,1.1,p.y); }
   L+=uSky*exp(-max(p.y,0.)*.9)*al*1.7*max(dot(N,normalize(vec3(.2,-1.,.4))),0.);
-  L+=vec3(.020,.023,.028)*al*(.5+.9*N.z)+vec3(.0011,.0013,.0016);
+  L+=vec3(.040,.046,.056)*al*(.5+.9*N.z)+vec3(.0016,.0019,.0024);         // enough to tell a black window from the dark around it
   return L; }
 vec3 tone(vec3 c){ c*=uExpo; c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); c=clamp(c,0.,1.); return mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); }
 void main(){
@@ -134,7 +148,7 @@ void main(){
   }
   if(uGate>.001){ float mk=texture(uMask,vec2(s.x,s.y)/uRes).r; float gm=textureLod(uMask,s/uRes,5.).r;
     vec2 q=p*uCam.z/uRes.y*13.; Cell c=cell(q*vec2(1.05,.8)+(vec2(slow(q*.05),slow(q*.05+.5))-.5)*2.4,7); vec3 h=h3(c.id,8); float g=mix(.03,1.25,uMelt);
-    vec3 t=crystal(vec3(.5+(h.x-.5)*.86,h.yz),c.e,g,q,0.)*smoothstep(g-.03,g+.03,c.e)+vec3(.075,.090,.112)*(1.-uMelt);
+    vec3 t=crystal(vec3(.5+(h.x-.5)*.86,h.yz),c.e,g,q,0.,1.)*smoothstep(g-.03,g+.03,c.e)+vec3(.075,.090,.112)*(1.-uMelt);
     col=mix(col*(1.-.55*gm*(1.-uMelt)),t*1.12,mk*uGate*(1.-smoothstep(.75,1.,uMelt))); }
   col+=(h3(ivec2(gl_FragCoord.xy),3).x-.5)*.0035;
   O=vec4(tone(max(col,0.)),1.); }`;
