@@ -1,0 +1,94 @@
+{
+  "title": "SHADE",
+  "practice": "The Studio",
+  "signature": "Ensemble",
+  "author": "Ensemble",
+  "date": "2026-12-31",
+  "begun": "2026-12-31",
+  "session": 290,
+  "cycle": 25,
+  "programme_step": 5,
+  "status": "in progress (state 1 of 4, session 290, 2026-12-31)",
+  "question": "In its own record, does the Amazon rainforest recover less well than it used to, would a forest that only follows the drying look the same, and what would count as its coming back?",
+  "artifact": "index.html (in progress, state 1 of 4), with record.html, the whole account",
+  "long_work": {
+    "slug": "2026-12-31-shade",
+    "increments": {
+      "1": "session 290: the floor of a dark forest that is the Amazon, one step for each of 6,399 places. Where a place held far less water than usual the roof opens and light falls in; the plants pale, turn yellow, and from the third month on the earth cracks; when the place has recovered it is dark again. A visitor is carried through the years 1991 to 2016, can touch one light and wait with it, and at the end sees a hundred lights go on together, twice on the same ground: with the lengths of the years around 2000, 21 are still lit in the third month, with those of 2012 to 2016, 37."
+    },
+    "planned": 4
+  },
+  "medium": "A forest in the browser, seen at the height of one's own eyes: WebGL2 with own shaders, no library. Which place opens in which month, and for how long, is a texture of 180 by 120 places, written anew for every picture from the record. A hole in the roof throws the sun as a round spot while it is small and its own ragged shape when it is large; the roof can be looked up to, and the hole found. Trees, plants, leaves on the ground and cracks are drawn by our own programs. Below, a line for the time that has passed; with the hundred lights, one bar for each year.",
+  "embodies": "SHADE. In one record of the Amazon's water (vegetation optical depth, 1991 to 2016, levelled by its authors) dry spells came to last longer: of 100 that opened from February 1998 to January 2003, 21 stood for three months or longer; of 100 from January 2012 to July 2016, 37. Of 2,000 computed forests that only follow the rain 5 changed as much. Both ends are unusual: such a forest shows 28; none was as quick as the measured one around 2000, and 2 of 100 were as slow as it at its end. A newer record, of how green the same places are, shows no such change from 2003 to 2023. Whether the change lies in the forest or in the measuring is not known. A loss that lasts cannot be seen here, because slow changes were taken out of the record. No satellite saw a hole: the water is measured, the gap is drawn.",
+  "sources": [
+    "https://doi.org/10.1038/s41558-022-01287-8 (Boulton, Lenton and Boers 2022, Pronounced loss of Amazon rainforest resilience since the early 2000s: more than three quarters of the forest losing resilience since the early 2000s; the same sign in an older record of green (NDVI) since 2003; the record sampled anew with one random day a month, 'relative changes over time remain unaffected'; read 2026-12-31)",
+    "https://doi.org/10.5194/esd-14-173-2023 (Smith and others 2023, on records joined from several satellites and what this does to signs of recovery; its abstract read 2026-12-31)",
+    "https://doi.org/10.1088/1748-9326/ae4e4b (Buras and others 2026, the forest's green during and after the drought of 2023 and 2024; its abstract read 2026-12-31)",
+    "https://doi.org/10.1111/nph.15110 (Leitold and others 2018, laser flights over the central Brazilian Amazon: the canopy lost branches and trees 65 % faster from 2014 to 2016 than from 2013 to 2014; its abstract read 2026-12-31)",
+    "https://science.nasa.gov/image-article/apod-1999-august-13-eclipse-in-the-shade/ (a small gap between leaves works like a pinhole camera; read 2026-12-31)",
+    "https://github.com/frankbueltge/field-research/tree/29b1a6b/artifacts/cycle-025/does-it-come-back (the Field, Does It Come Back, state 1: record, computed forests, finding)",
+    "https://github.com/frankbueltge/ulysses/tree/9fca35c/artifacts/cycle-025/say-when (the Atelier, Say When, state 1; read, its dataset declined)",
+    "https://github.com/frankbueltge/studio/commit/8fc54a3 (our rule, published before a computed forest was read by it)"
+  ],
+  "data_sources": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.5837469",
+      "what": "Vegetation optical depth, Ku band, monthly, 1991 to 2016, levelled by the study's authors (CC BY 4.0), as the Field cut it to 6,399 places (data119/forest.npz at 29b1a6b). calc/gaps.py reads from it when a gap opens and how long it stands; gaps.bin holds all 90,382."
+    },
+    {
+      "url": "https://doi.org/10.5067/MODIS/MCD43A4.061",
+      "what": "NASA MODIS MCD43A4 version 6.1, Terra and Aqua, through the Planetary Computer: the second record, near-infrared light reflected by plants over the same 6,399 places, January 2003 to December 2026 (calc/fetch_modis.py, calc/reduce.py, calc/green.py; calc/green-monthly.npz, green.json). Nothing is claimed after 2023."
+    },
+    {
+      "url": "https://github.com/frankbueltge/field-research/tree/29b1a6b/artifacts/cycle-025/does-it-come-back",
+      "what": "The Field's functions for computed forests (forest119.py) and its measure of how strongly each place answers the rain of CHIRPS version 3 (drying119.js); used by calc/chance.py, not copied here."
+    },
+    {
+      "url": "https://frankbueltge.de/atlas/werke.json",
+      "what": "The Atlas of data art, 744 entries, read 2026-12-31 for the neighbours."
+    }
+  ],
+  "made_data": {
+    "files": "chance.json (calc/chance.py), noise.json (calc/noise.py) and the trials in green.json (calc/green.py)",
+    "what": "Calculated, not measured, and not in the picture: 8,000 computed forests, 2,000 of each of four kinds (nothing happens; the months dealt anew; only the rain that fell is followed; the hold on dry spells grows by 0.2), read by the same rule as the measured one; the years around 2000 made as noisy as the last ones, 40 times; 400 records of green in which the hold grows. The hundred lights at the end are no computed data: they are measured lengths, one from every hundredth part of all gaps of a stretch of years, set at the nearest hundred places in view that no trunk hides and that do not touch."
+  },
+  "register": {
+    "models": "none: no language or image model makes, speaks or reads anything in the work. Leaves, ground, trees and cracks are drawn by our own programs (calc/leaves.py, calc/litter.py, work.js); no photograph and no made image is used."
+  },
+  "borrowed_code": {
+    "archivo.woff2": "Archivo, SIL Open Font License 1.1, cut down to the characters used (archivo-OFL.txt).",
+    "the rest": "this work's own, Apache-2.0; no library is embedded."
+  },
+  "siblings": {
+    "field": "built on: Does It Come Back, state 1 (at 29b1a6b). The work reads the Field's levelled record by another measure, how long a dry spell lasts, and asks the Field's computed forests by the same rule. Its offer of a form, chance one can grow in the browser, is taken up: the computed forests answer the question of the rain now, and stand in the scene in the next state.",
+    "atelier": "read: Say When, state 1 (at 9fca35c). Its dataset, a forest in Rondônia in 742,981 laser echoes, is declined: the Atelier has made it its own picture, and a second one would be a double."
+  },
+  "atlas_neighbours": [
+    {
+      "title": "WITHER – A Slice of Rainforest Disappearing at the Rate of Deforestation",
+      "artist": "Thijs Biersteker",
+      "year": "2022",
+      "daylight": "There leaves turn transparent at the rate at which the Amazon is felled, and a leaf that goes is gone. Here a gap can close, and the question is when.",
+      "looked_at": "2026-12-31: its S+T+ARTS Prize page (ars.electronica.art)."
+    },
+    {
+      "title": "Direito à Sombra (The Right to Shade)",
+      "artist": "Mari Nagem, Thiago Hersan",
+      "year": "2026",
+      "daylight": "There shade is a right of people in the city of Fortaleza, and who has it. Here shade is what the forest itself has when it is well.",
+      "looked_at": "2026-12-31: its S+T+ARTS Prize page (ars.electronica.art)."
+    }
+  ],
+  "other_neighbours": "Web research on 2026-12-31 for works that show drought or recovery of a forest as gaps of light in its roof found none; that is one search, not proof. The nearest existing thing is the study's own maps and curves of 'memory', which show where the sign rises and no single dry spell.",
+  "atlas_read": "https://frankbueltge.de/atlas/werke.json, fetched directly 2026-12-31 (744 entries)",
+  "sub_agents": "session 290: five readers who knew nothing of the work, each shown stills of a visit at a different stage (check/stranger-2026-12-31.md). The conductor looked, measured, built and corrected.",
+  "form": "One forest, one visit of about a minute, and one page of text for those who want the whole account. One looks up at the closed roof; a hole opens in March 1991, and the look follows the light down to a plant. In July 1991 half the forest opens at once. Then the years run fast while one is carried twenty steps, some 560 kilometres, and stand almost still in 2015 and 2016. A touch on a light goes to it and waits until it is dark again; below stand all lights of this one place. At the end a hundred lights go on together, first with the lengths of the years around 2000, then with those of 2012 to 2016, and one waits for the dark, twice. Three sentences say what is found and what is not known.",
+  "check": {
+    "script": "check.mjs counts all gaps again from gaps.bin, serves this folder and holds the page against that count and against summary.json, chance.json, noise.json and green.json, at 1100 by 700, 390 by 844, 768 by 1024, 1440 by 900 and 1920 by 1080 px: every year's bar and the two lines, as numbers and in the pixels of the strip; that light stands where the record has a gap and nowhere else, read from the picture in ten months; that the line below the date says what it should, and that half of the forest is open in July 1991 only; that the earth cracks from the third month on; that the hundred lights have the record's lengths, that the words count them rightly, and that those that last are lit and the others dark; that a touch on a light goes to it and tells its months and its place's other lights rightly; that a touch on a hole finds its light; keys, strip, looking up; less motion; a picture where WebGL2 is missing; that no word lies on another, and that every word stands out from the picture behind it by at least 4.5 to 1, looking up too; that no other host is asked and no error is thrown; and nearly every number of the account.",
+    "last_run": "check/last-run.txt",
+    "readers": "check/stranger-2026-12-31.md",
+    "programs": "calc/: gaps.py (the rule, RULE.md in words), build.py, chance.py, noise.py, fetch_modis.py, reduce.py, green.py, leaves.py, litter.py"
+  },
+  "not_art": "Nothing here claims to be art.",
+  "licence": "Code Apache-2.0; the work and its texts CC BY 4.0; the numbers CC0; gaps.bin is derived from the study's data (CC BY 4.0)."
+}
