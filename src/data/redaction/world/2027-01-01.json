@@ -1,0 +1,144 @@
+{
+  "date": "2027-01-01",
+  "deletion": {
+    "available": true,
+    "checked_at": "2027-01-01T05:36:02Z",
+    "counts": {
+      "botwall": 11,
+      "gone_404": 1,
+      "gone_410": 0,
+      "legal_451": 0,
+      "ok": 284,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 4
+    },
+    "decided": 285,
+    "excluded_unverifiable": 15,
+    "gone": 1,
+    "gone_ci95": [
+      0.0006,
+      0.0196
+    ],
+    "gone_rate": 0.0035,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0133
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-30",
+    "receipts": [
+      {
+        "class": "gone_404",
+        "domain": "abqjournal.com",
+        "first_seen": "20261230200000",
+        "http_code": 404,
+        "title": "Limit your focus: A practical guide to 2027 resolutions",
+        "url": "https://www.abqjournal.com/business/cygan-in-2027-focus-on-just-two-meaningful-changes/3189460"
+      }
+    ],
+    "sample_drawn_at": "2026-12-31T05:32:48Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 3128,
+      "replaced": 2666,
+      "trivial": 418,
+      "update": 208
+    },
+    "day": "2026-12-31",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Supposed",
+          "Reveals"
+        ],
+        "after": "Supposed CPU-Z Screenshot Reveals 16+32+4 Core Configuration For Flagship Ultra 9 4990X BFC Alongside A Whopping 474 W TDP And Up To 5.7 GHz",
+        "before": "Leaked CPU-Z Screenshot Confirms 16+32+4 Core Configuration For Flagship Ultra 9 4990X BFC Alongside A Whopping 474 W TDP And Up To 5.7 GHz",
+        "detected": "2026-12-31T10:32:25Z",
+        "domain": "wccftech.com",
+        "removed": [
+          "Leaked",
+          "Confirms"
+        ],
+        "similarity": 0.867,
+        "url": "https://wccftech.com/leaked-cpu-z-screenshot-confirms-16324-core-configuration-for-flagship-ultra-9-4990x-bfc/",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "3rd",
+          "Swift",
+          "Impartial"
+        ],
+        "after": "JNU 3rd-Year BTech Student Found Dead In Barak Hostel With Blunt Force Head Injury; Police Suspect Murder, ABVP Demands Swift & Impartial Probe",
+        "before": "JNU Third-Year BTech Student Found Dead In Barak Hostel With Blunt Force Head Injury; Police Suspect Murder, ABVP Demands Probe",
+        "detected": "2026-12-31T10:31:33Z",
+        "domain": "freepressjournal.in",
+        "removed": [
+          "Third"
+        ],
+        "similarity": 0.833,
+        "url": "https://www.freepressjournal.in/education/jnu-student-found-dead-in-barak-hostel-with-head-injury-delhi-police-suspect-murder-abvp-demands-probe",
+        "weight": 7,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Brookville"
+        ],
+        "after": "Coroner: Marienville woman killed in suspected wrong-way crash on I-80 in Brookville",
+        "before": "Coroner: Marienville woman killed in suspected wrong-way crash on I-80 in Rose Township",
+        "detected": "2026-12-31T22:48:02Z",
+        "domain": "abc23.com",
+        "removed": [
+          "Rose",
+          "Township"
+        ],
+        "similarity": 0.8,
+        "url": "https://abc23.com/news/local/coroner-marienville-woman-killed-in-suspected-wrong-way-crash-on-i-80-in-rose-township-jefferson-county-emergency-911-fatality-pennsylvania-interstate-",
+        "weight": 6,
+        "window": "24h"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 10483,
+      "PAGE_TEXTCHANGE": 93886,
+      "PAGE_TITLECHANGE": 35546,
+      "UNCHANGED_CONTENT": 614513
+    },
+    "title_changes_en": 6420,
+    "trace": [
+      {
+        "bytes_billed": 20971520,
+        "created": "1798781545004",
+        "job_id": "world_gdg_counts_20261231",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 188743680,
+        "created": "1798781549268",
+        "job_id": "world_gdg_titles_20261231",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2027-01-01T05:36:02Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2026-12-31.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}
