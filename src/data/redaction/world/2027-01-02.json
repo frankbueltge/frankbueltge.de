@@ -1,0 +1,152 @@
+{
+  "date": "2027-01-02",
+  "deletion": {
+    "available": true,
+    "checked_at": "2027-01-02T05:35:46Z",
+    "counts": {
+      "botwall": 13,
+      "gone_404": 0,
+      "gone_410": 2,
+      "legal_451": 0,
+      "ok": 284,
+      "other": 0,
+      "server_error": 0,
+      "unreachable": 1
+    },
+    "decided": 286,
+    "excluded_unverifiable": 14,
+    "gone": 2,
+    "gone_ci95": [
+      0.0019,
+      0.0251
+    ],
+    "gone_rate": 0.007,
+    "legal_451": 0,
+    "legal_451_ci95": [
+      0.0,
+      0.0133
+    ],
+    "legal_451_rate": 0.0,
+    "notes": [
+      "451 from a German vantage point may mean EU geo-blocking rather than takedown; it is reported apart and never folded into the gone rate.",
+      "451 receipts carry the title only as a SHA-256 — the day record does not re-publish what the law removed; the pre-committed sample manifest remains the receipt.",
+      "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
+      "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
+    ],
+    "pool_day": "2026-12-31",
+    "receipts": [
+      {
+        "class": "gone_410",
+        "domain": "breakingnews.ie",
+        "first_seen": "20261231120000",
+        "http_code": 410,
+        "title": "Cork, Limerick, Tipperary and Waterford under yellow snow and ice warning",
+        "url": "https://www.breakingnews.ie/news/cork-limerick-tipperary-and-waterford-under-yellow-snow-and-ice-warning-1662438637.html"
+      },
+      {
+        "class": "gone_410",
+        "domain": "si.com",
+        "first_seen": "20261231160000",
+        "http_code": 410,
+        "title": "NFL Playoff Qualifiers Market on Kalshi for Giants, Packers, Browns, Steelers, Commanders in Week 17",
+        "url": "https://www.si.com/prediction-markets/nfl-playoff-qualifiers-market-on-kalshi-for-giants-packers-browns-steelers-commanders-in-week-17-01mb164rxwe1"
+      }
+    ],
+    "sample_drawn_at": "2027-01-01T05:32:38Z",
+    "sample_size": 300
+  },
+  "filter_version": "v1",
+  "gdg": {
+    "available": true,
+    "classes": {
+      "reframing": 2458,
+      "replaced": 1894,
+      "trivial": 314,
+      "update": 200
+    },
+    "day": "2027-01-01",
+    "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
+    "register": [
+      {
+        "added": [
+          "Bangladesh",
+          "Bank"
+        ],
+        "after": "Bangladesh Bank Cuts Policy Rate To 9% | Bangladesh Bank eases monetary policy further to support fragile recovery",
+        "before": "Bangladesh Bank Cuts Policy Rate To 9 Percent | BB eases monetary policy further to support fragile recovery",
+        "detected": "2027-01-01T10:49:08Z",
+        "domain": "thedailystar.net",
+        "removed": [
+          "Percent",
+          "BB"
+        ],
+        "similarity": 0.867,
+        "url": "https://www.thedailystar.net/business/news/bb-eases-monetary-policy-further-support-fragile-recovery-4374381",
+        "weight": 8,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Dec",
+          "Bank",
+          "responds"
+        ],
+        "after": "ICICI Bank outage today: Customers report iMobile app issues- What happened on Dec 31? Bank responds",
+        "before": "ICICI Bank outage today: Customers report iMobile app issues- What happened on December 31?",
+        "detected": "2027-01-01T12:02:34Z",
+        "domain": "livemint.com",
+        "removed": [
+          "December"
+        ],
+        "similarity": 0.812,
+        "url": "https://www.livemint.com/industry/banking/icici-bank-outage-today-customers-report-imobile-app-issues-what-happened-on-december-31-11798712523652.html",
+        "weight": 7,
+        "window": "24h"
+      },
+      {
+        "added": [
+          "Artificial",
+          "Intelligence"
+        ],
+        "after": "On Christmas Day, Pope Leo calls on Christians to confront the challenges posed by Artificial Intelligence",
+        "before": "On Christmas Day, Pope Leo calls on Christians to confront the challenges posed by AI",
+        "detected": "2027-01-01T14:03:18Z",
+        "domain": "cruxnow.com",
+        "removed": [
+          "AI"
+        ],
+        "similarity": 0.812,
+        "url": "https://cruxnow.com/vatican/2026/12/pope-leo-speaks-about-ai-at-christmas/",
+        "weight": 6,
+        "window": "1w"
+      }
+    ],
+    "status_counts": {
+      "HTTP_REDIRECT": 8328,
+      "PAGE_TEXTCHANGE": 76431,
+      "PAGE_TITLECHANGE": 30729,
+      "UNCHANGED_CONTENT": 525418
+    },
+    "title_changes_en": 4866,
+    "trace": [
+      {
+        "bytes_billed": 17825792,
+        "created": "1798867933193",
+        "job_id": "world_gdg_counts_20270101",
+        "project": "gen-lang-client-0843427097"
+      },
+      {
+        "bytes_billed": 159383552,
+        "created": "1798867937929",
+        "job_id": "world_gdg_titles_20270101",
+        "project": "gen-lang-client-0843427097"
+      }
+    ]
+  },
+  "generated_at": "2027-01-02T05:35:46Z",
+  "pipeline_version": "0.1.0",
+  "register_bound": 3,
+  "sample_committed": "src/data/redaction/world/samples/2027-01-01.json",
+  "schema_version": "1",
+  "selection_version": "v1"
+}

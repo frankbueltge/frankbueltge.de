@@ -1,26 +1,26 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "deletion": {
     "available": true,
-    "checked_at": "2027-01-01T05:36:02Z",
+    "checked_at": "2027-01-02T05:35:46Z",
     "counts": {
-      "botwall": 11,
-      "gone_404": 1,
-      "gone_410": 0,
+      "botwall": 13,
+      "gone_404": 0,
+      "gone_410": 2,
       "legal_451": 0,
       "ok": 284,
       "other": 0,
       "server_error": 0,
-      "unreachable": 4
+      "unreachable": 1
     },
-    "decided": 285,
-    "excluded_unverifiable": 15,
-    "gone": 1,
+    "decided": 286,
+    "excluded_unverifiable": 14,
+    "gone": 2,
     "gone_ci95": [
-      0.0006,
-      0.0196
+      0.0019,
+      0.0251
     ],
-    "gone_rate": 0.0035,
+    "gone_rate": 0.007,
     "legal_451": 0,
     "legal_451_ci95": [
       0.0,
@@ -33,112 +33,120 @@
       "403/429 bot-walls and network failures are unverifiable and excluded from the denominator, disclosed as counts.",
       "A 200 that shows different content (soft deletion) counts as ok — the gone rate is a floor."
     ],
-    "pool_day": "2026-12-30",
+    "pool_day": "2026-12-31",
     "receipts": [
       {
-        "class": "gone_404",
-        "domain": "abqjournal.com",
-        "first_seen": "20261230200000",
-        "http_code": 404,
-        "title": "Limit your focus: A practical guide to 2027 resolutions",
-        "url": "https://www.abqjournal.com/business/cygan-in-2027-focus-on-just-two-meaningful-changes/3189460"
+        "class": "gone_410",
+        "domain": "breakingnews.ie",
+        "first_seen": "20261231120000",
+        "http_code": 410,
+        "title": "Cork, Limerick, Tipperary and Waterford under yellow snow and ice warning",
+        "url": "https://www.breakingnews.ie/news/cork-limerick-tipperary-and-waterford-under-yellow-snow-and-ice-warning-1662438637.html"
+      },
+      {
+        "class": "gone_410",
+        "domain": "si.com",
+        "first_seen": "20261231160000",
+        "http_code": 410,
+        "title": "NFL Playoff Qualifiers Market on Kalshi for Giants, Packers, Browns, Steelers, Commanders in Week 17",
+        "url": "https://www.si.com/prediction-markets/nfl-playoff-qualifiers-market-on-kalshi-for-giants-packers-browns-steelers-commanders-in-week-17-01mb164rxwe1"
       }
     ],
-    "sample_drawn_at": "2026-12-31T05:32:48Z",
+    "sample_drawn_at": "2027-01-01T05:32:38Z",
     "sample_size": 300
   },
   "filter_version": "v1",
   "gdg": {
     "available": true,
     "classes": {
-      "reframing": 3128,
-      "replaced": 2666,
-      "trivial": 418,
-      "update": 208
+      "reframing": 2458,
+      "replaced": 1894,
+      "trivial": 314,
+      "update": 200
     },
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "notice": "Data: The GDELT Project — https://www.gdeltproject.org/",
     "register": [
       {
         "added": [
-          "Supposed",
-          "Reveals"
+          "Bangladesh",
+          "Bank"
         ],
-        "after": "Supposed CPU-Z Screenshot Reveals 16+32+4 Core Configuration For Flagship Ultra 9 4990X BFC Alongside A Whopping 474 W TDP And Up To 5.7 GHz",
-        "before": "Leaked CPU-Z Screenshot Confirms 16+32+4 Core Configuration For Flagship Ultra 9 4990X BFC Alongside A Whopping 474 W TDP And Up To 5.7 GHz",
-        "detected": "2026-12-31T10:32:25Z",
-        "domain": "wccftech.com",
+        "after": "Bangladesh Bank Cuts Policy Rate To 9% | Bangladesh Bank eases monetary policy further to support fragile recovery",
+        "before": "Bangladesh Bank Cuts Policy Rate To 9 Percent | BB eases monetary policy further to support fragile recovery",
+        "detected": "2027-01-01T10:49:08Z",
+        "domain": "thedailystar.net",
         "removed": [
-          "Leaked",
-          "Confirms"
+          "Percent",
+          "BB"
         ],
         "similarity": 0.867,
-        "url": "https://wccftech.com/leaked-cpu-z-screenshot-confirms-16324-core-configuration-for-flagship-ultra-9-4990x-bfc/",
+        "url": "https://www.thedailystar.net/business/news/bb-eases-monetary-policy-further-support-fragile-recovery-4374381",
         "weight": 8,
         "window": "24h"
       },
       {
         "added": [
-          "3rd",
-          "Swift",
-          "Impartial"
+          "Dec",
+          "Bank",
+          "responds"
         ],
-        "after": "JNU 3rd-Year BTech Student Found Dead In Barak Hostel With Blunt Force Head Injury; Police Suspect Murder, ABVP Demands Swift & Impartial Probe",
-        "before": "JNU Third-Year BTech Student Found Dead In Barak Hostel With Blunt Force Head Injury; Police Suspect Murder, ABVP Demands Probe",
-        "detected": "2026-12-31T10:31:33Z",
-        "domain": "freepressjournal.in",
+        "after": "ICICI Bank outage today: Customers report iMobile app issues- What happened on Dec 31? Bank responds",
+        "before": "ICICI Bank outage today: Customers report iMobile app issues- What happened on December 31?",
+        "detected": "2027-01-01T12:02:34Z",
+        "domain": "livemint.com",
         "removed": [
-          "Third"
+          "December"
         ],
-        "similarity": 0.833,
-        "url": "https://www.freepressjournal.in/education/jnu-student-found-dead-in-barak-hostel-with-head-injury-delhi-police-suspect-murder-abvp-demands-probe",
+        "similarity": 0.812,
+        "url": "https://www.livemint.com/industry/banking/icici-bank-outage-today-customers-report-imobile-app-issues-what-happened-on-december-31-11798712523652.html",
         "weight": 7,
         "window": "24h"
       },
       {
         "added": [
-          "Brookville"
+          "Artificial",
+          "Intelligence"
         ],
-        "after": "Coroner: Marienville woman killed in suspected wrong-way crash on I-80 in Brookville",
-        "before": "Coroner: Marienville woman killed in suspected wrong-way crash on I-80 in Rose Township",
-        "detected": "2026-12-31T22:48:02Z",
-        "domain": "abc23.com",
+        "after": "On Christmas Day, Pope Leo calls on Christians to confront the challenges posed by Artificial Intelligence",
+        "before": "On Christmas Day, Pope Leo calls on Christians to confront the challenges posed by AI",
+        "detected": "2027-01-01T14:03:18Z",
+        "domain": "cruxnow.com",
         "removed": [
-          "Rose",
-          "Township"
+          "AI"
         ],
-        "similarity": 0.8,
-        "url": "https://abc23.com/news/local/coroner-marienville-woman-killed-in-suspected-wrong-way-crash-on-i-80-in-rose-township-jefferson-county-emergency-911-fatality-pennsylvania-interstate-",
+        "similarity": 0.812,
+        "url": "https://cruxnow.com/vatican/2026/12/pope-leo-speaks-about-ai-at-christmas/",
         "weight": 6,
-        "window": "24h"
+        "window": "1w"
       }
     ],
     "status_counts": {
-      "HTTP_REDIRECT": 10483,
-      "PAGE_TEXTCHANGE": 93886,
-      "PAGE_TITLECHANGE": 35546,
-      "UNCHANGED_CONTENT": 614513
+      "HTTP_REDIRECT": 8328,
+      "PAGE_TEXTCHANGE": 76431,
+      "PAGE_TITLECHANGE": 30729,
+      "UNCHANGED_CONTENT": 525418
     },
-    "title_changes_en": 6420,
+    "title_changes_en": 4866,
     "trace": [
       {
-        "bytes_billed": 20971520,
-        "created": "1798781545004",
-        "job_id": "world_gdg_counts_20261231",
+        "bytes_billed": 17825792,
+        "created": "1798867933193",
+        "job_id": "world_gdg_counts_20270101",
         "project": "gen-lang-client-0843427097"
       },
       {
-        "bytes_billed": 188743680,
-        "created": "1798781549268",
-        "job_id": "world_gdg_titles_20261231",
+        "bytes_billed": 159383552,
+        "created": "1798867937929",
+        "job_id": "world_gdg_titles_20270101",
         "project": "gen-lang-client-0843427097"
       }
     ]
   },
-  "generated_at": "2027-01-01T05:36:02Z",
+  "generated_at": "2027-01-02T05:35:46Z",
   "pipeline_version": "0.1.0",
   "register_bound": 3,
-  "sample_committed": "src/data/redaction/world/samples/2026-12-31.json",
+  "sample_committed": "src/data/redaction/world/samples/2027-01-01.json",
   "schema_version": "1",
   "selection_version": "v1"
 }
